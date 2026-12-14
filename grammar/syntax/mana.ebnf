@@ -601,12 +601,29 @@ damage_to_event_player ::= damage_source_ref "deals" number "damage" "to" "the" 
 /* @sem ObjectFilter::Cast{from:Players{zone:Graveyard, players:One(AbilityController)}} */
 mana_spells_from_own_graveyard ::= "spells" "from" "your" "graveyard"
 
-/* Different-color production composes with the existing spending contracts. */
+/* Each unit must have a distinct color, even without a spending restriction. */
+mana_different_colors ::= mana_two_different_colors | mana_three_different_colors | mana_four_different_colors | mana_five_different_colors | mana_one_different_colors | mana_numeric_different_colors
+
+/* @sem ManaProduction::DifferentColors(1) */
+mana_one_different_colors ::= "one" "mana" "of" "different" "colors"
+
 /* @sem ManaProduction::DifferentColors(2) */
 mana_two_different_colors ::= "two" "mana" "of" "different" "colors"
 
-/* @sem Instruction::[Effect{result:@next, operation:AddMana{players:One(AbilityController), mana:$mana_two_different_colors}}] */
-mana_distinct_clause ::= "add" mana_two_different_colors
+/* @sem ManaProduction::DifferentColors(3) */
+mana_three_different_colors ::= "three" "mana" "of" "different" "colors"
+
+/* @sem ManaProduction::DifferentColors(4) */
+mana_four_different_colors ::= "four" "mana" "of" "different" "colors"
+
+/* @sem ManaProduction::DifferentColors(5) */
+mana_five_different_colors ::= "five" "mana" "of" "different" "colors"
+
+/* @sem ManaProduction::DifferentColors($number) */
+mana_numeric_different_colors ::= NUMBER "mana" "of" "different" "colors"
+
+/* @sem Instruction::[Effect{result:@next, operation:AddMana{players:One(AbilityController), mana:$mana_different_colors}}] */
+mana_distinct_clause ::= "add" mana_different_colors
 
 /* @sem Vec<Instruction>::@restricted_mana($mana_distinct_clause, $mana_spending) */
 mana_distinct_clause_restricted ::= mana_distinct_clause "." mana_spending
@@ -713,13 +730,8 @@ optional_defined_target_population_mana ::= "you" "may" "add" "X" mana_unit_any_
 /* @sem Ability::Triggered{event:$turn_event, intervening_if:Compare{left:Game(ResolutionsThisTurn), test:NumberTest::Compare{comparison:Equal, value:Constant(0)}}, limits:_{}, announcement:@announcement, body:$optional_defined_target_population_mana} */
 triggered_once_optional_defined_mana ::= "at" turn_event "," "if" "you" "haven't" "added" "mana" "with" "this" "ability" "this" "turn" "," optional_defined_target_population_mana "."
 
-/* Unrestricted activated production keeps its independent per-unit choice.
-   A spending qualification has a separate different-colors representation. */
-/* @sem ManaProduction::Repeat{amount:$value, production:ChooseOne([Amount{color:White, amount:Constant(1)}, Amount{color:Blue, amount:Constant(1)}, Amount{color:Black, amount:Constant(1)}, Amount{color:Red, amount:Constant(1)}, Amount{color:Green, amount:Constant(1)}]), choice:EachUnit} */
-unrestricted_different_colors_mana ::= value "mana" "of" "different" "colors"
-
-/* @sem Ability::Activated{origin:Ordinary, cost:$cost, limits:ActivationLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:AddMana{players:One(AbilityController), mana:$unrestricted_different_colors_mana}}]}} */
-activated_unrestricted_different_mana ::= cost ":" "add" unrestricted_different_colors_mana "."
+/* @sem Ability::Activated{origin:Ordinary, cost:$cost, limits:ActivationLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:AddMana{players:One(AbilityController), mana:$mana_different_colors}}]}} */
+activated_unrestricted_different_mana ::= cost ":" "add" mana_different_colors "."
 
 /* The paid-for commander and its recorded cast history are independently
    represented; the counter type remains an editable entry operand. */

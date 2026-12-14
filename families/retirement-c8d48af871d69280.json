@@ -91,62 +91,7 @@
                           }
                         },
                         "mana": {
-                          "Repeat": {
-                            "amount": {
-                              "kind": "Constant",
-                              "args": 2
-                            },
-                            "production": {
-                              "ChooseOne": [
-                                {
-                                  "Amount": {
-                                    "color": "White",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Blue",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Black",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Red",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Green",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                }
-                              ]
-                            },
-                            "choice": "EachUnit"
-                          }
+                          "DifferentColors": 2
                         },
                         "restriction": null
                       }
@@ -391,7 +336,7 @@
         }
       ],
       "exact": true,
-      "default": false
+      "default": true
     },
     {
       "name": "Firemind Vessel",
@@ -485,62 +430,7 @@
                           }
                         },
                         "mana": {
-                          "Repeat": {
-                            "amount": {
-                              "kind": "Constant",
-                              "args": 2
-                            },
-                            "production": {
-                              "ChooseOne": [
-                                {
-                                  "Amount": {
-                                    "color": "White",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Blue",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Black",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Red",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Green",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                }
-                              ]
-                            },
-                            "choice": "EachUnit"
-                          }
+                          "DifferentColors": 2
                         },
                         "restriction": null
                       }
@@ -553,7 +443,7 @@
         }
       ],
       "exact": true,
-      "default": false
+      "default": true
     },
     {
       "name": "Guild Globe",
@@ -682,62 +572,7 @@
                           }
                         },
                         "mana": {
-                          "Repeat": {
-                            "amount": {
-                              "kind": "Constant",
-                              "args": 2
-                            },
-                            "production": {
-                              "ChooseOne": [
-                                {
-                                  "Amount": {
-                                    "color": "White",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Blue",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Black",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Red",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Green",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                }
-                              ]
-                            },
-                            "choice": "EachUnit"
-                          }
+                          "DifferentColors": 2
                         },
                         "restriction": null
                       }
@@ -750,7 +585,7 @@
         }
       ],
       "exact": true,
-      "default": false
+      "default": true
     },
     {
       "name": "Firemind Vessel",
@@ -844,62 +679,7 @@
                           }
                         },
                         "mana": {
-                          "Repeat": {
-                            "amount": {
-                              "kind": "Constant",
-                              "args": 3
-                            },
-                            "production": {
-                              "ChooseOne": [
-                                {
-                                  "Amount": {
-                                    "color": "White",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Blue",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Black",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Red",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Green",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                }
-                              ]
-                            },
-                            "choice": "EachUnit"
-                          }
+                          "DifferentColors": 3
                         },
                         "restriction": null
                       }
@@ -912,7 +692,7 @@
         }
       ],
       "exact": true,
-      "default": false
+      "default": true
     },
     {
       "name": "Firemind Vessel",
@@ -1176,62 +956,7 @@
                           }
                         },
                         "mana": {
-                          "Repeat": {
-                            "amount": {
-                              "kind": "Constant",
-                              "args": 3
-                            },
-                            "production": {
-                              "ChooseOne": [
-                                {
-                                  "Amount": {
-                                    "color": "White",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Blue",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Black",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Red",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Green",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                }
-                              ]
-                            },
-                            "choice": "EachUnit"
-                          }
+                          "DifferentColors": 3
                         },
                         "restriction": null
                       }
@@ -1375,62 +1100,7 @@
                           }
                         },
                         "mana": {
-                          "Repeat": {
-                            "amount": {
-                              "kind": "Constant",
-                              "args": 2
-                            },
-                            "production": {
-                              "ChooseOne": [
-                                {
-                                  "Amount": {
-                                    "color": "White",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Blue",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Black",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Red",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                },
-                                {
-                                  "Amount": {
-                                    "color": "Green",
-                                    "amount": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    }
-                                  }
-                                }
-                              ]
-                            },
-                            "choice": "EachUnit"
-                          }
+                          "DifferentColors": 2
                         },
                         "restriction": null
                       }

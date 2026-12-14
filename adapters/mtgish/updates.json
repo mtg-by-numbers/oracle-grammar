@@ -162511,6 +162511,239 @@
           ]
         }
       ]
+    },
+    {
+      "id": "U0287",
+      "kind": "correction",
+      "summary": "Require distinct colors for unrestricted mana of different colors.",
+      "evidence": "Firemind Vessel, Guild Globe and Component Pouch all say “Add two mana of different colors.” As on Interplanar Beacon, this allows ten unordered pairs. Independent choices also admit five same-color pairs, which require wording such as “in any combination of colors”. https://github.com/vishvananda/oracle-grammar/issues/60",
+      "changes": [
+        {
+          "face": "Component Pouch",
+          "path": [
+            0,
+            "args",
+            "body",
+            "instructions",
+            0,
+            "args",
+            "operation",
+            "args",
+            "mana"
+          ],
+          "from": {
+            "Repeat": {
+              "amount": {
+                "kind": "Constant",
+                "args": 2
+              },
+              "production": {
+                "ChooseOne": [
+                  {
+                    "Amount": {
+                      "color": "White",
+                      "amount": {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    }
+                  },
+                  {
+                    "Amount": {
+                      "color": "Blue",
+                      "amount": {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    }
+                  },
+                  {
+                    "Amount": {
+                      "color": "Black",
+                      "amount": {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    }
+                  },
+                  {
+                    "Amount": {
+                      "color": "Red",
+                      "amount": {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    }
+                  },
+                  {
+                    "Amount": {
+                      "color": "Green",
+                      "amount": {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              "choice": "EachUnit"
+            }
+          },
+          "to": {
+            "DifferentColors": 2
+          }
+        },
+        {
+          "face": "Firemind Vessel",
+          "path": [
+            1,
+            "args",
+            "body",
+            "instructions",
+            0,
+            "args",
+            "operation",
+            "args",
+            "mana"
+          ],
+          "from": {
+            "Repeat": {
+              "amount": {
+                "kind": "Constant",
+                "args": 2
+              },
+              "production": {
+                "ChooseOne": [
+                  {
+                    "Amount": {
+                      "color": "White",
+                      "amount": {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    }
+                  },
+                  {
+                    "Amount": {
+                      "color": "Blue",
+                      "amount": {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    }
+                  },
+                  {
+                    "Amount": {
+                      "color": "Black",
+                      "amount": {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    }
+                  },
+                  {
+                    "Amount": {
+                      "color": "Red",
+                      "amount": {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    }
+                  },
+                  {
+                    "Amount": {
+                      "color": "Green",
+                      "amount": {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              "choice": "EachUnit"
+            }
+          },
+          "to": {
+            "DifferentColors": 2
+          }
+        },
+        {
+          "face": "Guild Globe",
+          "path": [
+            1,
+            "args",
+            "body",
+            "instructions",
+            0,
+            "args",
+            "operation",
+            "args",
+            "mana"
+          ],
+          "from": {
+            "Repeat": {
+              "amount": {
+                "kind": "Constant",
+                "args": 2
+              },
+              "production": {
+                "ChooseOne": [
+                  {
+                    "Amount": {
+                      "color": "White",
+                      "amount": {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    }
+                  },
+                  {
+                    "Amount": {
+                      "color": "Blue",
+                      "amount": {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    }
+                  },
+                  {
+                    "Amount": {
+                      "color": "Black",
+                      "amount": {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    }
+                  },
+                  {
+                    "Amount": {
+                      "color": "Red",
+                      "amount": {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    }
+                  },
+                  {
+                    "Amount": {
+                      "color": "Green",
+                      "amount": {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    }
+                  }
+                ]
+              },
+              "choice": "EachUnit"
+            }
+          },
+          "to": {
+            "DifferentColors": 2
+          }
+        }
+      ]
     }
   ]
 }
