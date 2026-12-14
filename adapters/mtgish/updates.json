@@ -162744,6 +162744,190 @@
           }
         }
       ]
+    },
+    {
+      "id": "U0288",
+      "kind": "correction",
+      "summary": "Require a positive payment when a player chooses to pay one or more energy.",
+      "evidence": "Territorial Aetherkite, Pia Nalaar, Chief Mechanic and Aether Refinery say “you may pay one or more {E}”. The controller may decline. An accepted payment has the same minimum as Rampaging Aetherhood. The trigger and dependent amounts use that payment result. https://github.com/vishvananda/oracle-grammar/issues/61",
+      "changes": [
+        {
+          "face": "Pia Nalaar, Chief Mechanic",
+          "path": [
+            1,
+            "args",
+            "body",
+            "instructions",
+            0,
+            "args",
+            "operation"
+          ],
+          "from": {
+            "kind": "PayCost",
+            "args": {
+              "player": {
+                "kind": "AbilityController"
+              },
+              "cost": {
+                "parts": [
+                  {
+                    "PlayerAction": {
+                      "player": {
+                        "kind": "AbilityController"
+                      },
+                      "body": {
+                        "instructions": [
+                          {
+                            "kind": "Effect",
+                            "args": {
+                              "result": 4294967295,
+                              "operation": {
+                                "kind": "PayAnyAmount",
+                                "args": {
+                                  "actor": {
+                                    "kind": "One",
+                                    "args": {
+                                      "kind": "AbilityController"
+                                    }
+                                  },
+                                  "resource": "Energy"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            }
+          },
+          "to": {
+            "kind": "PayCost",
+            "args": {
+              "player": {
+                "kind": "AbilityController"
+              },
+              "cost": {
+                "parts": [
+                  "EnergyOneOrMore"
+                ]
+              },
+              "optional": true
+            }
+          }
+        },
+        {
+          "face": "Territorial Aetherkite",
+          "path": [
+            2,
+            "args",
+            "ability",
+            "args",
+            "body",
+            "instructions",
+            1,
+            "args",
+            "operation"
+          ],
+          "from": {
+            "kind": "PayAnyAmount",
+            "args": {
+              "actor": {
+                "kind": "One",
+                "args": {
+                  "kind": "AbilityController"
+                }
+              },
+              "resource": "Energy"
+            }
+          },
+          "to": {
+            "kind": "PayCost",
+            "args": {
+              "player": {
+                "kind": "AbilityController"
+              },
+              "cost": {
+                "parts": [
+                  "EnergyOneOrMore"
+                ]
+              },
+              "optional": true
+            }
+          }
+        },
+        {
+          "face": "Aether Refinery",
+          "path": [
+            1,
+            "args",
+            "body",
+            "instructions",
+            1,
+            "args",
+            "operation"
+          ],
+          "from": {
+            "kind": "PayCost",
+            "args": {
+              "player": {
+                "kind": "AbilityController"
+              },
+              "cost": {
+                "parts": [
+                  {
+                    "PlayerAction": {
+                      "player": {
+                        "kind": "AbilityController"
+                      },
+                      "body": {
+                        "instructions": [
+                          {
+                            "kind": "Effect",
+                            "args": {
+                              "result": 4294967294,
+                              "operation": {
+                                "kind": "PayAnyAmount",
+                                "args": {
+                                  "actor": {
+                                    "kind": "One",
+                                    "args": {
+                                      "kind": "AbilityController"
+                                    }
+                                  },
+                                  "resource": "Energy"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "optional": true
+            }
+          },
+          "to": {
+            "kind": "PayCost",
+            "args": {
+              "player": {
+                "kind": "AbilityController"
+              },
+              "cost": {
+                "parts": [
+                  "EnergyOneOrMore"
+                ]
+              },
+              "optional": true
+            }
+          }
+        }
+      ]
     }
   ]
 }

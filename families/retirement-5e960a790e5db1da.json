@@ -247,35 +247,7 @@
                         },
                         "cost": {
                           "parts": [
-                            {
-                              "PlayerAction": {
-                                "player": {
-                                  "kind": "AbilityController"
-                                },
-                                "body": {
-                                  "instructions": [
-                                    {
-                                      "kind": "Effect",
-                                      "args": {
-                                        "result": 1048832,
-                                        "operation": {
-                                          "kind": "PayAnyAmount",
-                                          "args": {
-                                            "actor": {
-                                              "kind": "One",
-                                              "args": {
-                                                "kind": "AbilityController"
-                                              }
-                                            },
-                                            "resource": "Energy"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  ]
-                                }
-                              }
-                            }
+                            "EnergyOneOrMore"
                           ]
                         },
                         "optional": true
@@ -523,35 +495,7 @@
                         },
                         "cost": {
                           "parts": [
-                            {
-                              "PlayerAction": {
-                                "player": {
-                                  "kind": "AbilityController"
-                                },
-                                "body": {
-                                  "instructions": [
-                                    {
-                                      "kind": "Effect",
-                                      "args": {
-                                        "result": 1048832,
-                                        "operation": {
-                                          "kind": "PayAnyAmount",
-                                          "args": {
-                                            "actor": {
-                                              "kind": "One",
-                                              "args": {
-                                                "kind": "AbilityController"
-                                              }
-                                            },
-                                            "resource": "Energy"
-                                          }
-                                        }
-                                      }
-                                    }
-                                  ]
-                                }
-                              }
-                            }
+                            "EnergyOneOrMore"
                           ]
                         },
                         "optional": true

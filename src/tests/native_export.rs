@@ -1388,3 +1388,52 @@ fn dungeon_rejects_incomplete_paths_and_room_effects() {
         Some(expected)
     );
 }
+
+#[test]
+fn territorial_aetherkite_exports_and_reprints_the_same_positive_payment() {
+    let engine = crate::test_support::engine();
+    let name = "Territorial Aetherkite";
+    let text = "Flying, haste\nWhen this creature enters, you get {E}{E} (two energy counters). Then you may pay one or more {E}. When you do, this creature deals that much damage to each other creature.";
+    let record = node!({
+        "oracle_id": "4f63d306-cc14-405c-8424-d8990c670c74", "layout": "normal",
+        "name": name, "type_line": "Creature — Cat Dragon", "mana_cost": "{4}{R}{R}",
+        "power": "6", "toughness": "5", "oracle_text": text
+    });
+    let faces = scryfall(&[record]).unwrap();
+    let row = outcome(engine, &faces[0]);
+    assert_eq!(row["status"], "unique");
+    let context: crate::engine::CardInputContext =
+        crate::model::value::from_value(&row["context"]).unwrap();
+    let reading = CardReading {
+        abilities: row["readings"][0]["card"]["abilities"].clone(),
+        notes: Vec::new(),
+    };
+    let steps = &reading.abilities[2]["args"]["ability"]["args"]["body"]["instructions"];
+    let payment = &steps[1]["args"];
+    assert_eq!(
+        payment["operation"],
+        node!({"kind":"PayCost","args":{
+            "player":{"kind":"AbilityController"},"optional":true,
+            "cost":{"parts":["EnergyOneOrMore"]}
+        }})
+    );
+    let result = payment["result"].as_u64().unwrap();
+    let trigger = &steps[2]["args"]["operation"];
+    assert_eq!(trigger["kind"], "ReflexiveTrigger");
+    assert_eq!(trigger["args"]["performed"], result);
+    let damage = &trigger["args"]["body"]["instructions"][0]["args"]["operation"];
+    assert_eq!(damage["kind"], "DealDamage");
+    assert_eq!(
+        damage["args"]["amount"],
+        node!({"kind":"Performed","args":result})
+    );
+
+    let printed = engine
+        .print_card_keyed_with_source(name, &reading, &context, &[])
+        .unwrap()
+        .unwrap();
+    let parsed = engine
+        .parse_card_with_source(name, &printed, &context)
+        .unwrap();
+    assert_eq!(parsed.readings.as_slice(), &[reading]);
+}

@@ -110,9 +110,12 @@ energy_get_per_each ::= "get" "{" "E" "}" "for" "each" count_each_attacking_you
 /* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$count_each_attacking_you}} */
 energy_gets_per_each ::= "gets" "{" "E" "}" "for" "each" count_each_attacking_you
 
+/* @sem Operation::PayCost{player:AbilityController, cost:Cost{parts:[EnergyOneOrMore]}, optional:true} */
+energy_one_or_more_payment ::= "you" "may" "pay" "one" "or" "more" "{E}"
+
 /* The payment receipt determines the number of counters placed. */
-/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[EnergyOneOrMore]}, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects($affected), kind:$counter_kind, amount:Performed(@marked)}]}}]}, otherwise:Program{}}] */
-clause_energy_payment_counters ::= "you" "may" "pay" "one" "or" "more" "{E}" "." "if" "you" "do" "," "put" "that" "many" counter_kind "counters" "on" affected
+/* @sem Instruction::[Effect{result:@mark, operation:$energy_one_or_more_payment}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects($affected), kind:$counter_kind, amount:Performed(@marked)}]}}]}, otherwise:Program{}}] */
+clause_energy_payment_counters ::= energy_one_or_more_payment "." "if" "you" "do" "," "put" "that" "many" counter_kind "counters" "on" affected
 
 /* A chosen stack spell can be taxed by a subsequent variable energy payment.
    Keep the payment and its dependent price together so the repeated amount
@@ -146,8 +149,8 @@ instructions_energy_tapped_counters ::= energy_tap_creatures "." "you" "may" "pa
 
 /* The variable characteristics refer to this payment, and the token's
    characteristics and scoped abilities remain independent operands. */
-/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[PlayerAction{player:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PayAnyAmount{actor:One(AbilityController), resource:Energy}}]}}]}, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:Defined{name:Explicit($created_token_name), colors:$token_colors, card_types:$token_types, subtypes:$token_subtypes, power_toughness:[Performed(@marked), Performed(@marked)], abilities:$token_abilities}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}, otherwise:Program{}}] */
-clause_energy_payment_named_token ::= "you" "may" "pay" "one" "or" "more" "{E}" "." "if" "you" "do" "," "create" "an" "X" "/" "X" token_colors token_subtypes token_types "token" "named" created_token_name "with" token_abilities "," "where" "X" "is" "the" "amount" "of" "{E}" "paid" "this" "way"
+/* @sem Instruction::[Effect{result:@mark, operation:$energy_one_or_more_payment}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:Defined{name:Explicit($created_token_name), colors:$token_colors, card_types:$token_types, subtypes:$token_subtypes, power_toughness:[Performed(@marked), Performed(@marked)], abilities:$token_abilities}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}, otherwise:Program{}}] */
+clause_energy_payment_named_token ::= energy_one_or_more_payment "." "if" "you" "do" "," "create" "an" "X" "/" "X" token_colors token_subtypes token_types "token" "named" created_token_name "with" token_abilities "," "where" "X" "is" "the" "amount" "of" "{E}" "paid" "this" "way"
 
 /* @sem %trigger_instructions($turn_event, $clause_energy_payment_named_token) */
 triggered_energy_payment_named_token ::= "at" turn_event "," clause_energy_payment_named_token "."
@@ -160,8 +163,8 @@ energy_get_controlled ::= "get" "{E}" "for" "each" count_each_controlled
 energy_gets_controlled ::= "gets" "{E}" "for" "each" count_each_controlled
 
 /* Keep the variable token characteristics bound to this energy payment. */
-/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[PlayerAction{player:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PayAnyAmount{actor:One(AbilityController), resource:Energy}}]}}]}, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:Defined{name:FromSubtypes, colors:$token_colors, card_types:$token_types, subtypes:$token_subtypes, power_toughness:[Performed(@marked), Performed(@marked)]}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}, otherwise:Program{}}] */
-clause_energy_payment_token ::= "you" "may" "pay" "one" "or" "more" "{E}" "." "if" "you" "do" "," "create" "an" "X" "/" "X" token_colors token_subtypes token_types "token" "," "where" "X" "is" "the" "amount" "of" "{E}" "paid" "this" "way"
+/* @sem Instruction::[Effect{result:@mark, operation:$energy_one_or_more_payment}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:Defined{name:FromSubtypes, colors:$token_colors, card_types:$token_types, subtypes:$token_subtypes, power_toughness:[Performed(@marked), Performed(@marked)]}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}, otherwise:Program{}}] */
+clause_energy_payment_token ::= energy_one_or_more_payment "." "if" "you" "do" "," "create" "an" "X" "/" "X" token_colors token_subtypes token_types "token" "," "where" "X" "is" "the" "amount" "of" "{E}" "paid" "this" "way"
 
 /* The initial operation and the payment clause compose into an activation. */
 /* @sem Ability::Activated{origin:Ordinary, cost:$cost, limits:ActivationLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$operation}, ...$clause_energy_payment_token]}} */
@@ -199,8 +202,8 @@ energy_payment_hand_exchange_permission ::= "you" "may" "pay" "any" "amount" "of
 spell_energy_hand_exchange ::= energy_tax_prefix "," "then" energy_payment_hand_exchange_permission "."
 
 /* The payment and the dependent grant consume the same energy receipt. */
-/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[EnergyOneOrMore]}, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$noun, ControlledBy(One(AbilityController)), Property{property:Power, test:NumberTest::Compare{comparison:Equal, value:Performed(@marked)}}])}), changes:[GrantKeyword($keyword_name)], duration:$duration, evaluation:Snapshot}}]}, otherwise:Program{}}] */
-clause_energy_payment_keyword ::= "you" "may" "pay" "one" "or" "more" "{E}" "." "if" "you" "do" "," "each" noun "you" "control" "with" "power" "equal" "to" "the" "amount" "of" "{E}" "paid" "this" "way" "gains" keyword_name duration
+/* @sem Instruction::[Effect{result:@mark, operation:$energy_one_or_more_payment}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$noun, ControlledBy(One(AbilityController)), Property{property:Power, test:NumberTest::Compare{comparison:Equal, value:Performed(@marked)}}])}), changes:[GrantKeyword($keyword_name)], duration:$duration, evaluation:Snapshot}}]}, otherwise:Program{}}] */
+clause_energy_payment_keyword ::= energy_one_or_more_payment "." "if" "you" "do" "," "each" noun "you" "control" "with" "power" "equal" "to" "the" "amount" "of" "{E}" "paid" "this" "way" "gains" keyword_name duration
 
 /* Preserve the paragraph break when this payment follows a then-sequenced action. */
 /* @prefer always */

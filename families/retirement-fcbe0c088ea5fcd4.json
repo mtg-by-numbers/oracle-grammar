@@ -80,15 +80,17 @@
                         "args": {
                           "result": 1,
                           "operation": {
-                            "kind": "PayAnyAmount",
+                            "kind": "PayCost",
                             "args": {
-                              "actor": {
-                                "kind": "One",
-                                "args": {
-                                  "kind": "AbilityController"
-                                }
+                              "player": {
+                                "kind": "AbilityController"
                               },
-                              "resource": "Energy"
+                              "cost": {
+                                "parts": [
+                                  "EnergyOneOrMore"
+                                ]
+                              },
+                              "optional": true
                             }
                           }
                         }
@@ -253,15 +255,17 @@
                         "args": {
                           "result": 1,
                           "operation": {
-                            "kind": "PayAnyAmount",
+                            "kind": "PayCost",
                             "args": {
-                              "actor": {
-                                "kind": "One",
-                                "args": {
-                                  "kind": "AbilityController"
-                                }
+                              "player": {
+                                "kind": "AbilityController"
                               },
-                              "resource": "Energy"
+                              "cost": {
+                                "parts": [
+                                  "EnergyOneOrMore"
+                                ]
+                              },
+                              "optional": true
                             }
                           }
                         }
@@ -426,15 +430,17 @@
                         "args": {
                           "result": 1,
                           "operation": {
-                            "kind": "PayAnyAmount",
+                            "kind": "PayCost",
                             "args": {
-                              "actor": {
-                                "kind": "One",
-                                "args": {
-                                  "kind": "AbilityController"
-                                }
+                              "player": {
+                                "kind": "AbilityController"
                               },
-                              "resource": "Energy"
+                              "cost": {
+                                "parts": [
+                                  "EnergyOneOrMore"
+                                ]
+                              },
+                              "optional": true
                             }
                           }
                         }
@@ -632,15 +638,17 @@
                         "args": {
                           "result": 1,
                           "operation": {
-                            "kind": "PayAnyAmount",
+                            "kind": "PayCost",
                             "args": {
-                              "actor": {
-                                "kind": "One",
-                                "args": {
-                                  "kind": "AbilityController"
-                                }
+                              "player": {
+                                "kind": "AbilityController"
                               },
-                              "resource": "Energy"
+                              "cost": {
+                                "parts": [
+                                  "EnergyOneOrMore"
+                                ]
+                              },
+                              "optional": true
                             }
                           }
                         }
@@ -832,15 +840,17 @@
                         "args": {
                           "result": 1,
                           "operation": {
-                            "kind": "PayAnyAmount",
+                            "kind": "PayCost",
                             "args": {
-                              "actor": {
-                                "kind": "One",
-                                "args": {
-                                  "kind": "AbilityController"
-                                }
+                              "player": {
+                                "kind": "AbilityController"
                               },
-                              "resource": "Energy"
+                              "cost": {
+                                "parts": [
+                                  "EnergyOneOrMore"
+                                ]
+                              },
+                              "optional": true
                             }
                           }
                         }

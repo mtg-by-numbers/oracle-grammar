@@ -22809,8 +22809,8 @@ count_players_lost_life_this_turn ::= "each" "of" player_keyword_many "who" "los
 add_mana_for_life_loss_players ::= player_ref "adds" mana_production "for" count_players_lost_life_this_turn
 
 /* The payment and the reflexive damage share the same performed receipt. */
-/* @sem Instruction::[Effect{result:@mark, operation:PayAnyAmount{actor:One(AbilityController), resource:Energy}}, Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:DealDamage{source:$object_ref, recipients:Objects($affected), amount:Performed(@reflexive_performed), preventable:true, additional:[]}}]}})}] */
-instructions_energy_payment_reflexive_damage ::= "you" "may" "pay" "one" "or" "more" "{" "E" "}" "." "when" "you" "do" "," object_ref "deals" "that" "much" "damage" "to" affected
+/* @sem Instruction::[Effect{result:@mark, operation:$energy_one_or_more_payment}, Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:DealDamage{source:$object_ref, recipients:Objects($affected), amount:Performed(@reflexive_performed), preventable:true, additional:[]}}]}})}] */
+instructions_energy_payment_reflexive_damage ::= energy_one_or_more_payment "." "when" "you" "do" "," object_ref "deals" "that" "much" "damage" "to" affected
 
 /* @prefer always */
 /* @sem %sequence($clause, $instructions_energy_payment_reflexive_damage) */
