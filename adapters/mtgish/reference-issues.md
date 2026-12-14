@@ -262,6 +262,14 @@ different are marked *(different)*. No group is open at this reference.
 
 ## Updated locally
 
+- `U0289` uses the next departure event for continuous effects on Gaea’s
+  Liege, Graceful Antelope and Secret Invasion. The Aura’s temporary exile
+  retains its separate return condition.
+- `U0288` requires at least one energy if the controller pays for Territorial
+  Aetherkite, Aether Refinery or Pia Nalaar, Chief Mechanic.
+- `U0287` requires distinct colors for the mana from Firemind Vessel,
+  Component Pouch and Guild Globe.
+
 - `U0222` gives Gwen Stacy and Lightning, Security Sergeant the same
   singleton exile receipt as Victor Mancha, Runaway.
 - `U0221` gives White Orchid Phantom's optional search to the legal target's

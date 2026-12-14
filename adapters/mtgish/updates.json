@@ -162780,7 +162780,7 @@
                           {
                             "kind": "Effect",
                             "args": {
-                              "result": 4294967295,
+                              "result": 1048576,
                               "operation": {
                                 "kind": "PayAnyAmount",
                                 "args": {
@@ -162824,11 +162824,12 @@
           "path": [
             2,
             "args",
-            "ability",
-            "args",
             "body",
             "instructions",
             1,
+            "args",
+            "instructions",
+            0,
             "args",
             "operation"
           ],
@@ -162888,7 +162889,7 @@
                           {
                             "kind": "Effect",
                             "args": {
-                              "result": 4294967294,
+                              "result": 1048832,
                               "operation": {
                                 "kind": "PayAnyAmount",
                                 "args": {
