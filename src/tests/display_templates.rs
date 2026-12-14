@@ -1071,3 +1071,60 @@ fn attachment_resolution_prints_through_reminders_and_ability_labels() {
         }
     }
 }
+
+#[test]
+fn entry_prohibition_owns_the_whole_clause() {
+    let lands = "Lands can't enter the battlefield.";
+    let play = "Players can't play lands.";
+    let upkeep = "At the beginning of each upkeep, any player may sacrifice two lands of their choice or have this enchantment deal 5 damage to that player. If a player does either, destroy this enchantment.";
+    for lines in [vec![lands], vec![lands, play], vec![play, lands, upkeep]] {
+        let text = lines.join("\n");
+        let face = source_template("Worms of the Earth", &text, CardType::Enchantment);
+        for (index, line) in lines.iter().enumerate() {
+            let node = face.at(&AstPath(vec![PathStep::Index(index)])).unwrap();
+            assert_eq!(node.text.trim_end_matches('.'), line.trim_end_matches('.'));
+        }
+    }
+}
+
+#[test]
+fn entry_prohibition_preserves_subject_attribution_and_origin() {
+    let text = "Red creature cards in graveyards can't enter the battlefield.";
+    let engine = crate::test_support::engine();
+    let mut characteristics = empty_card_characteristics();
+    characteristics.card_types.push(CardType::Enchantment);
+    let context = engine
+        .card_input_context(
+            "Example",
+            text,
+            &characteristics,
+            PrintedPowerToughness::Absent,
+        )
+        .unwrap();
+    let parsed = engine
+        .parse_card_with_source("Example", text, &context)
+        .unwrap();
+    let [reading] = parsed.readings.as_slice() else {
+        panic!("expected exactly one zone-qualified prohibition");
+    };
+    let ability = &reading.abilities[0];
+    assert_eq!(ability["kind"], "CantEnter");
+    assert_eq!(ability["args"]["from"]["Players"]["zone"], "Graveyard");
+    let face = engine
+        .display_source("Example", text, &context, reading)
+        .unwrap();
+    let node = face.at(&AstPath(vec![PathStep::Index(0)])).unwrap();
+    assert_eq!(node.text.trim_end_matches('.'), text.trim_end_matches('.'));
+    let color = node
+        .spans
+        .iter()
+        .find(|span| matches!(span.role, DisplayRole::Color { .. }))
+        .unwrap();
+    assert_eq!(&node.text[color.bytes.clone()], "Red");
+    assert!(
+        color
+            .operands
+            .iter()
+            .any(|path| path.0.contains(&PathStep::Field("cards".into())))
+    );
+}

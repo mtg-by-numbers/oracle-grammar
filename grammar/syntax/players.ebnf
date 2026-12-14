@@ -138,7 +138,15 @@ player_hexproof_from ::= "hexproof" "from" protection_quality
 player_protection_each ::= "protection" "from" "each" "color"
 
 /* Card-zone origin scopes are independent of the affected players. */
-line_zone_entry_prohibitions ::= entry_prohibition_single | zone_entry_pair
+line_zone_entry_prohibitions ::= entry_prohibition_single | zone_entry_single | zone_entry_pair
+
+/* Construct the ability on the full prohibition so the filter keeps its own source range. */
+/* @sem Ability::[CantEnter{cards:$filter_plural}] */
+entry_prohibition_single ::= filter_plural "can't" "enter" "the" "battlefield" "."
+
+/* @sem Ability::[CantEnter{cards:$card_filter, from:$prohibition_card_zone}] */
+zone_entry_single ::= card_filter "cards" "in" prohibition_card_zone "can't" "enter" "the" "battlefield" "."
+
 /* @sem Ability::[CantEnter{cards:$card_filter, from:$prohibition_card_zone}, CantEnter{cards:$card_filter, from:$prohibition_card_zone_second}] */
 zone_entry_pair ::= card_filter "cards" "in" prohibition_card_zone "and" prohibition_card_zone_second "can't" "enter" "the" "battlefield" "."
 
@@ -490,18 +498,6 @@ players_each_opponent_lost_life ::= "each" "opponent" "who" "lost" "life" "this"
 
 /* @sem PlayerSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Player, count:AnyNumber, filter:Any, players:All})) */
 graveyard_target_players ::= "any" "number" "of" "target" "players'"
-
-/* The subject carries both the population and its optional origin. */
-/* @sem Ability::[$entry_prohibition_subject] */
-entry_prohibition_single ::= entry_prohibition_subject "can't" "enter" "the" "battlefield" "."
-
-entry_prohibition_subject ::= entry_subject_any_origin | entry_subject_zone
-
-/* @sem Ability::CantEnter{cards:$filter_plural} */
-entry_subject_any_origin ::= filter_plural
-
-/* @sem Ability::CantEnter{cards:$card_filter, from:$prohibition_card_zone} */
-entry_subject_zone ::= card_filter "cards" "in" prohibition_card_zone
 
 shared_life_recipients ::= announced_all_players | shared_you_and_player
 
