@@ -6007,7 +6007,7 @@ change_become_colored_base_retained ::= "become" "a" mana_color_word becomes_typ
 change_become_named_artifact_retained ::= "become" value "/" value becomes_types "artifact" "creatures" "in" "addition" "to" "their" "other" "types"
 
 /* The named permanent supplies both the source and the expiration identity. */
-/* @sem Operation::CreateContinuousEffect{source:$object_ref, affected:Objects($affected), changes:[Subtypes(Replace(Land([@subtype_name($basic_land_type_named)])))], duration:WhileOnBattlefield($object_ref), evaluation:Snapshot} */
+/* @sem Operation::CreateContinuousEffect{source:$object_ref, affected:Objects($affected), changes:[Subtypes(Replace(Land([@subtype_name($basic_land_type_named)])))], duration:UntilEvent(Object{event:LeavesBattlefield, objects:SameObject($object_ref)}), evaluation:Snapshot} */
 continuous_until_object_leaves ::= affected "become" basic_land_type_named "until" object_ref "leaves" "the" "battlefield"
 
 /* The granted card holds its own graveyard casting permission. */
@@ -10805,7 +10805,7 @@ conditional_combat_stat_population_count ::= combat_population_you | combat_popu
 line_combat_conditional_counts ::= combat_conditional_count_stats combat_conditional_count_stats
 
 /* Preserve the target and the source defining the duration. */
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(One($target_object)), changes:[Subtypes(Replace(Land([@subtype_name($basic_land_type_named)])))], duration:WhileOnBattlefield($self_explicit_ref), evaluation:Snapshot} */
+/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(One($target_object)), changes:[Subtypes(Replace(Land([@subtype_name($basic_land_type_named)])))], duration:UntilEvent(Object{event:LeavesBattlefield, objects:SameObject($self_explicit_ref)}), evaluation:Snapshot} */
 becomes_basic_until_self_leaves ::= target_object "becomes" basic_land_type_named "until" self_explicit_ref "leaves" "the" "battlefield"
 
 /* @sem %activate_effect($cost, $becomes_basic_until_self_leaves) */

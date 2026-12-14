@@ -313,8 +313,16 @@
                           }
                         ],
                         "duration": {
-                          "WhileOnBattlefield": {
-                            "kind": "Source"
+                          "UntilEvent": {
+                            "Object": {
+                              "event": "LeavesBattlefield",
+                              "objects": {
+                                "kind": "SameObject",
+                                "args": {
+                                  "kind": "Source"
+                                }
+                              }
+                            }
                           }
                         },
                         "evaluation": "Snapshot"
@@ -642,8 +650,16 @@
                           }
                         ],
                         "duration": {
-                          "WhileOnBattlefield": {
-                            "kind": "Source"
+                          "UntilEvent": {
+                            "Object": {
+                              "event": "LeavesBattlefield",
+                              "objects": {
+                                "kind": "SameObject",
+                                "args": {
+                                  "kind": "Source"
+                                }
+                              }
+                            }
                           }
                         },
                         "evaluation": "Snapshot"
@@ -995,8 +1011,16 @@
                           }
                         ],
                         "duration": {
-                          "WhileOnBattlefield": {
-                            "kind": "Source"
+                          "UntilEvent": {
+                            "Object": {
+                              "event": "LeavesBattlefield",
+                              "objects": {
+                                "kind": "SameObject",
+                                "args": {
+                                  "kind": "Source"
+                                }
+                              }
+                            }
                           }
                         },
                         "evaluation": "Snapshot"
@@ -1342,8 +1366,16 @@
                           }
                         ],
                         "duration": {
-                          "WhileOnBattlefield": {
-                            "kind": "Source"
+                          "UntilEvent": {
+                            "Object": {
+                              "event": "LeavesBattlefield",
+                              "objects": {
+                                "kind": "SameObject",
+                                "args": {
+                                  "kind": "Source"
+                                }
+                              }
+                            }
                           }
                         },
                         "evaluation": "Snapshot"
@@ -1360,6 +1392,220 @@
       "exact": true,
       "default": true,
       "compositional": false
+    },
+    {
+      "name": "Gaea's Liege",
+      "text": "{T}: Target land becomes a Forest for as long as this creature remains on the battlefield.",
+      "types": [
+        "Creature"
+      ],
+      "expected": [
+        {
+          "kind": "Activated",
+          "args": {
+            "origin": "Ordinary",
+            "cost": {
+              "parts": [
+                "TapSymbol"
+              ]
+            },
+            "limits": {
+              "once": false,
+              "once_each_turn": false,
+              "sorcery": false,
+              "condition": null,
+              "activators": null,
+              "keyword": null,
+              "modifiers": []
+            },
+            "announcement": {
+              "targets": [
+                {
+                  "slot": 0,
+                  "kind": {
+                    "Object": {
+                      "kind": "Permanent",
+                      "zones": [
+                        "Battlefield"
+                      ]
+                    }
+                  },
+                  "count": {
+                    "Exactly": {
+                      "kind": "Constant",
+                      "args": 1
+                    }
+                  },
+                  "filter": {
+                    "kind": "CardType",
+                    "args": "Land"
+                  },
+                  "players": null,
+                  "distribute": null,
+                  "constraints": [],
+                  "chooser": null
+                }
+              ],
+              "modes": null
+            },
+            "body": {
+              "instructions": [
+                {
+                  "kind": "Effect",
+                  "args": {
+                    "result": 0,
+                    "operation": {
+                      "kind": "CreateContinuousEffect",
+                      "args": {
+                        "source": {
+                          "kind": "Source"
+                        },
+                        "affected": {
+                          "Objects": {
+                            "kind": "One",
+                            "args": {
+                              "kind": "Target",
+                              "args": {
+                                "slot": 0,
+                                "index": 0
+                              }
+                            }
+                          }
+                        },
+                        "changes": [
+                          {
+                            "kind": "SetLandType",
+                            "args": {
+                              "kind": "Vocabulary",
+                              "args": {
+                                "family": "LandType",
+                                "form": "Forest"
+                              }
+                            }
+                          }
+                        ],
+                        "duration": {
+                          "WhileOnBattlefield": {
+                            "kind": "Source"
+                          }
+                        },
+                        "evaluation": "Snapshot"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "exact": true,
+      "default": true
+    },
+    {
+      "name": "Gaea's Liege",
+      "text": "{T}: Target land becomes a Forest until end of turn.",
+      "types": [
+        "Creature"
+      ],
+      "expected": [
+        {
+          "kind": "Activated",
+          "args": {
+            "origin": "Ordinary",
+            "cost": {
+              "parts": [
+                "TapSymbol"
+              ]
+            },
+            "limits": {
+              "once": false,
+              "once_each_turn": false,
+              "sorcery": false,
+              "condition": null,
+              "activators": null,
+              "keyword": null,
+              "modifiers": []
+            },
+            "announcement": {
+              "targets": [
+                {
+                  "slot": 0,
+                  "kind": {
+                    "Object": {
+                      "kind": "Permanent",
+                      "zones": [
+                        "Battlefield"
+                      ]
+                    }
+                  },
+                  "count": {
+                    "Exactly": {
+                      "kind": "Constant",
+                      "args": 1
+                    }
+                  },
+                  "filter": {
+                    "kind": "CardType",
+                    "args": "Land"
+                  },
+                  "players": null,
+                  "distribute": null,
+                  "constraints": [],
+                  "chooser": null
+                }
+              ],
+              "modes": null
+            },
+            "body": {
+              "instructions": [
+                {
+                  "kind": "Effect",
+                  "args": {
+                    "result": 0,
+                    "operation": {
+                      "kind": "CreateContinuousEffect",
+                      "args": {
+                        "source": {
+                          "kind": "Source"
+                        },
+                        "affected": {
+                          "Objects": {
+                            "kind": "One",
+                            "args": {
+                              "kind": "Target",
+                              "args": {
+                                "slot": 0,
+                                "index": 0
+                              }
+                            }
+                          }
+                        },
+                        "changes": [
+                          {
+                            "kind": "SetLandType",
+                            "args": {
+                              "kind": "Vocabulary",
+                              "args": {
+                                "family": "LandType",
+                                "form": "Forest"
+                              }
+                            }
+                          }
+                        ],
+                        "duration": "EndOfTurn",
+                        "evaluation": "Snapshot"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "exact": true,
+      "default": true
     }
   ]
 }

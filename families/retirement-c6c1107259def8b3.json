@@ -120,8 +120,16 @@
                                   }
                                 ],
                                 "duration": {
-                                  "WhileOnBattlefield": {
-                                    "kind": "Source"
+                                  "UntilEvent": {
+                                    "Object": {
+                                      "event": "LeavesBattlefield",
+                                      "objects": {
+                                        "kind": "SameObject",
+                                        "args": {
+                                          "kind": "Source"
+                                        }
+                                      }
+                                    }
                                   }
                                 },
                                 "evaluation": "Snapshot"

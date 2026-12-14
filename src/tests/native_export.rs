@@ -1437,3 +1437,31 @@ fn territorial_aetherkite_exports_and_reprints_the_same_positive_payment() {
         .unwrap();
     assert_eq!(parsed.readings.as_slice(), &[reading]);
 }
+
+#[test]
+fn temporary_exile_and_copying_until_departure_have_distinct_durations() {
+    let engine = crate::test_support::engine();
+    let record = node!({
+        "oracle_id": "secret-invasion", "layout": "normal", "name": "Secret Invasion",
+        "type_line": "Enchantment — Aura", "mana_cost": "{1}{U}{U}",
+        "oracle_text": "Enchant creature you control\nWhen this Aura enters, exile up to one target creature other than enchanted creature until this Aura leaves the battlefield. Enchanted creature becomes a copy of that creature until this Aura leaves the battlefield.\nEnchanted creature has ward {2}."
+    });
+    let faces = scryfall(&[record]).unwrap();
+    let row = outcome(engine, &faces[0]);
+    assert_eq!(row["status"], "unique");
+    let steps = &row["readings"][0]["card"]["abilities"][1]["args"]["body"]["instructions"];
+    let return_after = &steps[1]["args"]["operation"];
+    assert_eq!(return_after["kind"], "ReturnAfter");
+    assert_eq!(
+        return_after["args"]["duration"],
+        node!({"WhileOnBattlefield":{"kind":"Source"}})
+    );
+    let copy = &steps[2]["args"]["operation"];
+    assert_eq!(copy["kind"], "CreateContinuousEffect");
+    assert_eq!(
+        copy["args"]["duration"],
+        node!({"UntilEvent":{"Object":{
+            "event":"LeavesBattlefield","objects":{"kind":"SameObject","args":{"kind":"Source"}}
+        }}})
+    );
+}

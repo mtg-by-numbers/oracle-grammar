@@ -162928,6 +162928,114 @@
           }
         }
       ]
+    },
+    {
+      "id": "U0289",
+      "kind": "correction",
+      "summary": "End continuous changes at the next departure of the referenced permanent.",
+      "evidence": "Gaea’s Liege, Graceful Antelope and the copy effect of Secret Invasion use “until … leaves the battlefield”. CR 611.2a–b distinguishes a duration ending on a later event from a “for as long as” condition checked at resolution. CR 400.7 makes a returning permanent a new object. Secret Invasion’s separate temporary exile keeps its return condition under CR 610.3. https://github.com/vishvananda/oracle-grammar/issues/63",
+      "changes": [
+        {
+          "face": "Secret Invasion",
+          "path": [
+            1,
+            "args",
+            "body",
+            "instructions",
+            1,
+            "args",
+            "operation",
+            "args",
+            "duration"
+          ],
+          "from": {
+            "WhileOnBattlefield": {
+              "kind": "Source"
+            }
+          },
+          "to": {
+            "UntilEvent": {
+              "Object": {
+                "event": "LeavesBattlefield",
+                "objects": {
+                  "kind": "SameObject",
+                  "args": {
+                    "kind": "Source"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "face": "Gaea's Liege",
+          "path": [
+            2,
+            "args",
+            "body",
+            "instructions",
+            0,
+            "args",
+            "operation",
+            "args",
+            "duration"
+          ],
+          "from": {
+            "WhileOnBattlefield": {
+              "kind": "Source"
+            }
+          },
+          "to": {
+            "UntilEvent": {
+              "Object": {
+                "event": "LeavesBattlefield",
+                "objects": {
+                  "kind": "SameObject",
+                  "args": {
+                    "kind": "Source"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "face": "Graceful Antelope",
+          "path": [
+            1,
+            "args",
+            "body",
+            "instructions",
+            0,
+            "args",
+            "body",
+            "instructions",
+            0,
+            "args",
+            "operation",
+            "args",
+            "duration"
+          ],
+          "from": {
+            "WhileOnBattlefield": {
+              "kind": "Source"
+            }
+          },
+          "to": {
+            "UntilEvent": {
+              "Object": {
+                "event": "LeavesBattlefield",
+                "objects": {
+                  "kind": "SameObject",
+                  "args": {
+                    "kind": "Source"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }
