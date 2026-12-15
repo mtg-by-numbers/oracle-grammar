@@ -1128,3 +1128,95 @@ fn entry_prohibition_preserves_subject_attribution_and_origin() {
             .any(|path| path.0.contains(&PathStep::Field("cards".into())))
     );
 }
+
+#[test]
+fn repeated_static_selectors_keep_each_color_and_each_change() {
+    let engine = crate::test_support::engine();
+    let mut characteristics = empty_card_characteristics();
+    characteristics.card_types.push(CardType::Enchantment);
+    let green = "Green creatures get +1/+1.";
+    let blue = "Blue creatures get +1/+1.";
+    for (text, counts) in [
+        (green.to_owned(), vec![1]),
+        (format!("{green}\n{green}"), vec![2]),
+        (format!("{green}\n{blue}"), vec![1, 1]),
+    ] {
+        let context = engine
+            .card_input_context(
+                "Probe",
+                &text,
+                &characteristics,
+                PrintedPowerToughness::Absent,
+            )
+            .unwrap();
+        let parse = |source: &str| {
+            let parsed = engine
+                .parse_card_with_source("Probe", source, &context)
+                .unwrap();
+            assert_eq!(parsed.readings.len(), 1);
+            parsed.readings.into_iter().next().unwrap()
+        };
+        let reading = parse(&text);
+        let abilities = reading.abilities.as_array().unwrap();
+        assert_eq!(abilities.len(), counts.len());
+        for (ability, count) in abilities.iter().zip(&counts) {
+            let changes = ability["args"]["changes"].as_array().unwrap();
+            assert_eq!(changes.len(), *count);
+            for change in changes {
+                assert_eq!(change["kind"], "Pump");
+                assert_eq!(change["args"]["power"]["args"], 1);
+                assert_eq!(change["args"]["toughness"]["args"], 1);
+            }
+        }
+        let face = engine
+            .display_source("Probe", &text, &context, &reading)
+            .unwrap();
+        let colors: Vec<_> = face
+            .spans
+            .iter()
+            .filter(|s| matches!(s.role, DisplayRole::Color { .. }))
+            .collect();
+        assert_eq!(colors.len(), text.lines().count());
+        if counts == [2] {
+            assert_eq!(colors[0].bytes, 0..5);
+            assert_eq!(colors[1].bytes, 27..32);
+            assert_eq!(colors[0].operands.len(), 1);
+            assert_eq!(colors[0].operands, colors[1].operands);
+            let mut edited = text.clone();
+            for span in colors.iter().rev() {
+                edited.replace_range(span.bytes.clone(), "Blue");
+            }
+            let changed = parse(&edited);
+            assert_eq!(
+                changed.abilities[0]["args"]["changes"],
+                abilities[0]["args"]["changes"]
+            );
+            let selector =
+                &changed.abilities[0]["args"]["affected"]["Objects"]["args"]["filter"]["args"];
+            let colors: Vec<_> = selector
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter(|f| f["kind"] == "Color")
+                .map(|f| f["args"].as_str().unwrap())
+                .collect();
+            assert_eq!(colors, ["Blue"]);
+        } else if counts.len() == 2 {
+            assert_ne!(colors[0].operands, colors[1].operands);
+        }
+        let printed = engine
+            .print_display(
+                "Probe",
+                &reading,
+                &context,
+                &[],
+                DisplayPrintLimits::default(),
+            )
+            .unwrap();
+        assert_eq!(parse(&printed.text), reading);
+        assert_eq!(
+            printed.text.matches("Green").count(),
+            text.matches("Green").count()
+        );
+    }
+}

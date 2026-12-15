@@ -513,19 +513,29 @@ fn joined_static_index(item: &Value, bound: &[Value]) -> Option<usize> {
                     && target["kind"].get("CharacteristicDefining").is_some())
             && shape(&args["affected"], &target["affected"], &mut work)
             && target["changes"].as_array().is_some_and(|joined| {
-                (changes.len() < joined.len()
-                    || changes.iter().any(|change| {
-                        joined
-                            .iter()
-                            .any(|other| joined_stats(change, other, &mut work))
-                    }))
-                    && changes.iter().all(|change| {
-                        unique(joined, |candidate| {
-                            shape(change, candidate, &mut work)
-                                || joined_stats(change, candidate, &mut work)
+                // Canonicalization appends adjacent statics' changes in order.
+                // The owning static must be unique, but identical modifiers can
+                // occur more than once under its shared selector. Addresses
+                // inside changes still have to prove their own list index.
+                if changes.len() < joined.len() {
+                    return joined.windows(changes.len()).any(|window| {
+                        changes.iter().zip(window).all(|(change, other)| {
+                            shape(change, other, &mut work)
+                                || joined_stats(change, other, &mut work)
                         })
-                        .is_some()
+                    });
+                }
+                changes.iter().any(|change| {
+                    joined
+                        .iter()
+                        .any(|other| joined_stats(change, other, &mut work))
+                }) && changes.iter().all(|change| {
+                    unique(joined, |candidate| {
+                        shape(change, candidate, &mut work)
+                            || joined_stats(change, candidate, &mut work)
                     })
+                    .is_some()
+                })
             })
     })?;
     (work > 0).then_some(index)
