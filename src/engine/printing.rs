@@ -688,7 +688,7 @@ impl Engine {
             })
             .collect();
         let use_defaults = ranking.use_defaults(named.is_empty());
-        let mut printed: Vec<(f32, Vec<tokens::Token>, Option<Rc<Node>>)> = Vec::new();
+        let mut printed = Vec::new();
         let mut renderer = Renderer::<BOUNDED>::configured(
             &self.grammar,
             &self.style,
@@ -712,12 +712,16 @@ impl Engine {
             if BOUNDED && renderer.work_exhausted {
                 break;
             }
+            let repeated = key.is_empty()
+                && surfaces.len() > 1
+                && !found.is_empty()
+                && super::ability_joins::repeats_static_change(surface);
             for derivation in found.iter() {
                 let tokens = renderer.tokens_of(derivation);
                 let spelled = tokens::agree_articles(&tokens);
                 let weight = renderer.weight(derivation, &tokens);
                 let score = weight + self.style.score_for_print(&spelled, true, use_defaults);
-                printed.push((score, spelled, derivation.node.clone()));
+                printed.push((repeated, score, spelled, derivation.node.clone()));
             }
         }
         let cut = renderer.truncated;
@@ -726,11 +730,11 @@ impl Engine {
         if let Some(face) = memo {
             *face = renderer.into_face_memo(saved_parse.unwrap_or_default());
         }
-        printed.sort_by(|a, b| b.0.total_cmp(&a.0));
+        printed.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| b.1.total_cmp(&a.1)));
         let mut seen: rustc_hash::FxHashMap<String, usize> = rustc_hash::FxHashMap::default();
         let mut texts = Vec::new();
         let mut trees: Vec<Vec<Rc<Node>>> = Vec::new();
-        for (_, spelled, tree) in printed {
+        for (_, _, spelled, tree) in printed {
             let text = tokens::detokenize(&spelled, &names);
             let at = *seen.entry(text).or_insert_with_key(|text| {
                 texts.push(text.clone());

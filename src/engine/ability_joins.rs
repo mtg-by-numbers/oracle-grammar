@@ -175,6 +175,24 @@ fn split_like(alone: &[Value], reduced: &Value) -> Option<Value> {
     (split && next == alone.len()).then_some(Value::Array(items))
 }
 
+/// Repeating the same modifier under one subject hides the second selector
+/// from display edits. Prefer separate clauses when a split can be printed.
+pub(super) fn repeats_static_change(surface: &Value) -> bool {
+    surface
+        .get("abilities")
+        .unwrap_or(surface)
+        .as_array()
+        .is_some_and(|items| {
+            items.iter().any(|item| {
+                item["kind"] == "Static"
+                    && item["args"]["changes"].as_array().is_some_and(|changes| {
+                        (2..=CHANGES).contains(&changes.len())
+                            && changes.windows(2).any(|pair| pair[0] == pair[1])
+                    })
+            })
+        })
+}
+
 /// Each joined static split into one static per change, and at each single
 /// point, in order. A written form can also group four changes across two
 /// boundaries, such as a single change, a pair, and a single change.
