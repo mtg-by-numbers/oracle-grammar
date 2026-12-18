@@ -33,6 +33,8 @@ pub(crate) struct CachedRule {
     pub(crate) steps: u64,
     pub(crate) rel_depth: u16,
     pub(crate) furthest: u32,
+    /// The disabled-rule set the readings were computed under.
+    pub(crate) scope: u64,
 }
 
 type AbilityCacheEntry = (Value, Result<Rc<Value>, String>);
@@ -60,6 +62,17 @@ pub struct ParseMemo {
 #[inline]
 pub(crate) fn shared_key(rule: RuleId, at: usize) -> u64 {
     (u64::from(rule) << 32) | (at as u64)
+}
+
+/// A stable identity for a set of disabled rules; the empty set and no set share 0.
+pub(crate) fn rule_set_scope(off: &super::RuleSet) -> u64 {
+    let mut rules: Vec<RuleId> = off.iter().copied().collect();
+    rules.sort_unstable();
+    rules.iter().fold(0, |scope, rule| {
+        (scope ^ u64::from(*rule).wrapping_add(0x9e37_79b9_7f4a_7c15))
+            .wrapping_mul(0x0100_0000_01b3)
+            .rotate_left(17)
+    })
 }
 
 #[inline]
@@ -114,6 +127,7 @@ impl ParseMemo {
         rule: RuleId,
         at: usize,
         tokens: &[Token],
+        scope: u64,
         budget_steps: u64,
         budget_depth: usize,
     ) -> Option<&CachedRule> {
@@ -123,7 +137,8 @@ impl ParseMemo {
         let list = self.entries.get(&shared_key(rule, at))?;
         for entry in list {
             let end_ex = entry.end_ex as usize;
-            if end_ex > tokens.len()
+            if entry.scope != scope
+                || end_ex > tokens.len()
                 || (entry.read_eof && end_ex != tokens.len())
                 || entry.steps > budget_steps
                 || usize::from(entry.rel_depth) > budget_depth
@@ -159,7 +174,8 @@ impl ParseMemo {
         }
         let end_ex = entry.end_ex as usize;
         for existing in list.iter() {
-            if existing.end_ex == entry.end_ex
+            if existing.scope == entry.scope
+                && existing.end_ex == entry.end_ex
                 && existing.read_eof == entry.read_eof
                 && let Some(prev) = self.texts.get(existing.text_id as usize)
                 && tokens[at..end_ex] == prev[at..end_ex]
@@ -228,5 +244,45 @@ impl ParseMemo {
             list.push((value, res));
             self.canonical_count += 1;
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn entry(scope: u64) -> CachedRule {
+        CachedRule {
+            text_id: 0,
+            end_ex: 2,
+            read_eof: false,
+            readings: Rc::new(Vec::new()),
+            steps: 16,
+            rel_depth: 1,
+            furthest: 2,
+            scope,
+        }
+    }
+
+    #[test]
+    fn disabled_rule_sets_have_order_free_scopes_and_empty_is_unscoped() {
+        let forward: super::super::RuleSet = [3, 9, 27].into_iter().collect();
+        let backward: super::super::RuleSet = [27, 9, 3].into_iter().collect();
+        let other: super::super::RuleSet = [3, 9].into_iter().collect();
+        assert_eq!(rule_set_scope(&forward), rule_set_scope(&backward));
+        assert_ne!(rule_set_scope(&forward), rule_set_scope(&other));
+        assert_eq!(rule_set_scope(&super::super::RuleSet::default()), 0);
+    }
+
+    #[test]
+    fn memo_entries_serve_only_parses_under_the_same_disabled_rules() {
+        let tokens = vec![Token::Word("draw".into()), Token::Word("a".into())];
+        let mut memo = ParseMemo::default();
+        memo.texts.push(tokens.clone());
+        assert!(memo.insert(5, 0, &tokens, entry(41)));
+        assert!(memo.lookup(5, 0, &tokens, 41, 1_000, 64).is_some());
+        assert!(memo.lookup(5, 0, &tokens, 0, 1_000, 64).is_none());
+        assert!(memo.insert(5, 0, &tokens, entry(0)));
+        assert!(memo.lookup(5, 0, &tokens, 0, 1_000, 64).is_some());
     }
 }

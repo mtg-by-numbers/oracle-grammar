@@ -10,7 +10,9 @@ pub(super) struct PrefixProgress<'g> {
 
 impl<'g, const TRACE: bool> Parser<'g, TRACE> {
     pub(super) fn prefix_spans(&self, rule: RuleId) -> &'g [PrefixSpan] {
-        if self.audit || self.diagnostics || self.off.is_some() {
+        // Spans hold an alternative's own leading terminals and never cross a
+        // rule reference, so a disabled rule cannot occur inside one.
+        if self.audit || self.diagnostics {
             return &[];
         }
         self.grammar.terminal_prefixes.rule(rule)

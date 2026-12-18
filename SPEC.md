@@ -88,8 +88,11 @@ An index of shared terminal prefixes also covers mixed productions. It
 matches only deterministic, binding-free terminals from the validated lexical
 rules. It charges the original attempts in each alternative's grammar order,
 tracks the furthest token, and leaves child calls and reading limits in place.
-The compiler caps trie construction work and prefix length. Audit, diagnostics
-and parses with disabled productions use ordinary prefix matching.
+The compiler caps trie construction work and prefix length. Audit and
+diagnostics use ordinary prefix matching. A prefix never crosses a rule
+reference, so parses with disabled productions keep the index. Entries in the
+within-face parse memo record the disabled-production set they were read
+under and serve only parses with the same set.
 
 Ordinary reads and print verification can reject an alternative whose
 required terminal cannot occur in the remaining input. These requirements

@@ -128,6 +128,8 @@ pub struct Parser<'a, const TRACE: bool = false> {
     audit: bool,
     /// Rules that read nothing, to measure what a card depends on.
     off: Option<&'a RuleSet>,
+    /// Identity of `off`, so shared memo entries stay within one rule set.
+    off_scope: u64,
 }
 
 /// A set of rules to switch off for one parse.
@@ -344,6 +346,7 @@ impl<'a> Parser<'a> {
         // Restart without pruned memo entries and keep the entire work charge.
         let mut plain = Self::new(self.grammar, self.tokens, self.limits);
         plain.off = self.off;
+        plain.off_scope = self.off_scope;
         plain.counters = self.counters.clone();
         plain.deepest = self.deepest;
         *self = plain;
@@ -400,12 +403,14 @@ impl<'a, const TRACE: bool> Parser<'a, TRACE> {
             deepest: 0,
             audit: false,
             off: None,
+            off_scope: 0,
         }
     }
 
     /// Read as if these rules were not in the grammar.
     pub fn without(mut self, off: &'a RuleSet) -> Self {
         self.off = Some(off);
+        self.off_scope = memo::rule_set_scope(off);
         self
     }
 
@@ -524,13 +529,20 @@ impl<'a, const TRACE: bool> Parser<'a, TRACE> {
 
     fn lookup_shared(&mut self, rule: RuleId, at: usize, depth: usize) -> Option<Readings> {
         let step_cap = self.limits.steps / 4;
-        if self.counters.steps >= step_cap || self.off.is_some() || self.audit || self.diagnostics {
+        if self.counters.steps >= step_cap || self.audit || self.diagnostics {
             return None;
         }
         let shared = self.shared.as_ref()?;
         let budget_steps = step_cap.saturating_sub(self.counters.steps);
         let budget_depth = self.limits.depth.saturating_sub(depth);
-        let entry = shared.lookup(rule, at, self.tokens, budget_steps, budget_depth)?;
+        let entry = shared.lookup(
+            rule,
+            at,
+            self.tokens,
+            self.off_scope,
+            budget_steps,
+            budget_depth,
+        )?;
         if entry.text_id >= self.text_id {
             return None;
         }
@@ -612,7 +624,6 @@ impl<'a, const TRACE: bool> Parser<'a, TRACE> {
             && delta_steps >= 16
             && delta_steps <= self.limits.steps / 8
             && end_ex.saturating_sub(at) >= 4
-            && self.off.is_none()
             && !self.audit
             && !self.diagnostics
             && let Some(shared) = self.shared.as_mut()
@@ -630,6 +641,7 @@ impl<'a, const TRACE: bool> Parser<'a, TRACE> {
                     steps: delta_steps,
                     rel_depth: my_rel_depth,
                     furthest: my_furthest as u32,
+                    scope: self.off_scope,
                 },
             );
             self.stored_shared |= inserted;
