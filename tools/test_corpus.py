@@ -18,8 +18,7 @@ class CorpusTests(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
-        for target, value in (('WORK', self.root/'work'), ('MANIFEST', self.root/'work/inputs.json'),
-                              ('ISSUES', self.root/'issues.md')):
+        for target, value in (('WORK', self.root/'work'), ('MANIFEST', self.root/'work/inputs.json')):
             patcher = patch.object(corpus, target, value)
             patcher.start()
             self.addCleanup(patcher.stop)
@@ -34,12 +33,6 @@ class CorpusTests(unittest.TestCase):
         self.addCleanup(patcher.stop)
         patcher = patch.object(corpus, 'migration_identity', return_value='frozen-test-migration')
         self.migration_identity = patcher.start()
-        self.addCleanup(patcher.stop)
-        revision = corpus.pin.reference()['revision']
-        self.updates = self.root/'updates.json'
-        self.updates.write_text(json.dumps({'version': 1, 'reference': revision, 'updates': []}))
-        patcher = patch.object(corpus.updates, 'UPDATES', self.updates)
-        patcher.start()
         self.addCleanup(patcher.stop)
         (self.root/'allowed.json').write_text(json.dumps({'cards': ['A', 'B', 'Split']}))
         (self.root/'oracle.json').write_text(json.dumps([
@@ -69,34 +62,7 @@ class CorpusTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'prepared inputs changed'):
             corpus.prepare(corpus.inputs())
 
-    def test_prepare_applies_recorded_export_updates(self):
-        revision = corpus.pin.reference()['revision']
-        def record(face, before, after):
-            return {'version': 1, 'reference': revision, 'updates': [{
-                'id': 'U0001', 'kind': 'correction', 'summary': 'Draw two.',
-                'evidence': 'The card says two.', 'changes': [
-                    {'face': face, 'path': [0, 'args'], 'from': before, 'to': after}]}]}
-        self.updates.write_text(json.dumps(record('A', 1, 2)))
-        prepared = corpus.prepare(corpus.inputs())
-        self.assertEqual(corpus.prepare(corpus.inputs()), prepared)
-        gold = corpus.rows(prepared/'gold.jsonl')
-        self.assertEqual(gold[0]['faces'][0]['abilities'], [{'kind': 'Draw', 'args': 2}])
-        self.assertEqual(json.loads((prepared/'updates.json').read_text())['applied'],
-                         {'U0001': ['A']})
-        self.assertEqual(corpus.updated(prepared, [row('A', 'equal')]), {'U0001': {'equal': 1}})
-        for face, before, after, message in (('A', 3, 4, 'stale'), ('A', 0, 1, 'adopted upstream'),
-                                             ('Sealed', 1, 2, 'missing from')):
-            self.updates.write_text(json.dumps(record(face, before, after)))
-            with self.assertRaisesRegex(ValueError, message):
-                corpus.prepare(corpus.inputs())
-
-    def test_migration_precedes_amendments_and_receipts_include_the_model(self):
-        revision = corpus.pin.reference()['revision']
-        self.updates.write_text(json.dumps({'version': 1, 'reference': revision, 'updates': [{
-            'id': 'U0001', 'kind': 'correction', 'summary': 'Current-epoch amendment.',
-            'evidence': 'Apply after the owned migration.', 'changes': [
-                {'face': 'A', 'path': [0, 'args'], 'from': 5, 'to': 9}]}]}))
-
+    def test_prepare_migrates_the_export_and_receipts_include_the_model(self):
         def migrate(source, destination):
             values = corpus.rows(source)
             self.assertNotIn('Sealed', source.read_text())
@@ -109,7 +75,7 @@ class CorpusTests(unittest.TestCase):
 
         self.migration.side_effect = migrate
         first = corpus.prepare(corpus.inputs())
-        self.assertEqual(corpus.rows(first/'gold.jsonl')[0]['faces'][0]['abilities'][0]['args'], 9)
+        self.assertEqual(corpus.rows(first/'gold.jsonl')[0]['faces'][0]['abilities'][0]['args'], 5)
         self.assertEqual(corpus.rows(first/'gold.jsonl')[0]['schema_version'], 191)
         self.assertEqual(corpus.prepare(corpus.inputs()), first)
         self.assertEqual(self.migration.call_count, 1)
@@ -155,13 +121,10 @@ class CorpusTests(unittest.TestCase):
         self.assertFalse(lost['passed'])
         self.assertEqual((lost['lost_matches'], lost['lost_parses'], lost['limits']),
                          (['A'], ['A'], ['A']))
-        documented = corpus.compare(before, [row('A', 'different'), row('B', 'different'),
-                                             row('C', 'refused')], frozenset({'A'}))
-        self.assertTrue(documented['passed'])
-        self.assertEqual(documented['documented_losses'], ['A'])
-        refused = corpus.compare(before, [row('A', 'refused', 0), row('B', 'different'),
-                                          row('C', 'refused')], frozenset({'A'}))
-        self.assertFalse(refused['passed'])
+        different = corpus.compare(before, [row('A', 'different'), row('B', 'different'),
+                                            row('C', 'refused')])
+        self.assertFalse(different['passed'])
+        self.assertEqual(different['lost_matches'], ['A'])
         with self.assertRaisesRegex(ValueError, 'order or population'):
             corpus.compare(before, before[::-1])
 

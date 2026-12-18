@@ -1,4 +1,4 @@
-"""Provenance checks must reject drift and leave supplied artifacts unchanged."""
+"""Model provenance checks must reject drift."""
 import json
 from pathlib import Path
 import shutil
@@ -14,7 +14,7 @@ class PinTests(unittest.TestCase):
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name)
         shutil.copytree(pin.ROOT/'crates', self.root/'crates')
-        for name in ('pins/model.json', 'adapters/mtgish/reference.json', 'Cargo.toml', 'Cargo.lock'):
+        for name in ('pins/model.json', 'Cargo.toml', 'Cargo.lock'):
             path = self.root/name
             path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(pin.ROOT/name, path)
@@ -26,9 +26,8 @@ class PinTests(unittest.TestCase):
         mutate(value)
         path.write_text(json.dumps(value))
 
-    def test_checked_in_model_and_reference_are_consistent(self):
+    def test_checked_in_model_is_consistent(self):
         pin.check_model(self.root)
-        pin.reference(self.root)
 
     def test_model_manifest_and_lock_cannot_drift(self):
         self.edit('pins/model.json', lambda p: p['packages']['oracle-ir'].update(version=self.model_version+'-drift'))
@@ -56,31 +55,6 @@ class PinTests(unittest.TestCase):
         path.write_text(path.read_text()+'\n[[package]]\nname = "mtgish-ast"\nversion = "0.1.0"\n')
         with self.assertRaisesRegex(ValueError, 'must not depend on MTGish'):
             pin.check_model(self.root)
-
-    def test_checksum_verification_never_modifies_supplied_data(self):
-        path = self.root/'supplied.jsonl'
-        original = b'not the pinned artifact\n'
-        path.write_bytes(original)
-        with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
-            pin.verify(path, root=self.root)
-        self.assertEqual(path.read_bytes(), original)
-        self.edit('adapters/mtgish/reference.json', lambda p: p['normalized'].update(sha256=pin.digest(path)))
-        self.assertEqual(pin.verify(path, root=self.root), path)
-
-    def test_reference_is_independent_of_model_revision(self):
-        self.edit('adapters/mtgish/reference.json', lambda p: p.update(revision='c'*40))
-        pin.reference(self.root)
-        pin.check_model(self.root)
-
-    def test_normalized_fetch_requires_published_url(self):
-        with self.assertRaisesRegex(ValueError, 'no published download URL'):
-            pin.fetch('normalized', self.root)
-        self.assertFalse((self.root/'.cache').exists())
-
-    def test_rejects_nonimmutable_reference(self):
-        self.edit('adapters/mtgish/reference.json', lambda p: p.update(revision='main'))
-        with self.assertRaisesRegex(ValueError, 'immutable'):
-            pin.reference(self.root)
 
 
 if __name__ == '__main__':

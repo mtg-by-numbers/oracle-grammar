@@ -5,7 +5,7 @@ Inputs are named only in the ignored local manifest `.cache/corpus/inputs.json`:
 
     {"allowed":   {"path": ..., "sha256": ...},   explicit unsealed population
      "oracle":    {"path": ..., "sha256": ...},   prepared Oracle records
-     "reference": {"path": ..., "sha256": ...},   canonical native reference JSONL
+     "reference": {"path": ..., "sha256": ...},   canonical native reference export JSONL
      "baseline":  {"path": ..., "sha256": ...}}   score rows of the whole population
 
 Nothing here bundles corpus data. Outputs stay under `.cache/corpus/`.
@@ -21,14 +21,12 @@ import tempfile
 
 import dev
 import pin
-import updates
 
 WORK = dev.ROOT/'.cache/corpus'
 MANIFEST = WORK/'inputs.json'
-ISSUES = dev.ROOT/'adapters/mtgish/reference-issues.md'
 MODEL = dev.ROOT/'pins/model.json'
 INPUTS = ('allowed', 'oracle', 'reference', 'baseline')
-TRANSFORM = 3  # Filter, explicitly migrate the source epoch, then amend operands.
+TRANSFORM = 4  # Filter, then explicitly migrate the source epoch.
 
 
 def rows(path):
@@ -64,7 +62,7 @@ def allowed(data):
 
 
 def migrate_reference(source, destination):
-    """Use the owned frozen-schema migration before applying current-epoch amendments."""
+    """Migrate the reference export to the current schema with the owned frozen schemas."""
     with destination.open('w') as output, dev.lock(shared=True):
         dev.run('migrate-reference', [str(source)], stdout=output)
 
@@ -74,11 +72,10 @@ def migration_identity():
 
 
 def prepare(data):
-    """Filter allowed faces, migrate the source epoch, then apply recorded amendments;
-    verify derived bytes and model/helper identity on reuse."""
+    """Filter allowed faces and migrate the source epoch; verify derived bytes and
+    model/helper identity on reuse."""
     identity = {name: data[name]['sha256'] for name in ('allowed', 'oracle', 'reference')}
     identity['transform'] = TRANSFORM
-    identity['updates'] = pin.digest(updates.UPDATES)
     identity['model'] = pin.digest(MODEL)
     identity['migration'] = migration_identity()
     key = pin.hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
@@ -100,9 +97,6 @@ def prepare(data):
             if cards:
                 records.append({'cards': cards})
         write(temporary/'oracle.json', records)
-        recorded = updates.load()
-        changes = updates.pending(recorded)
-        applied, seen = defaultdict(list), Counter()
         legacy = temporary/'source-gold.jsonl'
         with resolve(data['reference']).open() as source, legacy.open('w') as out:
             for line in source:
@@ -111,28 +105,9 @@ def prepare(data):
                 if faces:
                     record['faces'] = faces
                     out.write(json.dumps(record)+'\n')
-        migrated = temporary/'migrated-gold.jsonl'
-        migrate_reference(legacy, migrated)
-        with migrated.open() as source, (temporary/'gold.jsonl').open('w') as out:
-            for line in source:
-                record = json.loads(line)
-                faces = record['faces']
-                for face in faces:
-                    seen[face['name']] += 1
-                    for update in updates.apply(face, changes.get(face['name'], ())):
-                        applied[update].append(face['name'])
-                if faces:
-                    out.write(json.dumps(record)+'\n')
+        migrate_reference(legacy, temporary/'gold.jsonl')
         legacy.unlink()
-        migrated.unlink()
-        missing = sorted(name for name in changes if seen[name] != 1)
-        if missing:
-            raise ValueError('export updates name faces missing from, or repeated in, the '
-                             'allowed reference: ' + '; '.join(missing))
-        write(temporary/'updates.json', {'reference': recorded['reference'],
-                                          'applied': dict(sorted(applied.items()))})
-        files = {name: pin.digest(temporary/name)
-                 for name in ('oracle.json', 'gold.jsonl', 'updates.json')}
+        files = {name: pin.digest(temporary/name) for name in ('oracle.json', 'gold.jsonl')}
         if (pin.digest(MODEL) != identity['model']
                 or migration_identity() != identity['migration']):
             raise ValueError('model or migration helper changed during preparation')
@@ -149,17 +124,8 @@ def summary(values):
             'readings': sum(row.get('readings') or 0 for row in values)}
 
 
-def documented():
-    """Faces with a recorded reference issue: each `### Name` heading of the issue log."""
-    if not ISSUES.exists():
-        return frozenset()
-    return frozenset(line[4:].strip() for line in ISSUES.read_text().splitlines()
-                     if line.startswith('### '))
-
-
-def compare(before, after, issues=frozenset()):
-    """Classify changed occurrences. A lost parse, a limit refusal or a lost match fails,
-    unless the lost match is a still-recognized face with a recorded reference issue."""
+def compare(before, after):
+    """Classify changed occurrences. A lost parse, a limit refusal or a lost match fails."""
     if [r['name'] for r in before] != [r['name'] for r in after]:
         raise ValueError('baseline and current face order or population differ')
     if any(a.get('text') != b.get('text') for a, b in zip(before, after)):
@@ -177,22 +143,7 @@ def compare(before, after, issues=frozenset()):
               'reading_counts': names(lambda c: c['before_readings'] != c['after_readings']),
               'limits': [r['name'] for r in after if str(r.get('why', '')).startswith('Limit')],
               'changed': changed}
-    report['documented_losses'] = [name for name in report['lost_matches']
-                                   if name in issues and name not in report['lost_parses']]
-    unexplained = [name for name in report['lost_matches'] if name not in report['documented_losses']]
-    report['passed'] = not (unexplained or report['lost_parses'] or report['limits'])
-    return report
-
-
-def updated(prepared, after):
-    """For each applied export update, the statuses of the faces it changed in this run."""
-    applied = json.loads((prepared/'updates.json').read_text())['applied']
-    status = {row['name']: row['status'] for row in after}
-    report = {}
-    for identity, faces in applied.items():
-        counts = Counter(status[name] for name in faces if name in status)
-        if counts:
-            report[identity] = dict(sorted(counts.items()))
+    report['passed'] = not (report['lost_matches'] or report['lost_parses'] or report['limits'])
     return report
 
 
@@ -248,14 +199,12 @@ def score(args):
     before = cohort(rows(resolve(data['baseline'])), cards)
     write_rows(out/'before.jsonl', before)
     after = rows(out/'rows.jsonl')
-    report = compare(before, after, documented())
+    report = compare(before, after)
     report.update(slice=args.name, baseline_sha256=data['baseline']['sha256'],
-                  rows_sha256=pin.digest(out/'rows.jsonl'), updates=updated(prepared, after))
+                  rows_sha256=pin.digest(out/'rows.jsonl'))
     write(out/'changes.json', report)
     print(json.dumps({'before': report['before'], 'after': report['after']}))
-    for identity, statuses in report['updates'].items():
-        print(f'export update {identity}: ' + ', '.join(f'{n} {s}' for s, n in statuses.items()))
-    for field in ('gained_matches', 'lost_matches', 'documented_losses', 'lost_parses',
+    for field in ('gained_matches', 'lost_matches', 'lost_parses',
                   'new_parses', 'reading_counts', 'limits'):
         if report[field]:
             print(f'{field} ({len(report[field])}): ' + '; '.join(report[field][:12]))

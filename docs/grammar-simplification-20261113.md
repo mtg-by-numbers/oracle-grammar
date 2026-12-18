@@ -52,7 +52,7 @@ kinds, and printing/reparsing edited operands.
 
 ## Face normalization changes
 
-`U0002` in [`updates.json`](../adapters/mtgish/updates.json) records two reference
+`U0002` in the former `adapters/mtgish/updates.json` recorded two reference
 normalizations against `d4b172343b06f8887f700b425ebf69a67acf8efa`:
 
 | Face | Existing reference | Normalized form |

@@ -4,8 +4,9 @@
 
 Oracle Grammar maps Oracle text to structured rules IR and maps that IR back
 to Oracle text. The repository owns the grammar and the IR
-contract. MTGish supplies an independently versioned validation reference.
-Rules execution and game-state simulation are outside this repository's scope.
+contract, and is not based on MTGish. Reference corrections belong in the
+MTGish fork. Rules execution and game-state simulation are outside this
+repository's scope.
 
 `crates/oracle-ir` owns the typed model, closed vocabulary, traversal and wire
 schema. `crates/oracle-ir-contract` owns validation, canonicalization, binding
@@ -18,14 +19,11 @@ The intended dependency direction is:
 
 ```text
 Oracle text -> grammar -> context binding -> local IR -> printer -> Oracle text
-                                               ^
-MTGish reference -> optional MTGish adapter ------+
 ```
 
-The adapter translates upstream structures to local IR. Grammar productions do
-not depend on upstream Source syntax or apply upstream text rewrites. Reference
-corrections and grammar changes are reviewed independently; disagreement alone
-is not evidence that either side is correct.
+Grammar productions read the original Oracle words and apply no source text
+rewrites. Disagreement with an external reference alone is not evidence that
+either side is correct.
 
 ## Priorities
 
@@ -223,8 +221,7 @@ to AnnouncedX, consistently with that spell's other casting amounts. This
 typed frontend normalization excludes costs, independent abilities, deferred
 programs, other objects and captured or historical values. Numeric conditional
 operands retain their actual words and complete where-definition. See
-[numeric thresholds](docs/spell-x-thresholds.md) for the scope contract and
-reference amendment U0033.
+[numeric thresholds](docs/spell-x-thresholds.md) for the scope contract.
 
 Abilities added by a copy exception belong to the copied holder. Token copies
 introduce a holder even during the creator's entry; an own-source entry copy
@@ -232,8 +229,7 @@ retains its existing source. Literal exiled-card references in an activation
 body name its one proved singular exile-payment receipt, with its actual cost
 address. They do not select an arbitrary persistently linked card. A proved one-object
 activation exile receipt also measures its properties as that card, consistently
-with ordinary singleton movement receipts; U0034 normalizes the two reference
-records that used sums over those singletons. See
+with ordinary singleton movement receipts. See
 [copiable abilities and actions](docs/copiable-abilities-and-actions.md).
 
 An optional-cost unpaid event occurs only when a presented opportunity to pay
@@ -445,13 +441,10 @@ A named player's most recent completed turn is HistoryWindow::LastTurnOf(player)
 including multiplayer and extra-turn distinctions. It is empty before that
 player's first turn, and differs from LastTurn and SinceLastTurnOf. A put-action
 history event records the actor; entering under a player's control records the
-controller. Reference preparation uses the owned frozen-schema migration before
-current-epoch amendments, with both parent and face headers upgraded explicitly.
-The immutable source reference and its extraction provenance retain epoch 190,
-the oldest saved AST schema accepted by the versioned reader.
-The owned model and native outputs use the schema in the model pin. Frozen
-reference migrations and evidence-backed amendments supply the current
-comparison contract.
+controller. Reference preparation migrates an older export with the owned
+frozen schemas, upgrading both parent and face headers explicitly. Epoch 190 is
+the oldest saved AST schema accepted by the versioned reader. The owned model
+and native outputs use the schema in the model pin.
 
 `SetShuffledLibraryDestination` names the player whose library the replacement
 explicitly shuffles. The private-zone ownership rule independently routes the
@@ -478,7 +471,7 @@ An immediate choice from a completely revealed hand uses the observation
 receipt, guarded by Hand and that same owner. The owned proof requires adjacent
 Reveal/ChooseObjects instructions over the identical one-player whole hand;
 partial observations, different hands and intervening actions remain distinct.
-U0035 records the corresponding reference normalizations. A copy action's lexical
+A copy action's lexical
 other-population excludes the actual copied object, preserving explicit foreign
 references. See [nonlegendary predicates and observed hands](docs/nonlegendary-and-observed-hands.md).
 
@@ -486,7 +479,7 @@ A plain exchange Spell may represent its distinct pair as one two-object target
 group. The owned proof accepts only two required singleton slots with matching
 target-free eligibility, an explicit second-object distinctness test and one
 exchange action. Other target uses, metadata and program shapes remain distinct.
-U0036 normalizes the six corresponding reference frames. Continuous copy actions
+Continuous copy actions
 also share native keyword/mechanic copy exceptions and preserve each addition's
 ability scope. See [copy exceptions and exchange pairs](docs/copy-exceptions-and-exchange-pairs.md).
 
@@ -567,35 +560,21 @@ current operands. Contextual nodes print and verify in their owner. The
 display format has its own version and the public AST enums stay exhaustive.
 See [display templates](docs/display-templates.md).
 
-## Validation and reference inputs
+## Validation inputs
 
-The model and validation reference have separate provenance. `Cargo.lock` owns
+`Cargo.lock` owns
 the resolved dependency graph; `pins/model.json` records owned package names,
 versions, paths, schema version and the immutable extraction origin. Model
 crates are workspace members, without dependency patches or replacement
 providers. Model changes are ordinary reviewed repository changes; downstream
 consumers pin an immutable repository revision.
 
-`adapters/mtgish/reference.json` records reference provenance, schema and artifact
-checksums. Downloads are optional, explicitly invoked and verified before use.
-Reference updates do not change the model or invalidate compiler inputs. If an
-upstream schema changes, an explicit adapter change or model migration is
-required; no implicit coercion is allowed.
-
-The pinned export is never edited in place. `adapters/mtgish/updates.json` holds
-the only local changes to reference records: each update is a correction or a
-normalization with evidence, naming every face it changes, the IR path, the value
-it replaces and its replacement. Updates are written against one reference
-revision and apply when corpus inputs are prepared. A missing face, an ambiguous
-name, a value that no longer matches or one upstream already adopted fails
-preparation, so advancing the reference reviews every update again. Scores report
-the faces each update changed. An update is a reviewed change to the expected
-meaning, never an equality alias or a scorer exception.
-
-Release assets are the intended distribution format for validation snapshots
-when available. Pin the artifact URL, SHA-256, schema version and producer
-revision. A tag alone is insufficient artifact identity. Keep downloaded corpora
-and build products out of Git.
+This repository keeps no reference lock and makes no local changes to reference
+records. A comparison export comes from the MTGish fork, which owns reference
+corrections. `tools/corpus.py` takes it only through the ignored local input
+manifest, with its checksum, and migrates an older schema explicitly; no
+implicit coercion is allowed. Keep downloaded corpora, reference exports and
+build products out of Git.
 
 The standard face export includes the four rules-defined Dungeon faces. Their
 ordered rooms preserve the printed paths and use the same phrase grammar for

@@ -102,13 +102,12 @@ The detailed option is unavailable with aggregate output or row reuse.
 - `crates/oracle-ir/`: owned typed AST, vocabulary, traversal and frozen wire schemas.
 - `crates/oracle-ir-contract/`: shared validation, binding, canonicalization and authoring.
 - `pins/model.json`: owned package identities and extraction provenance.
-- `adapters/mtgish/`: independently pinned optional validation reference.
 - `tools/`: reusable diagnostics and pin/artifact checks.
 
 [`SPEC.md`](SPEC.md) defines the semantic and performance contracts.
 [`AGENTS.md`](AGENTS.md) records contribution hygiene.
 
-## Model and validation reference
+## Model
 
 This project owns its IR in two workspace crates: `oracle-ir` defines the types
 and wire contract; `oracle-ir-contract` defines validation, canonicalization and
@@ -116,10 +115,9 @@ binding semantics. [`src/model.rs`](src/model.rs) is the frontend import boundar
 Normal builds have no MTGish package dependencies. The initial extraction
 preserves schema 190; see [the ownership migration](docs/owned-ir-crates.md).
 
-MTGish reference data has a separate lock. Moving its reference revision does
-not move the model or change the compiler inputs. See the
-[adapter contract](adapters/mtgish/README.md) for independently versioned reference
-artifacts and schema compatibility. Full corpora live outside this repository.
+The project is not based on MTGish. Reference corrections belong in the MTGish
+fork; this repository keeps no reference lock or local amendments. Full corpora
+live outside this repository.
 
 ## Verification
 

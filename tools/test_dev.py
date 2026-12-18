@@ -22,8 +22,7 @@ class BuildInputTests(unittest.TestCase):
         for name in ('Cargo.toml', 'Cargo.lock', 'pins/model.json', '.cargo/config.toml',
                      'rust-toolchain.toml', 'clippy.toml', 'grammar/lexical.ebnf',
                      'grammar/print-model.txt', 'grammar/print-weights.txt',
-                     'tools/dev.py', 'tools/pin.py', 'adapters/mtgish/reference.json',
-                     'grammar/syntax/actions.ebnf'):
+                     'tools/dev.py', 'tools/pin.py', 'grammar/syntax/actions.ebnf'):
             destination = self.root/name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(dev.ROOT/name, destination)
@@ -43,10 +42,6 @@ class BuildInputTests(unittest.TestCase):
         self.assertIn(f'--module=extra={path}', dev.modules(self.root))
         (self.root/'grammar/syntax/actions.ebnf').unlink()
         self.assertIn('--module=actions=/dev/null', dev.modules(self.root))
-        self.assertEqual(dev.source(self.root), self.before)
-
-    def test_reference_updates_do_not_require_recompilation(self):
-        self.append('adapters/mtgish/reference.json')
         self.assertEqual(dev.source(self.root), self.before)
 
     def test_model_and_lexical_changes_require_recompilation(self):
