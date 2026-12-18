@@ -629,11 +629,14 @@ fn bind_scope(root: &mut Value, scope: &mut Scope) -> Result<(), String> {
                     .before(&item.path, scope)
                     .named()
                     .ok_or("no object for this reference")?,
-                "current_named_object" => revealed_card::resolve(
+                "current_named_object" => activation_exile::sacrificed_or(
                     root,
-                    &item.path,
-                    scope.root_card_scope,
-                    prior.before(&item.path, scope),
+                    revealed_card::resolve(
+                        root,
+                        &item.path,
+                        scope.root_card_scope,
+                        prior.before(&item.path, scope),
+                    )?,
                 )?,
                 "named_object" => prior
                     .before(&item.path, scope)

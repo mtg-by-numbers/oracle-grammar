@@ -1,4 +1,5 @@
-//! A literal exiled-card reference first names this activation's paid card.
+//! A literal exiled-card reference first names this activation's paid card,
+//! and an unanchored "that card" names its one sacrificed card.
 use super::{Step, at_path};
 use crate::model::ir::{
     Cost, CostObjectView, CostPart, MovementDestination, ObjectPhase, ObjectRef, ObjectSet,
@@ -26,6 +27,53 @@ pub(super) fn marker(root: &mut Value, path: &[Step], name: &str) -> Result<bool
     };
     *at_path(root, path).ok_or("activation exile reference path")? = value;
     Ok(true)
+}
+
+/// "That card" with no other antecedent in an activated ability names the one
+/// object a singular sacrifice cost put into a graveyard, as that new card,
+/// never the ability's source. Without exactly one such component the
+/// resolved reference stays.
+pub(super) fn sacrificed_or(root: &Value, reference: Value) -> Result<Value, String> {
+    if reference != crate::model::value::node!({"kind":"Source"}) {
+        return Ok(reference);
+    }
+    Ok(sacrificed_card(root)?.unwrap_or(reference))
+}
+
+fn sacrificed_card(root: &Value) -> Result<Option<Value>, String> {
+    if root["kind"] != "Activated" {
+        return Ok(None);
+    }
+    let mut raw = root["args"]["cost"].clone();
+    crate::functions::branch_bounds(&raw)?;
+    super::filters::strip(&mut raw);
+    let Ok(cost) = crate::model::value::from_value::<Cost>(raw) else {
+        return Ok(None);
+    };
+    let mut found = None;
+    for (_, component) in crate::model::cost_history::components(&cost) {
+        let Some(part) = crate::model::cost_history::component(&cost, &component) else {
+            continue;
+        };
+        if !matches!(part, CostPart::Sacrifice { .. }) {
+            continue;
+        }
+        if found.is_some() || !crate::model::cost_history::singular(part) {
+            return Ok(None);
+        }
+        found = Some(ObjectRef::Query {
+            objects: Box::new(ObjectSet::CostObjects {
+                payment: PaymentRef::Activation,
+                component,
+                view: CostObjectView::Performed,
+                phase: ObjectPhase::After,
+            }),
+            index: 0,
+        });
+    }
+    found
+        .map(|value| crate::model::value::to_value(value).map_err(|e| e.to_string()))
+        .transpose()
 }
 
 fn reference(root: &Value, fallback: Value) -> Result<Value, String> {

@@ -194,3 +194,24 @@ fn permanent_cards_keep_their_type_test() {
         ]})
     );
 }
+
+#[test]
+fn that_card_after_a_sacrifice_cost_names_the_new_graveyard_card() {
+    let abilities = read(
+        "The Guardian of Forever",
+        "Legendary Artifact Creature — Construct",
+        "{3}",
+        "{4}, Sacrifice another nontoken creature: Return that card to the battlefield under its owner's control at the beginning of the next end step.",
+    );
+    let [returned] = found(&abilities, "Move")[..] else {
+        panic!("one move: {abilities}");
+    };
+    assert_eq!(
+        returned["objects"],
+        node!({"kind":"One","args":{"kind":"Query","args":{"index":0,"objects":{
+            "kind":"CostObjects","args":{
+                "payment":"Activation","component":[1],"view":"Performed","phase":"After"
+            }
+        }}}})
+    );
+}
