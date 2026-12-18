@@ -2093,8 +2093,8 @@ retarget_player_only_spell ::= "target" "spell" "that" "targets" "only" "a" "pla
 /* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:@and(ObjectFilter::Any, $graveyard_arrival_origin)} */
 graveyard_arrival_all_cards ::= "all" "cards" "in" "your" "graveyard" graveyard_arrival_origin
 
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:@and($filter_phrase, $graveyard_arrival_origin)} */
-graveyard_arrival_filtered_cards ::= "all" filter_phrase "cards" "in" "your" "graveyard" graveyard_arrival_origin
+/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:@and($card_filter, $graveyard_arrival_origin)} */
+graveyard_arrival_filtered_cards ::= "all" card_filter "cards" "in" "your" "graveyard" graveyard_arrival_origin
 
 graveyard_arrival_origin ::= graveyard_arrival_anywhere | graveyard_arrival_battlefield | graveyard_arrival_exile
 

@@ -1192,8 +1192,9 @@ event_attacks_you ::= "a" filter_phrase "attacks" "you"
 /* @sem EventSpec::AnyOf([ZoneChange{objects:SameObject($object_ref), to:Battlefield}, ZoneChange{objects:State(HauntedBySource), from:Battlefield, to:Graveyard}]) */
 event_enters_or_haunted_dies ::= object_ref "enters" "or" "the" "creature" "it" "haunts" "dies"
 
-/* @sem EventSpec::Batch{event:ZoneChange{objects:AllOf([$filter_phrase, OwnedBy(One(AbilityController)), Not(Token)]), to:Graveyard}, per:Whole} */
-event_cards_put_into_your_graveyard ::= "one" "or" "more" filter_phrase "cards" "are" "put" "into" "your" "graveyard" "from" "anywhere"
+/* Card words keep their type test; "permanent cards" names the permanent types. */
+/* @sem EventSpec::Batch{event:ZoneChange{objects:AllOf([$card_filter, OwnedBy(One(AbilityController)), Not(Token)]), to:Graveyard}, per:Whole} */
+event_cards_put_into_your_graveyard ::= "one" "or" "more" card_filter "cards" "are" "put" "into" "your" "graveyard" "from" "anywhere"
 
 /* @sem EventSpec::Damage(_{source_kind:Any, sources:Any, recipients:Players(One(AbilityController)), kind:$shared_damage_kind, grouping:Recipient, subject:Recipient}) */
 event_you_are_dealt_damage ::= "you're" "dealt" shared_damage_kind

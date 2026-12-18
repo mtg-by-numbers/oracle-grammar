@@ -70,7 +70,33 @@
                                 },
                                 "kind": "Card",
                                 "filter": {
-                                  "kind": "Any"
+                                  "kind": "AnyOf",
+                                  "args": [
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Artifact"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Battle"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Creature"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Enchantment"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Land"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Planeswalker"
+                                    }
+                                  ]
                                 }
                               }
                             },
@@ -212,7 +238,33 @@
                                 },
                                 "kind": "Card",
                                 "filter": {
-                                  "kind": "Any"
+                                  "kind": "AnyOf",
+                                  "args": [
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Artifact"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Battle"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Creature"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Enchantment"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Land"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Planeswalker"
+                                    }
+                                  ]
                                 }
                               }
                             },
@@ -354,7 +406,33 @@
                                 },
                                 "kind": "Card",
                                 "filter": {
-                                  "kind": "Any"
+                                  "kind": "AnyOf",
+                                  "args": [
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Artifact"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Battle"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Creature"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Enchantment"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Land"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Planeswalker"
+                                    }
+                                  ]
                                 }
                               }
                             },
@@ -513,7 +591,33 @@
                                 },
                                 "kind": "Card",
                                 "filter": {
-                                  "kind": "Any"
+                                  "kind": "AnyOf",
+                                  "args": [
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Artifact"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Battle"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Creature"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Enchantment"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Land"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Planeswalker"
+                                    }
+                                  ]
                                 }
                               }
                             },
@@ -668,7 +772,33 @@
                                 },
                                 "kind": "Card",
                                 "filter": {
-                                  "kind": "Any"
+                                  "kind": "AnyOf",
+                                  "args": [
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Artifact"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Battle"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Creature"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Enchantment"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Land"
+                                    },
+                                    {
+                                      "kind": "CardType",
+                                      "args": "Planeswalker"
+                                    }
+                                  ]
                                 }
                               }
                             },

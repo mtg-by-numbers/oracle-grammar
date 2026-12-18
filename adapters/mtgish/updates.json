@@ -163603,6 +163603,64 @@
           "to": "AnyType"
         }
       ]
+    },
+    {
+      "id": "U0293",
+      "kind": "correction",
+      "summary": "Keep the permanent types of a permanent card put from hand.",
+      "evidence": "Only I Know What Awaits lets its controller put “a permanent card of that type” from their hand onto the battlefield. CR 110.4a defines a permanent card as an artifact, battle, creature, enchantment, land or planeswalker card. https://github.com/vishvananda/oracle-grammar/issues/70",
+      "changes": [
+        {
+          "face": "Only I Know What Awaits",
+          "path": [
+            0,
+            "args",
+            "body",
+            "instructions",
+            0,
+            "args",
+            "operation",
+            "args",
+            "steps",
+            0,
+            "objects",
+            "args",
+            "filter"
+          ],
+          "from": {
+            "kind": "Any"
+          },
+          "to": {
+            "kind": "AnyOf",
+            "args": [
+              {
+                "kind": "CardType",
+                "args": "Artifact"
+              },
+              {
+                "kind": "CardType",
+                "args": "Battle"
+              },
+              {
+                "kind": "CardType",
+                "args": "Creature"
+              },
+              {
+                "kind": "CardType",
+                "args": "Enchantment"
+              },
+              {
+                "kind": "CardType",
+                "args": "Land"
+              },
+              {
+                "kind": "CardType",
+                "args": "Planeswalker"
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

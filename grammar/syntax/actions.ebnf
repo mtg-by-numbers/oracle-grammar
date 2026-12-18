@@ -10947,8 +10947,8 @@ free_cast_any_prior_mana ::= "spells" "with" "mana" "value" value "or" "less" "f
 /* @sem SelectionConstraint::OneForEachCardType(AmongObjects($affected)) */
 one_per_card_type_among ::= "for" "each" "card" "type" "among" affected
 
-/* @sem ObjectSet::Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:$filter_phrase} */
-your_hand_card_of_that_type ::= "a" filter_phrase "card" "of" "that" "type" "from" "your" "hand"
+/* @sem ObjectSet::Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:$card_filter} */
+your_hand_card_of_that_type ::= "a" card_filter "card" "of" "that" "type" "from" "your" "hand"
 
 /* @sem Operation::WithSelections{steps:[_{binding:@selection_id(0), chooser:Players(One(AbilityController)), objects:$your_hand_card_of_that_type, count:AnyNumber, constraints:[$one_per_card_type_among]}], action:Move{objects:Prepared(@selection_id(0)), destination:Battlefield{controller:Owner, arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}} */
 put_hand_each_card_type ::= one_per_card_type_among "," "you" "may" "put" your_hand_card_of_that_type "onto" "the" "battlefield"

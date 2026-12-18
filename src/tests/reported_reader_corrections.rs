@@ -60,6 +60,14 @@ fn found<'a>(value: &'a Value, tag: &str) -> Vec<&'a Value> {
     out
 }
 
+fn permanent_types() -> Value {
+    node!({"kind":"AnyOf","args":[
+        {"kind":"CardType","args":"Artifact"},{"kind":"CardType","args":"Battle"},
+        {"kind":"CardType","args":"Creature"},{"kind":"CardType","args":"Enchantment"},
+        {"kind":"CardType","args":"Land"},{"kind":"CardType","args":"Planeswalker"}
+    ]})
+}
+
 #[test]
 fn heartwood_tokens_are_named_by_their_subtype() {
     let abilities = read(
@@ -155,4 +163,34 @@ fn spending_mana_of_any_type_is_distinct_from_any_color() {
         };
         assert_eq!(rule["spend_as"], spend_as, "{text}");
     }
+}
+
+#[test]
+fn permanent_cards_keep_their_type_test() {
+    let moonshadow = read(
+        "Moonshadow",
+        "Creature — Elemental",
+        "{B}",
+        "Whenever one or more permanent cards are put into your graveyard from anywhere while this creature has a -1/-1 counter on it, remove a -1/-1 counter from this creature.",
+    );
+    let [moved] = found(&moonshadow, "ZoneChange")[..] else {
+        panic!("one zone change: {moonshadow}");
+    };
+    assert_eq!(moved["objects"]["args"][0], permanent_types());
+    let reward = read(
+        "Faith's Reward",
+        "Instant",
+        "{3}{W}",
+        "Return to the battlefield all permanent cards in your graveyard that were put there from the battlefield this turn.",
+    );
+    let [returned] = found(&reward, "Move")[..] else {
+        panic!("one move: {reward}");
+    };
+    assert_eq!(
+        returned["objects"]["args"]["filter"],
+        node!({"kind":"AllOf","args":[
+            permanent_types(),
+            {"kind":"ArrivedThisTurn","args":{"from":"Battlefield"}}
+        ]})
+    );
 }

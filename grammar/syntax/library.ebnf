@@ -2699,8 +2699,8 @@ search_constrained_plural ::= "search" "your" "library" "for" constrained_plural
 constrained_plural_choice ::= search_choice_different_powers | search_choice_same_name | search_choice_distinct_not_self | search_choice_basic_or_subtype_distinct | search_choice_different_names | search_choice_shared_land_type
 
 /* The selection is restricted to the arrivals of this exact library-exile action. */
-/* @sem Instruction::[Effect{result:@next, operation:$exile_top_cards_of_your_library}, Effect{result:@next, operation:Move{objects:Zone(_{scope:Shared(Exile), kind:Card, filter:AllOf([$filter_phrase, InSet(Transition{result:@prior, phase:After})])}), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}] */
-instructions_exile_top_put_matching ::= exile_top_cards_of_your_library "." "put" "all" filter_phrase "cards" exile_top_matching_location "onto" "the" "battlefield"
+/* @sem Instruction::[Effect{result:@next, operation:$exile_top_cards_of_your_library}, Effect{result:@next, operation:Move{objects:Zone(_{scope:Shared(Exile), kind:Card, filter:AllOf([$card_filter, InSet(Transition{result:@prior, phase:After})])}), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}] */
+instructions_exile_top_put_matching ::= exile_top_cards_of_your_library "." "put" "all" card_filter "cards" exile_top_matching_location "onto" "the" "battlefield"
 
 /* @sem () */
 exile_top_matching_location ::= "from" "among" "them" | "exiled" "this" "way"
@@ -9667,8 +9667,8 @@ found_battlefield_counters ::= "put" found "onto" "the" "battlefield" "with" cou
 
 /* One reading of X sizes the original observed slice. Moved cards are excluded
    from its ordered remainder; the remaining cards stay in the same library. */
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:Reveal{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:$value, from:Top}}}, Effect{result:@next, operation:Move{objects:Matching{objects:InZone{objects:Observed(@marked), zone:Library}, filter:$filter_phrase}, destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:true}}, qualifiers:[]}}, Effect{result:@next, operation:ReorderLibrary{chooser:AbilityController, library_owner:AbilityController, objects:InZone{objects:Difference{objects:Observed(@marked), excluding:Transition{result:@prior, phase:Before}}, zone:Library}, end:Bottom, order:$library_order}}]} */
-program_reveal_counted_put_all_and_rest ::= "reveal" "the" "top" "X" "cards" "of" "your" "library" "," "where" "X" "is" value "." "put" "all" filter_phrase "cards" "revealed" "this" "way" "onto" "the" "battlefield" "tapped" "and" "the" "rest" "on" "the" "bottom" "of" "your" "library" library_order "."
+/* @sem Program::Program{instructions:[Effect{result:@mark, operation:Reveal{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:$value, from:Top}}}, Effect{result:@next, operation:Move{objects:Matching{objects:InZone{objects:Observed(@marked), zone:Library}, filter:$card_filter}, destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:true}}, qualifiers:[]}}, Effect{result:@next, operation:ReorderLibrary{chooser:AbilityController, library_owner:AbilityController, objects:InZone{objects:Difference{objects:Observed(@marked), excluding:Transition{result:@prior, phase:Before}}, zone:Library}, end:Bottom, order:$library_order}}]} */
+program_reveal_counted_put_all_and_rest ::= "reveal" "the" "top" "X" "cards" "of" "your" "library" "," "where" "X" "is" value "." "put" "all" card_filter "cards" "revealed" "this" "way" "onto" "the" "battlefield" "tapped" "and" "the" "rest" "on" "the" "bottom" "of" "your" "library" library_order "."
 
 /* @sem %spell_program($program_reveal_counted_put_all_and_rest) */
 spell_reveal_counted_put_all_and_rest ::= program_reveal_counted_put_all_and_rest
