@@ -18,6 +18,7 @@ mod costs;
 pub(crate) mod counts;
 pub(crate) mod damage_recipients;
 pub(crate) mod definitions;
+pub(crate) mod exiled_counts;
 pub(crate) mod integer_interval;
 pub(crate) mod introduced_names;
 pub(crate) mod number_condition;
@@ -557,7 +558,19 @@ pub(crate) fn unify_conjuncts<'p, 'v>(
     solutions
 }
 
-// Context metadata and retention share the bounded continuous-effect inverse.
+/// Symbols whose inverse is [`unify_continuous`].
+pub(crate) fn has_continuous_inverse(name: &str) -> bool {
+    matches!(
+        name,
+        "defining_static"
+            | "defining_changes"
+            | exiled_counts::NAME
+            | "retain_animation_types"
+            | "retain_animation"
+    )
+}
+
+// Context metadata, retention and proved-later markers share one bounded inverse.
 pub(crate) fn unify_continuous<'p, 'v>(
     name: &str,
     args: &'p [Pattern],
@@ -566,6 +579,7 @@ pub(crate) fn unify_continuous<'p, 'v>(
 ) -> Vec<Bindings<'p, 'v>> {
     match name {
         "defining_static" | "defining_changes" => definitions::unify(name, args, value, bindings),
+        exiled_counts::NAME => exiled_counts::unify(args, value, bindings),
         "retain_animation_types" => unify_retained_animation_types(args, value, bindings),
         "retain_animation" => unify_retained_animation(args, value, bindings),
         _ => Vec::new(),

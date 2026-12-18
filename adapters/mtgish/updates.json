@@ -163661,6 +163661,157 @@
           }
         }
       ]
+    },
+    {
+      "id": "U0294",
+      "kind": "correction",
+      "summary": "Define a land’s own chosen land type as a characteristic.",
+      "evidence": "Thran Portal and Multiversal Passage say “This land is the chosen type”, as Metallic Mimic, Adaptive Automaton and Roaming Throne define their own chosen creature type. Each defines subtypes of the card it is printed on, affects no other object and has no condition, so CR 604.3a makes it a characteristic-defining ability. Convincing Mirage affects the enchanted land and stays ordinary. https://github.com/vishvananda/oracle-grammar/issues/73",
+      "changes": [
+        {
+          "face": "Thran Portal",
+          "path": [
+            2,
+            "args",
+            "kind"
+          ],
+          "from": "Ordinary",
+          "to": {
+            "CharacteristicDefining": {
+              "keyword": null,
+              "contributes_to_color_identity": true
+            }
+          }
+        },
+        {
+          "face": "Multiversal Passage",
+          "path": [
+            1,
+            "args",
+            "kind"
+          ],
+          "from": "Ordinary",
+          "to": {
+            "CharacteristicDefining": {
+              "keyword": null,
+              "contributes_to_color_identity": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "U0295",
+      "kind": "normalization",
+      "summary": "Count the cards exiled this way through their exiled objects.",
+      "evidence": "Crypt Incursion, Honor the Fallen, Kaya, Geist Hunter, Necromancer’s Covenant and Titania’s Command count each card “exiled this way”. Grey Host Reinforcements, Haunting Echoes and Release to Memory already count the same cards after the move, and both encodings include only the cards that moved. https://github.com/vishvananda/oracle-grammar/issues/73",
+      "changes": [
+        {
+          "face": "Crypt Incursion",
+          "path": [
+            0,
+            "args",
+            "body",
+            "instructions",
+            1,
+            "args",
+            "operation",
+            "args",
+            "amount",
+            "args",
+            1,
+            "args",
+            "args",
+            "phase"
+          ],
+          "from": "Before",
+          "to": "After"
+        },
+        {
+          "face": "Honor the Fallen",
+          "path": [
+            0,
+            "args",
+            "body",
+            "instructions",
+            1,
+            "args",
+            "operation",
+            "args",
+            "amount",
+            "args",
+            "args",
+            "phase"
+          ],
+          "from": "Before",
+          "to": "After"
+        },
+        {
+          "face": "Kaya, Geist Hunter",
+          "path": [
+            2,
+            "args",
+            "body",
+            "instructions",
+            1,
+            "args",
+            "operation",
+            "args",
+            "tokens",
+            0,
+            "amount",
+            "args",
+            "args",
+            "phase"
+          ],
+          "from": "Before",
+          "to": "After"
+        },
+        {
+          "face": "Necromancer's Covenant",
+          "path": [
+            0,
+            "args",
+            "body",
+            "instructions",
+            1,
+            "args",
+            "operation",
+            "args",
+            "tokens",
+            0,
+            "amount",
+            "args",
+            "args",
+            "phase"
+          ],
+          "from": "Before",
+          "to": "After"
+        },
+        {
+          "face": "Titania's Command",
+          "path": [
+            0,
+            "args",
+            "announcement",
+            "modes",
+            "options",
+            0,
+            "body",
+            "instructions",
+            1,
+            "args",
+            "operation",
+            "args",
+            "amount",
+            "args",
+            "args",
+            "phase"
+          ],
+          "from": "Before",
+          "to": "After"
+        }
+      ]
     }
   ]
 }

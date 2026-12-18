@@ -589,6 +589,9 @@ pub(crate) fn fill_extended_symbol(
         (name @ ("defining_static" | "defining_changes"), [value]) => {
             crate::functions::definitions::mark(name, value)
         }
+        (crate::functions::exiled_counts::NAME, [value]) => {
+            crate::functions::exiled_counts::mark(value)
+        }
         ("repeated_damage_actor" | "unregenerable_one" | "unregenerable_each", _) => {
             crate::functions::sentence_edit(name, args)
         }
@@ -893,10 +896,7 @@ impl Pattern {
                 return crate::functions::introduced_names::unify(args, value, bindings, name);
             }
             "continuous_parts" => return unify_continuous_parts(args, value, bindings),
-            "defining_static"
-            | "defining_changes"
-            | "retain_animation_types"
-            | "retain_animation" => {
+            _ if crate::functions::has_continuous_inverse(name) => {
                 return crate::functions::unify_continuous(name, args, value, bindings);
             }
             "zone_members" | "zone_card_members" => return unify_zone(name, args, value, bindings),

@@ -1,5 +1,5 @@
-//! Explicit defining power/toughness and creature-type words retain their
-//! declaration context until binding (CR604.3).
+//! Explicit defining power/toughness, creature-type and chosen-type words
+//! retain their declaration context until binding (CR604.3).
 use crate::model::value::{Value, node};
 use crate::pattern::{Bindings, Pattern};
 
@@ -12,7 +12,7 @@ fn definable(changes: &Value) -> bool {
             && items.iter().all(|c| {
                 matches!(
                     c["kind"].as_str(),
-                    Some("SetBasePowerToughness" | "AllCreatureTypes")
+                    Some("SetBasePowerToughness" | "AllCreatureTypes" | "ChosenType")
                 ) || super::continuous::listed_creature_types(c).is_some()
             })
     })
@@ -24,14 +24,16 @@ pub(crate) fn mark(name: &str, value: &Value) -> Result<Value, String> {
     if name == "defining_static" {
         if value["kind"] != "Static" || !definable(&value["args"]["changes"]) {
             return Err(
-                "a defining static needs explicit power/toughness or creature-type setters".into(),
+                "a defining static needs explicit power/toughness, creature-type or chosen-type setters"
+                    .into(),
             );
         }
         value[MARK] = node!(true);
     } else {
         if !definable(&value) {
             return Err(
-                "defining changes need explicit power/toughness or creature-type setters".into(),
+                "defining changes need explicit power/toughness, creature-type or chosen-type setters"
+                    .into(),
             );
         }
         for change in value.as_array_mut().expect("checked list") {

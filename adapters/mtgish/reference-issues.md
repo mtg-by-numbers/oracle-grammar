@@ -262,6 +262,12 @@ different are marked *(different)*. No group is open at this reference.
 
 ## Updated locally
 
+- `U0295` counts the cards exiled this way on Crypt Incursion, Honor the
+  Fallen, Kaya, Geist Hunter, Necromancer’s Covenant and Titania’s Command
+  through their exiled objects, as Grey Host Reinforcements already does.
+- `U0294` makes the chosen land type on Thran Portal and Multiversal Passage a
+  characteristic-defining ability, like Metallic Mimic’s chosen creature type
+  (CR 604.3a).
 - `U0293` keeps the permanent types of the card Only I Know What Awaits puts
   from hand (CR 110.4a).
 - `U0292` lets Vizier of the Menagerie spend mana of any type, including

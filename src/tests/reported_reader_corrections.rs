@@ -4,9 +4,13 @@ use crate::engine::CardReading;
 use crate::export::{outcome, scryfall};
 use crate::model::value::{Value, node};
 
-/// The single exported reading of one Scryfall face, after proving that its
-/// keyed print reparses to the same reading.
-fn read(name: &str, type_line: &str, mana_cost: &str, text: &str) -> Value {
+/// The single exported reading of one Scryfall face, with its input context.
+fn exported(
+    name: &str,
+    type_line: &str,
+    mana_cost: &str,
+    text: &str,
+) -> (CardReading, crate::engine::CardInputContext) {
     let engine = crate::test_support::engine();
     let mut record = node!({
         "oracle_id": name, "layout": "normal", "name": name,
@@ -25,6 +29,14 @@ fn read(name: &str, type_line: &str, mana_cost: &str, text: &str) -> Value {
         abilities: row["readings"][0]["card"]["abilities"].clone(),
         notes: Vec::new(),
     };
+    (reading, context)
+}
+
+/// The single exported reading of one Scryfall face, after proving that its
+/// keyed print reparses to the same reading.
+fn read(name: &str, type_line: &str, mana_cost: &str, text: &str) -> Value {
+    let engine = crate::test_support::engine();
+    let (reading, context) = exported(name, type_line, mana_cost, text);
     let printed = engine
         .print_card_keyed_with_source(name, &reading, &context, &[])
         .unwrap()
@@ -236,5 +248,76 @@ fn damage_to_that_permanent_names_the_earlier_target() {
         node!({"kind":"Objects","args":{"kind":"One","args":{
             "kind":"Target","args":{"slot":0,"index":0}
         }}})
+    );
+}
+
+#[test]
+fn own_chosen_land_types_define_the_land() {
+    let defining = node!({"CharacteristicDefining":{
+        "keyword":null,"contributes_to_color_identity":true
+    }});
+    for (name, type_line, line, kind) in [
+        (
+            "Multiversal Passage",
+            "Land",
+            "This land is the chosen type.",
+            &defining,
+        ),
+        (
+            "Thran Portal",
+            "Land — Gate",
+            "This land is the chosen type in addition to its other types.",
+            &defining,
+        ),
+        (
+            "Convincing Mirage",
+            "Enchantment — Aura",
+            "Enchanted land is the chosen type.",
+            &node!("Ordinary"),
+        ),
+    ] {
+        let enchant = if name == "Convincing Mirage" {
+            "Enchant land\nAs this Aura enters, choose a basic land type."
+        } else {
+            "As this land enters, choose a basic land type."
+        };
+        let abilities = read(name, type_line, "", &format!("{enchant}\n{line}"));
+        let statics: Vec<_> = found(&abilities, "Static")
+            .into_iter()
+            .filter(|ability| found(ability, "ChosenType").len() == 1)
+            .collect();
+        let [chosen] = statics[..] else {
+            panic!("one chosen-type static: {abilities}");
+        };
+        assert_eq!(&chosen["kind"], kind, "{name}");
+    }
+}
+
+#[test]
+fn cards_exiled_this_way_count_the_exiled_cards() {
+    let abilities = read(
+        "Exile Ledger",
+        "Sorcery",
+        "{2}{G}",
+        "Exile target player's graveyard. You gain 1 life for each card exiled this way.",
+    );
+    let [count] = found(&abilities, "CountObjects")[..] else {
+        panic!("one count: {abilities}");
+    };
+    assert_eq!(count["kind"], "Transition");
+    assert_eq!(count["args"]["phase"], "After");
+}
+
+#[test]
+fn cards_exiled_this_way_must_follow_an_exile() {
+    let name = "Revival Experiment";
+    let returned = "For each permanent type, return up to one card of that type from your graveyard to the battlefield. You lose 3 life for each card returned this way. Exile Revival Experiment.";
+    read(name, "Sorcery", "{4}{B}{G}", returned);
+    let (_, context) = exported(name, "Sorcery", "{4}{B}{G}", returned);
+    let exiled = returned.replace("returned this way", "exiled this way");
+    let refused = crate::test_support::engine().parse_card_with_source(name, &exiled, &context);
+    assert!(
+        format!("{refused:?}").contains("need an earlier exile"),
+        "{refused:?}"
     );
 }

@@ -152,7 +152,12 @@
         {
           "kind": "Static",
           "args": {
-            "kind": "Ordinary",
+            "kind": {
+              "CharacteristicDefining": {
+                "keyword": null,
+                "contributes_to_color_identity": true
+              }
+            },
             "affected": {
               "Objects": {
                 "kind": "One",

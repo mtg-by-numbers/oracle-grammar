@@ -746,6 +746,19 @@ fn defining_call(name: &str, args: &[Syntax], ty: &Ty, schema: &Schema) -> Resul
     ))
 }
 
+fn exiled_count_call(args: &[Syntax], ty: &Ty, schema: &Schema) -> Result<Pattern, String> {
+    let [set] = args else {
+        return Err("@exiled_this_way takes one ObjectSet".into());
+    };
+    if *ty != Ty::Named("ObjectSet".into()) {
+        return Err("@exiled_this_way produces ObjectSet".into());
+    }
+    Ok(Pattern::Symbol(
+        super::exiled_counts::NAME.into(),
+        vec![elaborate(set, ty, schema)?],
+    ))
+}
+
 fn departure_controller_call(args: &[Syntax], ty: &Ty, schema: &Schema) -> Result<Pattern, String> {
     let [event, filter] = args else {
         return Err("@departure_controller needs EventSpec and ObjectFilter".into());
@@ -776,6 +789,7 @@ fn specialized_call(
         "recipient_pair" => super::damage_recipients::checked_call(args, ty, schema).map(Some),
         "written_x" => super::number_condition::checked_written_amount(args, ty, schema).map(Some),
         "defining_static" | "defining_changes" => defining_call(name, args, ty, schema).map(Some),
+        super::exiled_counts::NAME => exiled_count_call(args, ty, schema).map(Some),
         _ if super::ability_labels::is_symbol(name) => {
             super::ability_labels::checked_call(name, args, ty, schema).map(Some)
         }

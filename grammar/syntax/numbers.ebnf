@@ -124,8 +124,8 @@ count_each_discarded_any ::= "card" "discarded" "this" "way"
    an earlier discard action keeps the separate transition-receipt reading. */
 /* @sem Expr::@discard_event_amount */
 count_each_discarded_event ::= "card" "discarded" "this" "way"
-/* Every card exiled this way, counted as the cards the move took. */
-/* @sem Expr::CountObjects(Transition{result:@prior, phase:Before}) */
+/* Every card exiled this way, counted as the cards the move put into exile. */
+/* @sem Expr::CountObjects(@exiled_this_way(Transition{result:@prior, phase:After})) */
 count_each_exiled_any ::= "card" "exiled" "this" "way"
 /* Every card revealed this way, counted as the cards chosen for the reveal. */
 /* @sem Expr::CountObjects(Selected(@marked)) */
@@ -1678,8 +1678,8 @@ differently_named_controlled_population ::= "differently" "named" plural
 /* @sem $count_each_group_of_creature_types */
 card_count_for_every_group ::= "a" "card" "for" "every" count_each_group_of_creature_types
 
-/* Count cards that actually moved, checking their pre-exile characteristics. */
-/* @sem Expr::CountObjects(Matching{objects:Transition{result:@prior, phase:Before}, filter:$filter_phrase}) */
+/* Count the matching cards the move actually put into exile. */
+/* @sem Expr::CountObjects(Matching{objects:@exiled_this_way(Transition{result:@prior, phase:After}), filter:$filter_phrase}) */
 value_filtered_exiled_card_receipt ::= "the" "number" "of" filter_phrase "cards" "exiled" "this" "way"
 
 /* The subject of "other" is this ability's holder. The attachment

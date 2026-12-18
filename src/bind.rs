@@ -426,6 +426,7 @@ pub(crate) fn bind_held_ability_with_source(
     selections::bind(ability)?;
     coin_protocol::lower(ability)?;
     crate::functions::definitions::resolve(ability)?;
+    crate::functions::exiled_counts::resolve(ability)?;
     event_subjects::name_captured_targets(ability);
     event_subjects::name_reflexive_sources(ability);
     event_subjects::name_conniving_sources(ability);
