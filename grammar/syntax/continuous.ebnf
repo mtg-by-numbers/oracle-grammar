@@ -9822,9 +9822,9 @@ static_controlled_subtype_tokens_grants ::= controlled_subtype_tokens "have" con
 
 controlled_token_multiple_grants ::= grant_two | grant_many
 
-/* A temporary singular type change adds the named creature type. Keeping this
-   in the timed phrase avoids introducing it into unrelated change contexts. */
-/* @sem Change::[Subtypes(Add($becomes_type_one))] */
+/* A temporary singular type change replaces the creature types (CR 205.1a).
+   Keeping this in the timed phrase avoids introducing it into unrelated change contexts. */
+/* @sem Change::[Subtypes(Replace(Creature($becomes_type_one)))] */
 shared_timed_added_creature_type ::= "becomes" "a" becomes_type_one
 
 /* The combat requirement refers to the arrivals from this particular battlefield move. */
@@ -12053,8 +12053,8 @@ shared_life_gain_payment_trigger ::= "whenever" event_gain_life "," life_gain_pa
 /* @sem Program::Program{instructions:[Optional{decider:AbilityController, body:_{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$pay_mana, optional:false}}, Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects($affected), changes:[Pump{power:EventAmount, toughness:EventAmount}], duration:$duration, evaluation:Snapshot}}]}})}]}}]} */
 life_gain_payment_pump ::= "you" "may" pay_mana "." "when" "you" "do" "," affected "gets" "+" "X" "/" "+" "X" duration "," "where" "X" "is" "the" "amount" "of" "life" "you" "gained"
 
-/* The added land subtype composes with the affected object and indefinite duration. */
-/* @sem Change::[Subtypes(Add([$retained_swamp]))] */
+/* The new land subtype replaces the old ones (CR 305.7) for an indefinite duration. */
+/* @sem Change::[Subtypes(Replace(Land([$retained_swamp])))] */
 shared_swamp_addition ::= "becomes" "a" retained_swamp
 
 /* The changed characteristic remains an operand of the perpetual effect. */

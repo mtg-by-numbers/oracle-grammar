@@ -63,7 +63,7 @@
                           {
                             "kind": "CreatureTypes",
                             "args": {
-                              "mode": "Add",
+                              "mode": "Set",
                               "types": {
                                 "Listed": [
                                   "Werewolf"
@@ -204,7 +204,7 @@
                           {
                             "kind": "CreatureTypes",
                             "args": {
-                              "mode": "Add",
+                              "mode": "Set",
                               "types": {
                                 "Listed": [
                                   "Wolf"
@@ -345,7 +345,7 @@
                           {
                             "kind": "CreatureTypes",
                             "args": {
-                              "mode": "Add",
+                              "mode": "Set",
                               "types": {
                                 "Listed": [
                                   "Werewolf"
@@ -512,7 +512,7 @@
                           {
                             "kind": "CreatureTypes",
                             "args": {
-                              "mode": "Add",
+                              "mode": "Set",
                               "types": {
                                 "Listed": [
                                   "Wolf"
@@ -673,7 +673,7 @@
                           {
                             "kind": "CreatureTypes",
                             "args": {
-                              "mode": "Add",
+                              "mode": "Set",
                               "types": {
                                 "Listed": [
                                   "Werewolf"

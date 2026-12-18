@@ -119,8 +119,9 @@ animated_creature_leaves ::= "this" "creature" "leaves" "the" "battlefield"
 /* @sem Operation::Conjure{actor:One(AbilityController), card:Named($referenced_card_name), count:$card_count, destination:Battlefield(BattlefieldArrival{tapped:true, counters:[], states:[]})} */
 quoted_conjure_battlefield_tapped ::= "conjure" card_count "named" referenced_card_name "onto" "the" "battlefield" "tapped"
 
-/* A creature acquires the named creature type indefinitely. */
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(One(@self)), changes:[Subtypes(Add([@subtype_name($becomes_creature_subtype)]))], duration:Indefinite, evaluation:Snapshot} */
+/* The named creature type replaces the creature's other creature types
+   indefinitely (CR 205.1a). */
+/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(One(@self)), changes:[Subtypes(Replace(Creature([@subtype_name($becomes_creature_subtype)])))], duration:Indefinite, evaluation:Snapshot} */
 self_creature_becomes_type ::= self_creature "becomes" "a" becomes_creature_subtype
 
 /* An explicitly named source retains its planeswalker type when animated. */

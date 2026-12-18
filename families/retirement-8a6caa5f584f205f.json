@@ -90,7 +90,7 @@
                           {
                             "kind": "CreatureTypes",
                             "args": {
-                              "mode": "Add",
+                              "mode": "Set",
                               "types": {
                                 "Listed": [
                                   "Coward"
@@ -266,7 +266,7 @@
                           {
                             "kind": "CreatureTypes",
                             "args": {
-                              "mode": "Add",
+                              "mode": "Set",
                               "types": {
                                 "Listed": [
                                   "Goblin"
@@ -370,7 +370,7 @@
                           {
                             "kind": "CreatureTypes",
                             "args": {
-                              "mode": "Add",
+                              "mode": "Set",
                               "types": {
                                 "Listed": [
                                   "Warrior"
@@ -543,7 +543,7 @@
                           {
                             "kind": "CreatureTypes",
                             "args": {
-                              "mode": "Add",
+                              "mode": "Set",
                               "types": {
                                 "Listed": [
                                   "Coward"
@@ -647,7 +647,7 @@
                           {
                             "kind": "CreatureTypes",
                             "args": {
-                              "mode": "Add",
+                              "mode": "Set",
                               "types": {
                                 "Listed": [
                                   "Warrior"

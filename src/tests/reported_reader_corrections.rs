@@ -74,3 +74,30 @@ fn heartwood_tokens_are_named_by_their_subtype() {
     assert_eq!(recipe["name"], "FromSubtypes");
     assert_eq!(recipe["subtypes"], node!(["Heartwood"]));
 }
+
+#[test]
+fn becoming_a_subtype_replaces_that_subtype_kind() {
+    for (name, type_line, text, expected) in [
+        (
+            "Cyclopean Giant",
+            "Creature — Zombie Giant",
+            "When this creature dies, target land becomes a Swamp. Exile this card.",
+            node!({"Replace":{"Land":["Swamp"]}}),
+        ),
+        (
+            "Mild-Mannered Librarian",
+            "Creature — Human",
+            "{3}{G}: This creature becomes a Werewolf. Put two +1/+1 counters on it and you draw a card. Activate only once.",
+            node!({"Replace":{"Creature":["Werewolf"]}}),
+        ),
+        (
+            "Boldwyr Intimidator",
+            "Creature — Giant Warrior",
+            "{R}: Target creature becomes a Coward until end of turn.",
+            node!({"Replace":{"Creature":["Coward"]}}),
+        ),
+    ] {
+        let abilities = read(name, type_line, "{2}", text);
+        assert_eq!(found(&abilities, "Subtypes"), [&expected], "{name}");
+    }
+}

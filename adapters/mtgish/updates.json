@@ -163037,6 +163037,158 @@
           }
         }
       ]
+    },
+    {
+      "id": "U0290",
+      "kind": "correction",
+      "summary": "Replace the subtypes of the named kind when an object becomes a subtype.",
+      "evidence": "Kargan Intimidator, Boldwyr Intimidator and Mild-Mannered Librarian say a creature “becomes a” creature type, and Cyclopean Giant says a land “becomes a Swamp”, without “in addition to its other types”. CR 205.1a replaces the existing subtypes of that kind, CR 205.1b keeps them only when the text says so, and CR 305.7 removes a land’s old land types. https://github.com/vishvananda/oracle-grammar/issues/66",
+      "changes": [
+        {
+          "face": "Kargan Intimidator",
+          "path": [
+            1,
+            "args",
+            "announcement",
+            "modes",
+            "options",
+            1,
+            "body",
+            "instructions",
+            0,
+            "args",
+            "operation",
+            "args",
+            "changes",
+            0,
+            "args"
+          ],
+          "from": {
+            "Add": [
+              "Coward"
+            ]
+          },
+          "to": {
+            "Replace": {
+              "Creature": [
+                "Coward"
+              ]
+            }
+          }
+        },
+        {
+          "face": "Boldwyr Intimidator",
+          "path": [
+            1,
+            "args",
+            "body",
+            "instructions",
+            0,
+            "args",
+            "operation",
+            "args",
+            "changes",
+            0,
+            "args"
+          ],
+          "from": {
+            "Add": [
+              "Coward"
+            ]
+          },
+          "to": {
+            "Replace": {
+              "Creature": [
+                "Coward"
+              ]
+            }
+          }
+        },
+        {
+          "face": "Boldwyr Intimidator",
+          "path": [
+            2,
+            "args",
+            "body",
+            "instructions",
+            0,
+            "args",
+            "operation",
+            "args",
+            "changes",
+            0,
+            "args"
+          ],
+          "from": {
+            "Add": [
+              "Warrior"
+            ]
+          },
+          "to": {
+            "Replace": {
+              "Creature": [
+                "Warrior"
+              ]
+            }
+          }
+        },
+        {
+          "face": "Mild-Mannered Librarian",
+          "path": [
+            0,
+            "args",
+            "body",
+            "instructions",
+            0,
+            "args",
+            "operation",
+            "args",
+            "changes",
+            0,
+            "args"
+          ],
+          "from": {
+            "Add": [
+              "Werewolf"
+            ]
+          },
+          "to": {
+            "Replace": {
+              "Creature": [
+                "Werewolf"
+              ]
+            }
+          }
+        },
+        {
+          "face": "Cyclopean Giant",
+          "path": [
+            0,
+            "args",
+            "body",
+            "instructions",
+            0,
+            "args",
+            "operation",
+            "args",
+            "changes",
+            0,
+            "args"
+          ],
+          "from": {
+            "Add": [
+              "Swamp"
+            ]
+          },
+          "to": {
+            "Replace": {
+              "Land": [
+                "Swamp"
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

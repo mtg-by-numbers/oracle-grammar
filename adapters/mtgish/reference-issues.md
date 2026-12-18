@@ -262,6 +262,10 @@ different are marked *(different)*. No group is open at this reference.
 
 ## Updated locally
 
+- `U0290` makes the creature types given by Kargan Intimidator, Boldwyr
+  Intimidator and Mild-Mannered Librarian, and the Swamp type given by
+  Cyclopean Giant, replace the old types of that kind. None of these says
+  “in addition” (CR 205.1a, 305.7).
 - `U0289` uses the next departure event for continuous effects on Gaea’s
   Liege, Graceful Antelope and Secret Invasion. The Aura’s temporary exile
   retains its separate return condition.

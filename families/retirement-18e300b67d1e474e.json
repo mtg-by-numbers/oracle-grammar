@@ -84,8 +84,14 @@
                         },
                         "changes": [
                           {
-                            "kind": "AddLandType",
-                            "args": "Swamp"
+                            "kind": "Subtypes",
+                            "args": {
+                              "Replace": {
+                                "Land": [
+                                  "Swamp"
+                                ]
+                              }
+                            }
                           }
                         ],
                         "duration": "Indefinite",
@@ -227,8 +233,14 @@
                         },
                         "changes": [
                           {
-                            "kind": "AddLandType",
-                            "args": "Swamp"
+                            "kind": "Subtypes",
+                            "args": {
+                              "Replace": {
+                                "Land": [
+                                  "Swamp"
+                                ]
+                              }
+                            }
                           }
                         ],
                         "duration": "Indefinite",
@@ -370,8 +382,14 @@
                         },
                         "changes": [
                           {
-                            "kind": "AddLandType",
-                            "args": "Swamp"
+                            "kind": "Subtypes",
+                            "args": {
+                              "Replace": {
+                                "Land": [
+                                  "Swamp"
+                                ]
+                              }
+                            }
                           }
                         ],
                         "duration": "Indefinite",
@@ -546,8 +564,14 @@
                         },
                         "changes": [
                           {
-                            "kind": "AddLandType",
-                            "args": "Swamp"
+                            "kind": "Subtypes",
+                            "args": {
+                              "Replace": {
+                                "Land": [
+                                  "Swamp"
+                                ]
+                              }
+                            }
                           }
                         ],
                         "duration": "Indefinite",
@@ -716,8 +740,14 @@
                         },
                         "changes": [
                           {
-                            "kind": "AddLandType",
-                            "args": "Swamp"
+                            "kind": "Subtypes",
+                            "args": {
+                              "Replace": {
+                                "Land": [
+                                  "Swamp"
+                                ]
+                              }
+                            }
                           }
                         ],
                         "duration": "Indefinite",
