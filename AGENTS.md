@@ -10,29 +10,26 @@ focused on that pipeline and make coherent commits.
 - Return every distinct supported reading. Never choose semantics by first match.
 - Preserve source, ability holder, actor, owner, controller and result identities.
 - Print edited or synthesized IR from its current operands, then verify reparse.
-- Keep exact wording, semantic roundtrip and reference equality separate.
+- Keep exact wording and semantic roundtrip separate.
 - Declare each production's meaning once in `@sem`, shared by both directions.
 - Validate lexical EBNF before using a fast path.
-- Use original Oracle words; do not apply MTGish's source text rewrites.
+- Use original Oracle words; never rewrite source text before parsing.
 - Never offer two inflections or pronouns in one production; see
   [print shapes](docs/print-shapes.md).
 
-## Model and reference
+## Model
 
 `src/model.rs` is the frontend's model import boundary. `crates/oracle-ir`
 owns the typed AST, vocabulary and wire schemas; `crates/oracle-ir-contract`
 owns validation, canonicalization, binding contracts and compact authoring.
-`pins/model.json` records owned packages and extraction provenance. The MTGish
-reference lock lives separately in `adapters/mtgish/reference.json`;
-reference-only changes must not move the model or trigger a compiler rebuild.
-Change reference records only through `adapters/mtgish/updates.json`, with evidence.
-No local dependency patches or replacements. Normal builds must not depend on
-MTGish packages. Keep upstream-specific Source translation out of grammar rules.
-Use isolated checkouts for upstream experiments; preserve other workers' changes.
+`pins/model.json` records the owned packages. This repository owns its IR and
+is not based on MTGish. Do not record reference updates here; reference
+corrections belong in the MTGish fork. No local dependency patches or
+replacements. Use isolated checkouts for experiments; preserve other workers'
+changes.
 
 Full corpora are not bundled here. Audits require an explicit allowed population
 and immutable inputs. Authors may inspect failures in that population.
-Both-unsupported never counts as semantic agreement.
 
 ## Hygiene and cycle time
 
