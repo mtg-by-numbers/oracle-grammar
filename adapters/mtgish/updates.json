@@ -163581,6 +163581,28 @@
           }
         }
       ]
+    },
+    {
+      "id": "U0292",
+      "kind": "correction",
+      "summary": "Let mana of any type pay for the spells it names.",
+      "evidence": "Vizier of the Menagerie says “You can spend mana of any type to cast creature spells.” CR 118.14 lets that mana be spent as though it were colorless mana or mana of any color, which is wider than spending mana “as though it were mana of any color”. https://github.com/vishvananda/oracle-grammar/issues/69",
+      "changes": [
+        {
+          "face": "Vizier of the Menagerie",
+          "path": [
+            2,
+            "args",
+            "changes",
+            0,
+            "args",
+            "SpendManaAs",
+            "spend_as"
+          ],
+          "from": "AnyColor",
+          "to": "AnyType"
+        }
+      ]
     }
   ]
 }

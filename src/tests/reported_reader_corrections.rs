@@ -136,3 +136,23 @@ fn commanders_are_counted_in_every_zone() {
         );
     }
 }
+
+#[test]
+fn spending_mana_of_any_type_is_distinct_from_any_color() {
+    for (text, spend_as) in [
+        (
+            "You can spend mana of any type to cast creature spells.",
+            "AnyType",
+        ),
+        (
+            "You may spend mana as though it were mana of any color to cast creature spells.",
+            "AnyColor",
+        ),
+    ] {
+        let abilities = read("Spending Lens", "Artifact", "{3}", text);
+        let [rule] = found(&abilities, "SpendManaAs")[..] else {
+            panic!("one spending rule: {abilities}");
+        };
+        assert_eq!(rule["spend_as"], spend_as, "{text}");
+    }
+}

@@ -12066,8 +12066,8 @@ perpetual_base_power_change ::= "base" "power" "perpetually" "becomes" value
 perpetual_possessive_base_power ::= possessive_target_permanent perpetual_base_power_change
 
 /* A spending permission retains both its player and the spell filter. */
-/* @sem Ability::Static{kind:Ordinary, affected:Players($color_spending_players), changes:[PlayerRule(SpendManaAs{spend_as:AnyColor, on:Spells($spending_permission_filter)})]} */
-static_color_spending_spells ::= color_spending_players spending_permission_filter "."
+/* @sem Ability::Static{kind:Ordinary, affected:Players($color_spending_players), changes:[PlayerRule($spending_permission)]} */
+static_color_spending_spells ::= color_spending_players spending_permission "."
 
 spending_spell_filter ::= spending_spells_prefilter | spending_spells_chosen_name | spending_spells_chosen_type
 
@@ -12194,13 +12194,14 @@ conditional_plural_grants ::= "have" grants
 /* @prefer always */
 timed_target_activation_grant ::= target_permanent "gains" '"' cost ":" program '"' duration
 
-spending_permission_filter ::= spending_permission_as_color | spending_permission_any_type
+spending_permission ::= spending_permission_as_color | spending_permission_any_type
 
 /* @prefer always */
-/* @sem ObjectFilter::$spending_spell_filter */
+/* @sem PlayerRule::SpendManaAs{spend_as:AnyColor, on:Spells($spending_spell_filter)} */
 spending_permission_as_color ::= "may" "spend" "mana" "as" "though" "it" "were" "mana" "of" "any" "color" "to" "cast" spending_spell_filter
 
-/* @sem ObjectFilter::$spending_spells_prefilter */
+/* Mana of any type includes colorless mana (CR 118.14). */
+/* @sem PlayerRule::SpendManaAs{spend_as:AnyType, on:Spells($spending_spells_prefilter)} */
 spending_permission_any_type ::= "can" "spend" "mana" "of" "any" "type" "to" "cast" spending_spells_prefilter
 
 /* The counter count and the animated source are the same named object. */
