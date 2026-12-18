@@ -190,6 +190,18 @@ impl<'a> Scope<'a> {
                 .map(|z| vec![z]),
             ObjectSet::Transition {
                 result,
+                phase: ObjectPhase::After,
+            }
+            | ObjectSet::One(ObjectRef::Result {
+                result,
+                phase: ObjectPhase::After,
+                ..
+            }) if self.arrival_zones.contains_key(&result.0) => self
+                .arrival_zones
+                .get(&result.0)
+                .map(|zone| vec![zone.clone()]),
+            ObjectSet::Transition {
+                result,
                 phase: ObjectPhase::Before,
             } if matches!(
                 self.results.get(&result.0),

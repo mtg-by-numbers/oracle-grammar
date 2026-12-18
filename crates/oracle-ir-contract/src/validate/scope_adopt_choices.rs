@@ -426,6 +426,9 @@ impl<'a> Scope<'a> {
         if let Some(zones) = zones {
             self.result_zones.insert(result.0, zones);
         }
+        if matches!(operation.action(), Operation::Mill { .. }) {
+            self.arrival_zones.insert(result.0, EventZone::Graveyard);
+        }
         match operation {
             Operation::Search {
                 library_owner: library,

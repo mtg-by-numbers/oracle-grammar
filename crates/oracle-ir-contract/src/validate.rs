@@ -117,6 +117,9 @@ struct Scope<'a> {
     /// Receipts visible only to an explicit join after mutually exclusive branches.
     join_groups: Vec<BTreeSet<u32>>,
     result_zones: BTreeMap<u32, Vec<EventZone>>,
+    /// The zone an actual transition put its objects into, read only through
+    /// their After incarnations. A milled card is in its owner's graveyard.
+    arrival_zones: BTreeMap<u32, EventZone>,
     activation_cost: Option<Cost>,
     announcing: bool,
     casting_costs: BTreeMap<u32, Cost>,

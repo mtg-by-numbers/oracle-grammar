@@ -101,3 +101,17 @@ fn becoming_a_subtype_replaces_that_subtype_kind() {
         assert_eq!(found(&abilities, "Subtypes"), [&expected], "{name}");
     }
 }
+
+#[test]
+fn a_milled_card_is_played_from_the_graveyard() {
+    let abilities = read(
+        "Tablet of Discovery",
+        "Artifact",
+        "{2}{R}",
+        "When this artifact enters, mill a card. You may play that card this turn.",
+    );
+    let [permission] = found(&abilities, "PlayPermission")[..] else {
+        panic!("one play permission: {abilities}");
+    };
+    assert_eq!(permission["origins"], node!(["Graveyard"]));
+}

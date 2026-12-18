@@ -1099,6 +1099,10 @@ search_library_for_cards ::= "search" "your" "library" "for" card_count
 /* @sem Instruction::[Effect{result:@next, operation:Move{objects:$ordered_cards, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Transition{result:@prior, phase:After}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:$play_that_card_permission}] */
 clause_exile_choose_one_play ::= "exile" ordered_cards "." "choose" "one" "of" "them" "." play_that_card_permission
 
+/* A milled card is in its owner's graveyard, so the permission plays it from there. */
+/* @sem Instruction::[Effect{result:@mark, operation:Mill{players:One(AbilityController), amount:Constant(1)}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:One(Result{result:@marked, phase:After, index:0}), origins:CardPlayOrigins([Graveyard]), action:Either, filter:Any})], duration:$this_duration, evaluation:LiveObjects}}] */
+instructions_mill_card_play ::= "mill" "a" "card" "." "you" "may" "play" "that" "card" this_duration
+
 /* Permission to play the prior card. */
 /* @sem Operation::CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:One(Result{result:@prior, phase:After, index:0}), origins:CardPlayOrigins([Exile]), action:Either, filter:Any})], duration:$duration, evaluation:LiveObjects} */
 play_that_card_permission ::= duration "," "you" "may" "play" "that" "card"
