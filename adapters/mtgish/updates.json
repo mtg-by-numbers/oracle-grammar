@@ -163189,6 +163189,398 @@
           }
         }
       ]
+    },
+    {
+      "id": "U0291",
+      "kind": "correction",
+      "summary": "Count your commanders in every zone.",
+      "evidence": "Tangleweave Armor and Cactus Preserve use the greatest mana value “among your commanders”. CR 903.3 makes commander an attribute that a card keeps when it changes zones, so the set is not limited to the command zone and the battlefield. https://github.com/vishvananda/oracle-grammar/issues/68",
+      "changes": [
+        {
+          "face": "Tangleweave Armor",
+          "path": [
+            1,
+            "args",
+            "changes",
+            0,
+            "args",
+            "power",
+            "args",
+            "objects"
+          ],
+          "from": {
+            "kind": "Union",
+            "args": [
+              {
+                "kind": "Zone",
+                "args": {
+                  "scope": {
+                    "Shared": "Command"
+                  },
+                  "kind": "Card",
+                  "filter": {
+                    "kind": "AllOf",
+                    "args": [
+                      {
+                        "kind": "State",
+                        "args": "Commander"
+                      },
+                      {
+                        "kind": "OwnedBy",
+                        "args": {
+                          "kind": "One",
+                          "args": {
+                            "kind": "AbilityController"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "kind": "Zone",
+                "args": {
+                  "scope": {
+                    "Shared": "Battlefield"
+                  },
+                  "kind": "Permanent",
+                  "filter": {
+                    "kind": "AllOf",
+                    "args": [
+                      {
+                        "kind": "State",
+                        "args": "Commander"
+                      },
+                      {
+                        "kind": "OwnedBy",
+                        "args": {
+                          "kind": "One",
+                          "args": {
+                            "kind": "AbilityController"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "to": {
+            "kind": "AnyZone",
+            "args": {
+              "kind": "AllOf",
+              "args": [
+                {
+                  "kind": "State",
+                  "args": "Commander"
+                },
+                {
+                  "kind": "OwnedBy",
+                  "args": {
+                    "kind": "One",
+                    "args": {
+                      "kind": "AbilityController"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "face": "Tangleweave Armor",
+          "path": [
+            1,
+            "args",
+            "changes",
+            0,
+            "args",
+            "toughness",
+            "args",
+            "objects"
+          ],
+          "from": {
+            "kind": "Union",
+            "args": [
+              {
+                "kind": "Zone",
+                "args": {
+                  "scope": {
+                    "Shared": "Command"
+                  },
+                  "kind": "Card",
+                  "filter": {
+                    "kind": "AllOf",
+                    "args": [
+                      {
+                        "kind": "State",
+                        "args": "Commander"
+                      },
+                      {
+                        "kind": "OwnedBy",
+                        "args": {
+                          "kind": "One",
+                          "args": {
+                            "kind": "AbilityController"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "kind": "Zone",
+                "args": {
+                  "scope": {
+                    "Shared": "Battlefield"
+                  },
+                  "kind": "Permanent",
+                  "filter": {
+                    "kind": "AllOf",
+                    "args": [
+                      {
+                        "kind": "State",
+                        "args": "Commander"
+                      },
+                      {
+                        "kind": "OwnedBy",
+                        "args": {
+                          "kind": "One",
+                          "args": {
+                            "kind": "AbilityController"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "to": {
+            "kind": "AnyZone",
+            "args": {
+              "kind": "AllOf",
+              "args": [
+                {
+                  "kind": "State",
+                  "args": "Commander"
+                },
+                {
+                  "kind": "OwnedBy",
+                  "args": {
+                    "kind": "One",
+                    "args": {
+                      "kind": "AbilityController"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "face": "Cactus Preserve",
+          "path": [
+            2,
+            "args",
+            "body",
+            "instructions",
+            0,
+            "args",
+            "operation",
+            "args",
+            "changes",
+            0,
+            "args",
+            "power",
+            "args",
+            "objects"
+          ],
+          "from": {
+            "kind": "Union",
+            "args": [
+              {
+                "kind": "Zone",
+                "args": {
+                  "scope": {
+                    "Shared": "Command"
+                  },
+                  "kind": "Card",
+                  "filter": {
+                    "kind": "AllOf",
+                    "args": [
+                      {
+                        "kind": "State",
+                        "args": "Commander"
+                      },
+                      {
+                        "kind": "OwnedBy",
+                        "args": {
+                          "kind": "One",
+                          "args": {
+                            "kind": "AbilityController"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "kind": "Zone",
+                "args": {
+                  "scope": {
+                    "Shared": "Battlefield"
+                  },
+                  "kind": "Permanent",
+                  "filter": {
+                    "kind": "AllOf",
+                    "args": [
+                      {
+                        "kind": "State",
+                        "args": "Commander"
+                      },
+                      {
+                        "kind": "OwnedBy",
+                        "args": {
+                          "kind": "One",
+                          "args": {
+                            "kind": "AbilityController"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "to": {
+            "kind": "AnyZone",
+            "args": {
+              "kind": "AllOf",
+              "args": [
+                {
+                  "kind": "State",
+                  "args": "Commander"
+                },
+                {
+                  "kind": "OwnedBy",
+                  "args": {
+                    "kind": "One",
+                    "args": {
+                      "kind": "AbilityController"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "face": "Cactus Preserve",
+          "path": [
+            2,
+            "args",
+            "body",
+            "instructions",
+            0,
+            "args",
+            "operation",
+            "args",
+            "changes",
+            0,
+            "args",
+            "toughness",
+            "args",
+            "objects"
+          ],
+          "from": {
+            "kind": "Union",
+            "args": [
+              {
+                "kind": "Zone",
+                "args": {
+                  "scope": {
+                    "Shared": "Command"
+                  },
+                  "kind": "Card",
+                  "filter": {
+                    "kind": "AllOf",
+                    "args": [
+                      {
+                        "kind": "State",
+                        "args": "Commander"
+                      },
+                      {
+                        "kind": "OwnedBy",
+                        "args": {
+                          "kind": "One",
+                          "args": {
+                            "kind": "AbilityController"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "kind": "Zone",
+                "args": {
+                  "scope": {
+                    "Shared": "Battlefield"
+                  },
+                  "kind": "Permanent",
+                  "filter": {
+                    "kind": "AllOf",
+                    "args": [
+                      {
+                        "kind": "State",
+                        "args": "Commander"
+                      },
+                      {
+                        "kind": "OwnedBy",
+                        "args": {
+                          "kind": "One",
+                          "args": {
+                            "kind": "AbilityController"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "to": {
+            "kind": "AnyZone",
+            "args": {
+              "kind": "AllOf",
+              "args": [
+                {
+                  "kind": "State",
+                  "args": "Commander"
+                },
+                {
+                  "kind": "OwnedBy",
+                  "args": {
+                    "kind": "One",
+                    "args": {
+                      "kind": "AbilityController"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

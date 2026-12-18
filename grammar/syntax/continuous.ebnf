@@ -12440,9 +12440,8 @@ static_equal_defined_pump ::= "gets" "+" "X" "/" "+" "X" "," "where" "X" "is" st
 
 static_pump_maximum ::= static_commander_maximum | greatest_controlled_stat
 
-/* Both public commander zones are owned by the ability controller. */
-/* @sem Expr::Aggregate{objects:$owned_commanders_public, property:$stat, aggregation:Maximum} */
-static_commander_maximum ::= "the" "greatest" stat "among" owned_commanders_public
+/* @sem Expr::Aggregate{objects:$owned_commanders, property:$stat, aggregation:Maximum} */
+static_commander_maximum ::= "the" "greatest" stat "among" owned_commanders
 
 /* A controlled population can acquire additional creature types. */
 /* @sem %static_changes($controlled_not_owned_population, $static_are_retained_types) */

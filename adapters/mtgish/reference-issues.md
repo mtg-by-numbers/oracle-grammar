@@ -262,6 +262,8 @@ different are marked *(different)*. No group is open at this reference.
 
 ## Updated locally
 
+- `U0291` counts the commanders of Tangleweave Armor and Cactus Preserve in
+  every zone (CR 903.3).
 - `U0290` makes the creature types given by Kargan Intimidator, Boldwyr
   Intimidator and Mild-Mannered Librarian, and the Swamp type given by
   Cyclopean Giant, replace the old types of that kind. None of these says

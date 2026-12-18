@@ -163,8 +163,8 @@ retained_land_keyword_quote_changes ::= "becomes" "a" number "/" number mana_col
 /* @sem Program::@where(Program::Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected)), changes:@retain_animation_types($animation_with), duration:$duration, evaluation:Snapshot}}]}, $commander_maximum_mana) */
 program_leading_retained_defined_animation ::= duration "," affected "becomes" animation_with "," "where" "X" "is" commander_maximum_mana "." "it's" "still" "a" "land"
 
-/* @sem Expr::Aggregate{objects:Union([Zone(_{scope:Shared(Command), kind:Card, filter:AllOf([State(Commander), OwnedBy(One(AbilityController))])}), Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([State(Commander), OwnedBy(One(AbilityController))])}]), property:ManaValue, aggregation:Maximum} */
-commander_maximum_mana ::= "the" "greatest" "mana" "value" "among" "your" "commanders"
+/* @sem Expr::Aggregate{objects:$owned_commanders, property:ManaValue, aggregation:Maximum} */
+commander_maximum_mana ::= "the" "greatest" "mana" "value" "among" owned_commanders
 
 /* @sem Change::[SetBasePowerToughness{power:Some($number_digits), toughness:Some($number_digits_2)}, Subtypes(Add($becomes_types)), AddCardType(Creature), ...$grants] */
 land_arrival_animation ::= "become" number_digits "/" number_digits becomes_types "creatures" "with" grants

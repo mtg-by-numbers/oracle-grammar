@@ -5271,9 +5271,10 @@ controlled_kind_members_last_pair ::= controlled_kind_spelled "," "or" controlle
 
 controlled_kind_spelled ::= subtype | companion_folded_elemental | companion_folded_cat
 
-/* Your commanders retain ownership across their public zones. */
-/* @sem ObjectSet::Union([Zone{scope:Shared(Command), kind:Card, filter:AllOf([State(Commander), OwnedBy(One(AbilityController))])}, Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([State(Commander), OwnedBy(One(AbilityController))])}]) */
-owned_commanders_public ::= "your" "commanders"
+/* Your commanders keep that designation in every zone (CR 903.3). Text that
+   names the command zone and the battlefield has its own union. */
+/* @sem ObjectSet::AnyZone(AllOf([State(Commander), OwnedBy(One(AbilityController))])) */
+owned_commanders ::= "your" "commanders"
 
 owned_exiled_keyword_phrase ::= owned_exiled_keyword_fronted | owned_exiled_keyword_from
 

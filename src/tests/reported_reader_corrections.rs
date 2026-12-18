@@ -115,3 +115,24 @@ fn a_milled_card_is_played_from_the_graveyard() {
     };
     assert_eq!(permission["origins"], node!(["Graveyard"]));
 }
+
+#[test]
+fn commanders_are_counted_in_every_zone() {
+    let abilities = read(
+        "Cactus Preserve",
+        "Land — Desert",
+        "",
+        "{3}: Until end of turn, this land becomes an X/X green Plant creature with reach, where X is the greatest mana value among your commanders. It's still a land.",
+    );
+    let aggregates = found(&abilities, "Aggregate");
+    assert!(!aggregates.is_empty(), "{abilities}");
+    for aggregate in aggregates {
+        assert_eq!(
+            aggregate["objects"],
+            node!({"kind":"AnyZone","args":{"kind":"AllOf","args":[
+                {"kind":"State","args":"Commander"},
+                {"kind":"OwnedBy","args":{"kind":"One","args":{"kind":"AbilityController"}}}
+            ]}})
+        );
+    }
+}

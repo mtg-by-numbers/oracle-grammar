@@ -64,63 +64,25 @@
                                 "kind": "Aggregate",
                                 "args": {
                                   "objects": {
-                                    "kind": "Union",
-                                    "args": [
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Command"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
+                                    "kind": "AnyZone",
+                                    "args": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "State",
+                                          "args": "Commander"
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
                                           }
                                         }
-                                      },
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Battlefield"
-                                          },
-                                          "kind": "Permanent",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
-                                          }
-                                        }
-                                      }
-                                    ]
+                                      ]
+                                    }
                                   },
                                   "property": "ManaValue",
                                   "aggregation": "Maximum"
@@ -130,63 +92,25 @@
                                 "kind": "Aggregate",
                                 "args": {
                                   "objects": {
-                                    "kind": "Union",
-                                    "args": [
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Command"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
+                                    "kind": "AnyZone",
+                                    "args": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "State",
+                                          "args": "Commander"
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
                                           }
                                         }
-                                      },
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Battlefield"
-                                          },
-                                          "kind": "Permanent",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
-                                          }
-                                        }
-                                      }
-                                    ]
+                                      ]
+                                    }
                                   },
                                   "property": "ManaValue",
                                   "aggregation": "Maximum"
@@ -302,63 +226,25 @@
                                 "kind": "Aggregate",
                                 "args": {
                                   "objects": {
-                                    "kind": "Union",
-                                    "args": [
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Command"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
+                                    "kind": "AnyZone",
+                                    "args": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "State",
+                                          "args": "Commander"
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
                                           }
                                         }
-                                      },
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Battlefield"
-                                          },
-                                          "kind": "Permanent",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
-                                          }
-                                        }
-                                      }
-                                    ]
+                                      ]
+                                    }
                                   },
                                   "property": "ManaValue",
                                   "aggregation": "Maximum"
@@ -368,63 +254,25 @@
                                 "kind": "Aggregate",
                                 "args": {
                                   "objects": {
-                                    "kind": "Union",
-                                    "args": [
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Command"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
+                                    "kind": "AnyZone",
+                                    "args": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "State",
+                                          "args": "Commander"
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
                                           }
                                         }
-                                      },
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Battlefield"
-                                          },
-                                          "kind": "Permanent",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
-                                          }
-                                        }
-                                      }
-                                    ]
+                                      ]
+                                    }
                                   },
                                   "property": "ManaValue",
                                   "aggregation": "Maximum"
@@ -540,63 +388,25 @@
                                 "kind": "Aggregate",
                                 "args": {
                                   "objects": {
-                                    "kind": "Union",
-                                    "args": [
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Command"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
+                                    "kind": "AnyZone",
+                                    "args": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "State",
+                                          "args": "Commander"
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
                                           }
                                         }
-                                      },
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Battlefield"
-                                          },
-                                          "kind": "Permanent",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
-                                          }
-                                        }
-                                      }
-                                    ]
+                                      ]
+                                    }
                                   },
                                   "property": "ManaValue",
                                   "aggregation": "Maximum"
@@ -606,63 +416,25 @@
                                 "kind": "Aggregate",
                                 "args": {
                                   "objects": {
-                                    "kind": "Union",
-                                    "args": [
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Command"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
+                                    "kind": "AnyZone",
+                                    "args": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "State",
+                                          "args": "Commander"
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
                                           }
                                         }
-                                      },
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Battlefield"
-                                          },
-                                          "kind": "Permanent",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
-                                          }
-                                        }
-                                      }
-                                    ]
+                                      ]
+                                    }
                                   },
                                   "property": "ManaValue",
                                   "aggregation": "Maximum"
@@ -906,63 +678,25 @@
                                 "kind": "Aggregate",
                                 "args": {
                                   "objects": {
-                                    "kind": "Union",
-                                    "args": [
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Command"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
+                                    "kind": "AnyZone",
+                                    "args": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "State",
+                                          "args": "Commander"
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
                                           }
                                         }
-                                      },
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Battlefield"
-                                          },
-                                          "kind": "Permanent",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
-                                          }
-                                        }
-                                      }
-                                    ]
+                                      ]
+                                    }
                                   },
                                   "property": "ManaValue",
                                   "aggregation": "Maximum"
@@ -972,63 +706,25 @@
                                 "kind": "Aggregate",
                                 "args": {
                                   "objects": {
-                                    "kind": "Union",
-                                    "args": [
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Command"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
+                                    "kind": "AnyZone",
+                                    "args": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "State",
+                                          "args": "Commander"
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
                                           }
                                         }
-                                      },
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Battlefield"
-                                          },
-                                          "kind": "Permanent",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
-                                          }
-                                        }
-                                      }
-                                    ]
+                                      ]
+                                    }
                                   },
                                   "property": "ManaValue",
                                   "aggregation": "Maximum"
@@ -1269,63 +965,25 @@
                                 "kind": "Aggregate",
                                 "args": {
                                   "objects": {
-                                    "kind": "Union",
-                                    "args": [
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Command"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
+                                    "kind": "AnyZone",
+                                    "args": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "State",
+                                          "args": "Commander"
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
                                           }
                                         }
-                                      },
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Battlefield"
-                                          },
-                                          "kind": "Permanent",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
-                                          }
-                                        }
-                                      }
-                                    ]
+                                      ]
+                                    }
                                   },
                                   "property": "ManaValue",
                                   "aggregation": "Maximum"
@@ -1335,63 +993,25 @@
                                 "kind": "Aggregate",
                                 "args": {
                                   "objects": {
-                                    "kind": "Union",
-                                    "args": [
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Command"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
+                                    "kind": "AnyZone",
+                                    "args": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "State",
+                                          "args": "Commander"
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
                                           }
                                         }
-                                      },
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Battlefield"
-                                          },
-                                          "kind": "Permanent",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
-                                          }
-                                        }
-                                      }
-                                    ]
+                                      ]
+                                    }
                                   },
                                   "property": "ManaValue",
                                   "aggregation": "Maximum"
@@ -1632,63 +1252,25 @@
                                 "kind": "Aggregate",
                                 "args": {
                                   "objects": {
-                                    "kind": "Union",
-                                    "args": [
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Command"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
+                                    "kind": "AnyZone",
+                                    "args": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "State",
+                                          "args": "Commander"
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
                                           }
                                         }
-                                      },
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Battlefield"
-                                          },
-                                          "kind": "Permanent",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
-                                          }
-                                        }
-                                      }
-                                    ]
+                                      ]
+                                    }
                                   },
                                   "property": "ManaValue",
                                   "aggregation": "Maximum"
@@ -1698,63 +1280,25 @@
                                 "kind": "Aggregate",
                                 "args": {
                                   "objects": {
-                                    "kind": "Union",
-                                    "args": [
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Command"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
+                                    "kind": "AnyZone",
+                                    "args": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "State",
+                                          "args": "Commander"
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
                                           }
                                         }
-                                      },
-                                      {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Battlefield"
-                                          },
-                                          "kind": "Permanent",
-                                          "filter": {
-                                            "kind": "AllOf",
-                                            "args": [
-                                              {
-                                                "kind": "State",
-                                                "args": "Commander"
-                                              },
-                                              {
-                                                "kind": "OwnedBy",
-                                                "args": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                }
-                                              }
-                                            ]
-                                          }
-                                        }
-                                      }
-                                    ]
+                                      ]
+                                    }
                                   },
                                   "property": "ManaValue",
                                   "aggregation": "Maximum"
