@@ -215,3 +215,26 @@ fn that_card_after_a_sacrifice_cost_names_the_new_graveyard_card() {
         }}}})
     );
 }
+
+#[test]
+fn damage_to_that_permanent_names_the_earlier_target() {
+    let abilities = read(
+        "Flourishing Grapple",
+        "Instant",
+        "{G}",
+        "Target creature or planeswalker an opponent controls that's red or white loses all abilities until end of turn. Target creature you control deals damage equal to its power to that permanent.",
+    );
+    let [damage] = found(&abilities, "DealDamage")[..] else {
+        panic!("one damage: {abilities}");
+    };
+    assert_eq!(
+        damage["source"],
+        node!({"kind":"Target","args":{"slot":1,"index":0}})
+    );
+    assert_eq!(
+        damage["recipients"],
+        node!({"kind":"Objects","args":{"kind":"One","args":{
+            "kind":"Target","args":{"slot":0,"index":0}
+        }}})
+    );
+}

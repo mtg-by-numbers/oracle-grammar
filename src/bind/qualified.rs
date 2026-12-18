@@ -259,7 +259,8 @@ pub(super) fn bind_at(
     let announced = super::transitions::announcement(root, path);
     let noun_use = NounUse::at(root, path);
     let node = super::at_path(root, path).ok_or("qualified reference path")?;
-    resolve(node, contexts.before(path, scope), announced, noun_use)
+    let resolved = resolve(node, contexts.before(path, scope), announced, noun_use)?;
+    super::damage_counterpart::recipient(root, path, introduced, scope, contexts, resolved)
 }
 
 pub(super) fn resolve(

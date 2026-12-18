@@ -18,6 +18,7 @@ mod controller_role;
 mod counter_payment;
 mod created;
 mod damage_actor;
+mod damage_counterpart;
 pub(crate) mod damage_reflexive;
 pub(crate) mod damage_relative;
 pub(crate) mod departure_controller;
