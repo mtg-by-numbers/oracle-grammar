@@ -992,6 +992,7 @@ mod semantic_values;
 mod vizier_surface;
 
 mod payment_batches;
+mod reported_reader_corrections;
 mod reported_target_domains;
 
 mod display_templates;

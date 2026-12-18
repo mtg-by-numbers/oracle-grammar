@@ -2862,7 +2862,7 @@ equipment_quote_counter_population ::= counter_kind "counter" "among" filter_plu
 /* @sem String::'Cadet' */
 created_name_cadet ::= "Cadet"
 
-/* @sem TokenRecipe::Defined{name:Explicit(Heartwood), colors:[Red, Green], card_types:[Artifact], abilities:[@scope(Ability::Activated{origin:Ordinary, cost:_{parts:[TapSymbol]}, limits:_{}, announcement:_{}, body:_{instructions:[Effect{result:@next, operation:AddMana{players:One(AbilityController), mana:ChooseOne([Amount{color:Red, amount:Constant(1)}, Amount{color:Green, amount:Constant(1)}])}}]}})]} */
+/* @sem TokenRecipe::Defined{name:FromSubtypes, colors:[Red, Green], card_types:[Artifact], subtypes:[Heartwood], abilities:[@scope(Ability::Activated{origin:Ordinary, cost:_{parts:[TapSymbol]}, limits:_{}, announcement:_{}, body:_{instructions:[Effect{result:@next, operation:AddMana{players:One(AbilityController), mana:ChooseOne([Amount{color:Red, amount:Constant(1)}, Amount{color:Green, amount:Constant(1)}])}}]}})]} */
 tn_heartwood ::= "Heartwood"
 
 /* Both amounts use the definition at the end of the printed sentence. */

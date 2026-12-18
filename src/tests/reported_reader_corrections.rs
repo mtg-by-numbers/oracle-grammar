@@ -1,0 +1,76 @@
+//! Reader-reported readings: token names, subtype edits, origins, zones,
+//! spending, card filters, cost and damage antecedents, and defining types.
+use crate::engine::CardReading;
+use crate::export::{outcome, scryfall};
+use crate::model::value::{Value, node};
+
+/// The single exported reading of one Scryfall face, after proving that its
+/// keyed print reparses to the same reading.
+fn read(name: &str, type_line: &str, mana_cost: &str, text: &str) -> Value {
+    let engine = crate::test_support::engine();
+    let mut record = node!({
+        "oracle_id": name, "layout": "normal", "name": name,
+        "type_line": type_line, "mana_cost": mana_cost, "oracle_text": text
+    });
+    if type_line.contains("Creature") {
+        record["power"] = node!("1");
+        record["toughness"] = node!("1");
+    }
+    let faces = scryfall(&[record]).unwrap();
+    let row = outcome(engine, &faces[0]);
+    assert_eq!(row["status"], "unique", "{name}: {row}");
+    let context: crate::engine::CardInputContext =
+        crate::model::value::from_value(&row["context"]).unwrap();
+    let reading = CardReading {
+        abilities: row["readings"][0]["card"]["abilities"].clone(),
+        notes: Vec::new(),
+    };
+    let printed = engine
+        .print_card_keyed_with_source(name, &reading, &context, &[])
+        .unwrap()
+        .unwrap_or_else(|| panic!("no print for {name}"));
+    let parsed = engine
+        .parse_card_with_source(name, &printed, &context)
+        .unwrap();
+    assert_eq!(
+        parsed.readings.as_slice(),
+        std::slice::from_ref(&reading),
+        "{name}"
+    );
+    reading.abilities
+}
+
+/// Every node with this wire kind, or holding this externally tagged key.
+fn all<'a>(value: &'a Value, tag: &str, out: &mut Vec<&'a Value>) {
+    if value["kind"] == tag {
+        out.push(&value["args"]);
+    } else if let Some(inner) = value.get(tag).filter(|_| value.is_object()) {
+        out.push(inner);
+    }
+    match value {
+        Value::Array(items) => items.iter().for_each(|item| all(item, tag, out)),
+        Value::Object(fields) => fields.values().for_each(|item| all(item, tag, out)),
+        _ => {}
+    }
+}
+
+fn found<'a>(value: &'a Value, tag: &str) -> Vec<&'a Value> {
+    let mut out = Vec::new();
+    all(value, tag, &mut out);
+    out
+}
+
+#[test]
+fn heartwood_tokens_are_named_by_their_subtype() {
+    let abilities = read(
+        "Hungering Puppetbeast",
+        "Artifact Creature — Beast Construct",
+        "{3}{G}{G}",
+        "When this creature enters, create a Heartwood token. (It's a red and green artifact with \"{T}: Add {R} or {G}.\")",
+    );
+    let [recipe] = found(&abilities, "Defined")[..] else {
+        panic!("one defined token: {abilities}");
+    };
+    assert_eq!(recipe["name"], "FromSubtypes");
+    assert_eq!(recipe["subtypes"], node!(["Heartwood"]));
+}
