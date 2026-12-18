@@ -185,14 +185,12 @@ version = "0.22.4"
 dependencies = [
  "oracle-ir",
  "oracle-ir-contract",
- "ron",
  "rustc-hash",
  "serde",
  "serde_json",
  "sha2",
  "smallvec",
  "stats_alloc",
- "syn 2.0.117",
  "tabnas-ebnf",
 ]
 
