@@ -107,14 +107,19 @@ pub(crate) fn unify<'p, 'v>(
     // headers/closures. Check the whole owning frame through that same native
     // implementation, including unbinding markers, rather than a local alias.
     // Edited history/closure operands still cannot silently print as entry "you".
-    let mut out = Vec::new();
-    if bind(&mut OwnedValues, value).is_ok_and(|bound| same_native_meaning(&bound, value)) {
-        out.extend(inner.unify(value, bindings.clone()));
+    // Match first: binding is the costly check, and most candidates fail to match.
+    let keeps_meaning = |form: &Value| {
+        bind(&mut OwnedValues, form).is_ok_and(|bound| same_native_meaning(&bound, value))
+    };
+    let mut out = inner.unify(value, bindings.clone());
+    if !out.is_empty() && !keeps_meaning(value) {
+        out.clear();
     }
-    if surface != *value
-        && bind(&mut OwnedValues, &surface).is_ok_and(|bound| same_native_meaning(&bound, value))
-    {
-        out.extend(inner.unify_made(&surface, &bindings));
+    if surface != *value {
+        let found = inner.unify_made(&surface, &bindings);
+        if !found.is_empty() && keeps_meaning(&surface) {
+            out.extend(found);
+        }
     }
     out
 }

@@ -353,6 +353,53 @@ are identical too.
    - Limit paired reminder claims to distinct claims in mention order.
    - Let the printer track antecedents, so that unreadable references are
      never generated.
+8. **Root shapes for function patterns.** This is the first next step above.
+   A pattern that starts with a function now says which root shapes its
+   inverse can accept, derived from its arguments: a tag, a set of fields, a
+   list or a scalar. Some examples:
+
+   - `@entering_controller` takes only a `Replacement`.
+   - A label or reminder wrapper takes a `WithPresentation`, or whatever its
+     ability takes.
+   - `@where` takes what its body takes, since only inner operands are
+     abstracted.
+   - `@and` takes a conjunction, `Any`, a scalar, or whatever one of its
+     arguments takes.
+   - A transparent scope takes what its argument takes.
+
+   517 rules now carry shapes, and a value meets only those its root could
+   fit. A value carrying `$sym` still meets all of them. The walk from a
+   value's candidates up to their pass-through parents is cached by candidate
+   set: one thread looked up about 7,000 distinct values but only 1,300
+   distinct candidate sets. `@entering_controller` also matches its argument
+   before it runs the native bind.
+
+   To check soundness, a scratch build unified every skipped rule with every
+   value looked up while printing the sample: 1.65 billion pairs over 3.54
+   million lookups, and none fit. The full corpus is identical.
+
+   | Measure, 1,157 readings, one thread, opt-level 3 | Before | After |
+   | --- | ---: | ---: |
+   | Print time (median of 3, busy machine) | 36.8 s | 33.0 s |
+   | Instructions | 128.0 G | 117.5 G |
+   | Cycles | 102.8 G | 93.8 G |
+
+   Lazy k-best and fully incremental scoring cannot keep prints exact, so
+   they were not done.
+
+   - *Incremental scoring.* A score is an `f32` sum over a derivation's whole
+     token rope, with trigram boundary terms, rule-break penalties and
+     preference weights. Combining partial sums changes the order of
+     addition, so close candidates can rank differently.
+   - *Lazy k-best.* The score is not monotone over joins, so a lazy frontier
+     can drop a candidate that the full beam keeps.
+
+   Both would change prints and need their own validation, as keyed-print
+   reuse does. The exact part of incremental scoring is item 7's per-text
+   score cache. Allocation remains the largest constant cost. Allocating and
+   freeing are about a fifth of print time, and dropping a renderer's memo
+   alone takes 5%. An arena for printer derivations is the next structural
+   step.
 
 Optimization level matters as much as most code changes. The repository's
 release profile builds the frontend and model crates at opt-level 1 for

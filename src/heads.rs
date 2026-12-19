@@ -7,6 +7,7 @@
 use crate::grammar::{Grammar, Rule, RuleId, Sym};
 use crate::list_shapes::ListShapes;
 use crate::model::value::{Map, Number, Value};
+use crate::pattern::root_shapes::{self, Shape};
 use crate::pattern::{Item, Pattern};
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 use smallvec::SmallVec;
@@ -17,9 +18,16 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 static NEXT_NET_ID: AtomicU64 = AtomicU64::new(1);
 const REACH_CACHE_CAP: usize = 32_768;
+/// The most distinct candidate sets whose walk up is kept per thread.
+const WALK_CACHE_CAP: usize = 8_192;
+/// A net and the candidates a value reaches in it.
+type WalkKey = (u64, Vec<RuleId>);
 
 thread_local! {
     static REACH_CACHE: RefCell<HashMap<(u64, u128, bool), Rc<Reach>>> =
+        RefCell::new(HashMap::default());
+    /// The walk up from each candidate set, since many values share one.
+    static WALK_CACHE: RefCell<HashMap<WalkKey, Rc<Walked>>> =
         RefCell::new(HashMap::default());
 }
 
@@ -38,17 +46,23 @@ const OTHER: u32 = 5;
 const UNSEEN: u32 = u32::MAX;
 const NONE: u32 = u32::MAX;
 
-/// What walking up from some rules reaches.
+/// What a value reaches.
 #[derive(Debug, Default)]
 pub struct Reach {
     /// The rules whose own pattern can fit, before walking up.
     pub fits: Vec<RuleId>,
+    walked: Rc<Walked>,
+}
+
+/// What walking up from some rules reaches.
+#[derive(Debug, Default)]
+struct Walked {
     rules: HashSet<RuleId>,
     /// The alternatives of each pass-through rule reached, in grammar order.
     alternatives: HashMap<RuleId, Vec<u32>>,
 }
 
-impl Reach {
+impl Walked {
     fn visit(&mut self, start: Vec<RuleId>, parents: &[Vec<(RuleId, u32)>]) {
         let mut stack = start;
         while let Some(rule) = stack.pop() {
@@ -82,9 +96,28 @@ pub struct Net {
     /// For each rule, the pass-through alternatives that start with it.
     parents: Vec<Vec<(RuleId, u32)>>,
     /// What every value reaches: rules that take any shape, and their parents.
-    always: Reach,
+    always: Walked,
+    /// Rules starting with a function that fits only some root shapes.
+    shaped: Shaped,
     /// Previously discovered during lookup, still needed by reuse receipts.
     inverse_dependencies: Vec<RuleId>,
+}
+
+/// Rules whose pattern starts with a function, by the root shapes they can fit.
+#[derive(Debug, Default)]
+struct Shaped {
+    rules: HashMap<Shape, Vec<RuleId>>,
+    /// Every one of them, for a value that carries `$sym`.
+    all: Vec<RuleId>,
+}
+
+impl Shaped {
+    fn of(&self, value: &Value) -> &[RuleId] {
+        match root_shapes::of_value(value) {
+            None => &self.all,
+            Some(shape) => self.rules.get(&shape).map_or(&[], Vec::as_slice),
+        }
+    }
 }
 
 /// One step of a path through a value.
@@ -276,7 +309,17 @@ impl Net {
                     let mut path = Vec::new();
                     net.pattern_path(pattern, &mut path);
                     if matches!(path.first(), Some(Step::Hole)) {
-                        seeds.push(id);
+                        match root_shapes::of_pattern(pattern) {
+                            Some(mut shapes) => {
+                                shapes.sort_unstable();
+                                shapes.dedup();
+                                for shape in shapes {
+                                    net.shaped.rules.entry(shape).or_default().push(id);
+                                }
+                                net.shaped.all.push(id);
+                            }
+                            None => seeds.push(id),
+                        }
                     } else {
                         net.insert(id, &path);
                     }
@@ -315,7 +358,7 @@ impl Net {
                 .copied()
                 .filter(|id| !net.always.rules.contains(id) && shapes.unrestricted(*id))
                 .collect();
-            let mut dependencies = Reach::default();
+            let mut dependencies = Walked::default();
             dependencies.visit(fixed.clone(), &parents);
             net.inverse_dependencies.extend(dependencies.rules);
             net.always.visit(fixed, &parents);
@@ -422,22 +465,44 @@ impl Net {
         if let (Some(shapes), Some(items)) = (shapes, value.as_array()) {
             shapes.filter_candidates(&mut found, items);
         }
+        found.extend_from_slice(self.shaped.of(value));
         found.retain(|rule| !self.always.rules.contains(rule));
-        let mut reach = Reach {
-            fits,
-            ..Reach::default()
+        found.sort_unstable();
+        found.dedup();
+        let walked = if self.id == 0 {
+            Rc::new(self.walk_up(found))
+        } else {
+            WALK_CACHE.with(|cell| {
+                let mut cache = cell.borrow_mut();
+                let key = (self.id, found);
+                if let Some(hit) = cache.get(&key) {
+                    return Rc::clone(hit);
+                }
+                let walked = Rc::new(self.walk_up(key.1.clone()));
+                if cache.len() >= WALK_CACHE_CAP {
+                    cache.clear();
+                }
+                cache.insert(key, Rc::clone(&walked));
+                walked
+            })
         };
-        reach.visit(found, &self.parents);
+        Reach { fits, walked }
+    }
+
+    /// The rules and pass-through alternatives above some candidates.
+    fn walk_up(&self, found: Vec<RuleId>) -> Walked {
+        let mut walked = Walked::default();
+        walked.visit(found, &self.parents);
         // Merge fixed alternatives once per parent, even when hundreds of
         // different matching children lead to the same choice.
-        for (rule, list) in &mut reach.alternatives {
+        for (rule, list) in &mut walked.alternatives {
             if let Some(fixed) = self.always.alternatives.get(rule) {
                 list.extend_from_slice(fixed);
             }
             list.sort_unstable();
             list.dedup();
         }
-        reach
+        walked
     }
 
     /// A reuse receipt must include the parents of filtered seeds too.
@@ -449,39 +514,46 @@ impl Net {
         crate::print_trace::lookup(
             value,
             reach
+                .walked
                 .rules
                 .iter()
                 .chain(&reach.fits)
                 .chain(&self.inverse_dependencies),
         );
+        let mut pending = Vec::new();
         if filtered {
-            let mut seen = HashSet::default();
             // Match the unfiltered walk: only initial seeds exclude the
             // always-reachable set. Their parents may belong to both sets.
-            let mut pending: Vec<_> = reach
-                .fits
-                .iter()
-                .copied()
-                .filter(|id| !self.always.rules.contains(id))
-                .collect();
-            while let Some(id) = pending.pop() {
-                if reach.rules.contains(&id) || !seen.insert(id) {
-                    continue;
-                }
-                crate::print_trace::rule(id);
-                pending.extend(self.parents[id as usize].iter().map(|(parent, _)| *parent));
+            pending.extend(
+                reach
+                    .fits
+                    .iter()
+                    .copied()
+                    .filter(|id| !self.always.rules.contains(id)),
+            );
+        }
+        // A rule the value's root shape rules out is still a dependency, as
+        // it was when every value was offered it.
+        pending.extend_from_slice(&self.shaped.all);
+        let mut seen = HashSet::default();
+        while let Some(id) = pending.pop() {
+            if reach.walked.rules.contains(&id) || !seen.insert(id) {
+                continue;
             }
+            crate::print_trace::rule(id);
+            pending.extend(self.parents[id as usize].iter().map(|(parent, _)| *parent));
         }
     }
 
     /// Whether `rule` can print a value with this reach.
     pub fn reaches(&self, reach: &Reach, rule: RuleId) -> bool {
-        reach.rules.contains(&rule) || self.always.rules.contains(&rule)
+        reach.walked.rules.contains(&rule) || self.always.rules.contains(&rule)
     }
 
     /// The alternatives of a pass-through rule worth trying, in grammar order.
     pub fn alternatives<'a>(&'a self, reach: &'a Reach, rule: RuleId) -> &'a [u32] {
         reach
+            .walked
             .alternatives
             .get(&rule)
             .or_else(|| self.always.alternatives.get(&rule))

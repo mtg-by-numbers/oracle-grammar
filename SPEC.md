@@ -520,9 +520,12 @@ prints. Exact preservation of the original text is a separate gate. A
 meaning-preserving canonical spelling need not be byte-identical to Oracle.
 
 Guided inverse lookup checks list length and element tags before walking
-pass-through parents. Unrestricted inverses with a root hole can share
-their precomputed parent paths across values. Reuse records include both
-those dependencies and the dependencies of excluded candidates.
+pass-through parents. A pattern that starts with a function is indexed by
+the root shapes its inverse can accept: a tag, a set of fields, a list or a
+scalar. A value is offered only the ones its root could fit, and a value
+carrying `$sym` is offered all of them. Unrestricted inverses with a root
+hole can share their precomputed parent paths across values. Reuse records
+include both those dependencies and the dependencies of excluded candidates.
 Frontier diagnostics use the unfiltered index. A single print
 request may remember failed spellings within explicit byte and count limits.
 A new target or context gets a fresh verifier.

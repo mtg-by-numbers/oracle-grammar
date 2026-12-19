@@ -19,6 +19,7 @@ mod damage_actor;
 mod filtered_sets;
 mod reference_symbols;
 mod repeated;
+pub(crate) mod root_shapes;
 pub(crate) mod root_type;
 use constraints::{refers_to, unconstrained};
 
@@ -785,10 +786,7 @@ impl Pattern {
         value: &Value,
         bindings: &Bindings<'p, 'v>,
     ) -> Vec<Bindings<'p, 'v>> {
-        if !matches!(
-            name,
-            "zone_members" | "zone_card_members" | "implicit_card_set" | "exile_followup"
-        ) {
+        if !moves_source(name) {
             return Vec::new();
         }
         reference_symbols::moved_source(value)
@@ -1080,6 +1078,14 @@ fn unify_returned<'p, 'v>(
 /// Whether a symbol matches a value that is not itself a symbol node exactly when its
 /// first argument does: `unify_symbol` reaches its transparent arm for this name before
 /// any other arm can match.
+/// Symbols that also match a moved set naming a dying source's card.
+fn moves_source(name: &str) -> bool {
+    matches!(
+        name,
+        "zone_members" | "zone_card_members" | "implicit_card_set" | "exile_followup"
+    )
+}
+
 pub(crate) fn passes_through(name: &str) -> bool {
     let name = crate::bind::damage_relative::ordinary_name(name);
     transparent_symbol(name) && !matches!(name, "remember_object" | "remember_operand")
