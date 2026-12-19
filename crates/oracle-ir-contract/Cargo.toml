@@ -20,14 +20,11 @@ serde_json = { version = "1", features = ["unbounded_depth"] }
 itoa = "1.0"
 smallvec = "1"
 zmij = "1.0"
-ron = "0.8.1"
-bincode = "2.0.1"
-syn = { version = "2", features = ["full", "visit", "visit-mut"] }
-quote = "1"
-proc-macro2 = "1"
 
 [dev-dependencies]
 serde_json = { version = "1", features = ["unbounded_depth", "preserve_order"] }
+ron = "0.8.1"
+bincode = "2.0.1"
 
 [lints.rust]
 unsafe_code = "forbid"

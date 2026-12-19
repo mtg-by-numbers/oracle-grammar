@@ -19,7 +19,7 @@ fn source_vocabulary() -> Result<&'static Vocabulary, String> {
     static VOCABULARY: OnceLock<Result<Vocabulary, String>> = OnceLock::new();
     VOCABULARY
         .get_or_init(|| {
-            let schema = Schema::from_sources(&[oracle_ir::declarations::SOURCE_VOCABULARY])?;
+            let schema = Schema::source_vocabulary()?;
             let mut vocabulary = HashMap::new();
             for family in ["CardType", "SuperType", "SubType"] {
                 let Some(TypeDef::Enum { variants, .. }) = schema.types.get(family) else {

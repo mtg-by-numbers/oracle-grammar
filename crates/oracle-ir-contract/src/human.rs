@@ -18,43 +18,7 @@ use crate::{
 use std::sync::OnceLock;
 fn schema() -> &'static Schema {
     static SCHEMA: OnceLock<Schema> = OnceLock::new();
-    SCHEMA.get_or_init(|| {
-        let mut schema = Schema::from_sources(&crate::declarations::authoring_texts())
-            .expect("Rust authoring schema");
-        // Use the actual Serde constructor names, without a second variant registry.
-        for item in crate::declarations::SOURCES.iter().flat_map(|source| {
-            syn::parse_file(source.text)
-                .expect("Rust model declarations")
-                .items
-        }) {
-            let syn::Item::Enum(item) = item else {
-                continue;
-            };
-            let Some(crate::ir_schema::TypeDef::Enum { variants, .. }) =
-                schema.types.get_mut(&item.ident.to_string())
-            else {
-                continue;
-            };
-            for variant in item.variants {
-                let old = variant.ident.to_string();
-                for attr in variant.attrs.iter().filter(|a| a.path().is_ident("serde")) {
-                    attr.parse_nested_meta(|meta| {
-                        if meta.path.is_ident("rename") {
-                            let new: syn::LitStr = meta.value()?.parse()?;
-                            if let Some((name, _)) = variants.iter_mut().find(|(n, _)| *n == old) {
-                                *name = new.value();
-                            }
-                        } else if meta.input.peek(syn::Token![=]) {
-                            let _: syn::Lit = meta.value()?.parse()?;
-                        }
-                        Ok(())
-                    })
-                    .unwrap();
-                }
-            }
-        }
-        schema
-    })
+    SCHEMA.get_or_init(|| Schema::authoring().expect("Rust authoring schema"))
 }
 fn checked(card: &UnifiedCard) -> Result<(), String> {
     validate::unified(card)?;

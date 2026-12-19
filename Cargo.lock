@@ -169,13 +169,10 @@ dependencies = [
  "bincode",
  "itoa",
  "oracle-ir",
- "proc-macro2",
- "quote",
  "ron",
  "serde",
  "serde_json",
  "smallvec",
- "syn 2.0.117",
  "zmij",
 ]
 

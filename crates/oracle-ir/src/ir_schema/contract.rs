@@ -2,14 +2,39 @@
 use super::Schema;
 
 fn signature() -> String {
-    let schema = Schema::of_ir().unwrap();
+    format!(
+        "schema_version={}\n{}",
+        crate::ir::SCHEMA_VERSION,
+        listing(&Schema::of_ir().unwrap())
+    )
+}
+
+fn listing(schema: &Schema) -> String {
     let mut names: Vec<_> = schema.types.keys().collect();
     names.sort();
-    let mut out = format!("schema_version={}\n", crate::ir::SCHEMA_VERSION);
+    let mut out = String::new();
     for name in names {
         out.push_str(&format!("{name}: {:?}\n", schema.types[name]));
     }
     out
+}
+
+#[test]
+fn build_time_tables_match_the_declarations() {
+    use crate::declarations::{self, SOURCE_VOCABULARY, SOURCES};
+    let read = |sources: &[&str]| listing(&Schema::from_sources(sources).unwrap());
+    assert_eq!(
+        listing(&Schema::of_ir().unwrap()),
+        read(&declarations::wire_texts())
+    );
+    let every: Vec<&str> = SOURCES.iter().map(|source| source.text).collect();
+    let mut authoring = Schema::from_sources(&declarations::authoring_texts()).unwrap();
+    authoring.name_serde_variants(&every).unwrap();
+    assert_eq!(listing(&Schema::authoring().unwrap()), listing(&authoring));
+    assert_eq!(
+        listing(&Schema::source_vocabulary().unwrap()),
+        read(&[SOURCE_VOCABULARY])
+    );
 }
 
 #[test]

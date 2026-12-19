@@ -8,6 +8,13 @@ The AST schema version is independent of this crate's SemVer version.
 Licensed under the [Apache License, Version 2.0](LICENSE).
 See [NOTICE](NOTICE) for third-party attributions and license terms.
 
+### Schema tables
+
+The build script reads the crate's own declarations into the current,
+authoring and source-vocabulary tables (`Schema::of_ir`, `Schema::authoring`,
+`Schema::source_vocabulary`). Run time only decodes them. `Schema::from_sources`
+still reads other Rust declarations for tools.
+
 ### Freezing a new schema
 
 The type changes for each epoch are stored in `schema/history/`. The build

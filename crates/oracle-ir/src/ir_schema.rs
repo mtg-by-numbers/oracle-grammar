@@ -1,11 +1,16 @@
 //! The IR's shape, read from its Rust source, for tools that walk serialized cards
-use syn::{Fields as SynFields, GenericArgument, Item, PathArguments, Type};
-
 #[cfg(test)]
 mod contract;
 
+mod parse;
 mod wire;
 pub use wire::{Fields, Schema, Ty, TypeDef};
+
+macro_rules! generated_file {
+    ($name:literal) => {
+        include_str!(concat!(env!("OUT_DIR"), "/generated-schema/", $name))
+    };
+}
 
 macro_rules! frozen_file {
     ($name:literal) => {
@@ -174,45 +179,34 @@ pub fn frozen_signature(version: u32) -> Option<&'static str> {
 }
 
 impl Schema {
-    /// The table for this crate's own IR source.
+    /// The table for this crate's own IR source, read when the crate was built.
     pub fn of_ir() -> Result<Self, String> {
-        Self::from_sources(&crate::declarations::wire_texts())
+        Self::generated(generated_file!("current.json"))
     }
 
+    /// The IR with the source vocabulary and authoring helpers, each enum variant under
+    /// its Serde constructor name, as compact authoring code writes it.
+    pub fn authoring() -> Result<Self, String> {
+        Self::generated(generated_file!("authoring.json"))
+    }
+
+    /// The external card vocabulary enums.
+    pub fn source_vocabulary() -> Result<Self, String> {
+        Self::generated(generated_file!("source-vocabulary.json"))
+    }
+
+    fn generated(json: &str) -> Result<Self, String> {
+        serde_json::from_str(json).map_err(|e| e.to_string())
+    }
+
+    /// Read a table from other Rust declarations.
     pub fn from_sources(sources: &[&str]) -> Result<Self, String> {
-        let mut schema = Self::default();
-        for source in sources {
-            let file = syn::parse_file(source).map_err(|e| e.to_string())?;
-            for item in file.items {
-                schema.add(&item);
-            }
-        }
-        Ok(schema)
+        parse::from_sources(sources)
     }
 
-    fn add(&mut self, item: &Item) {
-        match item {
-            Item::Struct(item) => {
-                self.types.insert(
-                    item.ident.to_string(),
-                    TypeDef::Struct(fields(&item.fields)),
-                );
-            }
-            Item::Enum(item) => {
-                let adjacent = item
-                    .attrs
-                    .iter()
-                    .any(|a| a.path().is_ident("serde") && attribute_has_tag(a));
-                let variants = item
-                    .variants
-                    .iter()
-                    .map(|v| (v.ident.to_string(), fields(&v.fields)))
-                    .collect();
-                self.types
-                    .insert(item.ident.to_string(), TypeDef::Enum { adjacent, variants });
-            }
-            _ => {}
-        }
+    /// Name each enum variant by its Serde constructor in these declarations.
+    pub fn name_serde_variants(&mut self, sources: &[&str]) -> Result<(), String> {
+        parse::serde_variant_names(self, sources)
     }
 
     pub fn variant(&self, ty: &str, name: &str) -> Option<(bool, &Fields)> {
@@ -223,63 +217,5 @@ impl Schema {
                 .map(|(_, fields)| (*adjacent, fields)),
             TypeDef::Struct(_) => None,
         }
-    }
-}
-
-fn attribute_has_tag(attribute: &syn::Attribute) -> bool {
-    let mut found = false;
-    let _ = attribute.parse_nested_meta(|meta| {
-        found |= meta.path.is_ident("tag");
-        if meta.input.peek(syn::Token![=]) {
-            let value = meta.value()?;
-            let _: syn::Lit = value.parse()?;
-        }
-        Ok(())
-    });
-    found
-}
-
-fn fields(fields: &SynFields) -> Fields {
-    match fields {
-        SynFields::Unit => Fields::Unit,
-        SynFields::Unnamed(items) => {
-            Fields::Tuple(items.unnamed.iter().map(|f| ty(&f.ty)).collect())
-        }
-        SynFields::Named(items) => Fields::Named(
-            items
-                .named
-                .iter()
-                .filter_map(|f| Some((f.ident.as_ref()?.to_string(), ty(&f.ty))))
-                .collect(),
-        ),
-    }
-}
-
-fn generic(segment: &syn::PathSegment) -> Option<&Type> {
-    let PathArguments::AngleBracketed(arguments) = &segment.arguments else {
-        return None;
-    };
-    arguments.args.iter().find_map(|a| match a {
-        GenericArgument::Type(ty) => Some(ty),
-        _ => None,
-    })
-}
-
-fn ty(value: &Type) -> Ty {
-    match value {
-        Type::Path(path) => {
-            let Some(segment) = path.path.segments.last() else {
-                return Ty::Opaque;
-            };
-            match (segment.ident.to_string().as_str(), generic(segment)) {
-                ("Vec", Some(inner)) => Ty::Vec(Box::new(ty(inner))),
-                ("Option", Some(inner)) => Ty::Option(Box::new(ty(inner))),
-                ("Box", Some(inner)) => ty(inner),
-                (name, None) => Ty::Named(name.to_string()),
-                _ => Ty::Opaque,
-            }
-        }
-        Type::Tuple(items) => Ty::Tuple(items.elems.iter().map(ty).collect()),
-        _ => Ty::Opaque,
     }
 }
