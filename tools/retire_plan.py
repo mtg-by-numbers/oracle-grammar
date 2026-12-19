@@ -54,7 +54,7 @@ def inventory(source):
             body = '\n'.join(line for _, line in entries).split('::=', 1)[1].strip()
             match = ROOT.search('@sem ' + sem)
             root = '::'.join(x for x in match.groups() if x) if match else 'unknown'
-            literals = [json.loads(q).lower() for q in mined.QUOTED.findall(body)]
+            literals = [mined.literal(q).lower() for q in mined.QUOTED.findall(body)]
             unquoted = mined.QUOTED.sub('', body)
             nonterminals = sorted(set(mined.BARE.findall(unquoted)))
             atoms = sorted(set(ATOM.findall(sem)) - STOP)

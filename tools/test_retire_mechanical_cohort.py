@@ -73,7 +73,7 @@ class CohortTests(unittest.TestCase):
                  '1': {'name': 'Other', 'text': 'You get an emblem with flying.'},
                  '2': {'name': 'Nissa', 'text': oracle}}
         before = dict(index['0'])
-        self.assertEqual(legacy.cohort(self.run, 'm_rule', index), [])
+        self.assertEqual(legacy.cohort(self.run, 'm_rule', index), ['Nissa'])
         self.assertEqual(mechanical.cohort(self.run, 'm_rule', index), ['Nissa'])
         self.assertEqual(index['0'], before)
 

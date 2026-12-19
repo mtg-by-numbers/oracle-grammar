@@ -25,7 +25,7 @@ def cohort(run, rule, index):
     unquoted = mined.QUOTED.sub('', body)
     if any(mark in unquoted for mark in '|?*+()'):
         return []
-    words = re.findall(r'\w+', ' '.join(json.loads(q) for q in mined.QUOTED.findall(body)).lower())
+    words = re.findall(r'\w+', ' '.join(mined.literal(q) for q in mined.QUOTED.findall(body)).lower())
     if not words:
         return []
     def matches(text):

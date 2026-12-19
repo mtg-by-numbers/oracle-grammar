@@ -119,6 +119,43 @@ class MinedTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'not seeded'):
             mined.remove(self.root, ['m_z', 'never_ability'])
 
+    def test_any_rule_takes_hand_written_rules_but_keeps_those_rust_names(self):
+        (self.root/'grammar/syntax/hand.ebnf').write_text(
+            'list ::= bare | named | used\n/* @sem E */\nbare ::= "named"\n'
+            'named ::= "n"\nused ::= "u"\nwhole ::= "x" used\n')
+        (self.root/'src').mkdir()
+        (self.root/'src/keys.rs').write_text('const KEY: &str = "named"; // "bare_word"\n')
+        removed, kept = mined.remove(self.root, ['bare', 'named', 'used'], any_rule=True)
+        self.assertEqual((removed, kept), (['bare'], {'named': 'src/keys.rs', 'used': 'whole'}))
+        self.assertEqual(self.read('hand.ebnf'),
+                         'list ::= named | used\nnamed ::= "n"\nused ::= "u"\nwhole ::= "x" used\n')
+
+    def test_a_definition_on_its_comment_line_is_a_rule_of_its_own(self):
+        (self.root/'grammar/syntax/hand.ebnf').write_text(
+            'words ::= first | second | third\n/* @sem A */ first ::= "a"\n'
+            '/* @sem B */ second ::= "b"\n/* @sem C */\nthird ::= "c"\n')
+        self.assertEqual(mined.remove(self.root, ['third'], any_rule=True), (['third'], {}))
+        self.assertEqual(self.read('hand.ebnf'), 'words ::= first | second\n'
+                         '/* @sem A */ first ::= "a"\n/* @sem B */ second ::= "b"\n')
+        mined.remove(self.root, ['first'], any_rule=True)
+        self.assertEqual(self.read('hand.ebnf'), 'words ::= second\n/* @sem B */ second ::= "b"\n')
+
+    def test_an_indented_definition_is_a_rule_of_its_own(self):
+        (self.root/'grammar/syntax/hand.ebnf').write_text(
+            'words ::= first | second\nfirst ::= "a"\n second ::= "b"\n')
+        self.assertEqual(mined.remove(self.root, ['first'], any_rule=True), (['first'], {}))
+        self.assertEqual(self.read('hand.ebnf'), 'words ::= second\n second ::= "b"\n')
+
+    def test_a_quotation_mark_literal_does_not_hide_the_names_after_it(self):
+        text = 'whole ::= "has" \'"\' body "." \'"\'\nbody ::= "b"\n'
+        (self.root/'grammar/syntax/hand.ebnf').write_text(text)
+        self.assertEqual(mined.remove(self.root, ['body'], any_rule=True), ([], {'body': 'whole'}))
+        self.assertEqual(self.read('hand.ebnf'), text)
+
+    def test_any_rule_refuses_undefined_names(self):
+        with self.assertRaisesRegex(ValueError, 'not rules: absent'):
+            mined.remove(self.root, ['absent'], any_rule=True)
+
 
 if __name__ == '__main__':
     unittest.main()

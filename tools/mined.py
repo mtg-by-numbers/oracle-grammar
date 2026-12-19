@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Remove or adopt seeded (m_ and t_) rules, keeping comments and hooks consistent.
 
-Removal drops a rule with its comments and every bare alternative naming it.
+Removal drops a rule with its comments and every bare alternative naming it. With `--any`
+it also takes hand-written rules, except those that Rust sources name.
 
 A rule stays when a kept rule uses it in a sequence or as its only alternative; those are
 reported, never broken. A hook left with no alternative falls back to its `never_` rule.
@@ -15,11 +16,18 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFINITION = re.compile(r'([A-Za-z_]\w*) ::= (.*)$')
+DEFINITION = re.compile(r'\s*(?:/\*.*?\*/\s*)?([A-Za-z_]\w*) ::= (.*)$')
 CONTINUED = re.compile(r'(\s+)\|(.*)')
 SEEDED = re.compile(r'\b[mt]_\w+\b')
-QUOTED = re.compile(r'"(?:[^"\\]|\\.)*"')
+# The grammar spells a quotation mark as '"', so both quotes delimit a literal.
+QUOTED = re.compile(r'"(?:[^"\\]|\\.)*"|\'[^\']*\'')
+RUST_NAME = re.compile(r'"([A-Za-z_]\w*)"')
 BARE = re.compile(r'[A-Za-z_]\w*')
+
+
+def literal(quoted):
+    """The text a quoted terminal spells. Only double quotes take escapes."""
+    return json.loads(quoted) if quoted.startswith('"') else quoted[1:-1]
 
 
 def grammar_files(root):
@@ -30,7 +38,7 @@ def code(lines):
     """(index, line, owner, comment lines above) for each line outside a comment."""
     owner, comment, inside = None, [], False
     for index, line in enumerate(lines):
-        if inside or line.lstrip().startswith('/*'):
+        if inside or line.lstrip().startswith('/*') and not DEFINITION.match(line):
             comment.append(index)
             inside = '*/' not in line
             continue
@@ -61,8 +69,11 @@ def alternatives(entries):
     """A definition's bare alternative names, line by line, or None.
 
     Only the definition line and continuation lines that begin with `|` qualify, so a
-    sequence that wraps onto another line is never split.
+    sequence that wraps onto another line is never split. A definition that shares its
+    line with a comment is left whole.
     """
+    if entries[0][1].lstrip().startswith('/*'):
+        return None
     names = []
     for position, (_, line) in enumerate(entries):
         match = (CONTINUED if position else DEFINITION).fullmatch(line)
@@ -90,24 +101,39 @@ def uses(line):
     return SEEDED.findall(QUOTED.sub('', re.sub(r'/\*.*?\*/', '', line)))
 
 
+def _identifiers(entries):
+    """Every name a definition uses outside quoted words and comments."""
+    found = set()
+    for _, line in entries:
+        found.update(BARE.findall(QUOTED.sub('', re.sub(r'/\*.*?\*/', '', line))))
+    return found
+
+
 def _keep_used(modules, removing):
     """Move out of `removing` each rule a kept rule cannot lose; map it to that user."""
+    users = [(owner, names and set().union(*names), _identifiers(entries) & removing)
+             for rules in modules for owner, (entries, names) in rules.items()]
+    users = [user for user in users if user[2]]
     kept, changed = {}, True
     while changed:
         changed = False
-        for rules in modules:
-            for owner, (entries, names) in rules.items():
-                if owner in removing:
-                    continue
-                if names is not None and (fallback(owner) or set().union(*names) - removing):
-                    continue
-                for _, line in entries:
-                    for used in uses(line):
-                        if used in removing:
-                            removing.discard(used)
-                            kept[used] = owner
-                            changed = True
+        for owner, names, used in users:
+            if owner in removing or names is not None and (fallback(owner) or names - removing):
+                continue
+            for name in sorted(used & removing):
+                removing.discard(name)
+                kept[name] = owner
+                changed = True
     return kept
+
+
+def _named_in_rust(root, names):
+    """Map each of `names` that a Rust string literal holds to the file that holds it."""
+    found = {}
+    for path in sorted((root/'src').rglob('*.rs')):
+        for name in names.intersection(RUST_NAME.findall(path.read_text())):
+            found.setdefault(name, str(path.relative_to(root)))
+    return found
 
 
 def rewritten(owner, entries, names, removing):
@@ -146,8 +172,11 @@ def _rewrite(lines, records, rules, removing):
     return out
 
 
-def remove(root, names):
-    """Remove seeded `names`; return (removed, kept) where kept maps a rule to its user."""
+def remove(root, names, any_rule=False):
+    """Remove `names`; return (removed, kept) where kept maps a rule to its user.
+
+    Only seeded rules are accepted unless `any_rule`, which keeps rules Rust names.
+    """
     modules = {}
     defined = set()
     for path in grammar_files(root):
@@ -157,14 +186,16 @@ def remove(root, names):
         modules[path] = lines, records, rules
         for _, line, owner, _ in records:
             if DEFINITION.match(line):
-                if owner in defined and SEEDED.fullmatch(owner):
+                if owner in defined and (any_rule or SEEDED.fullmatch(owner)):
                     raise ValueError(f'{owner} is defined twice')
                 defined.add(owner)
-    unknown = sorted(name for name in set(names) if name not in defined or not SEEDED.fullmatch(name))
+    unknown = sorted(name for name in set(names)
+                     if name not in defined or not (any_rule or SEEDED.fullmatch(name)))
     if unknown:
-        raise ValueError('not seeded rules: ' + ', '.join(unknown[:8]))
-    removing = set(names)
-    kept = _keep_used([rules for _, _, rules in modules.values()], removing)
+        raise ValueError(f'not {"" if any_rule else "seeded "}rules: ' + ', '.join(unknown[:8]))
+    named = _named_in_rust(root, set(names)) if any_rule else {}
+    removing = set(names) - named.keys()
+    kept = named | _keep_used([rules for _, _, rules in modules.values()], removing)
     for _, _, rules in modules.values():
         for owner, (_, names) in rules.items():
             if (owner not in removing and names is not None
@@ -247,6 +278,9 @@ def main():
     commands = parser.add_subparsers(dest='command', required=True)
     removal = commands.add_parser('remove', help='remove seeded rules')
     removal.add_argument('rules', nargs='*')
+    removal.add_argument('--any', action='store_true', dest='any_rule',
+                         help='also take hand-written rules that Rust sources do not name')
+    removal.add_argument('--list', type=Path, help='a JSON list of rules to remove')
     removal.add_argument('--unused', type=Path,
                          help="a rule-audit report whose 'unused' rules to remove")
     adoption = commands.add_parser('adopt', help='copy seeded rules into syntax modules')
@@ -259,7 +293,9 @@ def main():
     names = list(args.rules)
     if args.unused:
         names += json.loads(args.unused.read_text())['unused']
-    removed, kept = remove(ROOT, names)
+    if args.list:
+        names += json.loads(args.list.read_text())
+    removed, kept = remove(ROOT, names, args.any_rule)
     print(json.dumps({'removed': len(removed), 'kept': kept}))
 
 
