@@ -1,0 +1,275 @@
+# Rules, Wasm size and speed, 2026-12-18
+
+Review of 0.22.4 (`85302670`). The three goals are less coupled than they
+look. Wasm size is mostly serde code, not grammar. Run time is mostly
+printing, not parsing. Rule count mainly affects load time, memory and
+maintenance. A trie-based parser would speed up the part that is already
+cheap. The compilation work that pays off is a precompiled index table and a
+lexicon trie for the literal vocabulary.
+
+## Measurements
+
+### Grammar shape
+
+The compiled table holds 34,413 named rules and about 61,000 alternatives.
+Rule usage over the 34,896 released faces:
+
+| Faces using the rule | Rules |
+| --- | ---: |
+| None | 3,487 (1,288 of them subtype vocabulary) |
+| Exactly one | 19,137 (56%) |
+| 2–19 | 8,806 |
+| 20 or more | 2,983 |
+
+Literal words make up 74% of the symbols on the right-hand sides
+(202,861 literals against 72,000 rule references). 8,101 rules are pure
+literal sequences. A single-face rule has a median of five literals, and
+17,409 of the 18,703 single-face definitions carry their own `@sem`. The
+grammar is largely a phrasebook of card-specific templates.
+
+Grouping rules whose structure is identical after abstracting literal words
+and `@sem` constants puts 8,528 rules into 1,370 shared shapes. Turning each
+shape into one table-driven rule would remove 7,158 declarations. The largest
+groups are lexicon entries: subtypes (1,280 and 605), counter names (245),
+card names (191) and constant reminder phrases (533 and 304).
+
+### Native time and memory
+
+These timings come from the immutable 0.22.4 release binaries running on one
+thread over every tenth source record (3,477 faces). They are medians of
+three interleaved runs. The machine had other load, so read them as
+approximate.
+
+| Phase | Median | Peak RSS |
+| --- | ---: | ---: |
+| Load from compiled table | 2.17 s | 354 MiB |
+| Load from EBNF source | 2.61 s | 438 MiB |
+| Parse | 2.9 ms per face | 488 MiB |
+| Print and verify | 43.5 ms per face | 510 MiB |
+
+Printing costs 15× parsing. Parse work is flat:
+- The median face takes 561 steps, the 99th percentile 1,988 and the worst 6,159.
+- The heaviest 1% of faces account for only 3.6% of all parse steps.
+
+Earlier profiles attribute 55% of print time to the renderer and 28% to
+reparse and binding. Value cloning and allocation account for about 30% of
+self time. One reparse is about 6% of a typical face's print time.
+
+### Wasm module
+
+I built the 127-rule guarded prototype (`examples/guarded-wasm`) with its
+release profile (`opt-level = "z"`, fat LTO, one codegen unit) and symbol
+names kept, then attributed code bytes by function name.
+
+| Code | Bytes | Share |
+| --- | ---: | ---: |
+| serde instantiations for the custom `Value` codec | 4,305,809 | 40.5% |
+| serde buffered `Content` for internally tagged enums | 2,794,361 | 26.3% |
+| `oracle_ir_grammar` logic | 1,387,451 | 13.0% |
+| `oracle_ir_contract` logic | 619,898 | 5.8% |
+| `core` and `alloc` | 630,839 | 5.9% |
+| `oracle_ir` logic | 390,399 | 3.7% |
+| `syn` and `proc_macro2` | 230,389 | 2.2% |
+| Other | 284,598 | 2.7% |
+| **Total code** | **10,643,704** | |
+
+The data section is a further 2.98 MB. It includes:
+- the print model and weights (790 KB of text);
+- the IR source text that `Schema::of_ir()` parses with `syn` at runtime;
+- the frozen schema descriptors.
+
+The largest single functions are `Deserialize` impls for `Operation`,
+`KeywordAction`, `EventSpec`, `Ability`, `Condition` and `Expr`. Each is
+compiled two or three times: once through serde's `ContentDeserializer`
+(the cost of `#[serde(tag = "kind", content = "args")]`), once through the
+custom `Value` decoder, and once for encoding.
+
+Earlier measurements (`.cache/size-goal`, `.cache/handoff-wasm`):
+
+| Module | Raw | Brotli |
+| --- | ---: | ---: |
+| Full grammar, xz table | about 12 MB | 3.5 MB |
+| 127-rule slice | 11.7 MB | 2.1 MB |
+
+The full table itself is about 1.1 MB compressed in every format tried. The
+full table takes 4.8–7.7 s and about 270 MiB to initialize in Wasm, against
+70 ms for the slice.
+
+## Would a trie or automaton parser help?
+
+### What already exists
+
+The parser is a memoized generalized packrat parser. It already has:
+- start tables with one token of lookahead;
+- a shared terminal-prefix trie;
+- precomputed constant literal reads;
+- 128-bit required-token masks, which cut parse steps from 259M to 23M.
+
+The syntactic search is already a small part of the cost.
+
+### Why a full automaton doesn't fit
+
+Several things block replacing the search with a single DFA or LR automaton:
+- **Every reading:** the parser must return every distinct reading, so values are built during the parse.
+- **Refusals:** semantic refusals in `@sem` prune derivations. A syntax-only automaton would over-generate.
+- **Positions:** values record token positions, so memoized results are specific to a position.
+- **Table size:** with 34,000 rules, LR or Earley tables would be very large.
+- **Generated code:** one Rust function per rule would make the Wasm code larger, the opposite of the size goal.
+
+### Where compilation does pay off
+
+1. **Precompiled index table.** The compiled table is JSON of rules. Loading
+   it reruns `grammar::initialize`, which rebuilds nullable sets, start
+   tables, the prefix trie, token requirements, inverses, the print index and
+   word tables. Serializing those indexes in a binary layout with interned
+   word ids would make load mostly a copy. This attacks the 2.2 s native
+   load, the 5–8 s Wasm initialization and the 354 MiB resident set.
+2. **Lexicon trie.** The pure-literal rules and the literal-to-constant shape
+   groups can become typed lexicon tables: phrase → constant, per category.
+   One trie per category would replace thousands of rules. This serves rule
+   count and load time directly. Start tables already index these
+   alternatives, so the parse speedup would be modest.
+3. **Interned terminals.** Terminals still compare strings (`parse.rs` and
+   `literals.rs`). Interning words to `u32` once, at compile time, is cheap
+   and helps every parse step.
+
+## Levers by goal
+
+### Wasm size
+
+1. **Replace the derived serde conversion between typed IR and `Value`.**
+   Typed IR is mostly used to validate and canonicalize. A schema-driven
+   converter that walks the frozen schema descriptors would be one
+   non-generic interpreter instead of thousands of instantiations. A compact
+   custom derive that writes against `Value` directly would also work.
+   Either removes the `ContentDeserializer` buffering. This is the single
+   largest lever: up to 7.1 MB of the 10.6 MB of code. It should also help
+   parse speed, because every candidate is serialized to typed IR,
+   re-serialized and compared.
+2. **Build the schema at build time.** `Schema::of_ir()` parses the IR's own
+   Rust source with `syn` at runtime. `oracle-ir` already has `syn` as a
+   build dependency, so generating the schema there would drop `syn` and the
+   embedded source text from runtime builds.
+3. **Feature-gate EBNF source loading out of compiled-only builds.** That
+   removes `tabnas`, `regex` and `aho-corasick`.
+4. **Store the print model in binary form inside the table.**
+5. **Add `wasm-opt -Oz` to the build.** Earlier trials cut raw size by about
+   30% but Brotli size by only about 1%.
+
+Removing rules can save at most about 1.1 MB compressed, the size of the
+whole table.
+
+### Speed
+
+Print is 15× parse, so most runtime gains are on the print side:
+
+1. **Score incrementally.** `scored` rescans each derivation's token rope at
+   every cut: 45.9M tokens read for 1,536 faces. Trigram scores are local,
+   so a derivation can carry its boundary tokens and partial score, and joins
+   can combine them in constant time.
+2. **Lazy k-best search** (cube pruning) instead of building cap×4 candidates
+   and sorting them.
+3. **Cut allocation.** Intern or arena-allocate printer values and share
+   subtrees by id. Value clones account for about 30% of self time.
+4. **Let keyed prints reuse unkeyed subtrees** by applying the key as a score
+   instead of a hard filter. Today any subtree that consults a keyed rule is
+   excluded from the face memo. This changes scorer behavior, so it needs
+   its own validation.
+5. **Prune earlier on agreement and antecedents.** 117 rules still carry
+   agreement alternations that double a card's candidates.
+
+On the parse side:
+
+1. **Turn the prefix trie and shared memo on for whole-card parses.**
+   `parse_card_surface` always excludes `line_station_explicit` with a
+   disabled-rule set (`src/engine/card.rs`). Any disabled-rule set turns off
+   the prefix trie (`src/parse/prefix.rs`) and the cross-candidate memo
+   (`src/parse.rs`). So every card parse and verification reparse runs
+   without them. The prefix trie alone cut parse time by about 17% on the
+   fixed 26-face sample. Precomputing which spans touch the excluded rule
+   would restore it.
+2. **Intern terminals** (see above).
+3. **Fuse binder passes.** About 60 passes run over owned `Value`s per
+   ability. Pronoun candidates still multiply as 3^n.
+4. **Hash-cons the value arena** and stop re-importing constant patterns on
+   every fill.
+
+### Rule count
+
+1. **Lexicon tables** for subtypes, counter names, card names, keyword and
+   reminder constants: about 7,000 declarations.
+2. **Review the 2,199 unused non-vocabulary rules by family.** Zero corpus
+   use is not enough to remove one: fixtures and supported language still
+   need a replacement path or a reason.
+3. **Shared typed templates** for families with one changing operand. The
+   2026-12-12 analysis identifies the first 93 spell constructions.
+4. **Retire single-face rules** into compositional constructions over time.
+   This is most of the grammar, but it is limited by semantic review. It
+   improves maintenance and load time more than speed or Wasm size.
+
+## Recommended order
+
+| Order | Change | Goal it serves | Effort |
+| --- | --- | --- | --- |
+| 1 | Prefix trie and memo for card parses; interned terminals | Parse and reparse speed | Small |
+| 2 | Build-time schema; gate out `syn`, `tabnas` and `regex`; `wasm-opt` in the build | Wasm size | Small to medium |
+| 3 | Schema-driven `Value` conversion in place of derived serde | Wasm size, parse speed | Medium to large |
+| 4 | Binary precompiled index table | Load time, Wasm init, memory | Medium |
+| 5 | Incremental scoring, lazy k-best, printer allocation | Print speed | Medium to large |
+| 6 | Lexicon tables, then template sharing and retirement | Rule count, load time | Ongoing |
+
+Measure each step with immutable release binaries, interleaved runs and
+medians, keeping load, parse, print and reparse separate. Use the same
+per-crate attribution for Wasm code size. Steps 3 and 4 change wire and
+table formats, so verify byte-identical readings and prints across the full
+population.
+
+## Progress
+
+Each step below was verified over the full population of 34,896 faces with
+the reviewed 0.22.4 table: every outcome row and every print reading is
+identical. Where a step changes no candidate list, the parse work counters
+are identical too.
+
+1. **Prefix trie and memo for card parses.** A prefix never crosses a rule
+   reference, so a disabled-rule set cannot occur inside one. Shared memo
+   entries record the disabled set they were read under. Parse got 8%
+   faster and print 4% faster (opt-level 1, three interleaved runs). Parse
+   profiles do not show `terminal()` as hot, so interning terminals is
+   deferred.
+2. **Faster index builds at load.** Single-alternative rules (29,943 of
+   34,413) answer start lookups from their rule's FIRST set, as a bitset when
+   large, and wrappers share their child's set. This replaces 2,339 dense
+   arrays (9.8M entries). List-bound sweeps skip rules whose inputs have not
+   changed since they were last evaluated; a digest of every rule's bounds
+   is unchanged. Read masks hash terminals once. Load fell from 2.54 to
+   1.54 s and peak RSS from 355 to 333 MiB (nine interleaved runs at
+   opt-level 3). Start tables went from 542 to about 280 ms and list bounds
+   from 449 to about 270 ms.
+3. **One cached schema.** Binders, display paths and migration had four
+   separate caches, each parsing the IR source at run time. They now share
+   the contract's canonical schema.
+4. **Schemas read at build time.** `oracle-ir`'s build script reads its own
+   declarations into the current, authoring and source-vocabulary tables.
+   At run time they are decoded, and no build parses Rust. `syn` and
+   `proc-macro2` leave the Wasm module: code fell from 10.64 to 10.37 MB.
+   The contract no longer depends on `syn`, `quote` or `proc-macro2`, and
+   `ron` and `bincode` became test-only dependencies.
+
+Optimization level matters as much as most code changes. The repository's
+release profile builds the frontend and model crates at opt-level 1 for
+cycle time. At opt-level 3, parse is 10% faster and print 14% faster. This
+affects only this repository's own binaries, such as the release face
+export. Crate consumers and the Wasm build choose their own profiles.
+
+The remaining load profile is flat. JSON decoding of the 28 MB table takes
+about 320 ms. A binary precompiled index table (step 4 of the order above)
+is the next large load-time lever.
+
+Step 3 cannot be done one call site at a time. Building the Wasm module with
+the validator's typed round trip removed saves only 1.7 KB: the derived serde
+codec stays reachable from about 130 other typed conversions. Replacing it
+means generating `Value` conversions for every IR type from the declarations.
+Those declarations use a small serde surface: 20 adjacently tagged enums, 17
+structs that deny unknown fields and 4 defaulted fields, with no flattening,
+untagged enums or custom codecs.
