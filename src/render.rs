@@ -18,6 +18,7 @@ mod context;
 mod frontier;
 pub mod memo;
 mod prefer;
+mod scores;
 pub(crate) mod words;
 
 pub use frontier::{Blame, Frontier};
@@ -141,6 +142,7 @@ pub struct Renderer<'a, const BOUNDED: bool = false> {
     literal_inverses: bool,
     /// Reusable scratch buffer for materializing `Rope<RToken>` without heap allocations.
     tok_buf: Vec<RToken>,
+    scores: scores::Scores,
     branches: branches::Cache,
     /// Dynamic word strings from `Class::Word`/`Capitalized` not present in `grammar.word_table`.
     dyn_words: Vec<String>,
@@ -198,6 +200,7 @@ impl<'a, const BOUNDED: bool> Renderer<'a, BOUNDED> {
             card_name: None,
             literal_inverses: true,
             tok_buf: Vec::with_capacity(64),
+            scores: scores::Scores::default(),
             branches: branches::Cache::default(),
             dyn_words: Vec::new(),
             dyn_ids: HashMap::default(),
@@ -323,18 +326,12 @@ impl<'a, const BOUNDED: bool> Renderer<'a, BOUNDED> {
             - crate::style::broken_rules(tokens, &self.contexts[self.context])
     }
 
+    /// [`Self::weight`] without the style rules the text breaks.
     #[inline]
-    fn weight_rtokens(&self, derivation: &Derivation, tokens: &[RToken]) -> f32 {
+    fn weight_of_choices(&self, derivation: &Derivation) -> f32 {
         let named = self.key_named_count(derivation);
         KEY_WEIGHT * named as f32
             + PREFER_WEIGHT * (derivation.preferred as f32 - derivation.missed as f32)
-            - crate::style::broken_rules_rtokens(
-                tokens,
-                derivation.style_flags,
-                &self.contexts[self.context],
-                &self.grammar.word_table,
-                &self.dyn_words,
-            )
     }
 
     /// `found` best first, with the alternative each came from, keeping one tree of each
@@ -348,13 +345,26 @@ impl<'a, const BOUNDED: bool> Renderer<'a, BOUNDED> {
             let hash = hasher.finish();
             self.work.ranked += 1;
             self.work.read += self.tok_buf.len() as u64;
-            let score = self.style.score_rtokens(
-                &self.tok_buf,
-                &self.grammar.word_table,
-                &self.dyn_words,
-                false,
-                self.use_default_weights(),
-            ) + self.weight_rtokens(&derivation, &self.tok_buf);
+            let defaults = self.use_default_weights();
+            let flags = derivation.style_flags;
+            let key = (hash, self.tok_buf.len(), flags, self.context, defaults);
+            let (text, broken) = self.scores.get_or(key, || {
+                let table = &self.grammar.word_table;
+                let tokens = &self.tok_buf;
+                let context = &self.contexts[self.context];
+                (
+                    self.style
+                        .score_rtokens(tokens, table, &self.dyn_words, false, defaults),
+                    crate::style::broken_rules_rtokens(
+                        tokens,
+                        flags,
+                        context,
+                        table,
+                        &self.dyn_words,
+                    ),
+                )
+            });
+            let score = text + (self.weight_of_choices(&derivation) - broken);
             let alternative = opens.partition_point(|open| *open <= at);
             scored.push((score, hash, alternative, derivation));
         }

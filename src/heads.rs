@@ -6,7 +6,7 @@
 //! only have failed, so leaving it out changes no derivation and no order.
 use crate::grammar::{Grammar, Rule, RuleId, Sym};
 use crate::list_shapes::ListShapes;
-use crate::model::value::{Number, Value};
+use crate::model::value::{Map, Number, Value};
 use crate::pattern::{Item, Pattern};
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 use smallvec::SmallVec;
@@ -511,6 +511,11 @@ impl Digest {
     fn key(self) -> u128 {
         u128::from(self.0) << 64 | u128::from(self.1)
     }
+
+    fn digest(&mut self, key: u128) {
+        self.word(key as u64);
+        self.word((key >> 64) as u64);
+    }
 }
 
 impl Hasher for Digest {
@@ -536,6 +541,57 @@ impl Hasher for Digest {
 pub struct Values {
     ids: HashMap<(u128, bool), u32>,
     reaches: Vec<Rc<Reach>>,
+    digests: Digests,
+}
+
+/// The most records whose digests are kept at once.
+const MOST_DIGESTS: usize = 1 << 16;
+
+/// Each record's digest, made from its fields' digests, so a value printed again, or one
+/// inside it, costs one lookup and not a walk over everything under it. A record is known
+/// by where its shared fields are, and each entry holds a clone of them: no other record
+/// can be put at that place while the entry stands, and fields that are shared are never
+/// changed in place.
+#[derive(Debug, Default)]
+struct Digests(HashMap<usize, (u128, Map<String, Value>)>);
+
+impl Digests {
+    fn of(&mut self, value: &Value) -> u128 {
+        let mut state = Digest::default();
+        match value {
+            Value::Null => state.word(1),
+            Value::Bool(flag) => state.word(2 + u64::from(*flag)),
+            Value::Number(number) => number.hash(&mut state),
+            Value::String(text) => state.write(text.as_bytes()),
+            Value::Array(items) => {
+                state.word(4 + ((items.len() as u64) << 8));
+                for item in items {
+                    state.digest(self.of(item));
+                }
+            }
+            Value::Object(object) => {
+                let place = object
+                    .iter()
+                    .next()
+                    .map(|(name, _)| std::ptr::from_ref(name).addr());
+                if let Some((known, _)) = place.and_then(|place| self.0.get(&place)) {
+                    return *known;
+                }
+                state.word(5 + ((object.len() as u64) << 8));
+                for (name, item) in object {
+                    state.write(name.as_bytes());
+                    state.digest(self.of(item));
+                }
+                if let Some(place) = place {
+                    if self.0.len() >= MOST_DIGESTS {
+                        self.0.clear();
+                    }
+                    self.0.insert(place, (state.key(), object.clone()));
+                }
+            }
+        }
+        state.key()
+    }
 }
 
 impl Values {
@@ -555,7 +611,7 @@ impl Values {
         value: &Value,
         shapes: Option<&ListShapes>,
     ) -> (u32, Rc<Reach>) {
-        let key = value_digest(value);
+        let key = self.digests.of(value);
         let filtered = shapes.is_some();
         let id = *self.ids.entry((key, filtered)).or_insert_with(|| {
             let reach = if net.id != 0 {
