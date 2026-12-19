@@ -1,0 +1,483 @@
+# Flavor words (CR 207.2d): headings before a dash that have no rules meaning.
+# One a line, spelled as printed, in any order. See docs/adding-a-set.md.
+@list rules_flavor_label
+@prefix flavor_word_
+@initial either
+@sem String::$text
+
+10,000 Needles
+A Test of Your Reflexes!
+A Thousand Souls Die Every Day
+Aberrant Tinkering
+Abraxas
+Acid Breath
+Advanced Species
+Aegis of the Emperor
+Affirmative
+Allies
+Allons-y!
+Allure of Slaanesh
+Alluring Eyes
+Angelo Cannon
+Animal May-Ham
+Animate Chains
+Animate Walking Statue
+Arcane Life-support
+Architect of Deception
+Armour of Shrieking Souls
+Astral Projection
+Atomic Transmutation
+Avalanche!
+Avian Telepathy
+Avoidance
+Bad Breath
+Bad Wolf
+Battle Cannon
+Beacon of Hope
+Bear Form
+Bear Witness
+Benediction of the Omnissiah
+Berserk
+Berzerker
+Betrayal
+Bewitching Whispers
+Bigby's Hand
+Binding Contract
+Bio-Filtration System
+Bio-plasmic Barrage
+Bio-Plasmic Scream
+Blade of Magnus
+Blessing of Light
+Blind Betrayal
+Blitzball Captain
+Blood Chalice
+Blood Drain
+Blow Up
+Blue Magic
+Body-print
+Body Thief
+Brand-new Sky
+Brave Heart
+Bring it Down!
+Brontosaurus
+Brood Telepathy
+Burning Chains
+Byzantium Radiation
+Calim's Breath
+Camouflage
+... Catch
+Ceaseless Tempest
+Ceremorphosis
+Chainsword
+Chaos
+Chaos Control
+Chaosbringer
+Chapter Master
+Cheer
+Chef's Knife
+Children of the Cult
+Circle of Death
+Climb Over
+Cold Breath
+Combat Inspiration
+Come Fly With Me
+Command Codes
+Command Protocols
+Command Section
+Concealed Position
+Cone of Cold
+Confine to Quarters
+Confounding Clouds
+Conjure Elemental
+Consume Anomaly
+Coruscating Flames
+Cosmic Awareness
+Cosmo Memory
+Crash Landing
+Create Undead
+Crown of Madness
+Crushing Teeth
+Cunning Action
+Curse of the Walking Pox
+Cybernetic Senses
+Daemon Sword
+Dance
+Dark One's Own Luck
+Darkforce Inversion
+Darkness
+Deal with the Black Guardian
+Death Frenzy
+Death Sickle
+Decimate
+Designed Only for Killing
+Devastating Charge
+Devour Intellect
+Devourer of Souls
+Devouring Monster
+Diana
+Dinosaur Formula
+Displacement
+Dissolve
+Distract the Horde
+Divine Intervention
+Do You Like Squirrels?
+Dominate Monster
+Double Overdrive
+Drag Below
+Dragonfire Dive
+Drain Life
+Draw Arcanum
+Dualcast
+Dynastic Advisor
+Dynastic Codes
+Dynastic Command Node
+Echo of the First Murder
+Echo of the Lost
+ED-E My Love
+Elite Troops
+Embiggen Fist
+Endless Swarm
+Endurant
+Engulf
+Enmitic Exterminator
+Enthralling Performance
+Eternity Gate
+Eukrasia
+Evasive Maneuvers
+Executive Authority
+Exile Cannon
+Exterminate!
+Fabricator Claw Array
+Fallen Warrior
+Fast Healing
+Fateful Bite
+Fear Gas
+Feeder Mandibles
+Field Reprogramming
+Find New Host
+Fire Breath
+Fire Cross
+Fire of Tzeentch
+First Contact
+Flare Star
+Flesh Flayer
+Flesh Hooks
+Flurry of Blows
+Focus Beam
+For Auld Lang Syne
+Frenzied Metabolism
+Frenzied Rampage
+From the Future
+Full Party
+Gae Bolg
+Gathered Swarm
+Gatling Blaster
+Genestealer's Kiss
+Genius Industrialist
+Genomic Enhancement
+Gift of Chaos
+Gift of Tiamat
+Glory of Battle
+Go for the Goal!
+Goblin Formula
+Golden Rule
+GOOOOAAAALLL!
+Gotta Go Fast
+Grand Strategist
+Grand Summon
+Grant an Advantage
+Grav-cannon
+Grenades!
+Guardian Protocols
+Gust of Wind
+Hagneia
+Harbinger of Despair
+Healing Tears
+Heavy Power Hammer
+Heavy Rock Cutter
+Here I Rule
+Hero's Sundering
+History Teacher
+Hive Mind
+Homunculus Servant
+Horrific Symbiosis
+How Civil of You
+Hunt for Heresy
+Hunters for Hire
+Hyper Thrusters
+Hyperphase Threshers
+Hypertoxic Miasma
+I. AM. TALKING!
+I LOVE Squirrels!
+Ignite Your Spark
+Immune
+Impossible Girl
+In You, All Things Are Possible
+Infesting Spores
+Inquisition Agents
+Insatiable Hunger
+Intangibility
+Into the TARDIS
+Invasion Beams
+Invoke Duplicity
+I've Come Up with a New Recipe!
+Jenova Cells
+Jolly Gutpipes
+Jump
+Keen Senses
+Keen Sight
+Krishna
+Leading from the Front
+Leap of Faith
+Leap Strike
+Lethal Voice
+Life Drain
+Light Party
+Lightbringer and Hero's Shield
+Lightning Breath
+Lizard Formula
+Locus of Slaanesh
+Look to the Stars
+Lord of Chaos
+Lord of the Pyrrhian Legions
+Lord of Torment
+Loud Ruckus
+Low Gravity
+Lucky Slots
+Lure the Unwary
+Machina
+Mage Hand
+Magical Tinkering
+Make Them Pay
+Mama's Coming
+Mantle of Inspiration
+Mark of Chaos Ascendant
+Martyrdom
+Master of Machines
+Master Tactician
+Matter Absorption
+Medicus Ministorum
+Meet in Reverse
+Mental Organism
+Midnight Entity
+Mind Swap
+Mine Vibranium
+Miracle Worker
+Mold Earth
+Mold Harvest
+Molting Exoskeleton
+Mug
+Multi-threat Eliminator
+Murasame
+Mutsunokami
+My First Friend
+My Will Be Done
+Mystic Arcanum
+Natural Recovery
+Natural Shelter
+Negative
+Negative Energy Cone
+Neurotraumal Rod
+Nitro-9
+No Mercy
+No One Dies!
+Nosh
+One for My Baby
+Origami-Fu
+Pact Boon
+Parade!
+Parallel Universe
+Particle Beam
+Pavitr's Sevā
+Peaceful Coexistence
+Perfect Illumination
+Perseus's Bow
+Phaeron
+Phalanx Commander
+Pheromone Trail
+Photographic Reflexes
+Plasma Incinerator
+Play Arcanum
+Poison Breath
+Polymorphine
+Praesidium Protectiva
+Praise Him
+Pray
+Primarch of the Death Guard
+Prince of Chaos
+Prismatic Gallery
+Probing Telepathy
+Proclamator Hailer
+Project Image
+Protect
+Protection Fighting Style
+Protector
+Psionic Adept
+Psionic Spells
+Psychic Abomination
+Psychic Blades
+Psychic Defense
+Psychic Stimulus
+Radar Sense
+Rage
+Rage Beyond Death
+Raise
+Rapacious Hunger
+Rapid-fire Battle Cannon
+Rapid Regeneration
+Rappel Down
+Rat Tail
+Reckless Behavior
+Red-Eye
+Rejuvenation
+Relentless March
+Repair Barge
+Resuscitation Pack
+Reverberating Summons
+Rites of Banishment
+Rogue Trader
+Ronso Rage
+Rope Dart
+Rosarius
+Rot Fly
+Rough Divide
+Royal Guard
+Ruinous Ascension
+Sage Project
+Sanctified Rules of Combat
+Sarcophagus
+Scavenge the Dead
+Science Teacher
+Scions' Secretary
+Scorching Ray
+Search the Room
+Second in Command
+Secrets of the Soul
+Seismic Takedown
+Selfie Shot
+Sensational Save
+Sense the Good
+Share
+Share Intelligence
+Shieldwall
+Shiva's Aid
+Shooting Star
+Shrieking Gargoyles
+Siege Monster
+Sigil of Corruption
+Sixty-Six Seconds
+Sketch and Lore
+Skilled Outrider
+Skyswarm
+Sleight of Hand
+Smear Campaign
+Sneak Attack
+Sokratic Dialogue
+Song of the Ood
+Sonic Attack
+Sonic Blast
+Sonic Blaster
+Sonic Booster
+Sorcerous Elixir
+Sorcerous Inspiration
+Spawn Termagants
+Spear of the Void Dragon
+Spiked Retribution
+Spirit of the Whalaqee
+Spiritual Leader
+Split
+Spoilers
+Spore Chimney
+Stagger
+Starfall
+Starscourge
+Steal
+Still Point in Time
+Stowage
+Strategic Coordinator
+Stunning Strike
+Subterranean Assault
+Summary Execution
+Summon
+Super Nova
+Suppressing Fire
+Survey the Realm
+Suspended Animation
+Symphony of Pain
+Synapse Creature
+Synaptic Disintegrator
+Tail Spikes
+Targeting Relay
+Team TARDIS
+Teleport
+Temporal Foresight
+Terror from the Deep
+The Allagan Eye
+The Betrayer
+The Big Chair
+The Last Centurion
+The Minstrel's Ballad
+The Most Important Punch in History
+The Nuka-Cola Challenge
+The Reunion
+The Seven-fold Chant
+The Will of the Hive Mind
+Those Who Came Before
+Three Autostubs
+Throw
+Throw ...
+Throw Wide the Gates
+Tie Up
+Time Compression
+Time Lord's Prerogative
+Timey-Wimey
+Titanic
+Tools
+Top of the Food Chain
+Toxic Spores
+Trace Aether
+Tragic Backstory
+Trance
+Transdimensional Scout
+Translocation Protocols
+Treasure Hunter
+Trick Arrows
+Tunnel Snakes Rule!
+Two-Headed Coin
+Tyrannosaurus Rex
+Ultima Founding
+Ultimate Sacrifice
+Unbreakable Skin
+Undying Vengeance
+Unearthly Power
+Unlock Ability
+Unquestionable Wisdom
+Unreliable Visions
+Unrivaled Lethality
+Vanguard Species
+Veil of Time
+Venom Blast
+Vibro-Shock Gauntlets
+Vicious Mockery
+Void Shields
+Warp Blast
+Warp-Strike
+Warp Vortex
+Wasp's Sting
+Watchful Eye
+Water Always Wins
+Wave Cannon
+Weapons Hot
+Web Support
+Weird Insight
+Whirlwind
+Whispers of the Grave
+Wild Card
+Wild Magic Surge
+Wild Shape
+Wind Walk
+Woman Who Walked the Earth
+Would You Like A...?
+Wraith Form
+Xenos Cunning
+You can never leave

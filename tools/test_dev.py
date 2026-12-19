@@ -36,6 +36,13 @@ class BuildInputTests(unittest.TestCase):
         self.append('grammar/syntax/actions.ebnf')
         self.assertEqual(dev.source(self.root), self.before)
 
+    def test_name_tables_are_overrides_too(self):
+        self.assertIn('--module=lexicon/card-names=/dev/null', dev.modules(self.root))
+        path = self.root/'grammar/lexicon/card-names.txt'
+        path.parent.mkdir(parents=True)
+        path.write_text('# Names.\n')
+        self.assertIn(f'--module=lexicon/card-names={path}', dev.modules(self.root))
+
     def test_new_and_removed_syntax_modules_are_explicit_overrides(self):
         path = self.root/'grammar/syntax/extra.ebnf'
         path.write_text('extra ::= "word"')

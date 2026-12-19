@@ -1,0 +1,56 @@
+# Names of tokens an effect creates, written after "named".
+# One a line, spelled as printed, in any order. See docs/adding-a-set.md.
+@list created_token_name
+@prefix created_name_
+@sem String::$text
+
+# The token's literal name is independent of its source and characteristics.
+Ajani's Pridemate
+Ballistic Boulder
+Blue Horror
+Butterfly
+Cadet
+Carnivore
+Cloud Sprite
+# The explicit name is independent of the token recipe.
+Cordyceps Infected
+Doombot
+Fblthp
+Feather
+Festering Goblin
+Follower of Fleem
+Goldmeadow Harrier
+Hornet
+Kelp
+Kobolds of Kher Keep
+# A token name is independent of its variable characteristics.
+Koma's Coil
+Lightning Rager
+Llanowar Elves
+Lotus
+# A following sentence describes the created Aura's intrinsic abilities.
+Mark of the Rani
+Metallic Sliver
+Meteorite
+# Named token identities are independent of their characteristics.
+Minor Demon
+Moloid
+Nalaar Aetherjet
+New Planet
+Ornithopter
+Phantasmal Angel
+Reliquary Dragon
+# A statless named snow artifact carries its own quoted ability.
+Replicated Ring
+Scrap
+# A named token can finish its intrinsic ability list with a quoted sentence.
+Spark Elemental
+Stone Boulder
+Stoneforged Blade
+Storm Crow
+Sword
+Twin
+Wasp
+Wirefly
+Wolves of the Hunt
+Wood

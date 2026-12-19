@@ -451,19 +451,7 @@ token_recipe_all_colors ::= signed_number "/" signed_number token_subtypes token
 /* @sem CardType::[Enchantment, Artifact, Creature] */
 tt_enchantment_artifact_creature ::= "enchantment" "artifact" "creature"
 
-created_token_name ::= created_name_fblthp | created_name_follower_of_fleem | created_name_void | created_name_lotus | created_name_doombot | created_name_stoneforged_blade | created_name_new_planet | card_name_wolves_of_the_hunt | created_name_replicated_ring | created_name_scrap | created_name_koma_coil | created_name_hornet | created_name_nalaar_aetherjet | created_name_ajanis_pridemate | created_name_minor_demon | created_name_kelp | created_name_ballistic_boulder | created_name_blue_horror | card_name_storm_crow | created_name_wood | created_name_wasp | created_name_butterfly | created_name_metallic_sliver | created_name_feather | card_name_kobolds_of_kher_keep | created_name_carnivore | created_name_reliquary_dragon | card_name_wirefly | created_name_festering_goblin | created_name_moloid | created_name_spark_elemental | card_name_llanowar_elves | created_name_mark_of_rani | created_name_meteorite | created_name_sword | created_name_cloud_sprite | card_name_ornithopter | created_name_twin | created_name_cordyceps_infected | card_name_lightning_rager | created_name_goldmeadow_harrier | created_name_cadet | created_name_stone_boulder | created_name_phantasmal_angel
-
-/* @sem String::'Wood' */
-created_name_wood ::= "Wood"
-
-/* @sem String::'Wasp' */
-created_name_wasp ::= "Wasp"
-
-/* @sem String::'Butterfly' */
-created_name_butterfly ::= "Butterfly"
-
-/* @sem String::'Metallic Sliver' */
-created_name_metallic_sliver ::= "Metallic" "Sliver"
+created_token_name ::= created_name_void
 
 /* @sem Expr::CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_phrase, AttachedTo(SameObject(Source))])}) */
 count_attached_to_him ::= filter_phrase "attached" "to" "him"
@@ -624,9 +612,6 @@ copy_chosen_creatures ::= plural_target_count_any "target" "creatures" you_contr
 /* @sem Instruction::[...$clause_copy_chosen_creatures_with_keyword, Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:EndStepBegins, players:All}, start:Immediately, body:_{instructions:[Effect{result:@next, operation:Move{objects:$created_batch_reference, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}]}}}] */
 instructions_copy_chosen_keyword_cleanup ::= clause_copy_chosen_creatures_with_keyword "." "exile" created_batch_reference "at" "the" "beginning" "of" "the" "next" "end" "step"
 
-/* @sem String::'Feather' */
-created_name_feather ::= "Feather"
-
 /* Both token statistics refer to the power of the devoured event object. */
 /* @sem TokenSpec::TokenSpec{amount:$token_amount, words:CreatingEffect, recipe:Defined{name:FromSubtypes, colors:$token_colors, card_types:$token_types, subtypes:$token_subtypes, power_toughness:[Earlier{what:Devoured, measure:Of(Power)}, Earlier{what:Devoured, measure:Of(Power)}]}} */
 token_devoured_power ::= token_amount "X" "/" "X" token_colors token_subtypes token_types "token" "," "where" "X" "is" "the" "devoured" "creature's" "power"
@@ -733,9 +718,6 @@ explicit_token_marit_lage ::= "Marit" "Lage"
 
 /* Plural named recipes compose with independently specified abilities. */
 
-/* @sem String::'Blue Horror' */
-created_name_blue_horror ::= "Blue" "Horror"
-
 /* @sem %created_token($token_recipe, $token_x_prior_counters) */
 token_defined_x_tapped ::= "X" "tapped" token_recipe "," "where" "X" "is" token_x_prior_counters
 
@@ -806,9 +788,6 @@ create_each_named_tapped_mana ::= "for" "each" count_each_mana_source "," "creat
 /* @sem TokenRecipe::Defined(_{name:FromSubtypes, colors:[White, Blue, Black, Red, Green], card_types:$token_types, subtypes:$token_subtypes, power_toughness:[$signed_number, $signed_number_2], abilities:$token_abilities}) */
 token_recipe_all_colors_with ::= signed_number "/" signed_number token_subtypes token_types "token" "with" token_abilities "that's" "all" "colors"
 
-/* @sem String::'Carnivore' */
-created_name_carnivore ::= "Carnivore"
-
 /* The plural subject identifies the preceding creation batch; the rule lasts while the source remains. */
 /* @sem Instruction::[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects($created_tokens_goaded_subject), changes:[Rule(GoadedBy(AbilityController))], duration:WhileOnBattlefield(Source), evaluation:LiveObjects}}] */
 clause_created_tokens_goaded ::= created_tokens_goaded_subject "are" "goaded" "for" "as" "long" "as" "this" "Saga" "remains" "on" "the" "battlefield"
@@ -821,16 +800,6 @@ created_tokens_goaded_subject ::= "the" "tokens"
 chapter_quoted_token_program ::= "create" token_amount token_recipe_plain "with" chapter_quoted_token_abilities
 
 chapter_quoted_token_abilities ::= chapter_vanishing_quoted_abilities | named_x_attack_abilities | target_other_quote_list | chapter_token_abilities_list
-
-/* Named token identities are independent of their characteristics. */
-/* @sem String::'Minor Demon' */
-created_name_minor_demon ::= "Minor" "Demon"
-
-/* @sem String::'Kelp' */
-created_name_kelp ::= "Kelp"
-
-/* @sem String::'Ballistic Boulder' */
-created_name_ballistic_boulder ::= "Ballistic" "Boulder"
 
 /* Colors may follow the description of the token. */
 /* @sem TokenRecipe::Defined(_{name:FromSubtypes, colors:$token_colors, card_types:$token_types, subtypes:$token_subtypes, power_toughness:[$signed_number, $signed_number_2]}) */
@@ -976,10 +945,6 @@ scoped_token_exile_end ::= "exile" created_reference "at" "the" "beginning" "of"
 /* @sem Operation::@created_result(Operation::CreateTokens{players:@subject, tokens:[TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:$token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[Blocking(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([$filter_phrase, AttackingDefender(Players(One(AbilityController)))])}), index:0})]}}) */
 create_blocking_single ::= "create" "a" token_recipe "that's" "blocking" "target" filter_phrase "attacking" "you"
 
-/* The token's literal name is independent of its source and characteristics. */
-/* @sem String::'Ajani''s Pridemate' */
-created_name_ajanis_pridemate ::= "Ajani's" "Pridemate"
-
 /* The first action completes before the independent condition and creation. */
 /* @sem Instruction::[Effect{result:@next, operation:$operation}, If{condition:$condition_no_counters, then:Program{instructions:[$conditional_token_creation]}, otherwise:Program{}}] */
 instructions_then_conditional_creation ::= operation "." "then" "if" condition_no_counters "," conditional_token_creation
@@ -1044,9 +1009,6 @@ token_recipe_named_all_colors ::= signed_number "/" signed_number token_subtypes
 
 /* @sem TokenRecipe::@token_abilities($token_recipe_named_all_colors, $token_ability_description) */
 token_recipe_named_all_colors_with ::= token_recipe_named_all_colors token_ability_description
-
-/* @sem String::'Reliquary Dragon' */
-created_name_reliquary_dragon ::= "Reliquary" "Dragon"
 
 /* The closing quotation carries the sentence's period. The list must end in
    a quoted ability so that the enclosing activation need not add another. */
@@ -1139,9 +1101,6 @@ program_tapped_token_death_replacement ::= "create" "a" "tapped" singular_counte
 /* @sem %trigger($turn_event, $program_tapped_token_death_replacement) */
 triggered_tapped_token_death_replacement ::= "at" turn_event "," program_tapped_token_death_replacement
 
-/* @sem String::'Nalaar Aetherjet' */
-created_name_nalaar_aetherjet ::= "Nalaar" "Aetherjet"
-
 /* Only the enclosing exile-payment activation may supply this receipt. */
 /* @sem TokenSpec::TokenSpec{amount:$counter_amount, words:CreatingEffect, recipe:Defined{name:$paid_exile_token_name, supertypes:[Legendary], colors:$token_colors, subtypes:$token_subtypes, card_types:$token_types, power_toughness:[$signed_number, $signed_number_2], abilities:[Keyword($keyword_value)], abilities_of:[CostObjects{payment:Activation, component:[1], view:Performed, phase:After}, List([Term{family:CheckHasable, form:TriggeredAbility}])]}} */
 paid_exile_legendary_token ::= paid_exile_token_name "," counter_amount "legendary" signed_number "/" signed_number token_colors token_subtypes token_types "token" "with" keyword_value "and" "all" "triggered" "abilities" "of" "the" "exiled" "cards"
@@ -1183,9 +1142,6 @@ copy_choice_zone_modes ::= "choose" "target" lasting_permanent_type "card" "in" 
 
 /* @sem Ability::Activated{origin:Ordinary, cost:Cost{parts:[Loyalty($loyalty_heading)]}, limits:ActivationLimits{sorcery:true}, announcement:Announcement{modes:$copy_choice_zone_modes}, body:Program{}} */
 loyalty_copy_choice_zones ::= loyalty_heading ":" copy_choice_zone_modes
-
-/* @sem String::'Festering Goblin' */
-created_name_festering_goblin ::= "Festering" "Goblin"
 
 /* An explicitly named token can carry a prohibition and a scoped departure
    trigger. The card named by the return remains an independent operand. */
@@ -1235,16 +1191,6 @@ instructions_copy_fill_tokens ::= "choose" affected "." "for" "each" value "," "
 /* The two creations share the printed recipe and the same bound spell expenditure. */
 /* @sem Instruction::[Effect{result:@mark, operation:BindValue{value:ManaSpent{object:Source, filter:_{}, aggregation:Count}}}, Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[_{amount:Constant(1), words:CreatingEffect, recipe:Defined{name:FromSubtypes, colors:$token_colors, card_types:$token_types, subtypes:$token_subtypes, power_toughness:[BoundValue(@marked), BoundValue(@marked)], abilities:$token_abilities}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}, Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[_{amount:CountPlayers(Intersection([OpponentsOf(AbilityController), Matching{binding:0, condition:Compare{left:CountCounters(_{recipients:Players(One(Bound(0))), kind:Named(PoisonCounter), information:CurrentOrLastKnown}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:$number}}}])), words:CreatingEffect, recipe:Defined{name:FromSubtypes, colors:$token_colors, card_types:$token_types, subtypes:$token_subtypes, power_toughness:[BoundValue(@marked), BoundValue(@marked)], abilities:$token_abilities}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}] */
 clause_mana_sized_token_poisoned_opponents ::= "create" "an" "X" "/" "X" token_colors token_subtypes token_types "token" "with" token_abilities "," "where" "X" "is" "the" "amount" "of" "mana" "spent" "to" "cast" "this" "spell" "." "then" "for" "each" "opponent" "with" number "or" "more" "poison" "counters" "," "you" "create" "another" "one" "of" "those" "tokens"
-
-/* @sem String::Hornet */
-created_name_hornet ::= "Hornet"
-
-/* @sem String::'Moloid' */
-created_name_moloid ::= "Moloid"
-
-/* A named token can finish its intrinsic ability list with a quoted sentence. */
-/* @sem String::'Spark Elemental' */
-created_name_spark_elemental ::= "Spark" "Elemental"
 
 /* @prefer always */
 /* @sem TokenRecipe::@token_abilities($token_recipe_explicit_name, $token_named_end_ability_list) */
@@ -1362,10 +1308,6 @@ random_equipment_copy_token ::= "a" "token" "that's" "a" "copy" "of" "a" "random
 
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[$random_equipment_copy_token], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}, Effect{result:@next, operation:Attach{attachments:Created(@prior), host:$object_ref}}]} */
 program_random_equipment_attach ::= "create" random_equipment_copy_token "." "attach" "that" "Equipment" "to" object_ref
-
-/* A following sentence describes the created Aura's intrinsic abilities. */
-/* @sem String::'Mark of the Rani' */
-created_name_mark_of_rani ::= "Mark" "of" "the" "Rani"
 
 /* @sem Instruction::[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:$counter_a, words:CreatingEffect, recipe:Defined{name:Explicit($created_token_name), colors:$token_colors, card_types:[Enchantment], subtypes:[Aura], abilities:[$enchant_permanents, $static_ordinary_ability]}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[AttachedTo($object_ref)]}}}] */
 instructions_attached_named_aura_quoted ::= "create" counter_a token_colors "Aura" "enchantment" "token" "named" created_token_name "attached" "to" object_ref "." "that" "token" "has" enchant_permanents "and" '"' static_ordinary_ability '"'
@@ -1628,9 +1570,6 @@ token_recipe_statless_named ::= token_colors token_types "token" "named" created
 /* @sem TokenRecipe::Defined(_{name:Explicit($created_token_name), colors:$token_colors, card_types:$token_types}) */
 token_recipe_statless_named_plural ::= token_colors token_types "tokens" "named" created_token_name
 
-/* @sem String::'Scrap' */
-created_name_scrap ::= "Scrap"
-
 /* @sem TokenName::Explicit('Ashaya, the Awoken World') */
 explicit_token_ashaya ::= "Ashaya" "," "the" "Awoken" "World"
 
@@ -1695,15 +1634,8 @@ instructions_linked_graveyard_tokens ::= "put" linked_exiled_each "into" "its" "
 /* @sem %sequence($instructions_linked_graveyard_tokens, $instructions) */
 instructions_linked_graveyard_tokens_more ::= instructions_linked_graveyard_tokens "." instructions
 
-/* A statless named snow artifact carries its own quoted ability. */
-/* @sem String::'Replicated Ring' */
-created_name_replicated_ring ::= "Replicated" "Ring"
-
 /* @sem TokenRecipe::Defined{name:Explicit($created_token_name), supertypes:[Snow], card_types:[Artifact], abilities:[$token_quoted]} */
 named_snow_artifact_recipe ::= "colorless" "snow" "artifact" "tokens" "named" created_token_name "with" token_quoted
-
-/* @sem String::'Meteorite' */
-created_name_meteorite ::= "Meteorite"
 
 /* The entering token is both the event subject and the damage source. */
 /* @sem Ability::Triggered{event:ZoneChange{objects:SameObject(Source), to:Battlefield}, limits:_{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:DealDamage{source:EventSubject, recipients:$recipients, amount:$number, preventable:true, additional:[]}}]}} */
@@ -2062,9 +1994,6 @@ copy_plural_creature_stats_two_keywords ::= "they're" value "/" value "creatures
 /* @sem TokenRecipe::Defined(_{name:Explicit($created_token_name), colors:$token_colors, card_types:$token_types, subtypes:$token_subtypes, abilities:$token_intrinsic_pair}) */
 token_recipe_named_statless_with ::= token_colors token_subtypes token_types "token" "named" created_token_name "with" token_intrinsic_pair
 
-/* @sem String::Sword */
-created_name_sword ::= "Sword"
-
 /* @sem Ability::Static{kind:Ordinary, affected:Objects(One(AttachedTo(Source))), changes:[Pump{power:$signed, toughness:$signed_2}]} */
 token_equipped_pump ::= "equipped" "creature" "gets" signed "/" signed
 
@@ -2076,9 +2005,6 @@ token_equip_scoped ::= keyword_equip
 
 /* @sem Ability::[$token_quoted_equipped_pump, $token_equip_scoped] */
 token_intrinsic_pair ::= token_quoted_equipped_pump "and" token_equip_scoped
-
-/* @sem String::'Cloud Sprite' */
-created_name_cloud_sprite ::= "Cloud" "Sprite"
 
 /* Two created tokens are the antecedent of the distributed counter choice. */
 /* @sem Instruction::[Effect{result:@mark, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:Constant(2), words:CreatingEffect, recipe:$pair_quoted_token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}, Effect{result:@next, operation:DuplicateCounters{from:CounterSource::On(Objects($affected)), to:Objects(Created(@marked)), copies:OneOfEachKindDistributed}}] */
@@ -2180,16 +2106,9 @@ instructions_create_departure_damage ::= "create" "a" token_recipe_base token_ke
 /* @sem Ability::[Keyword($keyword_name), Mechanic{mechanic:CumulativeUpkeep, cost:Cost{parts:[Mana($mana_symbols)]}}] */
 token_keyword_upkeep_sentence ::= "." "it" "has" keyword_name "and" '"' "cumulative" "upkeep" mana_symbols "." '"'
 
-/* A token name is independent of its variable characteristics. */
-/* @sem String::'Koma''s Coil' */
-created_name_koma_coil ::= "Koma's" "Coil"
-
 /* A named statless land retains its subtype and intrinsic abilities independently. */
 /* @sem TokenRecipe::Defined(_{name:Explicit($created_token_name), card_types:[Land], subtypes:$token_subtypes}) */
 token_recipe_named_subtyped_land ::= token_subtypes "land" "token" "named" created_token_name
-
-/* @sem String::'New Planet' */
-created_name_new_planet ::= "New" "Planet"
 
 /* The final quoted intrinsic ability closes the creation sentence. */
 /* @sem TokenRecipe::@token_abilities($token_recipe_named_subtyped_land, $target_other_quote_list) */
@@ -2369,9 +2288,6 @@ token_sacrifice_cleanup ::= "sacrifice" "the" "token" "at" token_cleanup_event
 /* @sem Ability::Triggered{event:$event_clause, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$create_named_separate_stats}, $token_sacrifice_cleanup]}} */
 triggered_named_stats_cleanup ::= event_clause "," create_named_separate_stats "." token_sacrifice_cleanup "."
 
-/* @sem String::'Twin' */
-created_name_twin ::= "Twin"
-
 /* The target and created token are linked within this complete program: the
    delayed sacrifice consumes precisely the token creation receipt. */
 /* @sem Program::Program{instructions:[Effect{result:@mark, operation:CreateTokens{players:One(AbilityController), tokens:[_{amount:Constant(1), words:CreatingEffect, recipe:Copy{object:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([Not(Token), CardType(Creature), AttackingDefender(Players(One(EventOtherPlayer)))])}), index:0}, exceptions:$entry_copy_stats_tail}}], entry:BattlefieldArrival{tapped:true, counters:[], states:[Attacking{player:EventOtherPlayer}]}}}, Effect{result:@next, operation:CreateDelayedTrigger{event:$token_cleanup_event, start:Immediately, body:_{instructions:[Effect{result:@next, operation:@sacrificed_result(Operation::Sacrifice{players:One(AbilityController), objects:Created(@marked)})}]}}}]} */
@@ -2481,10 +2397,6 @@ choice_token_two_keywords_trigger ::= keyword_value "," keyword_value "," "and" 
 /* The choice actor and each of the two token descriptions are independent. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:ChooseAction{actor:$players_singular, options:[List([$choice_token_operand]), List([]), List([$choice_token_operand_2]), List([])]}}]} */
 players_choose_token_program ::= players_singular "creates" "their" "choice" "of" choice_token_operand "or" choice_token_operand
-
-/* The explicit name is independent of the token recipe. */
-/* @sem String::'Cordyceps Infected' */
-created_name_cordyceps_infected ::= "Cordyceps" "Infected"
 
 /* A named plural recipe and the amount of mana are independently printable operands. */
 /* @prefer always */
@@ -2611,18 +2523,12 @@ chapter_vanishing_quoted_abilities ::= "vanishing" number "and" token_quoted
 /* @sem TokenRecipe::Defined(_{name:Explicit($created_token_name), colors:$token_colors, card_types:$token_types, subtypes:$token_subtypes}) */
 token_recipe_named_subtyped_statless ::= token_colors token_subtypes token_types "token" "named" created_token_name
 
-/* @sem String::'Stoneforged Blade' */
-created_name_stoneforged_blade ::= "Stoneforged" "Blade"
-
 /* Intrinsic abilities belong to the created Equipment, including its equip frame. */
 /* @sem Ability::Static{kind:Ordinary, affected:Objects(One(AttachedTo(Source))), changes:[Pump{power:$signed, toughness:$signed_2}, GrantKeyword($keyword_name)]} */
 token_equipped_pump_keyword ::= "equipped" "creature" "gets" signed "/" signed "and" "has" keyword_name
 
 /* @sem Ability::[Keyword($keyword_name), @holder($token_equipped_pump_keyword), @holder($keyword_equip)] */
 token_intrinsic_keyword_equipment ::= keyword_name "," '"' token_equipped_pump_keyword "," '"' "and" keyword_equip
-
-/* @sem String::'Goldmeadow Harrier' */
-created_name_goldmeadow_harrier ::= "Goldmeadow" "Harrier"
 
 /* The copy exceptions describe each member of the created attacking batch. */
 /* @sem Operation::@created_result(Operation::CreateTokens{players:@subject, tokens:[TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:Copy{object:$object_ref, exceptions:$copy_exceptions_plain}}], entry:BattlefieldArrival{tapped:true, counters:[], states:[Attacking{}]}}) */
@@ -2706,9 +2612,6 @@ equipment_quote_counter_pump ::= "equipped" "creature" "gets" "+" "1" "/" "+" "1
 /* @sem Expr::CountCounters{recipients:Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_plural, ObjectFilter::ControlledBy(One(AbilityController)))}), kind:$counter_kind, information:CurrentOrLastKnown} */
 equipment_quote_counter_population ::= counter_kind "counter" "among" filter_plural "you" "control"
 
-/* @sem String::'Cadet' */
-created_name_cadet ::= "Cadet"
-
 /* @sem TokenRecipe::Defined{name:FromSubtypes, colors:[Red, Green], card_types:[Artifact], subtypes:[Heartwood], abilities:[@scope(Ability::Activated{origin:Ordinary, cost:_{parts:[TapSymbol]}, limits:_{}, announcement:_{}, body:_{instructions:[Effect{result:@next, operation:AddMana{players:One(AbilityController), mana:ChooseOne([Amount{color:Red, amount:Constant(1)}, Amount{color:Green, amount:Constant(1)}])}}]}})]} */
 tn_heartwood ::= "Heartwood"
 
@@ -2724,14 +2627,8 @@ activated_counter_removal_tokens ::= mana_symbols "," "{" "T" "}" "," "↑" cost
 /* @sem TokenSpec::TokenSpec{amount:$counter_amount, words:CreatingEffect, recipe:Defined{name:Explicit(Galactus), supertypes:[Legendary], colors:$token_colors, subtypes:$token_subtypes, card_types:$token_types, power_toughness:[$signed_number, $signed_number_2], abilities:[$keyword_ability, $keyword_ability_2, @holder(@scope(Ability::Triggered{event:Object{event:Attacks, objects:SameObject(Source)}, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence}))]}} */
 token_galactus_attack ::= "Galactus" "," counter_amount "legendary" signed_number "/" signed_number token_colors token_subtypes token_types "token" "with" keyword_ability "," keyword_ability "," "and" '"' "whenever" "Galactus" "attacks" "," program_sentence '"'
 
-/* @sem String::'Doombot' */
-created_name_doombot ::= "Doombot"
-
 /* @sem String::'Axe' */
 named_equipment_axe ::= "Axe"
-
-/* @sem String::'Stone Boulder' */
-created_name_stone_boulder ::= "Stone" "Boulder"
 
 /* Additional tokens use the written recipe and a rounded-down game-wide life total. */
 /* @sem Instruction::[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:$token_recipe}], entry:BattlefieldArrival{}}}, Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:Divide{numerator:EventHistory{event:Player{event:GainsLife, players:One(AbilityController)}, window:ThisGame, measure:TotalAmount}, denominator:$number, rounding:Down}, words:CreatingEffect, recipe:$token_recipe}], entry:BattlefieldArrival{}}}] */
@@ -2744,9 +2641,6 @@ create_for_planar_die_rolls ::= "create" "a" token_recipe "for" "each" "time" "t
 /* Name and intrinsic abilities are independent token recipe operands. */
 /* @sem TokenRecipe::Defined(_{name:Explicit($created_token_name), colors:$token_colors, card_types:$token_types, subtypes:$token_subtypes, power_toughness:[$signed_number, $signed_number_2], abilities:$token_abilities}) */
 token_named_before_abilities ::= signed_number "/" signed_number token_colors token_subtypes token_types "token" "named" created_token_name "with" token_abilities
-
-/* @sem String::'Phantasmal Angel' */
-created_name_phantasmal_angel ::= "Phantasmal" "Angel"
 
 /* The quoted token is the target and the sacrifice object. */
 /* @sem Ability::Triggered{event:BecomesTarget{objects:SameObject(Source), kind:SpellOrAbility, by:Term{family:SpellsAndAbilities, form:AnySpellOrAbility}}, limits:_{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:Sacrifice{players:One(AbilityController), objects:One(Source)}}]}} */
@@ -2774,9 +2668,6 @@ create_then_duplicate_departed_counters ::= "create" "a" token_recipe "," "then"
 /* An artifact token without stated colors is colorless; its abilities belong to it. */
 /* @sem TokenRecipe::Defined{ name:FromSubtypes, colors:[], card_types:[Artifact], subtypes:$token_subtypes, power_toughness:[$signed_number, $signed_number_2], abilities:$token_abilities } */
 token_artifact_stats_implicit_color_with ::= signed_number "/" signed_number token_subtypes "artifact" "token" "with" token_abilities
-
-/* @sem String::'Lotus' */
-created_name_lotus ::= "Lotus"
 
 /* @sem TokenRecipe::Defined(_{name:Explicit($created_token_name), colors:$token_colors, card_types:$token_types, abilities:$token_abilities}) */
 token_statless_named_before_abilities ::= token_colors token_types "token" "named" created_token_name "with" token_abilities
@@ -2867,18 +2758,12 @@ food_poison_plural ::= count_plural "poison" "counters"
 /* @sem Operation::@created_result(Operation::CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:CopyAtRandom{cards:Term{family:CardsInOracle, form:And, operands:[Term{family:CardsInOracle, form:IsCreatureType, operands:[Vocabulary{family:CreatureType, form:@subtype_name($creature_subtype)}]}, Term{family:CardsInOracle, form:IsCardtype, operands:[Vocabulary{family:CardType, form:Creature}]}]}}}], entry:BattlefieldArrival{tapped:true, counters:[], states:[Attacking{}]}}) */
 create_random_creature_copy_attacking ::= "create" "a" "tapped" "and" "attacking" "token" "that's" "a" "copy" "of" "a" "random" creature_subtype "creature" "card"
 
-/* @sem String::'Follower of Fleem' */
-created_name_follower_of_fleem ::= "Follower" "of" "Fleem"
-
 /* Artifact creature token recipes omit the color when it is colorless. */
 /* @sem TokenRecipe::Defined{ name:FromSubtypes, colors:[], card_types:$tt_artifact_creature, subtypes:$token_subtypes, power_toughness:[$signed_number, $signed_number_2] } */
 token_recipe_implicit_colorless_artifact_creature ::= signed_number "/" signed_number token_subtypes tt_artifact_creature "tokens"
 
 /* @sem String::'Kirri' */
 titled_token_kirri ::= "Kirri"
-
-/* @sem String::'Fblthp' */
-created_name_fblthp ::= "Fblthp"
 
 /* @sem TokenRecipe::Named('Mana Crypt') */
 tn_mana_crypt ::= "Mana" "Crypt"

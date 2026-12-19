@@ -77,7 +77,6 @@ const SYNTAX_MODULES: &[(&str, &str, Option<&str>)] = &[
     syntax_module!("land_mana", "syntax/land_mana.ebnf"),
     syntax_module!("mechanics", "syntax/mechanics.ebnf"),
     syntax_module!("replacements", "syntax/replacements.ebnf"),
-    syntax_module!("counters_named", "syntax/counters_named.ebnf"),
     syntax_module!("effects", "syntax/effects.ebnf"),
     syntax_module!("energy", "syntax/energy.ebnf"),
     syntax_module!("events", "syntax/events.ebnf"),
@@ -95,12 +94,24 @@ const SYNTAX_MODULES: &[(&str, &str, Option<&str>)] = &[
     syntax_module!("nouns", "syntax/nouns.ebnf"),
     syntax_module!("numbers", "syntax/numbers.ebnf"),
     syntax_module!("sagas", "syntax/sagas.ebnf"),
-    syntax_module!("subtypes", "syntax/subtypes.ebnf"),
     syntax_module!("tokens", "syntax/tokens.ebnf"),
     syntax_module!("quoted", "syntax/quoted.ebnf"),
     syntax_module!("comparisons", "syntax/comparisons.ebnf"),
     syntax_module!("votes", "syntax/votes.ebnf"),
+    // Names a set adds, one a line. See docs/adding-a-set.md.
+    syntax_module!("lexicon/ability-words", "lexicon/ability-words.txt"),
+    syntax_module!("lexicon/card-names", "lexicon/card-names.txt"),
+    syntax_module!("lexicon/counters", "lexicon/counters.txt"),
+    syntax_module!("lexicon/flavor-words", "lexicon/flavor-words.txt"),
+    syntax_module!("lexicon/subtypes", "lexicon/subtypes.txt"),
+    syntax_module!("lexicon/token-names", "lexicon/token-names.txt"),
+    syntax_module!("lexicon/vote-words", "lexicon/vote-words.txt"),
 ];
+
+/// A module a prior snapshot may lack: its rules were then in other modules.
+fn added_later(module: &str) -> bool {
+    module == "syntax/templates.ebnf" || module.starts_with("lexicon/")
+}
 
 fn read_module(path: &str) -> Result<String, String> {
     if std::env::var_os("ORACLE_GRAMMAR_DIR").is_none()
@@ -120,7 +131,7 @@ fn read_module_from(root: &std::path::Path, module: &str) -> Result<String, Stri
         Ok(source) => Ok(source),
         // Prior snapshots used only inline semantics. Missing definitions in
         // a newer grammar still fail at the first template invocation.
-        Err(e) if module == "syntax/templates.ebnf" && e.kind() == std::io::ErrorKind::NotFound => {
+        Err(e) if added_later(module) && e.kind() == std::io::ErrorKind::NotFound => {
             Ok(String::new())
         }
         Err(e) => Err(format!("{}: {e}", path.display())),
@@ -144,7 +155,7 @@ fn syntax(replaced: &[(String, String)]) -> Result<Vec<(String, String)>, String
             None => read_module(path)?,
         };
         // Preserve the exact module sequence and fingerprint for print reuse.
-        if *name == "templates" && text.is_empty() {
+        if added_later(path) && text.is_empty() {
             continue;
         }
         modules.push((name.to_string(), text));
@@ -689,22 +700,25 @@ pub fn semantic_abilities<V: crate::model::value::Input>(value: &V) -> Result<V,
 
 /// The grammar as one standard EBNF document, semantics left out.
 pub fn export() -> String {
-    let mut document = String::from(LEXICAL);
     let modules = syntax(&[]).expect("read grammar modules for export");
-    for (_, module) in &modules {
-        document.push('\n');
-        let mut rest = module.as_str();
-        while let Some(start) = rest.find("/* @sem") {
-            document.push_str(&rest[..start]);
-            let body = &rest[start..];
-            let Some(end) = body.find("*/") else {
-                rest = "";
-                break;
-            };
-            rest = body[end + 2..].trim_start_matches('\n');
-        }
-        document.push_str(rest);
+    let modules: Vec<(&str, &str)> = modules
+        .iter()
+        .map(|(name, text)| (name.as_str(), text.as_str()))
+        .collect();
+    let schema = card::schema().expect("read the schema for export");
+    let source = grammar::document(LEXICAL, &modules, &schema).expect("write out the tables");
+    let mut document = String::new();
+    let mut rest = source.as_str();
+    while let Some(start) = rest.find("/* @sem") {
+        document.push_str(&rest[..start]);
+        let body = &rest[start..];
+        let Some(end) = body.find("*/") else {
+            rest = "";
+            break;
+        };
+        rest = body[end + 2..].trim_start_matches('\n');
     }
+    document.push_str(rest);
     document
 }
 

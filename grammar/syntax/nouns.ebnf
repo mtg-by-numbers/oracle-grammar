@@ -2164,37 +2164,16 @@ conjure_named_card_last ::= "and" conjure_named_card
 /* @sem $conjure_group_name */
 conjure_named_card ::= "a" "card" "named" conjure_group_name
 
-conjure_group_name ::= conjure_name_0 | conjure_name_1 | conjure_name_2 | conjure_name_3 | conjure_name_4 | conjure_name_5 | conjure_name_6 | conjure_name_7 | conjure_name_8 | conjure_name_9
+conjure_group_name ::= conjure_name_0 | card_name_black_lotus | card_name_mox_emerald | card_name_mox_jet | card_name_mox_pearl | card_name_mox_ruby | card_name_mox_sapphire | conjure_name_7 | conjure_name_8 | card_name_lightning_bolt
 
 /* @sem String::'Ancestral Recall' */
 conjure_name_0 ::= "Ancestral" "Recall"
-
-/* @sem String::'Black Lotus' */
-conjure_name_1 ::= "Black" "Lotus"
-
-/* @sem String::'Mox Emerald' */
-conjure_name_2 ::= "Mox" "Emerald"
-
-/* @sem String::'Mox Jet' */
-conjure_name_3 ::= "Mox" "Jet"
-
-/* @sem String::'Mox Pearl' */
-conjure_name_4 ::= "Mox" "Pearl"
-
-/* @sem String::'Mox Ruby' */
-conjure_name_5 ::= "Mox" "Ruby"
-
-/* @sem String::'Mox Sapphire' */
-conjure_name_6 ::= "Mox" "Sapphire"
 
 /* @sem String::'Time Walk' */
 conjure_name_7 ::= "Time" "Walk"
 
 /* @sem String::'Timetwister' */
 conjure_name_8 ::= "Timetwister"
-
-/* @sem String::'Lightning Bolt' */
-conjure_name_9 ::= "Lightning" "Bolt"
 
 /* A filtered card population in a targeted player's hand. */
 /* @sem ObjectSet::Zone{scope:Players{zone:Hand, players:One($target_possessive)}, kind:Card, filter:$filter_phrase} */

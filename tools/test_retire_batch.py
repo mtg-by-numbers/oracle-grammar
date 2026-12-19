@@ -523,7 +523,7 @@ class BatchTests(unittest.TestCase):
                 kwargs['stdout'].write(json.dumps({'family': 'one', 'cases': 1, 'passed': 1, 'failures': []}))
                 kwargs['stdout'].flush()
                 return SimpleNamespace(returncode=0)
-            with patch.object(batch.dev, 'source', return_value='source'), patch.object(batch.dev, 'modules', return_value=['--module=events=/base/events.ebnf']), \
+            with patch.object(batch.dev, 'source', return_value='source'), patch.object(batch.dev, 'modules', side_effect=lambda _, grammar: [f'--module=events={grammar}/syntax/events.ebnf']), \
                     patch.object(batch.subprocess, 'run', side_effect=execute):
                 for expected_threads in (6, 12):
                     if expected_threads == 12:

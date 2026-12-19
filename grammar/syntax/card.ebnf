@@ -3662,8 +3662,8 @@ each_mills_then_returns_own ::= "each" "player" "mills" card_count "," "then" "t
 
 /* The next line establishes that the named source enters as a plane in the command zone. */
 /* @prefer always */
-/* @sem Vec<Ability>::[$planar_face_up_counters, WithPresentation{label:$label_you_can_never_leave, reminder:false, ability:$planar_replace_walk_with_chaos}, ...$abilities] */
-planar_entry_redirect_abilities ::= planar_face_up_counters NEWLINE label_you_can_never_leave "—" planar_replace_walk_with_chaos NEWLINE abilities
+/* @sem Vec<Ability>::[$planar_face_up_counters, WithPresentation{label:$flavor_word_you_can_never_leave, reminder:false, ability:$planar_replace_walk_with_chaos}, ...$abilities] */
+planar_entry_redirect_abilities ::= planar_face_up_counters NEWLINE flavor_word_you_can_never_leave "—" planar_replace_walk_with_chaos NEWLINE abilities
 
 /* The shared number acts independently on the starting hand and the maximum. */
 /* @sem Vec<Ability>::[WithPresentation{label:$ability_label, reminder:false, ability:StartingHandSize($number_words)}, Static{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(HandSize(Set($number_words)))]}, ...$abilities] */

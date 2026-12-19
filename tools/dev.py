@@ -151,13 +151,15 @@ def ready(binary=None):
     return manifest
 
 
-
-def modules(root=ROOT):
-    current = {p.stem: p for p in (root/'grammar/syntax').glob('*.ebnf')}
-    tail = root/'grammar/tail/mined.ebnf'
+def modules(root=ROOT, grammar=None):
+    """Every grammar module as an override, with declared modules that are gone left empty."""
+    grammar = grammar or root/'grammar'
+    current = {p.stem: p for p in (grammar/'syntax').glob('*.ebnf')}
+    current |= {f'lexicon/{p.stem}': p for p in (grammar/'lexicon').glob('*.txt')}
+    tail = grammar/'tail/mined.ebnf'
     if tail.is_file():
         current['tail'] = tail
-    declared = re.findall(r'\(\s*"([^"\n]+)",\s*"(?:syntax|tail)/[^"\n]+\.ebnf"\s*,?\s*\)',
+    declared = re.findall(r'\(\s*"([^"\n]+)",\s*"(?:syntax|tail|lexicon)/[^"\n]+\.(?:ebnf|txt)"\s*,?\s*\)',
                           (root/'src/engine.rs').read_text())
     return [f'--module={name}={current.get(name, os.devnull)}'
             for name in sorted(set(declared) | current.keys())]

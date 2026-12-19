@@ -2,8 +2,19 @@
 use super::Engine;
 
 pub(super) fn builtin(text: &str) -> String {
-    let labels = super::read_module("syntax/labels.ebnf")
-        .and_then(|text| crate::grammar::presentation_labels(&text))
+    let labels = super::syntax(&[])
+        .and_then(|modules| {
+            let modules = || {
+                modules
+                    .iter()
+                    .map(|(name, text)| (name.as_str(), text.as_str()))
+            };
+            let tables = crate::lexicon::tables(modules())?;
+            let (_, labels) = modules()
+                .find(|(name, _)| *name == "labels")
+                .ok_or("no labels module")?;
+            crate::grammar::presentation_labels_with(labels, &tables)
+        })
         .unwrap_or_default();
     strip(text, &labels)
 }

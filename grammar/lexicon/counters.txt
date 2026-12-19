@@ -1,0 +1,8 @@
+# Named counters. The model lists them in CounterName, so only an irregular spelling needs a
+# line: the member, then how it is printed.
+@each CounterName
+@list counter_name
+@prefix cn_
+@sem CounterKind::Named($member)
+
+DontCounter = don't

@@ -54,7 +54,10 @@ feature configuration as the helpers. Filters stay cheap, for example
 `python3 tools/dev.py test bind::optional_entered_card`. Plain `cargo test --locked` also
 works when a development-profile run is needed.
 
-Syntax EBNF edits are loaded from disk on each invocation. Rust, lexical EBNF,
+A new set's card, token and flavor names are lines in `grammar/lexicon/`; see
+[adding a set](docs/adding-a-set.md).
+
+Syntax EBNF and name table edits are loaded from disk on each invocation. Rust, lexical EBNF,
 print model, toolchain or dependency changes require a rebuild; the helper checks
 those inputs before running. A validation-reference update does not require a
 rebuild. CLI targets are opt-in, so ordinary tests avoid linking every diagnostic. The

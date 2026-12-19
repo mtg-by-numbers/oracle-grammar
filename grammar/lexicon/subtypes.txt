@@ -1,0 +1,52 @@
+# Subtypes. The model lists them in crates/oracle-ir/src/vocabulary/sub_type.rs, so only one
+# with an irregular plural or spelling needs a line: `Elf -> Elves`, `Jem'Hadar -> Jem'Hadar`.
+@each SubType
+@list subtype
+@prefix st_
+@sem ObjectFilter::Subtype($member)
+
+Aenar -> Aenar
+Aetherborn -> Aetherborn
+Assembly-Worker | Assembly Worker
+Aurochs -> Aurochs
+City in a Bottle
+Clamfolk -> Clamfolk
+Cyclops -> Cyclopes
+Djinn -> Djinn | Djinns
+Dwarf -> Dwarves
+Efreet -> Efreet | Efreets
+El-Aurian
+Eldrazi -> Eldrazi
+Elf -> Elves
+Elk -> Elk
+Equipment -> Equipment
+Ferengi -> Ferengi
+Fish -> Fish
+Fungus -> Fungi
+Hero -> Heroes
+Homunculus -> Homunculi
+Jem'Hadar -> Jem'Hadar
+Kavu -> Kavu
+Kithkin -> Kithkin
+Kor -> Kor
+Merfolk -> Merfolk
+Mindless-One
+Moonfolk -> Moonfolk
+Mouse -> Mice
+Myr -> Myr
+Na'kuhl
+Nephilim -> Nephilim
+Ox -> Oxen
+Plains -> Plains
+Q -> Q
+Samurai -> Samurai
+Sheep -> Sheep
+Shrimp -> Shrimp
+Spacecraft -> Spacecraft | Spacecrafts
+Spawn -> Spawn | Spawns
+Treefolk -> Treefolk
+Vau-N'Akat -> Vau-N'Akat
+Vedalken -> Vedalken
+Werewolf -> Werewolves
+Wolf -> Wolves
+Zubera -> Zubera

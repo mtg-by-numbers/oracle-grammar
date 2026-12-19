@@ -10,6 +10,7 @@ pub mod export;
 pub mod functions;
 pub mod grammar;
 pub mod heads;
+mod lexicon;
 pub(crate) mod list_shapes;
 pub mod mine;
 pub mod model;

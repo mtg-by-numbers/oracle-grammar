@@ -1,6 +1,7 @@
 //! Loads `.ebnf` source with its `@sem` declarations into dense productions.
 //! `tabnas-ebnf` skips comments, so a pre-pass attaches each declaration to the
 //! production after it.
+use crate::lexicon::{self, Table};
 use crate::model::ir_schema::{Schema, Ty};
 use crate::pattern::{self, Pattern};
 use crate::reader;
@@ -180,7 +181,16 @@ fn presentation_terms_match(words: &[&str], label: &str) -> bool {
 }
 
 /// A small validated catalogue, shared by built-in and hot-loaded normalization.
+#[cfg(test)]
 pub(crate) fn presentation_labels(source: &str) -> Result<Vec<String>, String> {
+    presentation_labels_with(source, &[])
+}
+
+/// The catalogue of a labels module and the tables that add to its lists.
+pub(crate) fn presentation_labels_with(
+    source: &str,
+    tables: &[Table<'_>],
+) -> Result<Vec<String>, String> {
     let Declared { notes, .. } = declarations(source)?;
     let productions = tabnas_ebnf::parse_ebnf(source)
         .map_err(|error| error.to_string())?
@@ -245,6 +255,11 @@ pub(crate) fn presentation_labels(source: &str) -> Result<Vec<String>, String> {
             }
         }
     }
+    for (list, spellings) in tables.iter().map(Table::spellings) {
+        if seen.contains(list) {
+            labels.extend(spellings.map(str::to_string));
+        }
+    }
     labels.sort();
     labels.dedup();
     Ok(labels)
@@ -252,9 +267,18 @@ pub(crate) fn presentation_labels(source: &str) -> Result<Vec<String>, String> {
 
 /// One declaration attached to the production after it.
 #[derive(Debug, Default, Clone)]
-struct Notes {
+pub(crate) struct Notes {
     sem: Option<String>,
     prefer: Vec<String>,
+}
+
+impl Notes {
+    pub(crate) fn meaning(sem: String) -> Self {
+        Self {
+            sem: Some(sem),
+            prefer: Vec::new(),
+        }
+    }
 }
 
 /// What a pre-pass finds: the declarations, and where each production is.
@@ -396,7 +420,7 @@ fn plain_shape(production: &Production) -> Vec<Vec<String>> {
 /// How many productions the plain reader took, having checked each against `tabnas-ebnf`.
 pub fn plain_reader_agrees(lexical: &str, syntax: &[(&str, &str)]) -> Result<usize, String> {
     let mut source = String::from(lexical);
-    for (_, text) in syntax {
+    for (_, text) in syntax.iter().filter(|(name, _)| !lexicon::is_table(name)) {
         source.push('\n');
         source.push_str(text);
     }
@@ -416,6 +440,169 @@ pub fn plain_reader_agrees(lexical: &str, syntax: &[(&str, &str)]) -> Result<usi
         }
     }
     Ok(taken)
+}
+
+/// The words a spelling is made of, as a terminal reads it.
+pub(crate) fn words(text: &str) -> Result<Vec<String>, String> {
+    let syms = terminal(text)?.into_iter();
+    Ok(syms
+        .filter_map(|sym| match sym {
+            Sym::Word(word) => Some(word),
+            _ => None,
+        })
+        .collect())
+}
+
+/// Spell a capital after a comma as the tokenizer does: folded behind a mark when its
+/// lowercase word is `known`, so `Urza, Planeswalker` reads `Urza, \u{2191}planeswalker`.
+pub(crate) fn fold_after_comma(text: &str, known: impl Fn(&str) -> bool) -> String {
+    let mut out = String::new();
+    for (index, part) in text.split(", ").enumerate() {
+        if index > 0 {
+            out.push_str(", ");
+            let end = part
+                .find(|c: char| !(c.is_alphanumeric() || matches!(c, '\'' | '\u{2019}' | '-')))
+                .unwrap_or(part.len());
+            let mut chars = part[..end].chars();
+            let lower: String = chars
+                .next()
+                .map(|c| c.to_lowercase().chain(chars).collect())
+                .unwrap_or_default();
+            if lower != part[..end] && known(&lower) {
+                out.push(crate::tokens::CAPITAL);
+                out.push_str(&lower);
+                out.push_str(&part[end..]);
+                continue;
+            }
+        }
+        out.push_str(part);
+    }
+    out
+}
+
+/// A production as EBNF text, each terminal one token.
+fn ebnf_alternatives(alts: &[Vec<Element>]) -> Result<String, String> {
+    let mut out = Vec::with_capacity(alts.len());
+    for alt in alts {
+        let mut symbols = Vec::new();
+        for element in alt {
+            match &element.kind {
+                Kind::Term { literal, .. } => {
+                    for sym in terminal(literal)? {
+                        symbols.push(match sym {
+                            Sym::Mark(mark) => format!("\"{mark}\""),
+                            Sym::Word(word) => format!("\"{word}\""),
+                            _ => return Err(format!("{literal:?} is not words and marks")),
+                        });
+                    }
+                }
+                Kind::Ref { name, .. } => symbols.push(name.clone()),
+                _ => return Err("a table spells only names and rules".into()),
+            }
+        }
+        out.push(symbols.join(" "));
+    }
+    Ok(out.join(" | "))
+}
+
+/// The syntax modules as one document, with every table written out as the rules it means.
+pub(crate) fn document(
+    lexical: &str,
+    syntax: &[(&str, &str)],
+    schema: &Schema,
+) -> Result<String, String> {
+    let tables = lexicon::tables(syntax.iter().copied())?;
+    let mut source = String::from(lexical);
+    for (_, text) in syntax.iter().filter(|(name, _)| !lexicon::is_table(name)) {
+        source.push('\n');
+        source.push_str(text);
+    }
+    let Declared {
+        mut notes, spans, ..
+    } = declarations(&source)?;
+    let mut productions = read_productions(&source, &spans)?;
+    let written: HashMap<String, usize> = productions
+        .iter()
+        .map(|p| (p.name.clone(), p.alts.len()))
+        .collect();
+    add_tables(&mut productions, &mut notes, &tables, schema)?;
+    for production in &productions {
+        let known = written.get(&production.name).copied().unwrap_or_default();
+        let added = ebnf_alternatives(production.alts.get(known..).unwrap_or_default());
+        if known == 0 {
+            source.push_str(&format!("\n{} ::= {}", production.name, added?));
+        } else if known < production.alts.len() {
+            let head = format!("\n{} ::= ", production.name);
+            let at = source.find(&head).ok_or("a table's list was lost")? + head.len();
+            source.insert_str(at, &format!("{} | ", added?));
+        }
+    }
+    source.push('\n');
+    Ok(source)
+}
+
+/// Add each table's rules after the productions, and its entries to the lists they name.
+fn add_tables(
+    productions: &mut Vec<Production>,
+    notes: &mut HashMap<String, Notes>,
+    tables: &[Table<'_>],
+    schema: &Schema,
+) -> Result<(), String> {
+    if tables.is_empty() {
+        return Ok(());
+    }
+    let mut vocabulary = HashSet::default();
+    for element in productions.iter().flat_map(|p| p.alts.iter().flatten()) {
+        // A lexical class may be blank. An empty syntax terminal is refused when it is built.
+        if let Kind::Term { literal, .. } = &element.kind
+            && let Ok(words) = words(literal)
+        {
+            vocabulary.extend(words);
+        }
+    }
+    let cards = Schema::source_vocabulary()?;
+    let mut added = lexicon::expand(tables, &[schema, &cards], vocabulary)?;
+    for production in productions.iter_mut() {
+        if let Some(entries) = added.lists.remove(&production.name) {
+            if notes.get(&production.name).is_some_and(|n| n.sem.is_some()) {
+                return Err(format!(
+                    "{}: a table's list cannot have @sem",
+                    production.name
+                ));
+            }
+            production.alts.extend(entries);
+        }
+    }
+    let spelled = |alts: &[Vec<Element>]| {
+        let mut elements = alts.iter().flatten();
+        elements.any(|element| matches!(element.kind, Kind::Term { .. }))
+    };
+    for (name, alts) in added.lists {
+        // A list of bare words names nothing; a list of rules passes their meaning on.
+        let note = if spelled(&alts) {
+            Notes::meaning("()".into())
+        } else {
+            Notes::default()
+        };
+        let production = Production {
+            name,
+            alts,
+            ..Production::default()
+        };
+        added.rules.push((production, note));
+    }
+    let mut names: HashSet<String> = productions.iter().map(|p| p.name.clone()).collect();
+    for (production, note) in added.rules {
+        if !names.insert(production.name.clone()) {
+            return Err(format!(
+                "{} is declared by a table and again elsewhere",
+                production.name
+            ));
+        }
+        notes.insert(production.name.clone(), note);
+        productions.push(production);
+    }
+    Ok(())
 }
 
 fn class_of(name: &str) -> Option<Class> {
@@ -452,15 +639,16 @@ pub(crate) fn load_with_vocabulary(
     schema: &Schema,
     vocabulary: Option<&crate::vocabulary::CustomVocabulary>,
 ) -> Result<Grammar, String> {
+    let tables = lexicon::tables(syntax.iter().copied())?;
     let mut sources = String::from(lexical);
-    for (name, text) in syntax {
+    for (name, text) in syntax.iter().filter(|(name, _)| !lexicon::is_table(name)) {
         sources.push_str("\n/* file: ");
         sources.push_str(name);
         sources.push_str(" */\n");
         sources.push_str(text);
     }
     let Declared {
-        notes,
+        mut notes,
         spans,
         templates,
     } = declarations(&sources)?;
@@ -471,7 +659,8 @@ pub(crate) fn load_with_vocabulary(
         .iter()
         .map(|p| p.name.clone())
         .collect();
-    let productions = read_productions(&sources, &spans)?;
+    let mut productions = read_productions(&sources, &spans)?;
+    add_tables(&mut productions, &mut notes, &tables, schema)?;
     let mut builder = Builder {
         grammar: Grammar::default(),
         production_names: productions.iter().map(|p| p.name.clone()).collect(),
@@ -510,6 +699,10 @@ pub(crate) fn load_with_vocabulary(
             rule.alternatives.clear();
         }
     }
+    for (name, text) in syntax.iter().filter(|(name, _)| lexicon::is_table(name)) {
+        sources.push_str(name);
+        sources.push_str(text);
+    }
     grammar.fingerprint = fingerprint(&sources);
     #[cfg(feature = "cli")]
     {
@@ -524,7 +717,7 @@ pub(crate) fn load_with_vocabulary(
         grammar.input_sha256 = Some(input.finalize().into());
     }
     if let Some((_, source)) = syntax.iter().find(|(name, _)| *name == "labels") {
-        grammar.presentation_labels = presentation_labels(source)?;
+        grammar.presentation_labels = presentation_labels_with(source, &tables)?;
     }
     if let Some(vocabulary) = vocabulary {
         vocabulary.apply(&mut grammar)?;

@@ -1,0 +1,293 @@
+# Names of other cards, written after "named", "partner with" or "conjure a card named".
+# One a line, spelled as printed, in any order. See docs/adding-a-set.md.
+@list referenced_other_card_name
+@prefix card_name_
+@sem String::$text
+
+Admiral Beckett Brass
+Advocate of the Beast
+Ajani, Inspiring Leader
+Ajani, Valiant Protector
+Alena, Frontline Rush
+Alisaie Leveilleur
+Alphinaud Leveilleur
+Alpine Watchdog
+Altanak, the Thrice-Called
+Ambush Viper
+Amy Pond
+Angrath, Minotaur Pirate
+Arachnus Web
+Argoth, Sanctum of Nature
+Arguel's Blood Fast
+Aria of Flame
+Ashiok, Sculptor of Fears
+Ball Lightning
+Basri, Devoted Paladin
+Bear Cub
+Bebop, Skull & Crossbones
+Black Lotus
+Blaring Captain
+Blaring Recruiter
+Blood Artist
+Blowfly Infestation
+Blue, Loyal Raptor
+Bogbrew Witch
+Boulderborn Dragon
+Braingeyser
+Brallin, Skyshark Rider
+Brambleweft Behemoth
+Brawler's Plate
+Breathstealer
+Bride's Gown
+Bridge from Below
+Bubbling Cauldron
+Cantor of the Refrain
+Cazur, Ruthless Stalker
+Chakram Retriever
+Chakram Slinger
+Chandra, Bold Pyromancer
+Chandra, Flame's Catalyst
+Chandra, Flame's Fury
+Chandra, Pyrogenius
+Chitterspitter
+Colossal Dreadmaw
+Command Tower
+Crown of Empires
+# A token name can also identify matching permanents.
+Darkstar
+Darksteel Ingot
+Darksteel Plate
+Demonic Pact
+Dig Up the Body
+Disenchant
+Domri, City Smasher
+Dovin, Architect of Law
+Dragonfly Suit
+Dragonstorm Globe
+Eight-and-a-Half-Tails
+Eivor, Battle-Ready
+Electrolyze
+Elspeth, Undaunted Hero
+Empyrial Archangel
+Everflame, Heroes' Legacy
+Evie Frye
+Eye of Vecna
+Ezio, Blade of Vengeance
+Fang, Fearless l'Cie
+Fblthp, the Lost
+Fenric
+Feral Shadow
+Festering Newt
+Flame Burst
+Flamebraider
+Flametongue Kavu
+Flooded Strand
+Food Fight
+Forest
+Frodo, Adventurous Hobbit
+Galactus, Devourer of Worlds
+Garruk, Savage Herald
+Gideon, Martial Paragon
+Gideon, the Oathsworn
+Gilded Goose
+Goatnap
+Goblin Gaveleer
+God-Pharaoh's Gift
+Godsire
+Golden Egg
+Gorm the Great
+Groom's Finery
+Guan Yu, Sainted Warrior
+Halana, Covering Fire
+Haldan, Avid Arcanist
+Halvar, God of Battle
+Hammer of Nazahn
+Hand of Vecna
+Hangarback Walker
+Hanweir Garrison
+Heart-Piercer Bow
+Hellkite Overlord
+Helm of Kaldra
+Hollowhenge Beast
+Huatli, Dinosaur Knight
+Humble Merchant
+Igneous Cur
+Impetuous Protege
+Inspiring Statuary
+Ionize
+Jace, Arcane Strategist
+Jace, Ingenious Mind-Mage
+Jacob Frye
+Jenny Flint
+Jiang Yanggu
+Juggernaut
+Kamber, the Plunderer
+Keeper of Kookus
+Keimi
+Khorvath Brightflame
+Kinnan, Bonder Prodigy
+Kobolds of Kher Keep
+Kraken Hatchling
+Krav, the Unredeemed
+Labyrinth of Skophos
+Laurine, the Diversion
+Legitimate Businessperson
+Ley Weaver
+Lightning Bolt
+Lightning Rager
+Liliana, Death Mage
+Liliana, Death Wielder
+Llanowar Elves
+Lore Weaver
+Lumbering Lightshield
+Madame Vastra
+Magnifying Glass
+Marwyn, the Nurturer
+Merry, Warden of Isengard
+Midnight Clock
+Midnight Scavengers
+Might of the Meek
+Mileva, the Stalwart
+Mind Stone
+Mine Worker
+Mishra's Foundry
+Mitotic Slime
+Monastery Mentor
+Monk of the Open Hand
+# An explicit name is independent of the ability holder.
+Mowu
+Mox Emerald
+Mox Jet
+Mox Opal
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mu Yanling
+Mu Yanling, Celestial Wind
+Muraganda Petroglyphs
+Muscle Burst
+Naturalize
+Nettlecyst
+Nicol Bolas, the Deceiver
+Nikara, Lair Scavenger
+Nissa, Genesis Mage
+Nissa, Nature's Artisan
+Nissa's Chosen
+Okaun, Eye of Chaos
+Oko, the Trickster
+Ornithopter
+Owen Grady, Raptor Trainer
+Pako, Arcane Retriever
+Paliano Vanguard
+Peer Through Depths
+Phyrexian Dragon Engine
+Phyrexian Scrapyard
+Pippin, Warden of Isengard
+Pir, Imaginative Rascal
+Plains
+Plummet
+Ponder
+Power Plant Worker
+Prince of Thralls
+Prisoner Zero
+Proud Mentor
+Radiant Swan
+Ragavan, Nimble Pilferer
+Ragnarok, Divine Deliverance
+Ral, Caller of Storms
+Reach Through Mists
+Reassembling Skeleton
+Regal Force
+Regna, the Redeemer
+Regrowth
+Rhoda, Geist Avenger
+Rhystic Study
+Rite of Flame
+Rocksteady, Mutant Marauder
+Rory Williams
+Rowan, Fearless Sparkmage
+Rowan Kenrith
+Sam, Loyal Attendant
+Sanguine Bond
+Savage Stomp
+Scepter of Empires
+Scion of Darkness
+Seed of Hope
+Seven Dwarves
+Shabraz, the Skyshark
+Shield of Kaldra
+Shivan Dragon
+Siege Rhino
+Silvar, Devourer of the Free
+Silver Surfer, Galactus's Herald
+Slimy Dualleech
+Soldiers of the Watch
+Sorin, Vampire Lord
+Soul of New Phyrexia
+Soulblade Corrupter
+Soulblade Renewer
+Sphinx Sovereign
+Spire Phantasm
+Spirit of the Night
+Spitting Drake
+Stab Wound
+Starfighter Pilot
+Starship Enterprise
+Steelclaw Lance
+Stonybrook Schoolmaster
+Storm Crow
+Stormfront Pegasus
+Sunlit Hoplite
+Sunscorched Desert
+Suntail Hawk
+Sword of Kaldra
+Sylvia Brightspear
+Take Inventory
+TARDIS
+Teacher's Pest
+Teferi, Timebender
+Teferi, Timeless Voyager
+Tempered Steel
+Temple of Aclazotz
+Terror
+Tezzeret, Master of Metal
+The Animus
+The Mightstone and Weakstone
+The Spear of Leonidas
+The Underworld Cookbook
+The Unspeakable
+Thieving Magpie
+Think Twice
+Thinking Cap
+Throne of Empires
+Timin, Youthful Geist
+Toothy, Imaginary Friend
+Tower Worker
+Training Grounds
+Tropical Island
+Trynn, Champion of Freedom
+Ukkima, Stalking Shadow
+Urza's Mine
+Urza's Power Plant
+Urza's Tower
+Utility Knife
+Vecna
+Vial of Dragonfire
+Viashivan Dragon
+Virtus the Veiled
+Virus Beetle
+Vitu-Ghazi
+Vivien, Nature's Avenger
+Volcanic Geyser
+# A named token is an independent object name, not the ability holder.
+Volo's Journal
+Vraska, Regal Gorgon
+Vraska, Scheming Gorgon
+Wastes
+Will Kenrith
+# A token name may also be referenced as a population filter.
+Wirefly
+Wolves of the Hunt
+Yannik, Scavenging Sentinel
+Zhang Fei, Fierce Warrior
+Zndrsplt, Eye of Wisdom

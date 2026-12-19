@@ -7584,7 +7584,7 @@ temporary_top_graveyard_cast_redirect ::= duration "," "you" "may" top_graveyard
 /* @sem Change::[PlayerRule(PlayPermission{cards:Take{objects:Zone(_{scope:Players{zone:Graveyard, players:One(Affected)}, kind:Card, filter:Any}), count:Constant(1), from:Top}, origins:CardPlayOrigins([Graveyard]), action:CastSpell, filter:$cast_spells_filter, terms:Some(_{cost:Normal, into_exile:true})})] */
 top_graveyard_cast_redirect ::= "cast" cast_spells_filter "from" "the" "top" "of" "your" "graveyard" "." "if" "a" "spell" "cast" "this" "way" "would" "be" "put" "into" "a" "graveyard" "," "exile" "it" "instead"
 
-becomes_creature_subtype ::= creature_subtype | st_assemblyworker_hyphen
+becomes_creature_subtype ::= creature_subtype | st_assemblyworker
 
 /* Retain all existing types while adding the independently selected land type. */
 /* @sem Change::[Subtypes(Add([Island]))] */

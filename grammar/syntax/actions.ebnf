@@ -2964,7 +2964,7 @@ conjure_named_battlefield ::= "conjure" card_count "named" conjured_untapped_bat
 conjure_named_battlefield_tapped ::= "conjure" card_count "named" conjured_battlefield_name "onto" "the" "battlefield" "tapped"
 
 /* Names are separate reusable operands, shared by both arrival forms. */
-conjured_battlefield_name ::= card_name_mishra_s_foundry | referenced_self_name | card_name_monastery_mentor | card_name_regal_force | card_name_siege_rhino | card_name_slimy_dualleech | card_name_soldiers_of_the_watch | card_name_soul_of_new_phyrexia | card_name_stonybrook_schoolmaster | card_name_storm_crow | card_name_thieving_magpie | card_name_training_grounds | card_name_utility_knife | card_name_wastes | card_name_starfighter_pilot | card_name_bear_cub | card_name_blood_artist | card_name_demonic_pact | card_name_goblin_gaveleer | card_name_lumbering_lightshield | card_name_midnight_clock | card_name_mitotic_slime | card_name_chitterspitter | card_name_gilded_goose | card_name_golden_egg | card_name_muraganda_petroglyphs
+conjured_battlefield_name ::= card_name_mishras_foundry | referenced_self_name | card_name_monastery_mentor | card_name_regal_force | card_name_siege_rhino | card_name_slimy_dualleech | card_name_soldiers_of_the_watch | card_name_soul_of_new_phyrexia | card_name_stonybrook_schoolmaster | card_name_storm_crow | card_name_thieving_magpie | card_name_training_grounds | card_name_utility_knife | card_name_wastes | card_name_starfighter_pilot | card_name_bear_cub | card_name_blood_artist | card_name_demonic_pact | card_name_goblin_gaveleer | card_name_lumbering_lightshield | card_name_midnight_clock | card_name_mitotic_slime | card_name_chitterspitter | card_name_gilded_goose | card_name_golden_egg | card_name_muraganda_petroglyphs
 
 /* The option phrase carries each ability separately, so edited choices print
    from their current operands and numbered mechanics can share the list. */
@@ -20980,7 +20980,7 @@ induced_suspect ::= "become" "suspected"
 induced_phase_out ::= "phase" "out"
 induced_object_keyword ::= induced_unsuspect | induced_suspect | induced_phase_out
 
-conjured_sacrifice_battlefield_name ::= conjured_untapped_battlefield_name | card_name_teacher_s_pest
+conjured_sacrifice_battlefield_name ::= conjured_untapped_battlefield_name | card_name_teachers_pest
 
 /* @sem Operation::Conjure{actor:One(AbilityController), card:Named($conjured_sacrifice_battlefield_name), count:$card_count, destination:Battlefield(BattlefieldArrival{tapped:false, counters:[], states:[]})} */
 conjure_named_battlefield_followup ::= "conjure" card_count "named" conjured_sacrifice_battlefield_name "onto" "the" "battlefield"

@@ -299,11 +299,7 @@ def _helper(checkpoint, source, fixture, log, grammar_dir=None, *, threads=None)
     env = {k: v for k, v in os.environ.items() if not k.startswith('ORACLE_GRAMMAR_')}
     grammar = grammar_dir or source/'grammar'
     env.update(ORACLE_GRAMMAR_DIR=str(grammar), ORACLE_GRAMMAR_THREADS=str(threads))
-    declared = {entry.removeprefix('--module=').split('=', 1)[0] for entry in dev.modules(source)}
-    current = {path.stem: path for path in (grammar/'syntax').glob('*.ebnf')}
-    if (grammar/'tail/mined.ebnf').is_file():
-        current['tail'] = grammar/'tail/mined.ebnf'
-    overrides = [f'--module={name}={current.get(name, os.devnull)}' for name in sorted(declared | current.keys())]
+    overrides = dev.modules(source, grammar)
     lease = (retire_cpu.reserve(Path(checkpoint['cpu_pool']), threads,
                                 _integration_capacity(checkpoint), background=checkpoint.get('background_cpu', False))
              if checkpoint.get('cpu_pool') else nullcontext(()))

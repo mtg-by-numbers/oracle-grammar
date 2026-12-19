@@ -1,0 +1,75 @@
+# Ability words (CR 207.2c) and other headings whose words may also appear in rules text.
+# One a line, spelled as printed, in any order. See docs/adding-a-set.md.
+@list ability_label
+@prefix label_
+@initial folded
+@sem String::$text
+
+Actualize
+# Removable ability words: CR 207.2c, effective 2026-09-25. https://media.wizards.com/2026/downloads/MagicCompRules%2020260925.txt Unknown flavor labels stay visible; a dash alone proves no presentation role.
+Adamant
+Addendum
+Alliance
+Battalion
+# Star Trek ability words, per the November 2026 update bulletin.
+Battlefront
+Bloodrush
+Celebration
+Channel
+Chroma
+Cohort
+Constellation
+Converge
+Corrupted
+Council's dilemma
+Coven
+Delirium
+Descend 4
+Descend 8
+Disappear
+Domain
+Eerie
+Eminence
+Enrage
+Fateful hour
+Fathomless descent
+Federation
+Ferocious
+Flurry
+Formidable
+Grandeur
+Hellbent
+Heroic
+Imprint
+Infusion
+Inspired
+Join forces
+Kinship
+Landfall
+Lieutenant
+Magecraft
+Metalcraft
+Morbid
+Opus
+Pack tactics
+Paradox
+Parley
+Radiance
+Raid
+Rally
+Renew
+Repartee
+Revolt
+Secret council
+Seek out
+Spell mastery
+Strange new worlds
+Strive
+Survival
+Sweep
+Threshold
+Undergrowth
+Valiant
+Vivid
+Void
+Will of the council

@@ -1,0 +1,45 @@
+# Choices players vote for.
+# One a line, spelled as printed, in any order. See docs/adding-a-set.md.
+@list vote_word
+@prefix vote_
+@sem String::$Text
+
+bribery
+carnage
+chaos
+condemnation
+consequences
+death
+denial
+dominion
+duplication
+embark
+evidence
+feather
+free
+grace
+guidance
+harvest
+homage
+knowledge
+Mines of Moria
+money
+numbers
+past
+planeswalk
+present
+profit
+psychosis
+quill
+# Multiword ballot options retain their individual word identities.
+Redhorn Pass
+return
+security
+sickness
+sprout
+strength
+taxes
+time
+torture
+truth
+wild

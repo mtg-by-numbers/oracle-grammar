@@ -24,75 +24,7 @@ condition_most_votes ::= vote_word "gets" "more" "votes"
 condition_most_votes_or_tied ::= vote_word "gets" "more" "votes" "or" "the" "vote" "is" "tied"
 
 /* The words a ballot offers, each a data terminal that prints as written. */
-vote_word ::= choice_war_peace | vote_innocent | vote_guilty | vote_truth | vote_consequences | vote_redhorn_pass | vote_mines_of_moria | vote_bribery | vote_carnage | vote_chaos | vote_condemnation | vote_death | vote_denial | vote_dominion | vote_duplication | vote_embark | vote_evidence | vote_feather | vote_free | vote_grace | vote_guidance | vote_harvest | vote_homage | vote_knowledge | vote_money | vote_numbers | vote_past | vote_planeswalk | vote_present | vote_profit | vote_psychosis | vote_quill | vote_return | vote_security | vote_sickness | vote_sprout | vote_strength | vote_taxes | vote_time | vote_torture | vote_wild
-/* @sem String::'Bribery' */
-vote_bribery ::= "bribery"
-/* @sem String::'Carnage' */
-vote_carnage ::= "carnage"
-/* @sem String::'Chaos' */
-vote_chaos ::= "chaos"
-/* @sem String::'Condemnation' */
-vote_condemnation ::= "condemnation"
-/* @sem String::'Death' */
-vote_death ::= "death"
-/* @sem String::'Denial' */
-vote_denial ::= "denial"
-/* @sem String::'Dominion' */
-vote_dominion ::= "dominion"
-/* @sem String::'Duplication' */
-vote_duplication ::= "duplication"
-/* @sem String::'Embark' */
-vote_embark ::= "embark"
-/* @sem String::'Evidence' */
-vote_evidence ::= "evidence"
-/* @sem String::'Feather' */
-vote_feather ::= "feather"
-/* @sem String::'Free' */
-vote_free ::= "free"
-/* @sem String::'Grace' */
-vote_grace ::= "grace"
-/* @sem String::'Guidance' */
-vote_guidance ::= "guidance"
-/* @sem String::'Harvest' */
-vote_harvest ::= "harvest"
-/* @sem String::'Homage' */
-vote_homage ::= "homage"
-/* @sem String::'Knowledge' */
-vote_knowledge ::= "knowledge"
-/* @sem String::'Money' */
-vote_money ::= "money"
-/* @sem String::'Numbers' */
-vote_numbers ::= "numbers"
-/* @sem String::'Past' */
-vote_past ::= "past"
-/* @sem String::'Planeswalk' */
-vote_planeswalk ::= "planeswalk"
-/* @sem String::'Present' */
-vote_present ::= "present"
-/* @sem String::'Profit' */
-vote_profit ::= "profit"
-/* @sem String::'Psychosis' */
-vote_psychosis ::= "psychosis"
-/* @sem String::'Quill' */
-vote_quill ::= "quill"
-/* @sem String::'Return' */
-vote_return ::= "return"
-/* @sem String::'Security' */
-vote_security ::= "security"
-/* @sem String::'Sickness' */
-vote_sickness ::= "sickness"
-/* @sem String::'Sprout' */
-vote_sprout ::= "sprout"
-/* @sem String::'Strength' */
-vote_strength ::= "strength"
-/* @sem String::'Taxes' */
-vote_taxes ::= "taxes"
-/* @sem String::'Time' */
-vote_time ::= "time"
-/* @sem String::'Torture' */
-vote_torture ::= "torture"
-/* @sem String::'Wild' */
-vote_wild ::= "wild"
+vote_word ::= choice_war_peace | vote_innocent | vote_guilty
 
 /* The ballot and its outcome are scoped together: the unqualified winning
    cards refer to this graveyard vote, not an arbitrary preceding vote. */
@@ -102,13 +34,6 @@ instructions_graveyard_vote_return ::= "starting" "with" "you" "," "each" "playe
 /* The controller investigates once for each vote for the named option. */
 /* @sem Instruction::[Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:KeywordAction::Investigate{times:$count_each_vote}}}] */
 clause_investigate_per_vote ::= "for" "each" count_each_vote "," "investigate"
-
-/* Multiword ballot options retain their individual word identities. */
-/* @sem String::'Redhorn Pass' */
-vote_redhorn_pass ::= "Redhorn" "Pass"
-
-/* @sem String::'Mines of Moria' */
-vote_mines_of_moria ::= "Mines" "of" "Moria"
 
 /* A separate exile paragraph belongs to the same spell as the vote. */
 /* @prefer always */
@@ -233,12 +158,6 @@ vote_outcome_winner_or_tied ::= "if" condition_most_votes_or_tied "," vote_outco
 /* An initial instruction and a subsequent ballot are part of one spell. */
 /* @sem Ability::Spell{announcement:@announcement, body:Program{instructions:[...$clause_third, ...$clause_word_vote, ...$vote_outcome_winner, ...$vote_outcome_winner_or_tied]}} */
 spell_instruction_vote_outcomes ::= clause_third "." NEWLINE clause_word_vote "." vote_outcome_winner "." vote_outcome_winner_or_tied "."
-
-/* @sem String::'Truth' */
-vote_truth ::= "truth"
-
-/* @sem String::'Consequences' */
-vote_consequences ::= "consequences"
 
 /* @sem Expr::Votes(Player(AbilityController)) */
 count_each_your_vote ::= "vote" "you" "received"
