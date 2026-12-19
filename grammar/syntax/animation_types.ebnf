@@ -67,7 +67,7 @@ continuous_retained_inline_indefinite ::= affected dynamic_animation retention_s
 /* "Is" immediately after a battlefield return supplies an entry characteristic
    (CR611.2e); "becomes" creates a later continuous effect. */
 /* @prefer always */
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected)), changes:$dynamic_type_addition, duration:Indefinite, evaluation:Snapshot} */
+/* @sem %snapshot_members_lasting($affected, $dynamic_type_addition) */
 continuous_type_addition_indefinite ::= affected dynamic_type_addition
 /* @sem Change::[Subtypes(Add($becomes_types))] */
 dynamic_type_addition ::= ("becomes" | "become") ("a" | "an")? becomes_types "in" "addition" "to" ("its" | "their") "other" ("creature")? "types"
@@ -78,7 +78,7 @@ dynamic_type_addition ::= ("becomes" | "become") ("a" | "an")? becomes_types "in
 perpetual_artifact_creature ::= ("becomes" | "become") ("a" | "an") bk_artifact_native
 /* @sem Instruction::[Effect{result:@next, operation:CreatePerpetualEffect{objects:One($self_explicit_ref), changes:$perpetual_artifact_creature}}] */
 clause_perpetual_source_types ::= self_explicit_ref "perpetually" perpetual_artifact_creature
-/* @sem Instruction::[Effect{result:@next, operation:$draft_one_source_spellbook}, Effect{result:@next, operation:CreatePerpetualEffect{objects:One(Result{result:@prior, phase:After, index:0}), changes:$perpetual_artifact_creature}}] */
+/* @sem %then_perpetual($draft_one_source_spellbook, $perpetual_artifact_creature) */
 instructions_draft_perpetual_types ::= draft_one_source_spellbook "." "that" "card" "perpetually" perpetual_artifact_creature
 /* @sem Operation::DraftFromSpellbook{actor:One(AbilityController), spellbook:@card_name, times:Constant(1)} */
 draft_one_source_spellbook ::= "draft" ("a" | "one") "card" "from" self_named "'s" "spellbook"
@@ -102,7 +102,7 @@ at_least_target_creatures_become_color ::= number "or" "more" "target" plural "b
 /* @sem Change::[Colors{mode:Add, colors:[$mana_color_word]}, Subtypes(Add($becomes_types))] */
 dynamic_colored_type_addition ::= "becomes" "a" mana_color_word becomes_types "in" "addition" "to" "its" "other" "colors" "and" "types"
 
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected)), changes:$dynamic_colored_type_addition, duration:Indefinite, evaluation:Snapshot} */
+/* @sem %snapshot_members_lasting($affected, $dynamic_colored_type_addition) */
 continuous_colored_type_addition_indefinite ::= affected dynamic_colored_type_addition
 
 /* The quoted ability is scoped to each animated object's holder. */
@@ -184,7 +184,7 @@ source_retained_turn_keyword_animation ::= "until" "end" "of" "turn" "," self_na
 instructions_source_keyword_animation_prevention ::= source_retained_turn_keyword_animation "." source_him_turn_prevention
 
 /* The following sentence refers to the one card drafted immediately before it. */
-/* @sem Instruction::[Effect{result:@next, operation:$draft_one_source_spellbook}, Effect{result:@next, operation:CreatePerpetualEffect{objects:One(Result{result:@prior, phase:After, index:0}), changes:$drafted_added_type}}] */
+/* @sem %then_perpetual($draft_one_source_spellbook, $drafted_added_type) */
 instructions_draft_add_type ::= draft_one_source_spellbook "." "that" "card" "perpetually" drafted_added_type
 
 drafted_added_type ::= drafted_added_enchantment | drafted_added_artifact | drafted_added_creature

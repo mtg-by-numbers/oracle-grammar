@@ -335,7 +335,7 @@ paid_exile_entry_type ::= card_permanent | noun_creature | noun_land | noun_plan
 
 /* This continuation is scoped to a singular creature paid from hand onto the
    battlefield. Both mentions consume that exact payment receipt. */
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$paid_creature_hand_entry, optional:true}}, If{condition:PaymentChosen(@marked), then:$paid_creature_grant_delayed_return, otherwise:Program{}}]} */
+/* @sem %optional_payment_program($paid_creature_hand_entry, $paid_creature_grant_delayed_return) */
 program_paid_creature_delayed_sacrifice_return ::= "you" "may" paid_creature_hand_entry "." "if" "you" "do" "," paid_creature_grant_delayed_return
 
 /* @sem Cost::Cost{parts:[Move{selections:[_{objects:Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:CardType(Creature)}, choose:Exactly(Constant(1))}], destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]} */

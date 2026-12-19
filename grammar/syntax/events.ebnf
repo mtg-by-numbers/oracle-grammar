@@ -752,7 +752,7 @@ line_target_player_or_object ::= ("when" | "whenever") "you" "or" event_object "
 target_union_program_sentence ::= target_union_single_sentence | target_union_optional_draw_followup
 
 target_union_body ::= clause_operation | clause_imperative | clause_you | clause_you_life | target_union_optional | target_union_counter
-/* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:$target_union_optional_body}}] */
+/* @sem %optional_instructions($target_union_optional_body) */
 target_union_optional ::= "you" "may" target_union_optional_body
 
 target_union_optional_body ::= clause_operation | clause_imperative
@@ -872,7 +872,7 @@ line_additional_graveyard_trigger ::= paragraph_label? graveyard_suffix_trigger 
 graveyard_suffix_trigger ::= graveyard_suffix_plain | graveyard_suffix_if
 /* @sem %trigger($graveyard_suffix_header, $graveyard_suffix_body) */
 graveyard_suffix_plain ::= graveyard_suffix_header "," graveyard_suffix_body
-/* @sem Ability::Triggered{event:$graveyard_suffix_header, intervening_if:$condition, limits:TriggerLimits{}, announcement:@announcement, body:$graveyard_suffix_body} */
+/* @sem %trigger_if($graveyard_suffix_header, $condition, $graveyard_suffix_body) */
 graveyard_suffix_if ::= graveyard_suffix_header "," "if" condition "," graveyard_suffix_body
 
 graveyard_suffix_header ::= graveyard_suffix_turn | graveyard_suffix_cast | graveyard_suffix_conjure | graveyard_suffix_death
@@ -1409,7 +1409,7 @@ graveyard_return_trigger ::= event_or_turn_clause "," graveyard_return_payment "
 
 graveyard_return_payment ::= graveyard_return_hand_payment | graveyard_return_battlefield_payment
 
-/* @sem Operation::Move{objects:One($self_ref), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]} */
+/* @sem %one_to_hand($self_ref) */
 local_return_hand ::= "return" self_ref "from" "your" "graveyard" "to" "your" "hand"
 
 /* This payment explicitly moves the holder from its graveyard. */
@@ -4229,7 +4229,7 @@ event_spell_or_ability_onto_stack ::= "a" "spell" "or" "ability" "is" "put" "ont
 /* @sem Condition::ObjectMatches{object:EventStackObject, filter:OnStack(SingleTarget)} */
 stack_event_single_target_condition ::= "it" "has" "a" "single" "target"
 
-/* @sem Ability::Triggered{event:$stack_event_clause, intervening_if:$stack_event_single_target_condition, limits:TriggerLimits{}, announcement:@announcement, body:$stack_event_program_sentence} */
+/* @sem %trigger_if($stack_event_clause, $stack_event_single_target_condition, $stack_event_program_sentence) */
 triggered_stack_single_target ::= stack_event_clause "," "if" stack_event_single_target_condition "," stack_event_program_sentence
 
 /* @sem $event_spell_or_ability_onto_stack */
@@ -5141,7 +5141,7 @@ triggered_paid_cast_copy ::= "whenever" event_cast "," paid_cast_copy_program
 paid_cast_copy_program ::= "you" "may" "pay" mana_symbols "." "if" "you" "do" "," "copy" "it" "."
 
 /* A turn trigger composes with a complete, receipt-scoped two-sentence program. */
-/* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition, limits:_{}, announcement:@announcement, body:$fronted_exile_card_program} */
+/* @sem %reminder_trigger_if($turn_event, $condition, $fronted_exile_card_program) */
 triggered_turn_if_fronted_permission ::= "at" turn_event "," "if" condition "," fronted_exile_card_program "."
 
 /* @sem EventSpec::Discard{players:One(AbilityController), cards:Not(SameObject(Source)), kind:Cycling, grouping:Card} */
@@ -5321,7 +5321,7 @@ opponent_combat_event ::= "the" "beginning" "of" "combat" "on" "each" "opponent'
 /* @sem %trigger($opponent_combat_event, $opponent_combat_payment_body) */
 triggered_opponent_combat_payment ::= "at" opponent_combat_event "," opponent_combat_payment_body
 
-/* @sem Ability::Triggered{event:$opponent_combat_event, intervening_if:$condition, limits:_{}, announcement:@announcement, body:$combat_x_payment_program} */
+/* @sem %reminder_trigger_if($opponent_combat_event, $condition, $combat_x_payment_program) */
 triggered_opponent_combat_if_payment ::= "at" opponent_combat_event "," "if" condition "," combat_x_payment_program
 
 /* @sem %trigger($turn_combat, $combat_optional_grant_program) */
@@ -5374,7 +5374,7 @@ turn_monarch_end ::= "the" "beginning" "of" "the" "monarch's" "end" "step"
 
 /* Keep the unqualified end-step spelling for this reusable condition and any body. */
 /* @prefer always */
-/* @sem Ability::Triggered{event:$turn_end_any, intervening_if:$attachment_threshold_condition, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
+/* @sem %trigger_if($turn_end_any, $attachment_threshold_condition, $program_sentence) */
 triggered_end_step_attachment_threshold ::= "at" turn_end_any "," "if" attachment_threshold_condition "," program_sentence
 
 /* This phrase's other-permanent exclusion is anchored to the damage source. */
@@ -5487,7 +5487,7 @@ entry_cause_controller ::= entry_cause_opponent | hand_size_yours
 trigger_cause_creature ::= attack_as_trigger_cause | entry_as_trigger_cause
 
 /* A turn trigger can contain a complete conditional replacement sentence. */
-/* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence_prefix_conditional_instead} */
+/* @sem %trigger_if($turn_event, $condition, $program_sentence_prefix_conditional_instead) */
 triggered_turn_if_replacement_sentence ::= "at" turn_event "," "if" condition "," program_sentence_prefix_conditional_instead
 
 /* The creature antecedent is the dying enchanted creature returned by the body. */
@@ -5595,7 +5595,7 @@ target_union_extra_count ::= target_union_extra_one | card_count_additional
 /* @sem Expr::Constant(1) */
 target_union_extra_one ::= "an" "additional" "card"
 
-/* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition_control, limits:_{}, announcement:@announcement, body:$look_sacrifice_mana_value_entry} */
+/* @sem %reminder_trigger_if($turn_event, $condition_control, $look_sacrifice_mana_value_entry) */
 triggered_turn_control_sacrifice_entry ::= "at" turn_event "," "if" condition_control "," look_sacrifice_mana_value_entry
 
 /* Copy events retain the copying player and the spell filter. */
@@ -5605,7 +5605,7 @@ event_third_copy_spell ::= event_player "copies" third_cast_spell_filter
 /* The single-target anaphor and retargeted object refer to this spell event. */
 spell_retarget_event ::= event_cast | event_cast_third | event_cast_from_hand | event_third_copy_spell | event_you_copy_spell
 
-/* @sem Ability::Triggered{event:$spell_retarget_event, intervening_if:$condition_event_spell_single_target, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$spell_event_retarget_action}]}} */
+/* @sem %trigger_if_effect($spell_retarget_event, $condition_event_spell_single_target, $spell_event_retarget_action) */
 triggered_spell_single_target_retarget ::= "whenever" spell_retarget_event "," "if" condition_event_spell_single_target "," spell_event_retarget_action "."
 
 /* This event fixes the attachment to a land; the event subject remains the
@@ -5623,7 +5623,7 @@ visit_attractions_roll_event ::= "whenever" "you" "roll" "to" "visit" "your" "At
 /* @sem Condition::Compare{left:EventAmount, test:$die_result_test} */
 visit_attractions_roll_condition ::= "you" "roll" "a" die_result_test
 
-/* @sem Program::Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:$delayed_graveyard_self_move}]}}]} */
+/* @sem %optional_effect_program($delayed_graveyard_self_move) */
 optional_graveyard_self_battlefield_return ::= "you" "may" delayed_graveyard_self_move "."
 
 /* @sem Ability::Scoped{zones:[Graveyard], ability:@scope(Ability::Triggered{event:$visit_attractions_roll_event, intervening_if:$visit_attractions_roll_condition, limits:TriggerLimits{}, announcement:@announcement, body:$optional_graveyard_self_battlefield_return})} */
@@ -5644,7 +5644,7 @@ triggered_cast_mana_value_damage_then ::= event_cast_mana_value_equal_counters "
 /* @sem EventSpec::Object{event:Attacks, objects:AllOf([$noun, ControlledBy(OpponentsOf(AbilityController))])} */
 shared_opponent_attacker ::= "whenever" "a" noun "an" "opponent" "controls" "attacks"
 
-/* @sem Ability::Triggered{event:$shared_opponent_attacker, intervening_if:$shared_you_defending_attacker, limits:TriggerLimits{}, announcement:@announcement, body:$shared_event_controller_unless_mana} */
+/* @sem %trigger_if($shared_opponent_attacker, $shared_you_defending_attacker, $shared_event_controller_unless_mana) */
 shared_opponent_attacker_defending_trigger ::= shared_opponent_attacker "," "if" shared_you_defending_attacker "," shared_event_controller_unless_mana "."
 
 /* The first combat ending during the ability controller’s turn. */
@@ -5670,7 +5670,7 @@ triggered_cast_choose_legal_copy ::= "whenever" event_cast "," "if" "you" "contr
 event_cast_single_opponent_permanent ::= "you" "cast" "an" spell_adjectives "spell" "that" "targets" "only" "a" "single" filter_phrase "an" "opponent" "controls"
 
 /* The trigger, its intervening condition, and its offered action compose. */
-/* @sem Ability::Triggered{event:$event_cast, intervening_if:$condition_first_three_cast_types, limits:_{}, announcement:@announcement, body:$optional_opponent_draw_followup} */
+/* @sem %reminder_trigger_if($event_cast, $condition_first_three_cast_types, $optional_opponent_draw_followup) */
 triggered_first_cast_types_offer ::= "whenever" event_cast "," "if" condition_first_three_cast_types "," optional_opponent_draw_followup
 
 /* @sem EventSpec::Spell{event:Cast, players:One(AbilityController), spells:$spell_targets_only_self} */
@@ -5696,7 +5696,7 @@ event_controlled_singular_relative ::= "a" filter_phrase modifier_you_control mo
 create_token_blocking_event_subject ::= "create" token_group "that's" "blocking" "that" "creature"
 
 /* The event, condition and token program share the same attacker identity. */
-/* @sem Ability::Triggered{event:$event_unblocked, intervening_if:$shared_you_defending_attacker, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$create_token_blocking_event_subject}]}} */
+/* @sem %trigger_if_effect($event_unblocked, $shared_you_defending_attacker, $create_token_blocking_event_subject) */
 triggered_unblocked_defending_controller ::= "whenever" event_unblocked "," "if" shared_you_defending_attacker "," create_token_blocking_event_subject "."
 
 /* @sem ObjectFilter::OnStack(SingleTarget) */
@@ -5717,7 +5717,7 @@ triggered_unless_player_pays_defined_x ::= event_clause "," program_unless_playe
 /* @sem EventSpec::NthEachTurn{event:Spell{event:Cast, players:$event_player, spells:$spell_adjectives}, test:NumberTest::Compare{comparison:Equal, value:Expr::Constant(1)}} */
 event_clause_player_first_qualified_spell ::= "whenever" event_player "casts" "their" "first" spell_adjectives "spell" "each" "turn"
 
-/* @sem Ability::Triggered{event:$event_clause, intervening_if:$shared_holder_is_a_filter, limits:TriggerLimits{}, announcement:@announcement, body:$shared_it_becomes_vowel_type} */
+/* @sem %trigger_if($event_clause, $shared_holder_is_a_filter, $shared_it_becomes_vowel_type) */
 shared_trigger_holder_condition_animation ::= event_clause "," "if" shared_holder_is_a_filter "," shared_it_becomes_vowel_type
 
 /* The condition supplies the object and counter kind counted by the token's
@@ -5795,7 +5795,7 @@ creature_stat_damage_event ::= damage_source "deals" prevent_damage "to" "a" "cr
 /* @sem Condition::Compare{left:EventAmount, test:NumberTest::Compare{comparison:Equal, value:ObjectProperty{object:Damage(Recipient), property:$creature_stat, information:CurrentOrLastKnown}}} */
 creature_damage_stat_comparison ::= "equal" "to" "that" "creature's" creature_stat
 
-/* @sem Ability::Triggered{event:$creature_stat_damage_event, intervening_if:$creature_damage_stat_comparison, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
+/* @sem %trigger_if($creature_stat_damage_event, $creature_damage_stat_comparison, $program_sentence) */
 creature_damage_stat_trigger ::= "whenever" creature_stat_damage_event creature_damage_stat_comparison "," program_sentence
 
 /* The combat event establishes the antecedent for this damage-source batch. */
@@ -6121,7 +6121,7 @@ other_or_an_filter ::= "another" filter_phrase "or" "an" filter_phrase
 history_alternative_controlled_entry ::= other_or_an_filter "entered" "the" "battlefield" "under" "your" "control"
 
 /* Keep the "that many" payment in the scope of its mana-value antecedent. */
-/* @sem Ability::Triggered{event:$event_dies, intervening_if:$event_mana_value_was_at_least, limits:TriggerLimits{}, announcement:@announcement, body:$event_mana_value_counter_payment_return} */
+/* @sem %trigger_if($event_dies, $event_mana_value_was_at_least, $event_mana_value_counter_payment_return) */
 triggered_death_mana_value_counter_payment ::= "whenever" event_dies "," "if" event_mana_value_was_at_least "," event_mana_value_counter_payment_return "."
 
 /* Independent entry and death triggers share a body but retain their event identities. */
@@ -6155,7 +6155,7 @@ activated_loyalty_referenced ::= "a" "loyalty" "ability" "of" object_ref
 /* The following action is scoped to the immediately preceding battlefield arrival. */
 historical_return_followup ::= operation | postposed_arrival_action
 
-/* @sem Operation::CreateDelayedTrigger{event:$event_clause, start:Immediately, body:Program{instructions:[Effect{result:@next, operation:$arrival_sacrifice_action}]}} */
+/* @sem %delayed_effect($event_clause, $arrival_sacrifice_action) */
 postposed_arrival_action ::= arrival_sacrifice_action event_clause
 
 /* @sem Operation::@sacrificed_result(Operation::Sacrifice{players:One(AbilityController), objects:$returned_arrival_it}) */
@@ -6213,7 +6213,7 @@ activation_nonmana_unqualified ::= "an" "ability" "that" "isn't" "a" "mana" "abi
 activation_nonmana_of_filter ::= "an" "ability" "of" "a" battlefield_ability_source "that" "isn't" "a" "mana" "ability"
 
 /* The threshold refers to the triggering subject, not the ability source. */
-/* @sem Ability::Triggered{event:$event_clause, intervening_if:$event_subject_other_control_threshold, limits:TriggerLimits{}, announcement:@announcement, body:$optional_have_program} */
+/* @sem %trigger_if($event_clause, $event_subject_other_control_threshold, $optional_have_program) */
 triggered_event_subject_threshold ::= event_clause "," "if" event_subject_other_control_threshold "," optional_have_program "."
 
 /* Both branches keep their independent subjects and players. */
@@ -6289,7 +6289,7 @@ damage_dealing_event ::= event_damage | event_combat_damage
 triggered_top_card_energy_or_play ::= event_clause "," top_card_energy_or_play_program
 
 /* Compose an event, its subject condition, and the resolution program. */
-/* @sem Ability::Triggered{event:$event_clause, intervening_if:$event_subject_is_a_filter, limits:_{}, announcement:@announcement, body:$program} */
+/* @sem %reminder_trigger_if($event_clause, $event_subject_is_a_filter, $program) */
 triggered_event_subject_filter ::= event_clause "," "if" event_subject_is_a_filter "," program "."
 
 /* The sticker outcome is bound to the placement event, not an arbitrary event. */
@@ -6321,7 +6321,7 @@ event_entry_causes_trigger ::= "a" filter_phrase "entering" "causes" "a" "trigge
 shared_indefinite_death ::= event_a "dies"
 
 /* This wrapper keeps the first-card reference inside its death-event scope. */
-/* @sem Ability::Triggered{event:$shared_indefinite_death, intervening_if:$shared_other_battlefield_condition, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$shared_first_card_delayed_return}]}} */
+/* @sem %trigger_if_effect($shared_indefinite_death, $shared_other_battlefield_condition, $shared_first_card_delayed_return) */
 shared_death_other_delayed_return ::= "whenever" shared_indefinite_death "," "if" shared_other_battlefield_condition "," shared_first_card_delayed_return "."
 
 /* The shortfall phrase shares its threshold between the trigger condition and draw. */
@@ -6438,7 +6438,7 @@ program_then_counter_threshold ::= operation "." "then" clause_counter_threshold
 triggered_turn_then_counter_threshold ::= "at" turn_event "," program_then_counter_threshold
 
 /* The condition and entry modification share the triggering spell. */
-/* @sem Ability::Triggered{event:$cast_creature_snow_event, intervening_if:$spell_own_color_snow_spent, limits:TriggerLimits{}, announcement:@announcement, body:$cast_creature_entry_counter_program} */
+/* @sem %trigger_if($cast_creature_snow_event, $spell_own_color_snow_spent, $cast_creature_entry_counter_program) */
 triggered_snow_spent_entry_counter ::= cast_creature_snow_event "," "if" spell_own_color_snow_spent "," cast_creature_entry_counter_program
 
 /* @sem Ability::[WithPresentation{reminder:true, ability:$triggered_snow_spent_entry_counter}] */
@@ -6474,7 +6474,7 @@ event_controlled_equal_stats_entry_normalized ::= "whenever" ("a" | "an") entry_
 triggered_graveyard_event_paid_entry ::= "whenever" event_card_to_graveyard_opponent "," graveyard_event_paid_entry "."
 
 /* A past event-subject test can qualify a named-land return program. */
-/* @sem Ability::Triggered{event:$event_clause, intervening_if:$condition_she_was_kind, limits:TriggerLimits{}, announcement:@announcement, body:$program_return_tapped_named_land} */
+/* @sem %trigger_if($event_clause, $condition_she_was_kind, $program_return_tapped_named_land) */
 triggered_she_past_named_land_return ::= event_clause "," "if" condition_she_was_kind "," program_return_tapped_named_land
 
 /* The repeated type scopes the ordinal to casts of that same spell type. */
@@ -6541,7 +6541,7 @@ triggered_counter_creature_once_return ::= counter_creature_death_clause "," "yo
 opponent_attacks_with_one_or_more ::= "whenever" "an" "opponent" "attacks" "with" "one" "or" "more" filter_plural
 
 /* The defender choice belongs to the same attacking opponent as the control grant. */
-/* @sem Ability::Triggered{event:$opponent_attacks_with_one_or_more, intervening_if:$join_attack_condition, limits:TriggerLimits{}, announcement:@announcement, body:$opponent_control_join_attack_program} */
+/* @sem %trigger_if($opponent_attacks_with_one_or_more, $join_attack_condition, $opponent_control_join_attack_program) */
 opponent_attack_control_join_trigger ::= opponent_attacks_with_one_or_more "," "if" join_attack_condition "," opponent_control_join_attack_program
 
 /* @sem Condition::ObjectMatches{object:Source, filter:$condition_state} */
@@ -6657,7 +6657,7 @@ retirement_damage_exile_cast_line ::= retirement_damage_exile_cast_trigger
 clash_tap_outcome_program ::= tap_objects "." clash_won_followup
 
 /* The payment branch contains the creation and its clash-dependent continuation. */
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$payment, optional:true}}, If{condition:PaymentChosen(@marked), then:$clash_created_outcome_program, otherwise:Program{}}]} */
+/* @sem %optional_payment_program($payment, $clash_created_outcome_program) */
 clash_paid_outcome_program ::= "you" "may" payment "." "if" "you" "do" "," clash_created_outcome_program
 
 /* @sem Program::Program{instructions:[$conditional_token_creation, ...$clash_won_followup]} */
@@ -6673,7 +6673,7 @@ triggered_spell_damage_response ::= "whenever" event_spell_damages_holder_creatu
 
 spell_damage_response_choice ::= spell_damage_response | spell_damage_response_unpreventable
 
-/* @sem Operation::DealDamage{source:$self_ref_holder, recipients:$spell_damage_response_recipient, amount:$damage_receipt_amount, preventable:true, additional:[]} */
+/* @sem %deal_damage($self_ref_holder, $spell_damage_response_recipient, $damage_receipt_amount) */
 spell_damage_response ::= self_ref_holder "deals" damage_receipt_amount "damage" "to" spell_damage_response_recipient
 
 /* @sem Operation::DealDamage{source:$self_ref_holder, recipients:$spell_damage_response_recipient, amount:$damage_receipt_amount, preventable:false, additional:[]} */
@@ -6888,7 +6888,7 @@ past_controller_land_play ::= "played"
 event_equal_stats_controlled ::= ("a" | "an") entry_controlled_equal_stats
 
 /* The condition supplies the antecedent for this scoped action. */
-/* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition_enchanted_host_attached_creature, limits:TriggerLimits{}, announcement:@announcement, body:$attached_host_creature_program} */
+/* @sem %trigger_if($turn_event, $condition_enchanted_host_attached_creature, $attached_host_creature_program) */
 triggered_turn_attached_host_creature ::= "at" turn_event "," "if" condition_enchanted_host_attached_creature "," attached_host_creature_program
 
 /* Unspecified counters retain the referenced event subject within its ability scope. */
@@ -6897,7 +6897,7 @@ first_object_unspecified_counters ::= "one" "or" "more" "counters" "are" "put" "
 
 /* The intervening condition and defending-player program are independent. */
 /* @prefer always */
-/* @sem Ability::Triggered{event:$defending_source_attack_whenever, intervening_if:$condition_completed_dungeon, limits:TriggerLimits{}, announcement:@announcement, body:$defending_exile_counter_life} */
+/* @sem %trigger_if($defending_source_attack_whenever, $condition_completed_dungeon, $defending_exile_counter_life) */
 triggered_attack_conditional_defender_exile_count ::= defending_source_attack_whenever "," "if" condition_completed_dungeon "," defending_exile_counter_life "."
 
 /* The stationing object is the event subject; the source is stationed. */
@@ -6922,7 +6922,7 @@ nth_counter_tenth ::= "tenth"
 instructions_chosen_graveyard_trigger ::= "choose" target_another "." "when" "it's" "put" "into" "a" "graveyard" this_duration "," chosen_graveyard_followup
 
 /* The pronoun in the return refers to the holder named by the condition. */
-/* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition_holder_lacks_counter, limits:TriggerLimits{}, announcement:@announcement, body:$program_return_trigger_source_to_owner_hand} */
+/* @sem %trigger_if($turn_event, $condition_holder_lacks_counter, $program_return_trigger_source_to_owner_hand) */
 triggered_holder_lacks_counter_return ::= "at" turn_event "," "if" condition_holder_lacks_counter "," program_return_trigger_source_to_owner_hand
 
 /* @sem %trigger($event_cast, $earthbend_cast_spell_followup) */
@@ -6949,7 +6949,7 @@ shared_counter_removal_damage_trigger ::= shared_named_counter_removal "," share
 event_counted_creatures_attack ::= count_plural "or" "more" filter_plural "attack"
 
 /* Compose a cast event, its intervening condition, and a dependent program. */
-/* @sem Ability::Triggered{event:$event_player_casts_two_spell_types_an, intervening_if:$condition_event_spell_targets_only_source_creature, limits:_{}, announcement:@announcement, body:$program_copy_event_for_other_legal_targets} */
+/* @sem %reminder_trigger_if($event_player_casts_two_spell_types_an, $condition_event_spell_targets_only_source_creature, $program_copy_event_for_other_legal_targets) */
 triggered_cast_condition_copy_legal_targets ::= "whenever" event_player_casts_two_spell_types_an "," "if" condition_event_spell_targets_only_source_creature "," program_copy_event_for_other_legal_targets
 
 /* The follow-up refers to the sole creature targeted by this cast event. */
@@ -7022,12 +7022,12 @@ triggered_named_graveyard_linked_return ::= "when" self_text "is" "put" "into" "
 shared_self_entry_except_graveyard_exile ::= "this" "creature" "enters" "from" "anywhere" "other" "than" "a" "graveyard" "or" "exile"
 
 /* Compose an entry event, intervening condition, and a die-result table. */
-/* @sem Ability::Triggered{event:$shared_self_entry_except_graveyard_exile, intervening_if:$shared_entry_named_count_condition, limits:TriggerLimits{}, announcement:@announcement, body:$shared_twenty_sided_die_table} */
+/* @sem %trigger_if($shared_self_entry_except_graveyard_exile, $shared_entry_named_count_condition, $shared_twenty_sided_die_table) */
 shared_entry_condition_die_table ::= "when" shared_self_entry_except_graveyard_exile "," "if" shared_entry_named_count_condition "," shared_twenty_sided_die_table
 
 /* The condition's anaphor belongs to the creature attack event in this frame. */
 /* @prefer always */
-/* @sem Ability::Triggered{event:$event_creature_attack_batch, intervening_if:$condition_attack_group_defender_count, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
+/* @sem %trigger_if($event_creature_attack_batch, $condition_attack_group_defender_count, $program_sentence) */
 triggered_creature_attack_group_threshold ::= "whenever" event_creature_attack_batch "," "if" condition_attack_group_defender_count "," program_sentence
 
 /* @sem EventSpec::Batch{event:Attack{attackers:CardType(Creature), by:$event_player, defenders:Any}, per:Whole} */
@@ -7067,7 +7067,7 @@ entry_death_other_creature ::= "another" "creature" "you" "control"
 /* @sem %trigger($entry_death_other_creature_clause, $program_sentence) */
 triggered_entry_death_creature ::= entry_death_other_creature_clause "," program_sentence
 
-/* @sem Ability::Triggered{event:$entry_death_other_creature_clause, intervening_if:$event_creature_stat_comparison, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
+/* @sem %trigger_if($entry_death_other_creature_clause, $event_creature_stat_comparison, $program_sentence) */
 triggered_entry_death_creature_comparison ::= entry_death_other_creature_clause "," "if" event_creature_stat_comparison "," program_sentence
 
 /* The trailing origin qualifies both alternatives, retaining their independent filters. */
@@ -7213,7 +7213,7 @@ spell_shares_commander_type ::= "that" "shares" "a" "creature" "type" "with" "yo
 whenever_other_four_subtypes_enter ::= "whenever" "one" "or" "more" "other" plural_subtype_word "," plural_subtype_word "," plural_subtype_word "," "and" "/" "or" plural_subtype_word "you" "control" "enter"
 
 /* The anaphoric condition is scoped to the opponent whose turn began. */
-/* @sem Ability::Triggered{event:$opponents_turn_event, intervening_if:$opponent_turn_cast_threshold, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
+/* @sem %trigger_if($opponents_turn_event, $opponent_turn_cast_threshold, $program_sentence) */
 opponent_turn_cast_threshold_trigger ::= "at" opponents_turn_event "," "if" opponent_turn_cast_threshold "," program_sentence
 
 /* @sem %trigger($event_clause, $operation_optional_duplicate_program) */
@@ -7334,7 +7334,7 @@ event_passive_ability_activation ::= activated_ability_object "is" "activated"
 activated_referenced_ability ::= "an" "ability" "of" object_ref
 
 /* The intervening condition tests the stack ability, not its holder. */
-/* @sem Ability::Triggered{event:$passive_activation_clause, intervening_if:$activated_ability_nonmana_condition, limits:TriggerLimits{}, announcement:@announcement, body:$activation_condition_program} */
+/* @sem %trigger_if($passive_activation_clause, $activated_ability_nonmana_condition, $activation_condition_program) */
 triggered_passive_activation_condition ::= passive_activation_clause "," "if" activated_ability_nonmana_condition "," activation_condition_program
 
 /* @sem EventSpec::$event_passive_ability_activation */
@@ -7343,7 +7343,7 @@ passive_activation_clause ::= "whenever" event_passive_ability_activation
 activation_condition_program ::= program_sentence | program_copy_targeting_ability
 
 /* The payment receipt controls the following program. */
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$pay_mana, optional:true}}, If{condition:PaymentChosen(@marked), then:$program_copy_targeting_ability, otherwise:Program{}}]} */
+/* @sem %optional_payment_program($pay_mana, $program_copy_targeting_ability) */
 program_paid_activation_continuation ::= "you" "may" pay_mana "." "if" "you" "do" "," program_copy_targeting_ability
 
 /* A damage event supplies the amount used by its resolution program. */
@@ -7420,7 +7420,7 @@ counter_copy_source_condition ::= self_explicit_ref "has" "counters" "on" "it"
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:DuplicateCounters{from:CounterSource::On(Objects(One(Source))), to:Objects(One(EventSubject)), copies:All}}]} */
 counter_copy_to_entrant_program ::= "put" "the" "same" "number" "of" "each" "kind" "of" "counter" "on" "that" "creature" "."
 
-/* @sem Ability::Triggered{event:$counter_copy_entry, intervening_if:$counter_copy_source_condition, limits:TriggerLimits{}, announcement:@announcement, body:$counter_copy_to_entrant_program} */
+/* @sem %trigger_if($counter_copy_entry, $counter_copy_source_condition, $counter_copy_to_entrant_program) */
 triggered_copy_source_counters_to_entrant ::= counter_copy_entry "," "if" counter_copy_source_condition "," counter_copy_to_entrant_program
 
 /* Restrict the defending-player receipt to an attack event. */
@@ -7526,7 +7526,7 @@ triggered_cast_x_conjure_random ::= "whenever" controller_cast_x_spell_event ","
 triggered_if_linked_exile_cast_free ::= event_clause "," "if" condition_card_linked_exile_present "," "you" "may" "cast" "the" "exiled" "card" "without" "paying" "its" "mana" "cost" "."
 
 /* A public linked card supplies both the intervening test and the power read. */
-/* @sem Ability::Triggered{event:$event_clause, intervening_if:$condition_card_linked_exile_present, limits:TriggerLimits{}, announcement:@announcement, body:$program_with_linked_exile_power} */
+/* @sem %trigger_if($event_clause, $condition_card_linked_exile_present, $program_with_linked_exile_power) */
 triggered_if_linked_exile_power ::= event_clause "," "if" condition_card_linked_exile_present "," program_with_linked_exile_power "."
 
 /* @sem @where($program_plain, $linked_exile_power) */
@@ -7708,7 +7708,7 @@ card_to_graveyard_from_nonbattlefield ::= "a" filter_phrase "card" "is" "put" "i
 whenever_three_graveyard_alternatives ::= event_whenever "," "or" card_to_graveyard_from_nonbattlefield "," "or" graveyard_card_departure
 
 /* The condition supplies the antecedent for the linked-card return. */
-/* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition_source_linked_exile_threshold, limits:TriggerLimits{}, announcement:@announcement, body:$linked_cards_required_payment} */
+/* @sem %trigger_if($turn_event, $condition_source_linked_exile_threshold, $linked_cards_required_payment) */
 triggered_linked_exile_payment ::= "at" turn_event "," "if" condition_source_linked_exile_threshold "," linked_cards_required_payment
 
 /* The compared card population belongs to the ability controller. */
@@ -7739,7 +7739,7 @@ triggered_turn_ordered_controlled_pump ::= "at" turn_event "," instructions_orde
 linked_creature_departures ::= "when" "this" "creature" "leaves" "the" "battlefield" "this" "turn" "," "sacrifice" "that" "creature" "." "when" "the" "creature" "leaves" "the" "battlefield" "this" "turn" "," "sacrifice" "this" "creature"
 
 /* The entry subject remains the subject of the battlefield condition. */
-/* @sem Ability::Triggered{event:$event_self_enters, intervening_if:$event_subject_on_battlefield, limits:TriggerLimits{}, announcement:@announcement, body:$entrant_exchange_damage_program} */
+/* @sem %trigger_if($event_self_enters, $event_subject_on_battlefield, $entrant_exchange_damage_program) */
 triggered_entrant_present ::= "when" event_self_enters "," "if" event_subject_on_battlefield "," entrant_exchange_damage_program "."
 
 /* A possessive end-step header names every turn's player. */
@@ -7904,7 +7904,7 @@ triggered_search_pair_die_table ::= event_clause "," search_pair_reveal_die_tabl
 
 /* The event establishes the opponent excluded by the condition. Both the
    bound player's predicate and the resulting program remain compositional. */
-/* @sem Ability::Triggered{event:$event_player_attacks_you_batch, intervening_if:$attacker_other_opponent_condition, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
+/* @sem %trigger_if($event_player_attacks_you_batch, $attacker_other_opponent_condition, $program_sentence) */
 triggered_attack_you_other_opponent ::= "whenever" event_player_attacks_you_batch "," "if" attacker_other_opponent_condition "," program_sentence
 
 spell_type_after_a ::= spell_sorcery | noun_creature | noun_battle | noun_planeswalker
@@ -7994,7 +7994,7 @@ turn_end_combat_bare ::= "end" "of" "combat" "on" "your" "turn"
 owner_enchanted_opponent ::= "enchanted" "opponent's"
 
 /* An intervening battlefield count composes with a turn event and its program. */
-/* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition_control_exact_count, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
+/* @sem %trigger_if($turn_event, $condition_control_exact_count, $program_sentence) */
 triggered_turn_exact_control ::= "at" turn_event "," "if" condition_control_exact_count "," program_sentence
 
 /* A controlled nontoken entrant remains the event subject. */

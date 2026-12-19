@@ -61,7 +61,7 @@ you_control_or_do_not_control ::= modifier_you_control | modifier_not_controlled
 /* @sem Instruction::[Effect{result:@next, operation:PutCountersEach{amount:Votes(Object(Affected)), kind:$counter_kind, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:State(ReceivedAVote)}}}, Effect{result:@next, operation:SetTapped{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:State(ReceivedAVote)}, tapped:true}}] */
 voted_creature_counters_tap ::= "for" "each" "creature" "with" "one" "or" "more" "votes" "," "put" "that" "many" counter_kind "counters" "on" "it" "," "then" "tap" "it"
 
-/* @sem Ability::Spell{announcement:@announcement, body:Program{instructions:[...$secret_controlled_creature_vote, ...$voted_creature_counters_tap]}} */
+/* @sem %spell_then($secret_controlled_creature_vote, $voted_creature_counters_tap) */
 spell_creature_vote_counters_tap ::= secret_controlled_creature_vote "." voted_creature_counters_tap "."
 
 /* A vote for the named option grants the controller one extra turn. */
@@ -81,10 +81,10 @@ planeswalk_vote_outcomes ::= "if" condition_most_votes "," planeswalk_action "."
 spell_discard_receipt_word_vote ::= instructions_discard_hand_mana_draw "." NEWLINE clause_word_vote "." planeswalk_vote_outcomes "."
 
 /* A vote outcome can trigger an ordinary keyword action for the controller. */
-/* @sem Instruction::[If{condition:$condition_most_votes, then:Program{instructions:[Effect{result:@next, operation:$vote_keyword_action}]}, otherwise:Program{}}] */
+/* @sem %if_effect($condition_most_votes, $vote_keyword_action) */
 clause_vote_keyword_winner ::= "if" condition_most_votes "," vote_keyword_action
 
-/* @sem Instruction::[If{condition:$condition_most_votes_or_tied, then:Program{instructions:[Effect{result:@next, operation:$vote_keyword_action}]}, otherwise:Program{}}] */
+/* @sem %if_effect($condition_most_votes_or_tied, $vote_keyword_action) */
 clause_vote_keyword_winner_or_tied ::= "if" condition_most_votes_or_tied "," vote_keyword_action
 
 vote_keyword_action ::= planeswalk_action | temporary_chaos_action
@@ -94,7 +94,7 @@ vote_keyword_action ::= planeswalk_action | temporary_chaos_action
 line_search_vote_outcomes ::= clause_search_plural_follow "." NEWLINE clause_word_vote "." clause_vote_keyword_winner "." clause_vote_keyword_winner_or_tied "."
 
 /* A player's extra vote retains both the affected player and whether it is optional. */
-/* @sem Ability::Static{kind:Ordinary, affected:Players($player_rule_you), changes:[PlayerRule($additional_vote_rule)]} */
+/* @sem %player_rule($player_rule_you, $additional_vote_rule) */
 static_voting_player_rule ::= "while" "voting" "," player_rule_you additional_vote_rule "."
 
 additional_vote_rule ::= optional_extra_vote | required_extra_vote | required_extra_vote_canonical
@@ -149,10 +149,10 @@ instructions_public_vote_exile ::= public_object_ballot "." vote_winner_exile
 
 vote_outcome_action ::= keyword_action | temporary_chaos_action
 
-/* @sem Instruction::[If{condition:$condition_most_votes, then:Program{instructions:[Effect{result:@next, operation:$vote_outcome_action}]}, otherwise:Program{}}] */
+/* @sem %if_effect($condition_most_votes, $vote_outcome_action) */
 vote_outcome_winner ::= "if" condition_most_votes "," vote_outcome_action
 
-/* @sem Instruction::[If{condition:$condition_most_votes_or_tied, then:Program{instructions:[Effect{result:@next, operation:$vote_outcome_action}]}, otherwise:Program{}}] */
+/* @sem %if_effect($condition_most_votes_or_tied, $vote_outcome_action) */
 vote_outcome_winner_or_tied ::= "if" condition_most_votes_or_tied "," vote_outcome_action
 
 /* An initial instruction and a subsequent ballot are part of one spell. */
@@ -213,7 +213,7 @@ secret_vote_snitch ::= "snitch"
 /* @sem Instruction::[If{condition:AllVotedFor(Word($secret_vote_word)), then:_{instructions:[Effect{result:@next, operation:DealDamage{source:Source, recipients:Players(Matching{binding:0, condition:VotedFor{player:Bound(0), option:Word($secret_vote_word)}}), amount:$number, preventable:true, additional:[]}}]}, otherwise:_{}}, If{condition:AllVotedFor(Word($secret_vote_word_2)), then:_{instructions:[Effect{result:@next, operation:DealDamage{source:Source, recipients:Players(Matching{binding:0, condition:VotedFor{player:Bound(0), option:Word($secret_vote_word_2)}}), amount:$number_2, preventable:true, additional:[]}}]}, otherwise:_{}}, If{condition:Not(AnyOf([AllVotedFor(Word($secret_vote_word)), AllVotedFor(Word($secret_vote_word_2))])), then:_{instructions:[Effect{result:@next, operation:DealDamage{source:Source, recipients:Players(Matching{binding:0, condition:VotedFor{player:Bound(0), option:Word($secret_vote_word_3)}}), amount:$number_3, preventable:true, additional:[]}}]}, otherwise:_{}}] */
 secret_vote_damage_outcomes ::= "if" "each" "opponent" "chose" secret_vote_word "," SELF_NAME "deals" number "damage" "to" "each" "of" "them" "." "if" "each" "opponent" "chose" secret_vote_word "," SELF_NAME "deals" number "damage" "to" "each" "of" "them" "." "otherwise" "," SELF_NAME "deals" number "damage" "to" "each" "opponent" "who" "chose" secret_vote_word
 
-/* @sem Ability::Spell{announcement:@announcement, body:Program{instructions:[...$secret_opponent_word_choices, ...$secret_vote_damage_outcomes]}} */
+/* @sem %spell_then($secret_opponent_word_choices, $secret_vote_damage_outcomes) */
 spell_secret_vote_damage ::= secret_opponent_word_choices "." secret_vote_damage_outcomes "."
 
 /* Independent word choices and their subsequent per-chooser outcomes. */

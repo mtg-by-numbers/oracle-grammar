@@ -696,7 +696,7 @@ action_reminder_ability ::= paid_end_step_exile_and_plot_reminded | activated_ra
 /* @sem %spell_program($reminder_program_sentence) */
 reminder_spell ::= reminder_program_sentence
 /* The spell performs ascend before continuing with the rest of its program. */
-/* @sem Ability::Spell{announcement:@announcement, body:Program{instructions:[...$ascend_instruction, ...$instructions]}} */
+/* @sem %spell_then($ascend_instruction, $instructions) */
 reminder_spell_ascend ::= ascend_instruction ascend_explanation NEWLINE instructions "."
 /* @sem %activate($cost, $reminder_program_sentence) */
 reminder_activated ::= cost ":" reminder_program_sentence
@@ -710,7 +710,7 @@ reminder_activated_trailing ::= cost ":" proliferate_action "." activation_limit
 reminder_loyalty ::= loyalty_heading ":" reminder_program_sentence
 /* @sem %trigger($event_clause, $reminder_program_sentence) */
 reminder_triggered ::= event_clause "," reminder_program_sentence
-/* @sem Ability::Triggered{event:$event_clause, intervening_if:$condition, limits:_{}, announcement:@announcement, body:$reminder_program_sentence} */
+/* @sem %reminder_trigger_if($event_clause, $condition, $reminder_program_sentence) */
 reminder_triggered_if ::= event_clause "," "if" condition "," reminder_program_sentence
 /* The same event and reminder both specify the natural die face of 20. */
 /* @sem %graveyard_trigger($event_natural_twenty, $graveyard_self_program) */
@@ -719,7 +719,7 @@ reminder_triggered_natural_twenty ::= "when" event_natural_twenty "," graveyard_
 reminder_triggered_once ::= event_clause "," reminder_program_sentence "this" "ability" "triggers" "only" "once" "each" "turn" "."
 /* @sem %trigger($turn_event, $reminder_program_sentence) */
 reminder_turn ::= "at" turn_event "," reminder_program_sentence
-/* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition, limits:_{}, announcement:@announcement, body:$reminder_program_sentence} */
+/* @sem %reminder_trigger_if($turn_event, $condition, $reminder_program_sentence) */
 reminder_turn_if ::= "at" turn_event "," "if" condition "," reminder_program_sentence
 
 /* Each program contains at least one closed reminder, including in a mode.
@@ -2043,7 +2043,7 @@ haste_they_new_control_explanation ::= "they" "can" "attack" "and" "{" "T" "}" "
 haste_the_creature_this_turn_explanation ::= "the" "creature" "can" "attack" "and" "{" "T" "}" "this" "turn" "."
 
 /* Both these reminders address the active ability controller. */
-/* @sem Instruction::[If{condition:$condition_your_turn, then:Program{instructions:[Effect{result:@next, operation:$end_the_turn}]}, otherwise:Program{}}] */
+/* @sem %if_effect($condition_your_turn, $end_the_turn) */
 end_turn_your_turn_reminded ::= "if" condition_your_turn "," end_the_turn "." "(" end_turn_stack_words "," "including" "this" "card" "." end_turn_your_cleanup_words ")"
 /* @sem Ability::Activated{origin:Ordinary, cost:$activation_cost, limits:ActivationLimits{condition:$window_your_turn}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$end_the_turn}]}} */
 end_turn_activated_your_turn_reminded ::= activation_cost ":" end_the_turn "." "activate" "only" window_your_turn "." "(" end_turn_stack_words "." end_turn_your_cleanup_words ")"
@@ -3130,7 +3130,7 @@ reminder_named_entry_combat_trigger ::= "when" event_self "enters" "and" "whenev
 /* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:[...$sacrifice_creature_receipt, $reflexive_sacrifice_excess_amass]}}] */
 reminder_sacrifice_excess_callback ::= "you" "may" sacrifice_creature_receipt "." reflexive_sacrifice_excess_amass
 
-/* @sem Instruction::Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, announcement:@announcement, body:$sacrifice_then_excess_amass})} */
+/* @sem %reflexive_program($sacrifice_then_excess_amass) */
 reflexive_sacrifice_excess_amass ::= "when" "you" "do" "," sacrifice_then_excess_amass
 
 /* @sem Program::Program{instructions:[Effect{result:@mark, operation:DealDamage{source:$self_ref, recipients:$recipients, amount:$reflexive_sacrificed_creature_stat, preventable:true, additional:[]}}, If{condition:$condition_amass_damage_result, then:Program{instructions:$amass_excess_receipt_reminded}, otherwise:Program{}}]} */
@@ -3163,7 +3163,7 @@ line_hone_counter_reminded ::= event_clause "," "put" "a" "hone" "counter" "on" 
 /* @sem Vec<Ability>::@contextual_reminder([$static_controlled_spells_split_second], $split_second_any_spell_on_stack_explanation) */
 line_controlled_spells_split_second_reminded ::= static_controlled_spells_split_second "(" split_second_any_spell_on_stack_explanation ")"
 
-/* @sem Ability::Static{kind:Ordinary, affected:Objects($cross_spells_instant_sorcery), changes:[GrantAbility(@holder($bare_split_second))]} */
+/* @sem %grant_static($cross_spells_instant_sorcery, $bare_split_second) */
 static_controlled_spells_split_second ::= cross_spells_instant_sorcery "have" bare_split_second "."
 
 /* Both effects refer to the same target; the amount uses the announced spell X. */

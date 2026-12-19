@@ -256,7 +256,7 @@ chapter_domain_pump_keyword ::= "domain" "—" "target" noun "you" "control" "ge
 /* @sem Ability::[@scope(Ability::Triggered{event:SagaChapter(1), limits:TriggerLimits{}, announcement:@announcement, body:$chapter_quoted_grant_program})] */
 chapter_1_final_quoted_grant ::= "i" "—" chapter_quoted_grant_program
 
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:$operation}, Effect{result:@next, operation:$continuous_quoted_static_indefinite}]} */
+/* @sem %two_effect_program($operation, $continuous_quoted_static_indefinite) */
 chapter_quoted_grant_program ::= operation "." continuous_quoted_static_indefinite
 
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[_{amount:CountCounters(_{recipients:Players(All), kind:$counter_kind, information:CurrentOrLastKnown}), words:CreatingEffect, recipe:$token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]} */

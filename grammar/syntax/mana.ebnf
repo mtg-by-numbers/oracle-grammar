@@ -770,7 +770,7 @@ mana_spending_cannot_persists ::= mana_cannot_spend "." mana_persists
 mana_use_cast_and_unlock_doors ::= "cast" filter_phrase "spells" "and" "unlock" "doors"
 
 /* @prefer always */
-/* @sem Program::Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:$spent_event_resolving_exile}]}}]} */
+/* @sem %optional_effect_program($spent_event_resolving_exile) */
 spent_event_optional_exile ::= "you" "may" spent_event_resolving_exile
 
 /* Both effects apply to the spell supplied by the spending event. */

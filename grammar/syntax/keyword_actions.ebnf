@@ -672,7 +672,7 @@ die_dash_outcome ::= die_dash_program | die_dash_program_damage_life
 /* @sem %effect_program($die_dash_operation) */
 die_dash_program ::= die_dash_operation "."
 
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:$deal_damage}, Effect{result:@next, operation:$you_gain_life}]} */
+/* @sem %two_effect_program($deal_damage, $you_gain_life) */
 die_dash_program_damage_life ::= deal_damage "and" you_gain_life "."
 
 die_dash_operation ::= base_toughness_for_duration | put_counters_direct | deal_damage | continuous_snapshot | destroy | exile_objects

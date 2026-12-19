@@ -782,7 +782,7 @@ extreme_maximum ::= "greatest" | "highest"
 /* @sem Aggregation::Minimum */
 extreme_minimum ::= "least" | "lowest"
 extreme_population ::= extreme_controlled | extreme_battlefield | card_population
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($plural_head, $extreme_controller)} */
+/* @sem %battlefield_both($plural_head, $extreme_controller) */
 extreme_controlled ::= plural_head extreme_controller
 extreme_controller ::= modifier_you_control | modifier_not_controlled | modifier_opponents_control | modifier_player_controls | modifier_they_control
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:$plural_head} */
@@ -1243,7 +1243,7 @@ shared_type_antecedent ::= linked_exiled_card | self_explicit_ref
 
 /* A shared-type query composes ordinary positive noun descriptions. Literal
    other has its own contrast contract and is not introduced by this query. */
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($sharing_query_filter, $modifier_shares_creature_type)} */
+/* @sem %battlefield_both($sharing_query_filter, $modifier_shares_creature_type) */
 objects_all_sharing ::= "all" sharing_query_filter modifier_shares_creature_type
 
 sharing_query_filter ::= filter_plural_tail | sharing_query_adjectives
@@ -1687,7 +1687,7 @@ put_target_linked_mana_card ::= "target" noun "card" "with" "mana" "value" "X" "
 put_exiled_plural_objects ::= "the" "cards" "exiled" "with" object_ref
 
 /* Card populations are independent of the action that moves them. */
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:All}, kind:Card, filter:$filter_phrase} */
+/* @sem %any_graveyard_cards($filter_phrase) */
 return_all_graveyard_population ::= "all" filter_phrase "cards" "from" "all" "graveyards"
 
 return_personal_graveyard_population ::= personal_graveyard_mana_value_population | lesser_event_toughness_graveyard_population | lesser_event_toughness_graveyard_population_plural | personal_graveyard_power_population | personal_graveyard_same_name_population | personal_graveyard_named_target_population
@@ -1710,7 +1710,7 @@ each_color_graveyard_targets ::= "for" "each" "color" "," "return" "up" "to" "on
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_plural} */
 battlefield_return_population ::= "all" filter_plural "on" "the" "battlefield"
 
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:All}, kind:Card, filter:$filter_phrase} */
+/* @sem %any_graveyard_cards($filter_phrase) */
 graveyards_return_population ::= "all" filter_phrase "cards" "in" "graveyards"
 
 /* Independent optional announcements are combined as a graveyard population,
@@ -2015,7 +2015,7 @@ hand_exile_face_up ::= "face" "up"
 /* @sem ObjectFilter::AttackingDefender(Players($event_enchanted_player)) */
 modifier_attacking_enchanted_player ::= "attacking" event_enchanted_player
 
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$filter_phrase} */
+/* @sem %own_graveyard_cards($filter_phrase) */
 personal_graveyard_filtered_cards ::= "all" filter_phrase "cards" "in" "your" "graveyard"
 
 /* The defender is the ability controller's opponents, independent of the attacker's controller. */
@@ -2201,7 +2201,7 @@ counter_cast_from_graveyard ::= "cast" "from" "a" "graveyard"
 /* @sem ObjectFilter::Cast{from:Players{zone:Hand, players:All}} */
 counter_cast_from_hand ::= "cast" "from" "a" "hand"
 
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$card_filter_union} */
+/* @sem %own_graveyard_cards($card_filter_union) */
 payment_graveyard_card_union ::= card_filter_union
 
 /* @sem ObjectFilter::AnyOf(@unordered([$filter_phrase, $filter_phrase_2])) */
@@ -3263,7 +3263,7 @@ equipped_shared_creature_type ::= "creature" "type"
 objects_each_controlled_chosen_land_type ::= "each" filter_phrase "you" "control" "of" "that" "type"
 
 /* The target's owner supplies the later payment actor. */
-/* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:$owned_entrant_filter}), index:0} */
+/* @sem %target_permanent($owned_entrant_filter) */
 owned_opponent_target ::= "target" owned_entrant_filter
 
 /* The minimum is taken over the entire named battlefield population. */
@@ -3675,7 +3675,7 @@ filter_two_heads_two_colors ::= noun "or" noun "that's" adjective_color "or" adj
 /* @sem ObjectFilter::Condition(Compare{left:EventHistory{event:Pair{event:Crews, objects:SameObject(Candidate), others:SameObject($object_ref)}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}) */
 filter_that_crewed_this_turn ::= "that" "crewed" object_ref "this" "turn"
 
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_phrase, $filter_that_crewed_this_turn])} */
+/* @sem %battlefield_all_of($filter_phrase, $filter_that_crewed_this_turn) */
 objects_each_that_crewed_this_turn ::= "each" filter_phrase filter_that_crewed_this_turn
 
 /* Singular relative wording preserves the disjunction on the described object. */
@@ -3792,7 +3792,7 @@ same_name_graveyard_target ::= target_card_a_graveyard | target_any_card_a_grave
 /* @sem ObjectFilter::Property{property:ManaValue, test:NumberTest::Compare{comparison:LessOrEqual, value:$distribution_counter_count}} */
 counter_bounded_mana_value ::= "with" "mana" "value" "less" "than" "or" "equal" "to" distribution_counter_count
 
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plural, $counter_bounded_mana_value])} */
+/* @sem %battlefield_all_of($filter_plural, $counter_bounded_mana_value) */
 bounded_battlefield_population ::= "all" filter_plural counter_bounded_mana_value
 
 /* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:All}, kind:Card, filter:AllOf([$filter_phrase, $counter_bounded_mana_value])} */
@@ -3956,7 +3956,7 @@ opponent_optional_plural_targets ::= "up" "to" count_plural "target" filter_plur
 target_blocking_controlled ::= "target" filter_phrase "that's" "blocking" "a" filter_phrase "you" "control"
 
 /* A named card population retains its literal name and graveyard owner. */
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$modifier_referenced_name} */
+/* @sem %own_graveyard_cards($modifier_referenced_name) */
 personal_graveyard_named_cards ::= "all" "cards" modifier_referenced_name "from" "your" "graveyard"
 
 target_exiled_card_for_owner_zone ::= target_face_qualified_exiled_card | target_exiled_keyword_card | target_face_up_zone_card
@@ -3987,7 +3987,7 @@ copy_target_keyword_family ::= copy_target_freerunning | exiled_keyword_flashbac
 copy_target_freerunning ::= "freerunning"
 
 /* A chosen card characteristic filters cards in the ability controller’s graveyard. */
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$next_spell_chosen_filter} */
+/* @sem %own_graveyard_cards($next_spell_chosen_filter) */
 chosen_filtered_graveyard_cards ::= "all" "cards" next_spell_chosen_filter "from" "your" "graveyard"
 
 /* @sem ObjectSet::Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:$filter_phrase} */
@@ -4279,7 +4279,7 @@ attack_entry_middle_zombie ::= "↑" "zombie"
 sticker_letter_o ::= "o's"
 
 /* A plural battlefield population with a separately composed stat test. */
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plural, $modifier_stat_compared])} */
+/* @sem %battlefield_all_of($filter_plural, $modifier_stat_compared) */
 compared_battlefield_population ::= "all" filter_plural modifier_stat_compared
 
 /* A historical entry qualifies each current battlefield object independently of the action's other operands. */
@@ -4387,7 +4387,7 @@ modifier_created_with_object ::= "created" "with" object_ref
 
 postpositive_card_color ::= spell_cast_color_pair | adjective_color
 
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:All}, kind:Card, filter:$postpositive_card_color} */
+/* @sem %any_graveyard_cards($postpositive_card_color) */
 all_graveyards_postqualified_cards ::= "all" "cards" "that" "are" postpositive_card_color "from" "all" "graveyards"
 
 /* A singular card selected from the cards linked to a named object. */
@@ -4482,7 +4482,7 @@ owned_two_filtered_cards ::= "all" filter_phrase "cards" "and" filter_phrase "ca
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_phrase, ObjectFilter::ControlledBy(One(PlayerRef::AbilityController)), $self_toughness_greater_power)} */
 objects_each_self_comparison_controlled ::= "each" filter_phrase "you" "control" self_toughness_greater_power
 
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_phrase, $self_toughness_greater_power)} */
+/* @sem %battlefield_both($filter_phrase, $self_toughness_greater_power) */
 objects_each_self_comparison ::= "each" filter_phrase self_toughness_greater_power
 
 /* @sem ObjectFilter::State(PowerBelowToughness) */
@@ -4712,7 +4712,7 @@ objects_other_sharing_color ::= "all" "other" filter_plural "that" "share" "a" "
 /* @sem ObjectFilter::AnyOf([BlockingObject(EventSubject), BlockedByObject(EventSubject)]) */
 combat_event_counterparts ::= "blocking" "or" "blocked" "by" "it"
 
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plural, $combat_event_counterparts])} */
+/* @sem %battlefield_all_of($filter_plural, $combat_event_counterparts) */
 combat_counterpart_population ::= "all" filter_plural combat_event_counterparts
 
 /* A target chosen from the controller's graveyard with a battlefield arrival this turn. */
@@ -4722,7 +4722,7 @@ target_nonlegendary_recent_graveyard ::= "target" "nonlegendary" noun "card" "in
 /* The explicit pronoun selects the same player as the chooser. */
 chosen_attack_population ::= chosen_attack_creatures | chosen_attack_filtered_creatures
 
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$plural_creature, $modifier_they_control])} */
+/* @sem %battlefield_all_of($plural_creature, $modifier_they_control) */
 chosen_attack_creatures ::= plural_creature modifier_they_control
 
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$adjective_nontype, $plural_creature, $modifier_they_control])} */
@@ -4755,10 +4755,10 @@ modifier_blocked_or_was_blocked_this_turn ::= "that" "blocked" "or" "was" "block
 
 /* Prefer the singular distributive spelling for this qualified population. */
 /* @prefer always */
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_nonlist_head, $modifier_blocked_or_was_blocked_this_turn)} */
+/* @sem %battlefield_both($filter_nonlist_head, $modifier_blocked_or_was_blocked_this_turn) */
 objects_each_historical_combat ::= "each" filter_nonlist_head modifier_blocked_or_was_blocked_this_turn
 
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$filter_phrase} */
+/* @sem %own_graveyard_cards($filter_phrase) */
 mana_graveyard_cards ::= filter_phrase "cards" "in" "your" "graveyard"
 
 /* A draft note is keyed by its kind, player, and named draft card. */
@@ -4811,7 +4811,7 @@ recipients_another_event_object_or_opponent ::= "another" "target" noun "or" "op
 /* @sem ObjectFilter::WasAttachedTo($object_ref) */
 modifier_were_attached_to ::= "that" "were" "attached" "to" object_ref
 
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$filter_phrase} */
+/* @sem %own_graveyard_cards($filter_phrase) */
 your_graveyard_filtered_cards ::= "all" filter_phrase "cards" "from" "your" "graveyard"
 
 /* @sem ObjectFilter::HasKeywordFamily(Foretell) */
@@ -4896,7 +4896,7 @@ owned_zone_card_qualifier ::= "that's" "an" spell_type_after_an "card" "," "a" c
 consonant_card_kind ::= spell_sorcery | noun_creature | noun_land | noun_planeswalker | noun_battle
 
 /* The explicit creature head proves the loop member used by the anaphor. */
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($quality_unscoped, $noun_creature)} */
+/* @sem %battlefield_both($quality_unscoped, $noun_creature) */
 coin_creature_population ::= "each" quality_unscoped noun_creature
 
 /* Spell-cost subjects with a counter-based mana-value bound. */

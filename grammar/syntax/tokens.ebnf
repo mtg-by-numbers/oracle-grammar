@@ -335,7 +335,7 @@ clause_attach_created ::= attach_created_required | attach_created_optional
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:$created_attachment_host, count:AsManyAsCan(Constant(1)), constraints:[]}}, Effect{result:@next, operation:Attach{attachments:$affected, host:Result{result:@prior, phase:After, index:0}}}] */
 attach_created_required ::= "attach" affected "to" created_attachment_host
 
-/* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:$attach_created_required}}] */
+/* @sem %optional_instructions($attach_created_required) */
 attach_created_optional ::= "you" "may" attach_created_required
 
 /* A bare pronoun still needs current token focus. The explicit token noun
@@ -1737,10 +1737,10 @@ create_tapped_attacking_player_third ::= "creates" token_group_tapped "that's" "
 chapter_operation_quoted_token ::= chapter_phase_union_then_token | chapter_generic_operation_then_token
 
 /* @prefer always */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:$chapter_phase_union}, Effect{result:@next, operation:$chapter_quoted_token_creation}]} */
+/* @sem %two_effect_program($chapter_phase_union, $chapter_quoted_token_creation) */
 chapter_phase_union_then_token ::= chapter_phase_union "." chapter_quoted_token_creation
 
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:$operation}, Effect{result:@next, operation:$chapter_quoted_token_creation}]} */
+/* @sem %two_effect_program($operation, $chapter_quoted_token_creation) */
 chapter_generic_operation_then_token ::= operation "." chapter_quoted_token_creation
 
 /* @sem Operation::KeywordEach{actor:One(AbilityController), action:ObjectKeywordAction::PhaseOut{}, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AnyOf([$plural, $plural_2])}} */
@@ -2321,7 +2321,7 @@ token_live_graveyard_count ::= "the" "number" "of" card_filter "cards" "in" zone
 
 /* A copy for each card in the controller's graveyard, with independently
    specified replacement characteristics for each token. */
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$filter_phrase} */
+/* @sem %own_graveyard_cards($filter_phrase) */
 copy_each_your_graveyard_card ::= filter_phrase "card" "in" "your" "graveyard"
 
 /* @sem Operation::@created_result(Operation::CreateTokens{players:@subject, tokens:[TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:CopyEach{objects:$copy_each_your_graveyard_card, exceptions:$copy_token_characteristics}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}) */

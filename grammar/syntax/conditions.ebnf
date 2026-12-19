@@ -789,7 +789,7 @@ control_shared_names ::= filter_plural "with" "the" "same" "name" "as" "one" "an
 /* @sem Expr::LargestSharedGroup{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plural, ControlledBy(One(AbilityController))])}, property:CreatureTypes} */
 control_shared_creature_types ::= filter_plural "that" "share" "a" "creature" "type"
 
-/* @sem Condition::Compare{left:$control_shared_population, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}} */
+/* @sem %at_least($control_shared_population, $value) */
 condition_control_shared_group ::= "you" "control" value "or" "more" control_shared_population
 
 /* Both sides count the same chosen type, but different players. */
@@ -929,7 +929,7 @@ life_event_lost ::= "lost"
 /* @sem %occurred_this_turn($owned_card_graveyard_arrival) */
 condition_owned_card_arrival ::= owned_card_graveyard_arrival "from" "anywhere" "this" "turn"
 
-/* @sem Condition::Compare{left:EventHistory{event:$owned_cards_graveyard_arrival, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}} */
+/* @sem %happened_this_turn_at_least($owned_cards_graveyard_arrival, $value) */
 condition_owned_cards_arrival_at_least ::= value "or" "more" owned_cards_graveyard_arrival "this" "turn" "from" "anywhere"
 
 /* Name comparisons retain the two populations independently. "Another" excludes
@@ -937,7 +937,7 @@ condition_owned_cards_arrival_at_least ::= value "or" "more" owned_cards_graveya
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_phrase} */
 name_other_battlefield ::= "another" filter_phrase
 
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$filter_phrase} */
+/* @sem %own_graveyard_cards($filter_phrase) */
 name_card_in_your_graveyard ::= "a" filter_phrase "card" "in" "your" "graveyard"
 
 /* @sem ObjectFilter::AnyOf([SharesNameWithAnother($name_other_battlefield), SharesNameWithAny($name_card_in_your_graveyard)]) */
@@ -1078,7 +1078,7 @@ condition_damage_total_history ::= damage_to_you_prefix value "or" "more" "damag
 /* @sem %occurred_this_turn($damage_spell_history) */
 condition_damage_occurrence_history ::= damage_spell_history
 
-/* @sem Condition::Compare{left:EventHistory{event:$damage_excess_history, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$counter_amount}} */
+/* @sem %happened_this_turn_at_least($damage_excess_history, $counter_amount) */
 condition_damage_excess_history ::= counter_amount damage_excess_history
 
 exiled_holder_condition ::= exiled_holder_in_exile | exiled_holder_counter_an | exiled_holder_counter_a | exiled_holder_in_exile_counter_a | exiled_holder_in_exile_counter_an
@@ -1143,7 +1143,7 @@ condition_devotion_pair_less ::= "your" "devotion" "to" mana_color_word "and" ma
 condition_control_unowned_count ::= "you" "control" value "or" "more" counted_plural "you" "don't" "own"
 
 /* Compare the per-card discard event history with the stated threshold. */
-/* @sem Condition::Compare{left:EventHistory{event:$history_discard_event, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$card_count}} */
+/* @sem %happened_this_turn_at_least($history_discard_event, $card_count) */
 condition_discard_history ::= history_discard_event card_count "this" "turn"
 
 /* The subject carries agreement and the spell phrase supplies its current filter. */
@@ -1164,13 +1164,13 @@ condition_or_if ::= condition_or_if_first "or" "if" condition_after_or_if
 
 condition_after_or_if ::= condition_one | condition_history_sacrifice_this
 
-/* @sem Condition::Compare{left:EventHistory{event:$history_token_event, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$counter_amount}} */
+/* @sem %happened_this_turn_at_least($history_token_event, $counter_amount) */
 condition_history_token_this ::= history_token_event counter_amount "token" "this" "turn"
 
 /* @sem Condition::Compare{left:EventHistory{event:$history_draw_event, window:LastTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$card_count}} */
 condition_history_draw_last ::= history_draw_event card_count "last" "turn"
 
-/* @sem Condition::Compare{left:EventHistory{event:$history_draw_event, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}} */
+/* @sem %happened_this_turn_at_least($history_draw_event, $value) */
 condition_history_draw_this ::= history_draw_event value "or" "more" "cards" "this" "turn"
 
 /* @sem Condition::Compare{left:EventHistory{event:$history_life_loss_event, window:LastTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
@@ -1179,7 +1179,7 @@ condition_history_life_last ::= history_life_loss_event "life" "last" "turn"
 /* @sem Condition::Compare{left:EventHistory{event:$history_life_loss_event, window:ThisTurn, measure:TotalAmount}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}} */
 condition_history_life_total_this ::= history_life_loss_event value "or" "more" "life" "this" "turn"
 
-/* @sem Condition::Compare{left:EventHistory{event:$history_graveyard_departure, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}} */
+/* @sem %happened_this_turn_at_least($history_graveyard_departure, $value) */
 condition_history_graveyard_departure ::= value "or" "more" "cards" history_graveyard_departure "this" "turn"
 
 /* @sem Condition::Compare{left:EventHistory{event:$history_sacrifice_event, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
@@ -1190,7 +1190,7 @@ condition_history_sacrifice_this ::= history_sacrifice_event "this" "turn"
 /* @sem %occurred_this_turn($past_you_event) */
 condition_you_history_this_turn ::= "you've" past_you_event "this" "turn"
 
-/* @sem Condition::Compare{left:EventHistory{event:$past_you_roll_event, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}} */
+/* @sem %happened_this_turn_at_least($past_you_roll_event, $value) */
 condition_you_roll_history_this_turn ::= "you've" past_you_roll_event value "or" "more" "dice" "this" "turn"
 
 /* One controlled source must have dealt the threshold, rather than the sum of sources. */
@@ -1206,7 +1206,7 @@ condition_no_subtype_token ::= "you" "don't" "control" "a" subtype "token"
 past_cast_from_shared_zone ::= "cast" "from" cast_origin_exile
 
 /* Thresholds count the population or distinct property named by the phrase. */
-/* @sem Condition::Compare{left:$exile_counted_quantity, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}} */
+/* @sem %at_least($exile_counted_quantity, $value) */
 condition_exile_threshold ::= "there" "are" value "or" "more" exile_counted_quantity
 
 exile_counted_quantity ::= exile_quantity_cards | exile_quantity_types
@@ -1535,7 +1535,7 @@ target_life_comparison ::= hand_count_more | target_life_less
 condition_control_another_or_an ::= condition_control_subject "another" filter_phrase "or" "an" filter_phrase
 
 /* Count the recorded arrivals, keeping the event and threshold independent. */
-/* @sem Condition::Compare{left:EventHistory{event:$owned_cards_elsewhere_event, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}} */
+/* @sem %happened_this_turn_at_least($owned_cards_elsewhere_event, $value) */
 condition_owned_cards_elsewhere_threshold ::= value "or" "more" owned_cards_elsewhere_event "this" "turn"
 
 /* Count the matching cards across all players’ graveyards. */
@@ -1594,7 +1594,7 @@ condition_ring_temptations_at_least ::= "the" "Ring" "has" "tempted" "you" value
 /* @sem Condition::ExistsPlayer{players:$event_player, binding:0, condition:$bound_discard_history} */
 condition_existential_discard_history ::= event_player bound_discard_history
 
-/* @sem Condition::Compare{left:EventHistory{event:$bound_discard_event, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$card_count}} */
+/* @sem %happened_this_turn_at_least($bound_discard_event, $card_count) */
 bound_discard_history ::= bound_discard_event card_count "this" "turn"
 
 /* Two independently named permanent alternatives retain the controlling player. */
@@ -1746,11 +1746,11 @@ blocking_count_plural ::= "at" "least" count_plural filter_plural "are" "blockin
 control_shared_names_short ::= filter_plural "with" "the" "same" "name"
 
 /* The short spelling belongs to this activation limit. */
-/* @sem Condition::Compare{left:$control_shared_names_short, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}} */
+/* @sem %at_least($control_shared_names_short, $value) */
 window_if_shared_names ::= "if" "you" "control" value "or" "more" control_shared_names_short
 
 /* Threshold and population are independent typed operands. */
-/* @sem Condition::Compare{left:$threshold_player_measure, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}} */
+/* @sem %at_least($threshold_player_measure, $value) */
 condition_player_threshold_shared ::= value "or" "more" threshold_player_measure
 
 threshold_player_measure ::= threshold_highest_opponents | threshold_lost_players
@@ -1836,7 +1836,7 @@ condition_cast_in_window ::= "you" "cast" cast_it cast_window_filter
 cast_window_filter ::= "during" "your" "main" "phase"
 
 /* A reusable card population keeps its filter and graveyard owner in the query. */
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$graveyard_counted_cards} */
+/* @sem %own_graveyard_cards($graveyard_counted_cards) */
 graveyard_cards_owned_by_controller ::= graveyard_counted_cards "in" "your" "graveyard"
 
 /* @sem NumberTest::Compare{comparison:Less, value:$value} */
@@ -1970,10 +1970,10 @@ condition_exists_battlefield ::= "there" "is" "a" battlefield_singular_count
 /* @sem Expr::CountObjects(Matching{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_plural}, filter:BlockingObject($object_ref)}) */
 blocking_population_count ::= filter_plural "are" "blocking" object_ref
 
-/* @sem Condition::Compare{left:$blocking_population_count, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}} */
+/* @sem %at_least($blocking_population_count, $value) */
 condition_blocking_threshold ::= value "or" "more" blocking_population_count
 
-/* @sem Condition::Compare{left:$control_shared_population, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}} */
+/* @sem %at_least($control_shared_population, $value) */
 condition_control_shared_at_least ::= "you" "control" "at" "least" value control_shared_population
 
 /* The attached host supplies the subject of the property test. */
@@ -2068,7 +2068,7 @@ condition_mana_spent_less_than ::= "the" "amount" "of" "mana" "spent" "to" "cast
 mana_spent_that_spell ::= "that" "spell"
 
 /* Battlefield quantities share the threshold comparison and retain their population. */
-/* @sem Condition::Compare{left:$battlefield_among_quantity, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}} */
+/* @sem %at_least($battlefield_among_quantity, $value) */
 condition_among_at_least ::= "there" "are" value "or" "more" battlefield_among_quantity
 
 /* @sem Condition::Compare{left:$battlefield_among_colors, test:NumberTest::Compare{comparison:Equal, value:$value}} */
@@ -2612,10 +2612,10 @@ casting_before_attackers ::= "before" "attackers" "are" "declared"
 
 /* condition_three_private_zones_threshold is shared as condition_three_zone_card_threshold. */
 
-/* @sem Condition::Compare{left:EventHistory{event:$counted_zone_history, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$counter_amount}} */
+/* @sem %happened_this_turn_at_least($counted_zone_history, $counter_amount) */
 condition_counted_zone_history ::= counter_amount counted_zone_history "this" "turn"
 
-/* @sem Condition::Compare{left:EventHistory{event:$plural_zone_history, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}} */
+/* @sem %happened_this_turn_at_least($plural_zone_history, $value) */
 condition_threshold_zone_history ::= value "or" "more" plural_zone_history "this" "turn"
 
 /* @sem %occurred_this_turn($other_zone_history) */
@@ -2884,7 +2884,7 @@ combat_population_count ::= filter_phrase "is" attacking_or_blocking
 
 attacking_or_blocking ::= adjective_attacking | adjective_blocking
 
-/* @sem Condition::Compare{left:$combat_population_count, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$counter_amount}} */
+/* @sem %at_least($combat_population_count, $counter_amount) */
 condition_combat_population ::= counter_amount combat_population_count
 
 /* The characteristic is shared by the two printed comparisons. */
@@ -3207,10 +3207,10 @@ unearthed_entry_player_event ::= "whenever" controlled_entrant "enters"
 /* @sem EventSpec::ZoneChange{objects:$controlled_entrant, from:Battlefield, to:Exile} */
 unearthed_exile_event ::= "whenever" controlled_entrant "is" "exiled"
 
-/* @sem Ability::Triggered{event:$unearthed_entry_event, intervening_if:$entrant_was_unearthed, limits:TriggerLimits{}, announcement:@announcement, body:$unearthed_entry_program} */
+/* @sem %trigger_if($unearthed_entry_event, $entrant_was_unearthed, $unearthed_entry_program) */
 unearthed_entry_trigger ::= unearthed_entry_event "," "if" entrant_was_unearthed "," unearthed_entry_program
 
-/* @sem Ability::Triggered{event:$unearthed_exile_event, intervening_if:$exiled_was_unearthed, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
+/* @sem %trigger_if($unearthed_exile_event, $exiled_was_unearthed, $program_sentence) */
 unearthed_exile_trigger ::= unearthed_exile_event "," "if" exiled_was_unearthed "," program_sentence
 
 unearthed_entry_program ::= program_sentence | entrant_indefinite_pump
@@ -3638,7 +3638,7 @@ condition_control_extreme_an ::= condition_control_subject "an" filter_nonlist_h
 condition_first_combat_own_turn ::= "it's" "the" "first" "combat" "phase" "of" "your" "turn"
 
 /* Land-play history composes its event and its separately counted occurrences. */
-/* @sem Condition::Compare{left:EventHistory{event:$past_controller_land_play, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$past_land_count}} */
+/* @sem %happened_this_turn_at_least($past_controller_land_play, $past_land_count) */
 past_controller_land_history ::= "you've" past_controller_land_play past_land_count "this" "turn"
 
 past_land_count ::= past_one_land | past_many_lands
@@ -3866,7 +3866,7 @@ conditional_resolution_program ::= "if" condition "," program
 condition_three_zones_qualified_threshold ::= "there" "are" value "or" "more" filter_phrase "cards" modifier_mana_value_bound "among" "cards" "in" "your" "graveyard" "," "hand" "," "and" "library"
 
 /* Count land plays by the ability controller during the current turn. */
-/* @sem Condition::Compare{left:EventHistory{event:$past_controller_land_play, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$past_land_count}} */
+/* @sem %happened_this_turn_at_least($past_controller_land_play, $past_land_count) */
 condition_controller_played_land_history ::= "you" past_controller_land_play past_land_count "this" "turn"
 
 /* Four separately controlled populations may overlap; each has its own test. */
@@ -4080,7 +4080,7 @@ unpaid_cast_spell ::= unpaid_cast_it | named_spell
 unpaid_cast_it ::= cast_it
 
 /* Restrict the anaphor to a singular cast event, retaining its event and body. */
-/* @sem Ability::Triggered{event:$event_cast_third, intervening_if:$condition_cast_without_mana, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
+/* @sem %trigger_if($event_cast_third, $condition_cast_without_mana, $program_sentence) */
 triggered_third_cast_without_mana ::= "whenever" event_cast_third "," "if" condition_cast_without_mana "," program_sentence
 
 /* The controlled object is compared with all permanents in the stated population. */
@@ -4186,7 +4186,7 @@ condition_past_property_or_less_h3 ::= condition_property_subject stat "was" val
 /* @sem Condition::Compare{left:EventHistory{event:Player{event:FacesDilemma, players:One(AbilityController)}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
 condition_dilemma_this_turn ::= "you" "faced" "a" "dilemma" "this" "turn"
 
-/* @sem Condition::Compare{left:$differently_named_controlled_population, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}} */
+/* @sem %at_least($differently_named_controlled_population, $value) */
 condition_control_differently_named_minimum ::= "you" "control" value "or" "more" differently_named_controlled_population
 
 /* Your hand contains only cards you own. Match the permanent before movement. */

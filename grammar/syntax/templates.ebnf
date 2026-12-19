@@ -10,13 +10,25 @@
 
 /* @sem-template additional_cost_spell($part, $operation) = Ability::[Casting(AdditionalCost{cost:Cost::Cost{parts:[$part]}, repetition:Once}), Spell{announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$operation}]}}] */
 
+/* @sem-template any_graveyard_cards($filter) = ObjectSet::Zone{scope:Players{zone:Graveyard, players:All}, kind:Card, filter:$filter} */
+
 /* @sem-template as_enters($source, $body) = Ability::@entering_controller(Ability::Replacement{active:SourceEntering, event:Enter{objects:SameObject($source)}, body:$body}) */
 
+/* @sem-template at_least($amount, $minimum) = Condition::Compare{left:$amount, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$minimum}} */
+
 /* @sem-template attack_trigger($objects, $program) = Ability::Triggered{event:EventSpec::Object{event:Attacks, objects:$objects}, limits:TriggerLimits{}, announcement:@announcement, body:$program} */
+
+/* @sem-template battlefield_all_of($first, $second) = ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$first, $second])} */
+
+/* @sem-template battlefield_both($first, $second) = ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($first, $second)} */
+
+/* @sem-template become_creature_with($power, $toughness, $types) = Change::[SetBasePowerToughness{power:Some($power), toughness:Some($toughness)}, Subtypes(Add($types)), AddCardType(Creature)] */
 
 /* @sem-template conditional($condition, $ability) = Ability::Conditional{condition:$condition, then:[$ability]} */
 
 /* @sem-template conditional_self($condition, $changes) = Ability::Conditional{condition:$condition, then:[Static{kind:Ordinary, affected:Objects(One(Source)), changes:$changes}], otherwise:[]} */
+
+/* @sem-template conditional_static($condition, $objects, $changes) = Ability::Conditional{condition:$condition, then:[Ability::Static(_{kind:Ordinary, affected:Objects($objects), changes:$changes})]} */
 
 /* @sem-template controller_event($event) = EventSpec::Player{event:$event, players:One(AbilityController)} */
 
@@ -30,11 +42,19 @@
 
 /* @sem-template cost_change($first, $second, $modifier) = Ability::Static(_{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(SpellCost{spells:@and($first, $second), modifier:$modifier})]}) */
 
+/* @sem-template counter_unless_paid($spell, $cost) = Instruction::[Effect{result:@next, operation:PayCost{player:ControllerOf($spell), cost:$cost, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:Program{instructions:[Effect{result:@next, operation:Counter{objects:One(Target{slot:@next_slot, index:0}), destination:OwnersGraveyard(CardArrival{counters:[], states:[]}), destination_when:None}}]}, otherwise:Program{}}] */
+
 /* @sem-template create_token($token) = Instruction::[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[$token], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}] */
 
 /* @sem-template created_token($recipe, $amount) = TokenSpec::TokenSpec{amount:$amount, words:CreatingEffect, recipe:$recipe} */
 
+/* @sem-template deal_damage($source, $recipients, $amount) = Operation::DealDamage{source:$source, recipients:$recipients, amount:$amount, preventable:true, additional:[]} */
+
+/* @sem-template delayed_effect($event, $operation) = Operation::CreateDelayedTrigger{event:$event, start:Immediately, body:Program{instructions:[Effect{result:@next, operation:$operation}]}} */
+
 /* @sem-template each_player($players, $operation) = Instruction::[ForEachPlayer{players:$players, binding:0, body:Program{instructions:[Effect{result:@next, operation:$operation}]}}] */
+
+/* @sem-template each_player_instructions($players, $instructions) = Instruction::[ForEachPlayer{players:$players, binding:0, body:Program{instructions:$instructions}}] */
 
 /* @sem-template effect($operation) = Instruction::[Effect{result:@next, operation:$operation}] */
 
@@ -46,7 +66,19 @@
 
 /* @sem-template filtered_event($event, $condition) = EventSpec::Filtered{event:$event, condition:$condition} */
 
+/* @sem-template get_energy($amount) = Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$amount}} */
+
+/* @sem-template grant_static($objects, $ability) = Ability::Static{kind:Ordinary, affected:Objects($objects), changes:[GrantAbility(@holder($ability))]} */
+
+/* @sem-template grant_trigger($event, $program) = Change::GrantAbility(@scope(Ability::Triggered{event:$event, limits:_{}, announcement:@announcement, body:$program})) */
+
 /* @sem-template graveyard_trigger($event, $program) = Ability::Scoped{zones:[Graveyard], ability:@scope(Ability::Triggered{event:$event, limits:TriggerLimits{}, announcement:@announcement, body:$program})} */
+
+/* @sem-template happened_this_turn_at_least($event, $count) = Condition::Compare{left:EventHistory{event:$event, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$count}} */
+
+/* @sem-template if_effect($condition, $operation) = Instruction::[If{condition:$condition, then:Program{instructions:[Effect{result:@next, operation:$operation}]}, otherwise:Program{}}] */
+
+/* @sem-template if_else($condition, $then, $otherwise) = Instruction::[If{condition:$condition, then:Program{instructions:$then}, otherwise:Program{instructions:$otherwise}}] */
 
 /* @sem-template it_matches($filter) = Condition::ObjectMatches{object:@it, filter:$filter} */
 
@@ -56,13 +88,23 @@
 
 /* @sem-template limited_instructions($cost, $instructions, $limits) = Ability::Activated{origin:Ordinary, cost:$cost, limits:$limits, announcement:@announcement, body:Program{instructions:$instructions}} */
 
+/* @sem-template live($objects, $changes, $duration) = Operation::CreateContinuousEffect{source:Source, affected:Objects($objects), changes:$changes, duration:$duration, evaluation:LiveObjects} */
+
+/* @sem-template live_controller($changes, $duration) = Operation::CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:$changes, duration:$duration, evaluation:LiveObjects} */
+
+/* @sem-template live_members($objects, $changes, $duration) = Operation::CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($objects)), changes:$changes, duration:$duration, evaluation:LiveObjects} */
+
 /* @sem-template loyalty($amount, $instructions) = Ability::Activated{origin:Ordinary, cost:Cost{parts:[Loyalty($amount)]}, limits:ActivationLimits{sorcery:true}, announcement:@announcement, body:Program{instructions:$instructions}} */
 
 /* @sem-template loyalty_program($amount, $program) = Ability::Activated{origin:Ordinary, cost:Cost{parts:[Loyalty($amount)]}, limits:ActivationLimits{sorcery:true}, announcement:@announcement, body:$program} */
 
 /* @sem-template mark_and_continue($operation, $rest) = Instruction::[Effect{result:@mark, operation:$operation}, ...$rest] */
 
+/* @sem-template mark_effect_then($operation, $next, $rest) = Instruction::[Effect{result:@mark, operation:$operation}, Effect{result:@next, operation:$next}, ...$rest] */
+
 /* @sem-template modal_spell($modes) = Ability::Spell{announcement:Announcement{modes:$modes}, body:Program{}} */
+
+/* @sem-template multiply_event_amount($factor) = Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Multiply([$factor, EventAmount]))}}]} */
 
 /* @sem-template object_matches($object, $filter) = Condition::ObjectMatches{object:$object, filter:$filter} */
 
@@ -74,27 +116,65 @@
 
 /* @sem-template once_if($condition) = ActivationLimits::ActivationLimits{once_each_turn:true, condition:$condition} */
 
+/* @sem-template one_onto_battlefield($object) = Operation::Move{objects:One($object), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]} */
+
+/* @sem-template one_to_hand($object) = Operation::Move{objects:One($object), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]} */
+
+/* @sem-template onto_battlefield($objects) = Operation::Move{objects:$objects, destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]} */
+
+/* @sem-template onto_battlefield_with($objects, $arrival) = Operation::Move{objects:$objects, destination:Battlefield{controller:Player(AbilityController), arrival:$arrival}, qualifiers:[]} */
+
+/* @sem-template optional_effect_program($operation) = Program::Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:$operation}]}}]} */
+
+/* @sem-template optional_instructions($instructions) = Instruction::[Optional{decider:AbilityController, body:Program{instructions:$instructions}}] */
+
+/* @sem-template optional_payment_program($cost, $program) = Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$cost, optional:true}}, If{condition:PaymentChosen(@marked), then:$program, otherwise:Program{}}]} */
+
+/* @sem-template own_graveyard_cards($filter) = ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$filter} */
+
 /* @sem-template phase_out($objects) = Operation::KeywordEach{actor:One(AbilityController), action:ObjectKeywordAction::PhaseOut{}, objects:$objects} */
+
+/* @sem-template player_rule($players, $rule) = Ability::Static{kind:Ordinary, affected:Players($players), changes:[PlayerRule($rule)]} */
 
 /* @sem-template program($instructions) = Program::Program{instructions:$instructions} */
 
+/* @sem-template put_counters($objects, $kind, $amount) = Operation::PutCounters{placements:[_{recipients:Objects($objects), kind:$kind, amount:$amount}]} */
+
 /* @sem-template reduce_if($amount, $condition) = Ability::Casting(If{condition:$condition, rule:ReduceCost([_{amount:$amount}])}) */
+
+/* @sem-template reflexive_program($program) = Instruction::Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, announcement:@announcement, body:$program})} */
 
 /* @sem-template reminded($ability) = Ability::WithPresentation{reminder:true, ability:$ability} */
 
+/* @sem-template reminder_trigger_if($event, $condition, $program) = Ability::Triggered{event:$event, intervening_if:$condition, limits:_{}, announcement:@announcement, body:$program} */
+
 /* @sem-template replace_event($event, $instructions) = Ability::Replacement{active:Battlefield, event:$event, body:Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:Cancel}}, ...$instructions]}} */
+
+/* @sem-template replace_until($event, $duration, $body) = Operation::CreateReplacement{event:$event, limit:UntilExpired, duration:$duration, body:$body} */
 
 /* @sem-template require($condition) = Ability::Casting(Require($condition)) */
 
 /* @sem-template rules_token($recipe, $amount) = TokenSpec::TokenSpec{amount:$amount, words:Rules, recipe:$recipe} */
 
+/* @sem-template search_own_library($choice) = Operation::Search{searcher:AbilityController, library_owner:AbilityController, choices:[$choice]} */
+
 /* @sem-template second_chapter($program) = Ability::[@scope(Ability::Triggered{event:SagaChapter(2), limits:TriggerLimits{}, announcement:@announcement, body:$program})] */
 
 /* @sem-template sequence($first, $rest) = Instruction::[...$first, ...$rest] */
 
+/* @sem-template shuffle_into_library($objects) = Operation::Move{objects:$objects, destination:Library{position:Shuffled, order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]} */
+
 /* @sem-template snapshot($objects, $changes, $duration) = Operation::CreateContinuousEffect{source:Source, affected:Objects($objects), changes:$changes, duration:$duration, evaluation:Snapshot} */
 
+/* @sem-template snapshot_members($objects, $changes, $duration) = Operation::CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($objects)), changes:$changes, duration:$duration, evaluation:Snapshot} */
+
+/* @sem-template snapshot_members_lasting($objects, $changes) = Operation::CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($objects)), changes:$changes, duration:Indefinite, evaluation:Snapshot} */
+
+/* @sem-template snapshot_one($object, $changes, $duration) = Operation::CreateContinuousEffect{source:Source, affected:Objects(One($object)), changes:$changes, duration:$duration, evaluation:Snapshot} */
+
 /* @sem-template spell($instructions) = Ability::Spell{announcement:@announcement, body:Program{instructions:$instructions}} */
+
+/* @sem-template spell_cost_rule($spells, $modifier) = Ability::Static(_{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(SpellCost{spells:$spells, modifier:$modifier})]}) */
 
 /* @sem-template spell_effect_then($operation, $rest) = Ability::Spell{announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$operation}, ...$rest]}} */
 
@@ -102,21 +182,35 @@
 
 /* @sem-template spell_sequence($instructions) = Ability::Spell{announcement:@announcement, body:Program{instructions:[...$instructions]}} */
 
+/* @sem-template spell_then($first, $rest) = Ability::Spell{announcement:@announcement, body:Program{instructions:[...$first, ...$rest]}} */
+
 /* @sem-template static_change($objects, $change) = Ability::Static{kind:Ordinary, affected:Objects($objects), changes:[$change]} */
 
 /* @sem-template static_changes($objects, $changes) = Ability::Static{kind:Ordinary, affected:Objects($objects), changes:$changes} */
 
 /* @sem-template subject_loses($amount) = Operation::LoseLife{players:@subject, amount:@recipient_value(Recipients::Players(@subject), $amount)} */
 
+/* @sem-template target_permanent($filter) = ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:$filter}), index:0} */
+
 /* @sem-template then($first, $rest) = Vec<Instruction>::@then_sequence($first, $rest) */
+
+/* @sem-template then_perpetual($operation, $changes) = Instruction::[Effect{result:@next, operation:$operation}, Effect{result:@next, operation:CreatePerpetualEffect{objects:One(Result{result:@prior, phase:After, index:0}), changes:$changes}}] */
+
+/* @sem-template to_hand($objects) = Operation::Move{objects:$objects, destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]} */
 
 /* @sem-template trigger($event, $program) = Ability::Triggered{event:$event, limits:TriggerLimits{}, announcement:@announcement, body:$program} */
 
 /* @sem-template trigger_effect($event, $operation) = Ability::Triggered{event:$event, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$operation}]}} */
 
+/* @sem-template trigger_if($event, $condition, $program) = Ability::Triggered{event:$event, intervening_if:$condition, limits:TriggerLimits{}, announcement:@announcement, body:$program} */
+
+/* @sem-template trigger_if_effect($event, $condition, $operation) = Ability::Triggered{event:$event, intervening_if:$condition, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$operation}]}} */
+
 /* @sem-template trigger_instructions($event, $instructions) = Ability::Triggered{event:$event, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:$instructions}} */
 
 /* @sem-template trigger_sequence($event, $instructions) = Ability::Triggered{event:$event, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[...$instructions]}} */
+
+/* @sem-template two_effect_program($first, $second) = Program::Program{instructions:[Effect{result:@next, operation:$first}, Effect{result:@next, operation:$second}]} */
 
 /* @sem-template two_effects($first, $second) = Instruction::[Effect{result:@next, operation:$first}, Effect{result:@next, operation:$second}] */
 

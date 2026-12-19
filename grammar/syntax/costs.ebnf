@@ -336,7 +336,7 @@ activated_self_graveyard_return_limited ::= cost ":" self_graveyard_return "." a
 self_graveyard_return ::= self_return_battlefield_tapped_counter_her | self_return_card_battlefield_tapped_attacking | self_return_battlefield_tapped_attacking_counter | self_return_and_optional_card | local_return_hand | self_return_battlefield | self_return_battlefield_attached | self_return_battlefield_tapped | self_return_battlefield_counter | self_return_battlefield_tapped_counter | self_return_battlefield_tapped_counters | self_return_battlefield_transformed | self_return_battlefield_face_choice | self_return_with_target_tapped
 
 /* @prefer always */
-/* @sem Operation::Move{objects:One($self_ref), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]} */
+/* @sem %one_onto_battlefield($self_ref) */
 self_return_battlefield ::= "return" self_ref "from" "your" "graveyard" "to" "the" "battlefield"
 /* An Aura returns attached to its new host. */
 /* @sem Operation::Move{objects:One($self_ref), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[AttachedTo($object_ref)]}}, qualifiers:[]} */
@@ -1882,7 +1882,7 @@ cost_exile_graveyard_equal_value ::= "exile" "cards" "from" "your" "graveyard" "
 activation_mana_reductions_colored ::= braced_amount colored_reductions
 
 /* A voluntary resolution payment and its success-dependent continuation. */
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$cost, optional:true}}, If{condition:PaymentChosen(@marked), then:$program, otherwise:Program{}}]} */
+/* @sem %optional_payment_program($cost, $program) */
 optional_cost_paid_program ::= "you" "may" cost "." "if" "you" "do" "," program "."
 
 /* The reduction and its condition qualify the preceding activation mechanic. */
@@ -1972,7 +1972,7 @@ cost_remove_one_of_two_counter_kinds ::= "remove" "a" counter_kind "counter" "or
 /* @sem Ability::Activated{origin:Ordinary, cost:Cost{parts:[$cost_mana, Sacrifice{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:CardType(Creature)}, choose:Exactly(Constant(1))}]}, limits:ActivationLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$damage_sacrificed_creature_symbols}]}} */
 activated_sacrifice_creature_symbols ::= cost_mana "," "↑" "sacrifice" "a" "creature" ":" damage_sacrificed_creature_symbols "."
 
-/* @sem Operation::DealDamage{source:$damage_source_ref, recipients:$recipients, amount:$sacrificed_creature_symbols, preventable:true, additional:[]} */
+/* @sem %deal_damage($damage_source_ref, $recipients, $sacrificed_creature_symbols) */
 damage_sacrificed_creature_symbols ::= damage_source_ref "deals" "damage" "to" recipients "equal" "to" sacrificed_creature_symbols
 
 /* @sem Expr::CountManaSymbols{objects:Earlier{what:Sacrificed}, colors:[$mana_color_word]} */
@@ -2039,7 +2039,7 @@ line_cast_sacrifice_power_pump ::= "as" "an" "additional" "cost" "to" "cast" "th
 /* @sem Cost::Cost{parts:[ManaXBounded{mana:[X], comparison:$life_bound_comparison, value:EventAmount}]} */
 life_gained_bounded_x_cost ::= "pay" "{" "X" "}" "," "where" "X" "is" life_bound_comparison "the" "amount" "of" "life" "you" "gained"
 
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$life_gained_bounded_x_cost, optional:true}}, If{condition:PaymentChosen(@marked), then:$program, otherwise:Program{}}]} */
+/* @sem %optional_payment_program($life_gained_bounded_x_cost, $program) */
 life_gained_bounded_x_payment ::= "you" "may" life_gained_bounded_x_cost "." "if" "you" "do" "," program "."
 
 /* @prefer always */
@@ -2331,7 +2331,7 @@ event_subject_payment_reward ::= event_subject_draw_reward | event_subject_delay
 /* @sem Operation::Draw{players:One(EventSubject), amount:$card_count} */
 event_subject_draw_reward ::= "they" "draw" card_count
 
-/* @sem Operation::CreateDelayedTrigger{event:$resolving_return_time, start:Immediately, body:Program{instructions:[Effect{result:@next, operation:$event_subject_draw_reward}]}} */
+/* @sem %delayed_effect($resolving_return_time, $event_subject_draw_reward) */
 event_subject_delayed_draw_reward ::= event_subject_draw_reward resolving_return_time
 
 /* Used only where the immediately preceding condition names this value. */
@@ -2741,7 +2741,7 @@ casting_tap_multiplier ::= exiled_threshold_words | activation_spending_value
 /* @sem Expr::Multiply([$casting_tap_multiplier, CountObjects(CostObjects{payment:Casting{ability:0}, component:[0], view:Performed, phase:Before})]) */
 casting_tapped_creatures_multiple ::= casting_tap_multiplier "times" "the" "number" "of" "creatures" "tapped" "this" "way"
 
-/* @sem Operation::DealDamage{source:$damage_source_ref, recipients:$recipients, amount:$casting_tapped_creatures_multiple, preventable:true, additional:[]} */
+/* @sem %deal_damage($damage_source_ref, $recipients, $casting_tapped_creatures_multiple) */
 casting_tap_scaled_damage ::= damage_source_ref "deals" "damage" "to" recipients "equal" "to" casting_tapped_creatures_multiple
 
 /* @sem %additional_cost_spell($resolution_tap_creatures, $casting_tap_scaled_damage) */
@@ -2981,7 +2981,7 @@ line_casting_tap_creature_counter ::= "as" "an" "additional" "cost" "to" "cast" 
 activation_cost_choice ::= activation_cost_choice_left "or" activation_cost_parts
 
 /* A resolution payment and its chosen-payment branch. */
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$mana_life_resolution_payment, optional:true}}, If{condition:PaymentChosen(@marked), then:$program, otherwise:Program{}}]} */
+/* @sem %optional_payment_program($mana_life_resolution_payment, $program) */
 optional_mana_life_paid_program ::= "you" "may" mana_life_resolution_payment "." "if" "you" "do" "," program "."
 
 /* @sem Cost::Cost{parts:[Choice([Cost{parts:[$cost_mana]}, Cost{parts:[Life($value)]}])]} */
@@ -3018,7 +3018,7 @@ self_return_card_battlefield_tapped_attacking ::= "return" "this" "card" "from" 
 /* @sem Cost::Cost{parts:[Mana($mana_symbols), Life($number)]} */
 combined_mana_life_payment ::= "pay" mana_symbols "and" number "life"
 
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$combined_mana_life_payment, optional:true}}, If{condition:PaymentChosen(@marked), then:$program, otherwise:Program{}}]} */
+/* @sem %optional_payment_program($combined_mana_life_payment, $program) */
 combined_mana_life_paid_program ::= "you" "may" combined_mana_life_payment "." "if" "you" "do" "," program "."
 
 /* A self-return proves the activation zone; the following resolving action and limit retain their own operands. */

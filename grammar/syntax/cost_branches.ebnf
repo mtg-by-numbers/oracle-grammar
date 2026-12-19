@@ -88,7 +88,7 @@ kicker_override_after ::= kicker_override NEWLINE? instructions "."
 kicker_override_both ::= instructions "." NEWLINE? kicker_override NEWLINE? instructions "."
 /* One preceding sentence supplies the ordinary action. References in the new
    sentence can still name that sentence's announced target. */
-/* @sem Instruction::[If{condition:$condition, then:Program{instructions:$kicker_replacement_clause}, otherwise:Program{instructions:$clause}}] */
+/* @sem %if_else($condition, $kicker_replacement_clause, $clause) */
 kicker_override ::= clause "." NEWLINE? "if" condition "," kicker_replacement_clause "."
 kicker_replacement_clause ::= kicker_replacement_standard | kicker_replacement_counted_search
 
@@ -541,7 +541,7 @@ damage_recipient_conditional_program ::= damage_any_target_shared "." "if" condi
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:$return_target_to_owner}, If{condition:$condition_cast_kicked, then:Program{instructions:$duplicate_returned_card_perpetual}, otherwise:Program{}}]} */
 kicker_return_duplicate_program ::= return_target_to_owner "." "if" condition_cast_kicked "," duplicate_returned_card_perpetual
 
-/* @sem Operation::Move{objects:One($return_duplicate_target), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]} */
+/* @sem %one_to_hand($return_duplicate_target) */
 return_target_to_owner ::= "return" return_duplicate_target "to" "its" "owner's" "hand"
 
 /* @sem Instruction::[Effect{result:@next, operation:Conjure{actor:One(AbilityController), card:Duplicate(One(Result{result:@prior, phase:After, index:0})), count:Constant(1), destination:Hand(CardArrival{counters:[], states:[]})}}, Effect{result:@next, operation:CreatePerpetualEffect{objects:One(Result{result:@prior, phase:After, index:0}), changes:$conjured_perpetual_changes}}] */
@@ -580,7 +580,7 @@ beheld_perpetual_pump ::= "it" "perpetually" "gets" signed "/" signed
 /* @sem Program::Program{instructions:[If{condition:ObjectMatches{object:Source, filter:State(Kicked)}, then:Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One($kicker_pump_creature)), changes:[Pump{power:$signed, toughness:$signed_2}, Pump{power:@times($signed_3, $count_each_graveyard), toughness:@times($signed_4, $count_each_graveyard)}], duration:EndOfTurn, evaluation:Snapshot}}]}, otherwise:Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One($kicker_pump_creature)), changes:[Pump{power:$signed, toughness:$signed_2}], duration:EndOfTurn, evaluation:Snapshot}}]}}]} */
 kicker_target_additional_count_pump ::= kicker_pump_creature "gets" signed "/" signed "until" "end" "of" "turn" "." "if" "this" "spell" "was" "kicked" "," "that" "creature" "gets" "an" "additional" signed "/" signed "until" "end" "of" "turn" "for" "each" count_each_graveyard "."
 
-/* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:$noun_creature}), index:0} */
+/* @sem %target_permanent($noun_creature) */
 kicker_pump_creature ::= "target" noun_creature
 
 /* Overload changes the animated target to each matching permanent and places

@@ -33,13 +33,13 @@ energy_plural_words ::= count_plural | energy_fifty
 
 energy_get_base ::= energy_get_excess_history | energy_get_controlled | energy_get_per_each | energy_get_fixed | energy_get_value | energy_get_event
 energy_get_third ::= energy_gets_controlled | energy_gets_per_each | energy_gets_fixed | energy_gets_value | energy_gets_event
-/* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$energy_amount}} */
+/* @sem %get_energy($energy_amount) */
 energy_get_fixed ::= "get" energy_amount
-/* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$energy_amount}} */
+/* @sem %get_energy($energy_amount) */
 energy_gets_fixed ::= "gets" energy_amount
-/* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$value}} */
+/* @sem %get_energy($value) */
 energy_get_value ::= "get" "an" "amount" "of" "{E}" "equal" "to" value
-/* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$value}} */
+/* @sem %get_energy($value) */
 energy_gets_value ::= "gets" "an" "amount" "of" "{E}" "equal" "to" value
 /* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:@that_much}} */
 energy_get_event ::= "get" "that" "many" "{E}"
@@ -54,13 +54,13 @@ energy_reminded_fixed ::= "get" energy_amount "(" "↓" energy_word_amount ")"
 /* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:@agree($energy_amount, $energy_word_amount)}} */
 /* @prefer value(Keyword) */
 energy_reminded_gets ::= "gets" energy_amount "(" "↓" energy_word_amount ")"
-/* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$energy_amount}} */
+/* @sem %get_energy($energy_amount) */
 energy_reminded_unit ::= "get" energy_amount "(" "↓" "energy" "counters" ")"
-/* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$energy_amount}} */
+/* @sem %get_energy($energy_amount) */
 energy_reminded_gets_unit ::= "gets" energy_amount "(" "↓" "energy" "counters" ")"
-/* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$value}} */
+/* @sem %get_energy($value) */
 energy_reminded_value ::= "get" "an" "amount" "of" "{E}" "(" "↓" "energy" "counters" ")" "equal" "to" value
-/* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$value}} */
+/* @sem %get_energy($value) */
 energy_reminded_gets_value ::= "gets" "an" "amount" "of" "{E}" "(" "↓" "energy" "counters" ")" "equal" "to" value
 /* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:@that_much}} */
 energy_reminded_event ::= "get" "that" "many" "{E}" "(" "↓" "energy" "counters" ")"
@@ -81,7 +81,7 @@ reminder_verbs_base ::= reminder_verb_base_one | reminder_verbs_base_before | re
 /* @sem %effect($reminded_counter_operation) */
 reminder_verb_base_one ::= reminded_counter_operation
 reminded_counter_operation ::= energy_reminded_base | energy_reminded_controlled | ticket_reminded_get_one
-/* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$count_each_controlled}} */
+/* @sem %get_energy($count_each_controlled) */
 energy_reminded_controlled ::= "get" "{E}" "(" "↓" "an" "energy" "counter" ")" "for" "each" count_each_controlled
 /* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GetTickets{amount:$tickets_one}} */
 ticket_reminded_get_one ::= "get" tickets_one "(" "↓" "a" "ticket" "counter" ")"
@@ -105,9 +105,9 @@ reminder_verbs_third_multiple ::= reminder_verb_third_one reminder_energy_join r
 reminder_energy_join ::= "and" | "," | "," "and"
 
 /* The count phrase is shared with other per-object effects. */
-/* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$count_each_attacking_you}} */
+/* @sem %get_energy($count_each_attacking_you) */
 energy_get_per_each ::= "get" "{" "E" "}" "for" "each" count_each_attacking_you
-/* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$count_each_attacking_you}} */
+/* @sem %get_energy($count_each_attacking_you) */
 energy_gets_per_each ::= "gets" "{" "E" "}" "for" "each" count_each_attacking_you
 
 /* @sem Operation::PayCost{player:AbilityController, cost:Cost{parts:[EnergyOneOrMore]}, optional:true} */
@@ -157,9 +157,9 @@ triggered_energy_payment_named_token ::= "at" turn_event "," clause_energy_payme
 
 /* A live controlled population supplies the energy quantity; subject and
    counted controller remain independent. */
-/* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$count_each_controlled}} */
+/* @sem %get_energy($count_each_controlled) */
 energy_get_controlled ::= "get" "{E}" "for" "each" count_each_controlled
-/* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$count_each_controlled}} */
+/* @sem %get_energy($count_each_controlled) */
 energy_gets_controlled ::= "gets" "{E}" "for" "each" count_each_controlled
 
 /* Keep the variable token characteristics bound to this energy payment. */
@@ -190,7 +190,7 @@ exchange_opponent_target_if_do_unless_energy ::= "exchange" "control" "of" objec
 /* @sem Expr::EventHistory{event:Damage(_{source_kind:Any, sources:Any, recipients:Objects(SameObject(Damage(Recipient))), kind:Excess, grouping:SourceRecipient, subject:Recipient}), window:ThisTurn, measure:TotalAmount} */
 energy_excess_history_amount ::= "X" "{" "E" "}" "," "where" "X" "is" "that" "excess" "damage"
 
-/* @sem Operation::Keyword{actor:@subject, action:KeywordAction::GainEnergy{amount:$energy_excess_history_amount}} */
+/* @sem %get_energy($energy_excess_history_amount) */
 energy_get_excess_history ::= "get" energy_excess_history_amount
 
 /* Keep the payment and both consumers with the hand-exile producer: the
@@ -218,7 +218,7 @@ line_energy_payment_keyword_paragraphs ::= energy_payment_keyword_then "." NEWLI
 /* @sem Expr::ObjectProperty{object:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:UpTo(Constant(1)), filter:AllOf([AnyOf([$noun, $noun_2]), InZone(Players{zone:Graveyard, players:One(AbilityController)})])}), index:0}, property:ManaValue, information:CurrentOrLastKnown} */
 chosen_graveyard_card_mana_value ::= "choose" "up" "to" "one" "target" noun "or" noun "card" "in" "your" "graveyard"
 
-/* @sem Operation::Move{objects:$affected, destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]} */
+/* @sem %onto_battlefield($affected) */
 return_affected_from_your_graveyard ::= "return" affected "from" "your" "graveyard" "to" "the" "battlefield"
 
 /* The intervening operation and paid action remain independent operands. */

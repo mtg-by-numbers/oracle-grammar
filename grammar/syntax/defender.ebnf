@@ -72,7 +72,7 @@ defender_mixed_first_sg ::= defender_attack_exception_sg defender_join defender_
 /* @sem %static_changes($defender_subject_sg, $defender_changes_sg) */
 defender_clause_sg ::= defender_subject_sg defender_changes_sg
 
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects($defender_subject_sg), changes:$defender_rule_changes_sg, duration:$duration, evaluation:LiveObjects} */
+/* @sem %live($defender_subject_sg, $defender_rule_changes_sg, $duration) */
 continuous_defender_sg ::= defender_subject_sg defender_rule_changes_sg duration | duration "," defender_subject_sg defender_rule_changes_sg
 
 /* @sem @continuous_parts(Instruction::Effect{result:@next, operation:Operation::CreateContinuousEffect{source:Source, affected:Objects($defender_subject_sg), changes:$defender_mixed_changes_sg, duration:$duration, evaluation:Snapshot}}) */
@@ -132,7 +132,7 @@ defender_mixed_first_pl ::= defender_attack_exception_pl defender_join defender_
 /* @sem %static_changes($defender_subject_pl, $defender_changes_pl) */
 defender_clause_pl ::= defender_subject_pl defender_changes_pl
 
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects($defender_subject_pl), changes:$defender_rule_changes_pl, duration:$duration, evaluation:LiveObjects} */
+/* @sem %live($defender_subject_pl, $defender_rule_changes_pl, $duration) */
 continuous_defender_pl ::= defender_subject_pl defender_rule_changes_pl duration | duration "," defender_subject_pl defender_rule_changes_pl
 
 /* @sem @continuous_parts(Instruction::Effect{result:@next, operation:Operation::CreateContinuousEffect{source:Source, affected:Objects($defender_subject_pl), changes:$defender_mixed_changes_pl, duration:$duration, evaluation:Snapshot}}) */

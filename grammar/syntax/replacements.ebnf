@@ -631,7 +631,7 @@ prevention_choice_next ::= "the" "next" "time" "a" "source" "of" "your" "choice"
 prevention_choice_all ::= "prevent" "all" "damage" "that" "would" "be" "dealt" "to" "you" "this" "turn" "by" "a" "source" "of" "your" "choice"
 
 prevention_receipt_callback ::= prevention_exile_library_callback | prevention_damage_draw_callback | prevention_filtered_life_callback
-/* @sem Instruction::Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, announcement:@announcement, body:$prevention_damage_draw_body})} */
+/* @sem %reflexive_program($prevention_damage_draw_body) */
 prevention_damage_draw_callback ::= "when" "damage" "is" "prevented" "this" "way" "," prevention_damage_draw_body
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:DealDamage{source:$self_ref, recipients:Players(One(ControllerOf(Damage(Source)))), amount:Performed(@marked), preventable:true, additional:[]}}, Effect{result:@next, operation:Draw{players:One(AbilityController), amount:Performed(@marked)}}]} */
 prevention_damage_draw_body ::= self_ref "deals" "that" "much" "damage" "to" "that" "source's" "controller" "and" "you" "draw" "that" "many" "cards"
@@ -964,7 +964,7 @@ replacement_redirect_controller ::= "all" prevent_damage "that" "would" "be" "de
 /* @sem Ability::Replacement{active:Battlefield, event:Enter{objects:$filter_phrase}, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:Entry(Changes($entry_creature_changes))}}]}} */
 replacement_entry_creature ::= "as" "a" filter_phrase "enters" "," "it" entry_creature_changes "."
 
-/* @sem Change::[SetBasePowerToughness{power:Some($value), toughness:Some($value_2)}, Subtypes(Add($becomes_types)), AddCardType(Creature)] */
+/* @sem %become_creature_with($value, $value_2, $becomes_types) */
 entry_creature_changes ::= "becomes" "a" value "/" value becomes_types "creature" "in" "addition" "to" "its" "other" "types"
 
 replacement_effect_creates_tokens ::= replacement_effect_creates_controlled_tokens | replacement_effect_creates_any_tokens
@@ -1186,7 +1186,7 @@ prevent_damage_target_range ::= "prevent" "all" "damage" damage_target_range "wo
 /* @sem ReplacementEvent::Counters(_{objects:$counter_replacement_population}) */
 temporary_counter_event ::= "one" "or" "more" "counters" "would" "be" "put" "on" counter_replacement_population
 
-/* @sem Operation::CreateReplacement{event:$temporary_counter_event, limit:UntilExpired, duration:$duration, body:$team_counter_outcome} */
+/* @sem %replace_until($temporary_counter_event, $duration, $team_counter_outcome) */
 temporary_counter_add_each_kind ::= duration "," "if" temporary_counter_event "," team_counter_outcome
 
 /* @sem ReplacementEvent::Counters(_{kind:PowerToughness(1, 1), objects:$counter_replacement_population, by:One(AbilityController)}) */
@@ -1195,7 +1195,7 @@ temporary_your_pt_counter_event ::= "you" "would" "put" "one" "or" "more" "+" "1
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Add([EventAmount, $number]))}}]} */
 counter_add_pt_body ::= "put" "that" "many" "plus" number "+" "1" "/" "+" "1" "counters" "on" "it" "instead"
 
-/* @sem Operation::CreateReplacement{event:$temporary_your_pt_counter_event, limit:UntilExpired, duration:$duration, body:$counter_add_pt_body} */
+/* @sem %replace_until($temporary_your_pt_counter_event, $duration, $counter_add_pt_body) */
 temporary_your_pt_counter_add ::= duration "," "if" temporary_your_pt_counter_event "," counter_add_pt_body
 
 /* The controller of the damaging source is the recipient of redirected damage. */
@@ -1522,7 +1522,7 @@ mana_tap_color_replacement ::= "if" object_ref "is" "tapped" "for" "mana" "," ob
 replacement_mana_color_word ::= dc_white | dc_blue | dc_black | dc_red | dc_green | spent_colorless
 
 /* Temporary damage replacements share the event and the replacement program. */
-/* @sem Operation::CreateReplacement{event:$temporary_damage_event, limit:UntilExpired, duration:$duration, body:$temporary_damage_change} */
+/* @sem %replace_until($temporary_damage_event, $duration, $temporary_damage_change) */
 temporary_damage_replacement ::= duration "," "if" temporary_damage_event "," temporary_damage_change
 
 /* @sem ReplacementEvent::Damage(_{source_kind:Any, sources:Any, recipients:Any, kind:Any, grouping:SourceRecipient, subject:Recipient}) */
@@ -1548,13 +1548,13 @@ temporary_prevent_to_and_by ::= prevent_damage "that" "would" "be" "dealt" "to" 
 temporary_prevent_event ::= temporary_prevent_by | temporary_prevent_to_and_by
 
 /* A temporary event replacement retains the original source and recipient. */
-/* @sem Operation::CreateReplacement{event:$each_damage_event, limit:UntilExpired, duration:$this_duration, body:$each_damage_change} */
+/* @sem %replace_until($each_damage_event, $this_duration, $each_damage_change) */
 op_each_damage_replacement ::= "each" "time" each_damage_event this_duration "," each_damage_change
 
 /* @sem ReplacementEvent::Damage(_{source_kind:Permanent, sources:SameObject($object_ref), recipients:ObjectsAndPlayers{objects:$filter_phrase, players:All}, kind:Any, grouping:SourceRecipient, subject:Recipient}) */
 each_damage_event ::= object_ref "would" "deal" "damage" "to" "a" filter_phrase "or" "player"
 
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Multiply([$double_or_triple_factor, EventAmount]))}}]} */
+/* @sem %multiply_event_amount($double_or_triple_factor) */
 each_damage_change ::= "it" "deals" double_or_triple_factor "that" "damage" "to" "that" "permanent" "or" "player" "instead"
 
 /* The event is distinct from the step window and replacement program. */
@@ -1627,7 +1627,7 @@ combat_prevention_guard ::= condition | combat_prevention_an_counter
 /* @sem Condition::ObjectMatches{object:$object_ref, filter:Counters(_{kind:$counter_kind, comparison:Greater, value:Constant(0)})} */
 combat_prevention_an_counter ::= object_ref "has" "an" counter_kind "counter" "on" "it"
 
-/* @sem Operation::Search{searcher:AbilityController, library_owner:AbilityController, choices:[$single_search_choice]} */
+/* @sem %search_own_library($single_search_choice) */
 search_draw_replacement_card ::= "search" "your" "library" "for" single_search_choice
 
 /* Graveyard-scoped replacement phrases retain their own event and response. */
@@ -1713,13 +1713,13 @@ combat_counter_mill_replacement ::= "if" named_combat_player_event "," combat_co
 
 /* @sem ReplacementEvent::ProduceMana{sources:AllOf([Supertype(Basic), $noun]), by:AbilityController} */
 basic_tap_mana_event ::= "you" "tap" "a" "basic" noun "for" "mana"
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Multiply([$number, EventAmount]))}}]} */
+/* @sem %multiply_event_amount($number) */
 mana_multiple_outcome ::= "it" "produces" number "times" "as" "much" "of" "that" "mana" "instead"
 /* @sem Ability::Replacement{active:Battlefield, event:$basic_tap_mana_event, body:$mana_multiple_outcome} */
 basic_tap_mana_replacement ::= "if" basic_tap_mana_event "," mana_multiple_outcome "."
 
 /* A hand observation followed by a choice of a card name or card type. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:$hand_choice_observation}, Effect{result:@next, operation:$hand_choice_term}]} */
+/* @sem %two_effect_program($hand_choice_observation, $hand_choice_term) */
 program_observe_hand_choose_term ::= hand_choice_observation "," "then" hand_choice_term
 
 hand_choice_observation ::= hand_choice_opponent_observation | hand_observation_look
@@ -2772,7 +2772,7 @@ temporary_token_event ::= owned_token_event | replacement_filtered_token_event
 
 temporary_token_outcome ::= replacement_token_double_outcome | replacement_token_triple_outcome | replacement_extra_token_outcome
 
-/* @sem Operation::CreateReplacement{event:$temporary_token_event, limit:UntilExpired, duration:$duration, body:$temporary_token_outcome} */
+/* @sem %replace_until($temporary_token_event, $duration, $temporary_token_outcome) */
 temporary_token_replacement ::= duration "," "if" temporary_token_event "," temporary_token_outcome
 
 /* An attached source and the recipient scope remain independent operands. */
@@ -2855,7 +2855,7 @@ you_tap_for_mana_event ::= "you" "tap" "a" graveyard_arrival_card_filter "for" "
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Multiply([Constant(2), EventAmount]))}}]} */
 mana_twice_outcome ::= "it" "produces" "twice" "as" "much" "of" "that" "mana" "instead"
 
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Multiply([$value, EventAmount]))}}]} */
+/* @sem %multiply_event_amount($value) */
 mana_value_multiple_outcome ::= "it" "produces" value "times" "as" "much" "of" "that" "mana" "instead"
 
 mana_scaled_outcome ::= mana_twice_outcome | mana_value_multiple_outcome
@@ -3121,7 +3121,7 @@ replacement_prevent_population_to_and_by ::= "prevent" "all" prevented_populatio
 /* @sem ReplacementEvent::Damage(_{source_kind:Permanent, sources:AllOf([State(Unblocked), $filter_plural]), recipients:Players(One(AbilityController)), kind:Combat, grouping:SourceRecipient, subject:Recipient}) */
 unblocked_combat_damage_to_you ::= "combat" "damage" "that" "would" "be" "dealt" "to" "you" "by" "unblocked" filter_plural
 
-/* @sem Operation::CreateReplacement{event:$unblocked_combat_damage_to_you, limit:UntilExpired, duration:$this_duration, body:$redirect_affected_body} */
+/* @sem %replace_until($unblocked_combat_damage_to_you, $this_duration, $redirect_affected_body) */
 redirect_unblocked_combat_timed ::= "all" unblocked_combat_damage_to_you this_duration redirect_affected_body
 
 /* Counter placement composes with the entering spell's convoke history. */
@@ -3258,7 +3258,7 @@ source_chosen_quality ::= "a" "source" modifier_chosen_color
 entry_artifact_chosen_type_counter ::= "this" "artifact" "enters" "with" "a" counter_kind "counter" "on" "it" "for" "each" filter_phrase "you" "control" "of" "the" "chosen" "type"
 
 /* An entry instruction may precede an independently specified counter modification. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:$operation}, Effect{result:@next, operation:$entry_artifact_chosen_type_counter}]} */
+/* @sem %two_effect_program($operation, $entry_artifact_chosen_type_counter) */
 entry_operation_chosen_type_counter_program ::= operation "." entry_artifact_chosen_type_counter
 
 /* The counter test belongs to the recipient of this particular damage event. */
@@ -3414,7 +3414,7 @@ replacement_counter_four_times ::= "four" "times"
 
 replacement_counter_factor ::= revealed_stat_factor | entry_roll_three_times | replacement_counter_four_times
 
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Multiply([$replacement_counter_factor, EventAmount]))}}]} */
+/* @sem %multiply_event_amount($replacement_counter_factor) */
 replacement_controller_counters_outcome ::= "put" replacement_counter_factor "that" "many" "of" "each" "of" "those" "kinds" "of" "counters" "on" "that" "permanent" "or" "player" "instead"
 
 /* @sem Ability::Replacement{active:Battlefield, event:$replacement_controller_counters_event, body:$replacement_controller_counters_outcome} */
@@ -3455,7 +3455,7 @@ entry_mana_value_counter_branches ::= entry_one_additional_counter "if" "its" "m
 entry_other_pair_mana_counter_replacement ::= entry_other_controlled_pair_event entry_mana_value_counter_branches "."
 
 /* @prefer always */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Multiply([$double_or_triple_factor, EventAmount]))}}]} */
+/* @sem %multiply_event_amount($double_or_triple_factor) */
 temporary_damage_multiply ::= "it" "deals" double_or_triple_factor "that" "damage" "instead"
 
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Add([EventAmount, $number]))}}]} */
@@ -3465,20 +3465,20 @@ temporary_damage_add ::= "it" "deals" "that" "much" "damage" "plus" number "inst
 /* @sem ReplacementEvent::Damage(_{source_kind:Permanent, sources:$filter_phrase, recipients:Objects($creature_or_modified_creature), kind:$prevent_damage, grouping:SourceRecipient, subject:Recipient}) */
 temporary_permanent_damage_to_creature ::= "a" filter_phrase "would" "deal" prevent_damage "to" "a" creature_or_modified_creature
 
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Multiply([$double_or_triple_factor, EventAmount]))}}]} */
+/* @sem %multiply_event_amount($double_or_triple_factor) */
 temporary_creature_damage_multiplier ::= "it" "deals" double_or_triple_factor "that" "damage" "to" "that" "creature" "instead"
 
-/* @sem Operation::CreateReplacement{event:$temporary_permanent_damage_to_creature, limit:UntilExpired, duration:$this_duration, body:$temporary_creature_damage_multiplier} */
+/* @sem %replace_until($temporary_permanent_damage_to_creature, $this_duration, $temporary_creature_damage_multiplier) */
 temporary_damage_to_creature_replacement ::= "if" temporary_permanent_damage_to_creature this_duration "," temporary_creature_damage_multiplier
 
 /* The anaphoric player is the recipient of the preceding damage event. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Multiply([$double_or_triple_factor, EventAmount]))}}]} */
+/* @sem %multiply_event_amount($double_or_triple_factor) */
 damage_player_multiplier ::= "it" "deals" double_or_triple_factor "that" "damage" "to" "that" "player" "instead"
 
 /* @sem ReplacementEvent::Damage(_{source_kind:Any, sources:ControlledBy(One(AbilityController)), recipients:Players(OpponentsOf(AbilityController)), kind:Any, grouping:SourceRecipient, subject:Recipient}) */
 controlled_source_opponent_damage ::= "a" "source" "you" "control" "would" "deal" "damage" "to" "an" "opponent"
 
-/* @sem Operation::CreateReplacement{event:$controlled_source_opponent_damage, limit:UntilExpired, duration:$this_duration, body:$damage_player_multiplier} */
+/* @sem %replace_until($controlled_source_opponent_damage, $this_duration, $damage_player_multiplier) */
 temporary_opponent_damage_multiplier ::= "if" controlled_source_opponent_damage this_duration "," damage_player_multiplier
 
 /* The entry event supplies the subject; its optional payment response preserves
@@ -3532,7 +3532,7 @@ replacement_entered_damage ::= "if" controlled_entered_damage_event "," twice_da
 /* @sem ReplacementEvent::Damage(_{source_kind:Permanent, sources:AllOf([$filter_phrase, Not(SameObject(AttachedTo(Source)))]), recipients:Objects(SameObject(AttachedTo(Source))), kind:Combat, grouping:SourceRecipient, subject:Recipient}) */
 other_equipped_combat_event ::= "another" filter_phrase "would" "deal" "combat" "damage" "to" "equipped" "creature"
 
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Multiply([$double_or_triple_factor, EventAmount]))}}]} */
+/* @sem %multiply_event_amount($double_or_triple_factor) */
 equipped_damage_factor_outcome ::= "it" "deals" double_or_triple_factor "that" "damage" "to" "equipped" "creature" "instead"
 
 /* @sem Ability::Replacement{active:Battlefield, event:$other_equipped_combat_event, body:$equipped_damage_factor_outcome} */
@@ -3752,7 +3752,7 @@ replacement_scale_plural_damage ::= double_or_triple_factor plural_outgoing_dama
 /* @sem Operation::ModifyEvent{change:AddCounters(_{kind:$counter_kind, amount:CountObjects($affected)})} */
 entry_counted_counter_phrase ::= "a" counter_kind "counter" "on" "it" "for" affected
 
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:$entry_counted_counter_phrase}, Effect{result:@next, operation:$entry_counted_counter_phrase_2}]} */
+/* @sem %two_effect_program($entry_counted_counter_phrase, $entry_counted_counter_phrase_2) */
 entry_counted_counter_pair ::= "with" entry_counted_counter_phrase "and" entry_counted_counter_phrase
 
 /* A counter phrase contributes one entry-event modification; lists retain each placement. */
@@ -4126,7 +4126,7 @@ triggered_revealed_hand_choice_entry_grant ::= event_clause "," revealed_hand_ch
 /* @sem Operation::ChooseObjects{player:AbilityController, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_phrase}, count:AsManyAsCan(Constant(1)), constraints:[]} */
 entry_choose_permanent ::= "choose" ("a" | "an") filter_phrase
 
-/* @sem Program::Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:$entry_choose_permanent}]}}]} */
+/* @sem %optional_effect_program($entry_choose_permanent) */
 entry_choice_optional ::= "you" "may" entry_choose_permanent
 
 /* A spell's damage retains its independently specified recipient population. */
@@ -4192,7 +4192,7 @@ triggered_subject_draw_top_exile_permission ::= subject_upkeep_event "," next_su
 subject_upkeep_event ::= "at" "the" "beginning" "of" players_possessive "upkeep"
 
 /* A temporary replacement retains its event and replacement program independently. */
-/* @sem Operation::CreateReplacement{event:$chosen_damage_recipient_event, limit:UntilExpired, duration:$this_duration, body:$prevent_damage_counter_body} */
+/* @sem %replace_until($chosen_damage_recipient_event, $this_duration, $prevent_damage_counter_body) */
 conditional_damage_counter_replacement ::= chosen_damage_recipient_event this_duration "," prevent_damage_counter_body
 
 /* Announce a target and identify it as the damage recipient. */
@@ -4203,7 +4203,7 @@ chosen_damage_recipient_event ::= "choose" "target" noun_creature "you" "control
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:PreventDamage(All)}}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects($affected), kind:$counter_kind, amount:Performed(@prior)}]}}]} */
 prevent_damage_counter_body ::= "prevent" "that" "damage" "and" "put" "that" "many" counter_kind "counters" "on" affected
 
-/* @sem Operation::CreateReplacement{event:$targeted_spell_caused_damage, limit:UntilExpired, duration:$this_duration, body:$prevented_body_plain} */
+/* @sem %replace_until($targeted_spell_caused_damage, $this_duration, $prevented_body_plain) */
 prevent_targeted_spell_caused_damage ::= targeted_spell_caused_damage this_duration "," prevented_body_plain
 
 /* @sem ObjectFilter::ControlledBy(OthersThan(AbilityController)) */

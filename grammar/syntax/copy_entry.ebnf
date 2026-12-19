@@ -238,7 +238,7 @@ copy_keyword_without_soulbond ::= copy_keyword_ability "and" "loses" "soulbond"
 /* @sem Ability::@entering_controller(Ability::Replacement{active:SourceEntering, event:Enter{objects:SameObject($self_explicit_ref)}, body:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:Entry(CopyOf{objects:$entry_copy_graveyard_any, exceptions:$copy_he_exceptions})}}, Effect{result:@next, operation:ReflexiveTrigger{performed:0, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:Move{objects:One(Result{result:0, phase:After, index:0}), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}]}}}]}}]}}) */
 entry_copy_graveyard_exile ::= "you" "may" "have" self_explicit_ref "enter" "as" "a" "copy" "of" entry_copy_graveyard_any "," "except" copy_he_exceptions "." "when" "you" "do" "," "exile" "that" "card" "."
 
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:All}, kind:Card, filter:$filter_phrase} */
+/* @sem %any_graveyard_cards($filter_phrase) */
 entry_copy_graveyard_any ::= "any" filter_phrase "card" "in" "a" "graveyard"
 
 /* @sem Vec<CopyException>::[CopyException::SetName(@card_name), CopyException::SetPowerToughness{power:$value, toughness:$value_2}, CopyException::Subtypes(Add($becomes_types))] */
@@ -289,7 +289,7 @@ copy_stats_artifact_creature_keyword ::= "it's" "a" signed_number "/" signed_num
 /* @sem Ability::@entering_controller(Ability::Replacement{active:SourceEntering, event:Enter{objects:SameObject($self_explicit_ref)}, body:Program{instructions:[If{condition:$condition, then:Program{instructions:$entry_copy_optional_actions}, otherwise:Program{}}]}}) */
 conditional_entry_copy_ability ::= "if" condition "," "you" "may" "have" self_explicit_ref "enter" "as" entry_copy_optional_actions
 
-/* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:$entry_copy_actions}}] */
+/* @sem %optional_instructions($entry_copy_actions) */
 entry_copy_optional_actions ::= entry_copy_actions
 
 /* A singular copy retains its types while gaining the stated creature type. */
@@ -515,7 +515,7 @@ entry_copy_land_subtype ::= entry_copy_cave | retained_land_singular
 /* @sem LandType::Cave */
 entry_copy_cave ::= "Cave"
 
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:All}, kind:Card, filter:$filter_phrase} */
+/* @sem %any_graveyard_cards($filter_phrase) */
 entry_copy_a_graveyard ::= "a" filter_phrase "card" "in" "a" "graveyard"
 
 /* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:AllOf([$filter_phrase, ArrivedThisTurn{from:Battlefield}])} */

@@ -852,11 +852,11 @@ exert_targeted_program ::= exert_targeted_operation "."
 exert_targeted_operation ::= continuous_defined_equal_pump | exert_targeted_rule | exert_targeted_change | exert_targeted_damage | exert_targeted_return
 /* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(One($target_object)), changes:$rule_changes, duration:$duration, evaluation:LiveObjects} */
 exert_targeted_rule ::= target_object rule_changes duration
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(One($target_object)), changes:$changes, duration:$duration, evaluation:Snapshot} */
+/* @sem %snapshot_one($target_object, $changes, $duration) */
 exert_targeted_change ::= target_object changes duration
 /* @sem Operation::DealDamage{source:Source, recipients:Objects(One($target_object)), amount:$value, preventable:true, additional:[]} */
 exert_targeted_damage ::= exert_attack_pronoun "deals" value "damage" "to" target_object
-/* @sem Operation::Move{objects:One($target_card), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]} */
+/* @sem %one_onto_battlefield($target_card) */
 exert_targeted_return ::= "return" target_card "to" "the" "battlefield"
 
 /* Backup's comma lists stay local to its closed all-following-abilities body.

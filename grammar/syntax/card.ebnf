@@ -245,7 +245,7 @@ event_when ::= "when" event
 /* @prefer recurs */
 event_whenever ::= "whenever" event
 
-/* @sem Ability::Triggered{event:$event_clause, intervening_if:$trigger_condition, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
+/* @sem %trigger_if($event_clause, $trigger_condition, $program_sentence) */
 triggered_if ::= event_clause "," "if" trigger_condition "," program_sentence
 
 /* A source spell's cast trigger functions on the stack. The condition precedes
@@ -1234,7 +1234,7 @@ triggered_graveyard_self ::= event_clause "," graveyard_self_program
 graveyard_self_program ::= graveyard_self_return_attach | graveyard_self_paid_changed | graveyard_self_plain | graveyard_self_may | graveyard_self_paid
 /* @sem %effect_program($self_graveyard_return) */
 graveyard_self_plain ::= self_graveyard_return "."
-/* @sem Program::Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:$self_graveyard_return}]}}]} */
+/* @sem %optional_effect_program($self_graveyard_return) */
 graveyard_self_may ::= "you" "may" self_graveyard_return "."
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:$payment, optional:true}}, If{condition:PaymentChosen(@last_result), then:Program{instructions:[Effect{result:@next, operation:$self_graveyard_return}]}, otherwise:Program{}}]} */
 graveyard_self_paid ::= "you" "may" payment "." "if" "you" "do" "," self_graveyard_return "."
@@ -1494,7 +1494,7 @@ value_number_cards_in_opponent_zone ::= "the" "number" "of" "cards" "in" possess
 /* @sem PlayerRef::OneOf(OpponentsOf(AbilityController)) */
 possessive_an_opponent ::= "an" "opponent's"
 
-/* @sem Instruction::[If{condition:$condition_single_target_matches, then:Program{instructions:[Effect{result:@next, operation:$retarget_that_spell_another}]}, otherwise:Program{}}] */
+/* @sem %if_effect($condition_single_target_matches, $retarget_that_spell_another) */
 clause_retarget_matching_spell ::= "if" condition_single_target_matches "," retarget_that_spell_another
 
 /* This intervening condition is tied to the player who caused the attack event. */
@@ -1516,7 +1516,7 @@ battlefield_tapped_or_not ::= look_battlefield_tapped | selected_onto_battlefiel
 limit_window_blocking_once ::= "activate" "only" activation_window "," "only" "if" blocking_count_condition "," "and" "only" "once" "each" "turn"
 
 /* Casting the ability holder from its graveyard establishes the trigger's zone. */
-/* @sem Program::Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:$graveyard_self_cast}]}}]} */
+/* @sem %optional_effect_program($graveyard_self_cast) */
 graveyard_self_cast_may ::= "you" "may" graveyard_self_cast "."
 
 graveyard_turn_self_program ::= graveyard_self_program | graveyard_self_cast_may
@@ -1757,7 +1757,7 @@ condition_enchantment_empty_counter_kind ::= self_enchantment "has" "no" counter
 program_return_trigger_source_to_owner_hand ::= "return" "it" "to" "its" "owner's" "hand" "."
 
 /* @prefer always */
-/* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition_enchantment_empty_counter_kind, limits:TriggerLimits{}, announcement:@announcement, body:$program_return_trigger_source_to_owner_hand} */
+/* @sem %trigger_if($turn_event, $condition_enchantment_empty_counter_kind, $program_return_trigger_source_to_owner_hand) */
 triggered_enchantment_empty_counter_return ::= "at" turn_event "," "if" condition_enchantment_empty_counter_kind "," program_return_trigger_source_to_owner_hand
 
 /* @sem %trigger_instructions($event_referenced_put_graveyard, $clause_graveyard_return_hand) */
@@ -1800,7 +1800,7 @@ casting_discard_followup ::= draw_base "." "if" casting_discard_excluded_card ",
 casting_discard_excluded_card ::= "the" "discarded" "card" "wasn't" "a" filter_phrase "card"
 
 /* The condition supplies the antecedent for the regeneration count in the body. */
-/* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition_this_creature_regenerated, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$create_for_source_regenerations}]}} */
+/* @sem %trigger_if_effect($turn_event, $condition_this_creature_regenerated, $create_for_source_regenerations) */
 triggered_source_regeneration_tokens ::= "at" turn_event "," "if" condition_this_creature_regenerated "," create_for_source_regenerations "."
 
 /* A controller's library inspection can precede an ordered keyword action. */
@@ -1814,7 +1814,7 @@ serial_survey_keyword_then ::= serial_survey_action "," "then" keyword_action
 serial_action_last_then ::= ante_single_library_top "," "then" conjoined
 
 /* A postposed condition applies to one continuous action. */
-/* @sem Instruction::[If{condition:$condition, then:Program{instructions:[Effect{result:@next, operation:$continuous_snapshot}]}, otherwise:Program{}}] */
+/* @sem %if_effect($condition, $continuous_snapshot) */
 conditional_continuous_phrase ::= continuous_snapshot "if" condition
 
 /* Each coordinated phrase retains its own condition and action. */
@@ -1905,7 +1905,7 @@ instructions_then_discard_max_damage ::= clause "." "then" instructions_may_disc
 limit_uncopyable_nonzero_x ::= "this" "ability" "can't" "be" "copied" "and" "X" "can't" "be" "0"
 
 /* This graveyard program refers back to the explicitly cast planeswalker. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:$exile_self_from_own_graveyard}, Effect{result:@next, operation:$cast_planeswalker_entry_change}]} */
+/* @sem %two_effect_program($exile_self_from_own_graveyard, $cast_planeswalker_entry_change) */
 graveyard_exile_cast_planeswalker_program ::= exile_self_from_own_graveyard "." cast_planeswalker_entry_change "."
 
 /* @sem %graveyard_trigger($when_cast_subtype_planeswalker, $graveyard_exile_cast_planeswalker_program) */
@@ -2569,7 +2569,7 @@ instructions_control_restrictions ::= clause_control_creatures_untap_grant "." c
 program_optional_mana_payment ::= "you" "may" "pay" mana_symbols
 
 /* The explicit source condition supplies the pronoun in the animation. */
-/* @sem Ability::Triggered{event:$event_opponent_life_at_most, intervening_if:$condition_this_permanent_is_an, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$source_becomes_typed_creature}]}} */
+/* @sem %trigger_if_effect($event_opponent_life_at_most, $condition_this_permanent_is_an, $source_becomes_typed_creature) */
 triggered_source_condition_animation ::= event_opponent_life_at_most "," "if" condition_this_permanent_is_an "," source_becomes_typed_creature "."
 
 /* The enclosing pair proves the artifact is the singleton casting payment. */
@@ -2580,7 +2580,7 @@ card_casting_artifact_counter_placement ::= "as" "an" "additional" "cost" "to" "
 casting_artifact_sacrifice ::= "sacrifice" "an" "artifact"
 
 /* This operation is available only under the paired casting payment above. */
-/* @sem Operation::PutCounters{placements:[_{recipients:Objects($affected), kind:$counter_kind, amount:$casting_single_payment_property}]} */
+/* @sem %put_counters($affected, $counter_kind, $casting_single_payment_property) */
 casting_artifact_counter_placement ::= "put" "X" counter_kind "counters" "on" affected "," "where" "X" "is" "the" "sacrificed" "artifact's" casting_single_payment_property
 
 /* @prefer always */
@@ -2658,7 +2658,7 @@ paid_copy_creature_prevention ::= "prevent" "all" "damage" paid_copy_creature_ta
 /* @sem %effect_and_continue($paid_copy_permanent_return, $permanent_paid_copy) */
 instructions_permanent_then_paid_copy ::= paid_copy_permanent_return "." "then" permanent_paid_copy
 
-/* @sem Operation::Move{objects:One($target_permanent), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]} */
+/* @sem %one_to_hand($target_permanent) */
 paid_copy_permanent_return ::= "return" target_permanent "to" "its" "owner's" "hand"
 
 /* Keep the revealed top card, its move, and the subsequent property read in one scope. */
@@ -2686,7 +2686,7 @@ discard_event_required_return ::= discard_event_payment "." "if" "you" "do" "," 
 
 discard_event_payment ::= cost_sacrifice_self | cost_sacrifice | cost_sacrifice_another | cost_life
 
-/* @sem Operation::Move{objects:$discard_event_card_in_your_graveyard, destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]} */
+/* @sem %to_hand($discard_event_card_in_your_graveyard) */
 discard_event_move ::= "return" discard_event_card_in_your_graveyard "to" "your" "hand"
 
 /* Scope both anaphors to the removal receipt and the generated combat phase. */
@@ -2918,7 +2918,7 @@ serial_actions_ordered ::= serial_action_clause "," serial_ordered_tail
 serial_ordered_tail ::= serial_action_clause "," "then" conjoined
 
 /* A batch's group is available to its intervening condition and program. */
-/* @sem Ability::Triggered{event:$event_batch_attack_opponents, intervening_if:$condition_event_group_stat_either, limits:TriggerLimits{}, announcement:@announcement, body:$program_named_source_stat_defender_damage} */
+/* @sem %trigger_if($event_batch_attack_opponents, $condition_event_group_stat_either, $program_named_source_stat_defender_damage) */
 triggered_group_stat_condition ::= "whenever" event_batch_attack_opponents "," "if" condition_event_group_stat_either "," program_named_source_stat_defender_damage "."
 
 /* The compared threshold, player and counter kind also define the difference. */
@@ -3086,7 +3086,7 @@ blocked_target_followed_by_imperative ::= unblocked_attacker_becomes_blocked "."
 blocked_reminded_followed_by_imperative ::= become_blocked_reminded NEWLINE clause_imperative
 
 /* The delayed action refers to the exact population fixed by the pump. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:$controlled_creature_counted_pump}, Effect{result:@next, operation:$delayed_sacrifice_affected_creatures}]} */
+/* @sem %two_effect_program($controlled_creature_counted_pump, $delayed_sacrifice_affected_creatures) */
 program_counted_pump_delayed_sacrifice ::= controlled_creature_counted_pump "." delayed_sacrifice_affected_creatures
 
 /* A singular destroyed object cannot regenerate from this destruction. */
@@ -3121,7 +3121,7 @@ mode_target_player_controlled_counters ::= "•" player_choose_controlled_counte
 mode_target_player_graveyard_return ::= "•" player_return_graveyard_union "."
 
 /* The anaphoric return names the holder tested by the intervening condition. */
-/* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition_holder_not_entered_this_turn, limits:TriggerLimits{}, announcement:@announcement, body:$program_return_trigger_source_to_owner_hand} */
+/* @sem %trigger_if($turn_event, $condition_holder_not_entered_this_turn, $program_return_trigger_source_to_owner_hand) */
 triggered_holder_not_entered_return ::= "at" turn_event "," "if" condition_holder_not_entered_this_turn "," program_return_trigger_source_to_owner_hand
 
 /* A single source-relative damage operation composes with the loyalty wrapper. */
@@ -3342,10 +3342,10 @@ mode_copy_typed_token ::= "•" copy_typed_token "."
 copy_typed_token ::= "create" "a" "token" "that's" "a" "copy" "of" target_permanent "," "except" "it's" "a" value "/" value becomes_types "creature" "with" keyword_name "in" "addition" "to" "its" "other" "types"
 
 /* @prefer always */
-/* @sem Ability::Triggered{event:$turn_end_combat_bare, intervening_if:$condition_attacked, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
+/* @sem %trigger_if($turn_end_combat_bare, $condition_attacked, $program_sentence) */
 triggered_turn_if_attacked_bare ::= "at" turn_end_combat_bare "," "if" condition_attacked "," program_sentence
 
-/* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
+/* @sem %trigger_if($turn_event, $condition, $program_sentence) */
 triggered_turn_if_standard ::= "at" turn_event "," "if" condition "," program_sentence
 
 /* @prefer always */
@@ -3407,7 +3407,7 @@ opponent_damage_exile_mode ::= "•" opponent_damage_exile_instructions "."
 
 /* This condition composes with its own scoped exile-and-return program. */
 /* @prefer always */
-/* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition_object_and_other_attacked_combat, limits:TriggerLimits{}, announcement:@announcement, body:$combat_exile_return_program} */
+/* @sem %trigger_if($turn_event, $condition_object_and_other_attacked_combat, $combat_exile_return_program) */
 triggered_combat_history_exile_return ::= "at" turn_event "," "if" condition_object_and_other_attacked_combat "," combat_exile_return_program
 
 /* @prefer always */

@@ -638,7 +638,7 @@ closed_two_quoted_grants ::= token_quoted_sentence "↓" "and" token_quoted_sent
 
 /* The target introduces both the excluded creature and its controller for the
    following snapshot effect. The quoted ability belongs to each affected creature. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:$damage_opponents_creature}, Effect{result:@next, operation:$other_target_controller_type_grant}]} */
+/* @sem %two_effect_program($damage_opponents_creature, $other_target_controller_type_grant) */
 program_damage_other_controller_type_grant ::= damage_opponents_creature "." other_target_controller_type_grant
 
 /* @sem Operation::DealDamage{source:Source, recipients:Objects(One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([$noun_creature, ControlledBy(OpponentsOf(AbilityController))])}), index:0})), amount:$number, preventable:true, additional:[]} */
@@ -892,7 +892,7 @@ instructions_shared_hand_cost_grant ::= hand_cards_sharing_card_type "perpetuall
 clause_each_player_emblem_quoted ::= each_player_group "gets" "an" "emblem" "with" token_quoted_sentence
 
 /* The closing quotation ends the conditional sentence. */
-/* @sem Instruction::[If{condition:$condition, then:Program{instructions:[Effect{result:@next, operation:$named_legendary_animation_static}]}, otherwise:Program{}}] */
+/* @sem %if_effect($condition, $named_legendary_animation_static) */
 instructions_if_closed_animation ::= "if" condition "," named_legendary_animation_static
 
 /* Independent quoted player rules share their player subject after canonicalization. */
