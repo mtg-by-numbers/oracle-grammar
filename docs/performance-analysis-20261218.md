@@ -218,6 +218,9 @@ On the parse side:
 | 5 | Incremental scoring, lazy k-best, printer allocation | Print speed | Medium to large |
 | 6 | Lexicon tables, then template sharing and retirement | Rule count, load time | Ongoing |
 
+The first round of step 6 is recorded in the
+[cleanup analysis](grammar-cleanup-analysis-20261219.md#what-was-done).
+
 Measure each step with immutable release binaries, interleaved runs and
 medians, keeping load, parse, print and reparse separate. Use the same
 per-crate attribution for Wasm code size. Steps 3 and 4 change wire and

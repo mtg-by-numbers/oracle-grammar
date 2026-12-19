@@ -6,6 +6,12 @@ face, and the median single-face rule spells six literal words with its own
 from the most semantic to the most mechanical. It also lists what looks like
 duplication but is required by design.
 
+> **Correction and result.** The knockout counts in section 1 are too high. That scratch
+> check compared readings of text without its reminders, so rules that only read reminder
+> text looked redundant. Removing its list refused 2,936 cards. The supported check is
+> `native-export rule-knockout`, which compares whole cards. [What was done](#what-was-done)
+> records the rules that went.
+
 All counts use the source modules at `grammar-v0.23.0` and the per-face rule
 usage of the 34,896-face population.
 
@@ -153,3 +159,54 @@ them, because no face uses them.
 
 Each step can repeat. After a batch is removed, the generic rules carry more
 faces, and the next knockout finds the rules they now cover.
+
+## What was done
+
+The first cleanup removed 4,245 declarations, from 34,420 to 30,175, with every reading of
+the 34,896 faces unchanged.
+
+| Step | Declarations left |
+| --- | ---: |
+| Before | 34,420 |
+| Remove rules other rules cover, and rules nothing reaches | 33,398 |
+| Inline aliases and merge exact duplicates | 33,196 |
+| Move names into `grammar/lexicon/` | 30,175 |
+
+**Removal.** The card-level knockout found 2,684 candidates, of which 2,232 can go together
+without changing a reading. Printing needs more of them: 1,006 served a changed print or
+display, and bisecting the remaining failures brought back the rest. 1,022 went.
+The work repeats with two commands.
+
+```sh
+native-export rule-knockout outcomes.jsonl candidates.json report.json
+python3 tools/mined.py remove --any --list removable.json
+```
+
+Readings alone are not enough. Compare `print-quality`, `display-templates`, the families and
+the library tests as well, and bisect what fails. A rule can be the only one that prints
+edited IR, although others read its words.
+
+**Merging.** 97 aliases and 105 duplicates went. Four aliases stay because they decide
+between equally good prints: `relative_cast_clause`, `opponents_stack_spell_target`,
+`enchanted_land_host_ref` and `enchanted_land_controller_ref`. Merged rules took a name that
+fits all their uses, such as `library_or_graveyard`.
+
+**Tables.** Subtypes, counters, card names, token names, flavor words, ability words and vote
+choices are one spelling a line. [Adding a set](adding-a-set.md) explains the files.
+Entries that are not a plain name, such as `SELF_NAME "," "planeswalker"`, stay in the syntax.
+
+**Templates.** The 47 most repeated meanings, used 634 times, now share a `@sem-template`. The
+loader expands them, so the compiled table is the same apart from its source hash.
+
+**Cost.** Against 0.23.2, in user instructions on the usual samples (five interleaved runs):
+
+| | 0.23.2 | 0.24.0 | Change |
+| --- | ---: | ---: | ---: |
+| Load the compiled table | 3.52 G | 3.39 G | -3.7% |
+| Load and compile the source | 8.48 G | 8.21 G | -3.1% |
+| Parse sample | 43.00 G | 41.72 G | -3.0% |
+| Print sample | 131.53 G | 127.30 G | -3.2% |
+| Compiled table size | 6.59 MB | 6.37 MB | -3.4% |
+
+**Left for later.** One-literal families (section 3) need the print-shape review, and each
+round of removal lets the next knockout find more.
