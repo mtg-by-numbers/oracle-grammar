@@ -251,6 +251,9 @@ pub enum CounterName {
     GravyCounter,
     DeceitCounter,
     TransformationCounter,
+    /// A marker from before the Training keyword (Sensei Golden-Tail). Unlike a flying or
+    /// trample counter, it grants no ability.
+    TrainingCounter,
     Custom(String),
 }
 

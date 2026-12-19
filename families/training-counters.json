@@ -1,0 +1,390 @@
+{
+ "family": "Training counters are not Samurai counters",
+ "cases": [
+  {
+   "name": "Sensei Golden-Tail",
+   "text": "Bushido 1 (Whenever this creature blocks or becomes blocked, it gets +1/+1 until end of turn.)\n{1}{W}, {T}: Put a training counter on target creature. That creature gains bushido 1 and becomes a Samurai in addition to its other creature types. Activate only as a sorcery.",
+   "context": {
+    "supertypes": [
+     "Legendary"
+    ],
+    "card_types": [
+     "Creature"
+    ],
+    "subtypes": [
+     "Fox",
+     "Samurai"
+    ],
+    "mana_cost": [
+     {
+      "Generic": 1
+     },
+     {
+      "Color": "White"
+     }
+    ],
+    "color_indicator": [],
+    "power_toughness": [
+     2,
+     1
+    ],
+    "loyalty": null,
+    "defense": null
+   },
+   "expected": [
+    {
+     "kind": "WithPresentation",
+     "args": {
+      "label": null,
+      "reminder": true,
+      "ability": {
+       "kind": "Mechanic",
+       "args": {
+        "mechanic": "Bushido",
+        "cost": null,
+        "amount": {
+         "kind": "Constant",
+         "args": 1
+        },
+        "filter": null
+       }
+      }
+     }
+    },
+    {
+     "kind": "Activated",
+     "args": {
+      "origin": "Ordinary",
+      "cost": {
+       "parts": [
+        {
+         "Mana": [
+          {
+           "Generic": 1
+          },
+          {
+           "Color": "White"
+          }
+         ]
+        },
+        "TapSymbol"
+       ]
+      },
+      "limits": {
+       "once": false,
+       "once_each_turn": false,
+       "sorcery": true,
+       "condition": null,
+       "activators": null,
+       "keyword": null,
+       "modifiers": []
+      },
+      "announcement": {
+       "targets": [
+        {
+         "slot": 0,
+         "kind": {
+          "Object": {
+           "kind": "Permanent",
+           "zones": [
+            "Battlefield"
+           ]
+          }
+         },
+         "count": {
+          "Exactly": {
+           "kind": "Constant",
+           "args": 1
+          }
+         },
+         "filter": {
+          "kind": "CardType",
+          "args": "Creature"
+         },
+         "players": null,
+         "distribute": null,
+         "constraints": [],
+         "chooser": null
+        }
+       ],
+       "modes": null
+      },
+      "body": {
+       "instructions": [
+        {
+         "kind": "Effect",
+         "args": {
+          "result": 4294967295,
+          "operation": {
+           "kind": "PutCounters",
+           "args": {
+            "placements": [
+             {
+              "recipients": {
+               "kind": "Objects",
+               "args": {
+                "kind": "One",
+                "args": {
+                 "kind": "Target",
+                 "args": {
+                  "slot": 0,
+                  "index": 0
+                 }
+                }
+               }
+              },
+              "kind": {
+               "Named": "TrainingCounter"
+              },
+              "amount": {
+               "kind": "Constant",
+               "args": 1
+              },
+              "selection": null
+             }
+            ]
+           }
+          }
+         }
+        },
+        {
+         "kind": "Effect",
+         "args": {
+          "result": 4294967294,
+          "operation": {
+           "kind": "CreateContinuousEffect",
+           "args": {
+            "source": {
+             "kind": "Source"
+            },
+            "affected": {
+             "Objects": {
+              "kind": "One",
+              "args": {
+               "kind": "Target",
+               "args": {
+                "slot": 0,
+                "index": 0
+               }
+              }
+             }
+            },
+            "changes": [
+             {
+              "kind": "GrantAbility",
+              "args": {
+               "kind": "Mechanic",
+               "args": {
+                "mechanic": "Bushido",
+                "cost": null,
+                "amount": {
+                 "kind": "Constant",
+                 "args": 1
+                },
+                "filter": null
+               }
+              }
+             },
+             {
+              "kind": "Subtypes",
+              "args": {
+               "Add": [
+                "Samurai"
+               ]
+              }
+             }
+            ],
+            "duration": "Indefinite",
+            "evaluation": "Snapshot"
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "readings": 1,
+   "exact": true,
+   "default": true,
+   "compositional": true
+  },
+  {
+   "name": "Training counter",
+   "text": "Put a training counter on target creature.",
+   "types": [
+    "Sorcery"
+   ],
+   "expected": [
+    {
+     "kind": "Spell",
+     "args": {
+      "announcement": {
+       "targets": [
+        {
+         "slot": 0,
+         "kind": {
+          "Object": {
+           "kind": "Permanent",
+           "zones": [
+            "Battlefield"
+           ]
+          }
+         },
+         "count": {
+          "Exactly": {
+           "kind": "Constant",
+           "args": 1
+          }
+         },
+         "filter": {
+          "kind": "CardType",
+          "args": "Creature"
+         },
+         "players": null,
+         "distribute": null,
+         "constraints": [],
+         "chooser": null
+        }
+       ],
+       "modes": null
+      },
+      "body": {
+       "instructions": [
+        {
+         "kind": "Effect",
+         "args": {
+          "result": 4294967295,
+          "operation": {
+           "kind": "PutCounters",
+           "args": {
+            "placements": [
+             {
+              "recipients": {
+               "kind": "Objects",
+               "args": {
+                "kind": "One",
+                "args": {
+                 "kind": "Target",
+                 "args": {
+                  "slot": 0,
+                  "index": 0
+                 }
+                }
+               }
+              },
+              "kind": {
+               "Named": "TrainingCounter"
+              },
+              "amount": {
+               "kind": "Constant",
+               "args": 1
+              },
+              "selection": null
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "readings": 1,
+   "exact": true,
+   "default": true,
+   "compositional": true
+  },
+  {
+   "name": "Samurai counter",
+   "text": "Put a samurai counter on target creature.",
+   "types": [
+    "Sorcery"
+   ],
+   "expected": [
+    {
+     "kind": "Spell",
+     "args": {
+      "announcement": {
+       "targets": [
+        {
+         "slot": 0,
+         "kind": {
+          "Object": {
+           "kind": "Permanent",
+           "zones": [
+            "Battlefield"
+           ]
+          }
+         },
+         "count": {
+          "Exactly": {
+           "kind": "Constant",
+           "args": 1
+          }
+         },
+         "filter": {
+          "kind": "CardType",
+          "args": "Creature"
+         },
+         "players": null,
+         "distribute": null,
+         "constraints": [],
+         "chooser": null
+        }
+       ],
+       "modes": null
+      },
+      "body": {
+       "instructions": [
+        {
+         "kind": "Effect",
+         "args": {
+          "result": 4294967295,
+          "operation": {
+           "kind": "PutCounters",
+           "args": {
+            "placements": [
+             {
+              "recipients": {
+               "kind": "Objects",
+               "args": {
+                "kind": "One",
+                "args": {
+                 "kind": "Target",
+                 "args": {
+                  "slot": 0,
+                  "index": 0
+                 }
+                }
+               }
+              },
+              "kind": {
+               "Named": "SamuraiCounter"
+              },
+              "amount": {
+               "kind": "Constant",
+               "args": 1
+              },
+              "selection": null
+             }
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "readings": 1,
+   "exact": true,
+   "default": true,
+   "compositional": true
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
   "version": 2,
   "implementation": "oracle-owned-crates",
-  "schema_version": 240,
+  "schema_version": 241,
   "packages": {
     "oracle-ir": {
       "version": "0.17.2",

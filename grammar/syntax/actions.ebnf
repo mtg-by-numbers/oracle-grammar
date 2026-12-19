@@ -11910,8 +11910,8 @@ clause_player_choice_owner_return ::= player_return_choice "to" "its" "owner's" 
 created_tapped_tokens_single_counter ::= "create" token_group_tapped "." "put" "a" counter_kind "counter" "on" "each" "of" "them"
 
 /* A placement and the later permanent grant share the announced target. */
-/* @sem Instruction::[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects($affected), kind:$training_counter_kind, amount:Constant(1)}]}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects($affected_2), changes:[GrantAbility(Mechanic{mechanic:Bushido, amount:$number_digits}), Subtypes(Add($becomes_types))], duration:Indefinite, evaluation:Snapshot}}] */
-counter_then_bushido_type ::= "put" "a" training_counter_kind "counter" "on" affected "." affected "gains" "bushido" number_digits "and" "becomes" "a" becomes_types "in" "addition" "to" "its" "other" "creature" "types"
+/* @sem Instruction::[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects($affected), kind:$counter_kind, amount:Constant(1)}]}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects($affected_2), changes:[GrantAbility(Mechanic{mechanic:Bushido, amount:$number_digits}), Subtypes(Add($becomes_types))], duration:Indefinite, evaluation:Snapshot}}] */
+counter_then_bushido_type ::= "put" "a" counter_kind "counter" "on" affected "." affected "gains" "bushido" number_digits "and" "becomes" "a" becomes_types "in" "addition" "to" "its" "other" "creature" "types"
 
 /* Two independently counted placements precede an indefinite type setting. */
 /* @sem Instruction::[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects($affected), kind:$counter_kind, amount:$number_words}, _{recipients:Objects($affected), kind:$counter_kind_2, amount:Constant(1)}]}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected_2)), changes:[Subtypes(Replace(Creature($becomes_types)))], duration:Indefinite, evaluation:Snapshot}}] */
@@ -11932,9 +11932,6 @@ choose_target_counter_four_kinds ::= "choose" affected "." "put" "a" counter_kin
 
 /* @sem %loyalty($loyalty_heading, $choose_target_counter_four_kinds) */
 activated_loyalty_counter_choices ::= loyalty_heading ":" choose_target_counter_four_kinds "."
-
-/* @sem CounterKind::Named(SamuraiCounter) */
-training_counter_kind ::= "training"
 
 /* A declined event-subject payment imposes a separately described combat rule. */
 /* @sem Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:EventSubject, cost:$cost, optional:true}}, If{condition:Not(PaymentChosen(@marked)), then:Program{instructions:[Effect{result:@next, operation:$combat_attack_prohibition}]}, otherwise:Program{}}]} */

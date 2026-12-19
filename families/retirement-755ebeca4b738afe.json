@@ -702,7 +702,7 @@
                               }
                             },
                             "kind": {
-                              "Named": "SamuraiCounter"
+                              "Named": "TrainingCounter"
                             },
                             "amount": {
                               "kind": "Constant",
@@ -754,14 +754,11 @@
                             }
                           },
                           {
-                            "kind": "CreatureTypes",
+                            "kind": "Subtypes",
                             "args": {
-                              "mode": "Add",
-                              "types": {
-                                "Listed": [
-                                  "Samurai"
-                                ]
-                              }
+                              "Add": [
+                                "Samurai"
+                              ]
                             }
                           }
                         ],
@@ -1141,7 +1138,7 @@
                               }
                             },
                             "kind": {
-                              "Named": "SamuraiCounter"
+                              "Named": "TrainingCounter"
                             },
                             "amount": {
                               "kind": "Constant",
@@ -1193,14 +1190,11 @@
                             }
                           },
                           {
-                            "kind": "CreatureTypes",
+                            "kind": "Subtypes",
                             "args": {
-                              "mode": "Add",
-                              "types": {
-                                "Listed": [
-                                  "Samurai"
-                                ]
-                              }
+                              "Add": [
+                                "Samurai"
+                              ]
                             }
                           }
                         ],
