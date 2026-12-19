@@ -133,10 +133,12 @@ With the `compiled-grammar` feature, pass the decoded bytes to
 `Engine::from_compiled`, or pass a bounded decoded stream through
 `Engine::from_compiled_reader`. The compiler loads the production grammar through
 the ordinary source loader. The table preserves rule IDs, alternative order,
-presentation labels and declared print preferences. The runtime checks the
-table format, lexical and schema fingerprints, bundled print style and size
-limits. Callers can set their usual runtime limits and style on the loaded
-engine. Existing grammar slices use the same loader.
+presentation labels and declared print preferences, in a bounded binary
+format with the start tables, inverses and list shapes already built. The
+runtime checks the table format, lexical and schema fingerprints, bundled
+print style, size limits and every reference the indexes make. Callers can
+set their usual runtime limits and style on the loaded engine. Existing
+grammar slices use the same loader.
 
 ## Native face exports
 

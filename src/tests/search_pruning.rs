@@ -12,9 +12,7 @@ use std::cell::Cell;
 #[test]
 fn precomputed_inverse_parents_preserve_choices_and_dependencies() {
     let grammar = &crate::test_support::engine().grammar;
-    let mut inverses = grammar.literal_inverses.clone();
-    inverses.extend(grammar.conjunction_inverses.clone());
-    let dynamic = crate::heads::Net::with_inverses(&grammar.rules, &inverses, None);
+    let dynamic = crate::heads::Net::with_inverses(&grammar.rules, |id| grammar.inverse(id), None);
     for value in [
         node!([]),
         node!([{"kind":"Effect","args":{"operation":{"kind":"Draw"}}}]),

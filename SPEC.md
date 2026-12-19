@@ -56,7 +56,11 @@ headings remain semantic input; decorative labels belong to presentation.
 - The full table compiler uses the validated source loader. It carries rule
   IDs, alternatives, preferences, presentation labels, and lexical, schema
   and built-in print style fingerprints. The runtime checks those fingerprints
-  and the table limits before constructing its indexes.
+  and the table limits before constructing its indexes. Tables are a bounded
+  binary format that also holds the start tables, inverses and list shapes
+  built from the rules. Loading checks every reference they make and refuses
+  left recursion again. Indexes that are faster to build than to decode, such
+  as the print index, are rebuilt.
 - The grammar reads Oracle's words. An upstream rewrite cannot make a different
   input count as recognized.
 - Compositional checks disable seeded `m_` and `t_` rules. Seeded recognition and

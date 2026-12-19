@@ -255,16 +255,38 @@ are identical too.
    `proc-macro2` leave the Wasm module: code fell from 10.64 to 10.37 MB.
    The contract no longer depends on `syn`, `quote` or `proc-macro2`, and
    `ron` and `bincode` became test-only dependencies.
+5. **Binary table with prepared indexes.** Compiled tables are a bounded
+   binary format with one string table, in place of JSON. They also carry
+   the inverses and list shapes, which decode in a tenth of the time they
+   take to build. Every reference a decoded index makes is checked, and a
+   corruption test loads 800 damaged slices without a panic. Start tables
+   and the print index are rebuilt: storing them made the Wasm module
+   456 KB larger (Brotli). The print index saved only 40 ms of Wasm
+   initialization for 292 KB. Start tables now build in 120 ms instead of
+   280 ms: alternatives that start with the same rule share one expansion of
+   its FIRST set, and large sets are ordered through their bitsets. The
+   print index reads inverses from both maps instead of a merged copy.
+
+   | Measure | JSON table | Binary table |
+   | --- | ---: | ---: |
+   | Table, raw | 27.9 MB | 6.6 MB |
+   | Table, xz | 1.13 MB | 1.11 MB |
+   | Native load, decode | 371 ms | 226 ms |
+   | Native load, index build | 923 ms | 424 ms |
+   | Wasm module, Brotli | 3.44 MB | 3.42 MB |
+   | Wasm initialization | 2,668 ms | 1,480 ms |
+   | Wasm linear memory | 234.6 MB | 158.9 MB |
+
+   Native phases are medians of five runs at opt-level 3; Wasm rows are
+   medians of five interleaved runs. Warm parse and print are unchanged.
+   Decoding rules is now the largest load phase, about 150–190 ms, mostly
+   allocating strings and values.
 
 Optimization level matters as much as most code changes. The repository's
 release profile builds the frontend and model crates at opt-level 1 for
 cycle time. At opt-level 3, parse is 10% faster and print 14% faster. This
 affects only this repository's own binaries, such as the release face
 export. Crate consumers and the Wasm build choose their own profiles.
-
-The remaining load profile is flat. JSON decoding of the 28 MB table takes
-about 320 ms. A binary precompiled index table (step 4 of the order above)
-is the next large load-time lever.
 
 Step 3 cannot be done one call site at a time. Building the Wasm module with
 the validator's typed round trip removed saves only 1.7 KB: the derived serde

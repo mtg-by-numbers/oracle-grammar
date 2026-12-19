@@ -24,7 +24,7 @@ struct Case {
 fn run() -> Result<(), String> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
     let [profile, output] = args.as_slice() else {
-        return Err("usage: compile-grammar-slice profile.json output.json".into());
+        return Err("usage: compile-grammar-slice profile.json output.table".into());
     };
     const PROFILE_BYTES: usize = 256 * 1024;
     let mut bytes = Vec::new();

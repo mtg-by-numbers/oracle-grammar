@@ -10,6 +10,9 @@ use crate::pattern::{Item, Pattern, passes_through};
 use rustc_hash::FxHashMap as HashMap;
 use smallvec::SmallVec;
 
+#[cfg(feature = "compiled-grammar")]
+mod table;
+
 const TAG_NON_OBJ: u16 = 0;
 const TAG_OTHER_OBJ: u16 = 1;
 const TAG_SYM: u16 = 2;

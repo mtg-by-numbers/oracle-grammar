@@ -6,8 +6,9 @@ of the supported grammar shapes. The compiler keeps a spelling derivation of
 each reading in those examples, checks the dependency closure, and stores the
 resulting productions and typed templates. The examples are build inputs. The
 module embeds the production table and uses the same parser, inverse and native
-IR validation as the host. Runtime initialization loads the grammar table and
-the frozen schema descriptors, then builds token and print indexes.
+IR validation as the host. Runtime initialization loads the grammar table,
+with its start tables and list shapes, and the frozen schema descriptors, then
+builds the print index and the remaining token indexes.
 
 The slice supports guarded self-entry triggers with the selected condition
 forms, token recipes and numeric operands. It can read a different card name
@@ -21,8 +22,8 @@ From the repository root, with the `wasm32-unknown-unknown` Rust target installe
 mkdir -p .cache/guarded-wasm
 cargo run --locked --release --features cli,compiled-grammar \
   --bin compile-grammar-slice -- examples/guarded-wasm/profile.json \
-  .cache/guarded-wasm/grammar.json
-ORACLE_SLICE_PATH="$PWD/.cache/guarded-wasm/grammar.json" \
+  .cache/guarded-wasm/grammar.table
+ORACLE_SLICE_PATH="$PWD/.cache/guarded-wasm/grammar.table" \
   CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/.cache/guarded-wasm/target}" \
   cargo build --locked --release --target wasm32-unknown-unknown \
   --manifest-path examples/guarded-wasm/Cargo.toml

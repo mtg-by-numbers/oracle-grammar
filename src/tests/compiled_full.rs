@@ -76,3 +76,48 @@ fn full_table_preserves_rule_ids_and_verified_printing() {
     );
     assert_eq!(compiled.display_vocabulary(), source.display_vocabulary());
 }
+
+#[test]
+fn full_table_reloads_to_the_same_bytes_and_refuses_damaged_tables() {
+    let table = engine().compile_full().expect("compile full grammar");
+    let compiled = Engine::from_compiled(&table).expect("load full table");
+    assert!(compiled.compile_full().expect("compile again") == table);
+    for cut in (17..table.len())
+        .step_by(table.len() / 61)
+        .chain([table.len() - 1])
+    {
+        assert!(
+            Engine::from_compiled(&table[..cut]).is_err(),
+            "cut at {cut}"
+        );
+    }
+    let mut longer = table.clone();
+    longer.push(0);
+    assert!(Engine::from_compiled(&longer).is_err());
+    let mut other = table.clone();
+    other[15] = b'2';
+    assert!(Engine::from_compiled(&other).is_err());
+}
+
+#[test]
+fn slice_tables_read_their_selected_spellings() {
+    let source = engine();
+    let (name, text) = ("Compiled Draw", "Draw a card.");
+    let original = source.parse(name, text).expect("source reading");
+    let mut steps = Vec::new();
+    for reading in &original.readings {
+        steps.extend(
+            source
+                .trail_of(name, reading, text)
+                .expect("generate spelling trail")
+                .expect("source spelling trail"),
+        );
+    }
+    let table = source.compile_slice(&steps, &[]).expect("compile slice");
+    let slice = Engine::from_compiled(&table).expect("load slice");
+    assert!(slice.rule_count() < source.rule_count());
+    assert_eq!(
+        slice.parse(name, text).expect("slice reading").readings,
+        original.readings
+    );
+}

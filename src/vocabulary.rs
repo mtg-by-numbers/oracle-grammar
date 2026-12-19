@@ -188,7 +188,7 @@ impl CustomVocabulary {
             )?;
             source.push_str(&format!("{name:?}\n"));
         }
-        grammar.fingerprint = fingerprint(&format!("{}\n{source}", grammar.fingerprint));
+        grammar.fingerprint = fingerprint(format!("{}\n{source}", grammar.fingerprint));
         // A release receipt identifies standard, source-only inputs.
         #[cfg(feature = "cli")]
         {

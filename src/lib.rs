@@ -1,5 +1,7 @@
 //! Phrase-level Oracle grammar over the owned Oracle IR. See SPEC.md.
 pub mod bind;
+#[cfg(feature = "compiled-grammar")]
+pub(crate) mod codec;
 pub mod corpus;
 pub mod derivation;
 pub mod display;

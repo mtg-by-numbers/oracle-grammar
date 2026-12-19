@@ -4,7 +4,7 @@
 //! them form no cycle, and one pass in dependency order solves every FIRST set.
 use crate::grammar::{Class, Rule, RuleId, Sym};
 use crate::tokens::Token;
-use rustc_hash::FxHashMap as HashMap;
+use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 use std::sync::Arc;
 
 const LOWER: usize = 0;
@@ -63,15 +63,28 @@ struct Set {
 }
 
 impl Set {
+    /// Order the keys without repeats. A large set orders them through its
+    /// bitset, which costs a pass over the keys and not a sort.
     fn seal(mut self) -> Self {
-        self.keys.sort_unstable();
-        self.keys.dedup();
-        if self.keys.len() > SCAN_LIMIT {
-            let last = self.keys.last().map_or(0, |&key| key as usize);
-            let mut bits = vec![0u64; last / 64 + 1];
-            for &key in &self.keys {
-                bits[key as usize / 64] |= 1 << (key % 64);
+        if self.keys.len() <= SCAN_LIMIT {
+            self.keys.sort_unstable();
+            self.keys.dedup();
+            return self;
+        }
+        let last = self.keys.iter().max().map_or(0, |&key| key as usize);
+        let mut bits = vec![0u64; last / 64 + 1];
+        for &key in &self.keys {
+            bits[key as usize / 64] |= 1 << (key % 64);
+        }
+        self.keys.clear();
+        for (base, &word) in (0u32..).step_by(64).zip(&bits) {
+            let mut word = word;
+            while word != 0 {
+                self.keys.push(base + word.trailing_zeros());
+                word &= word - 1;
             }
+        }
+        if self.keys.len() > SCAN_LIMIT {
             self.bits = Some(bits.into_boxed_slice());
         }
         self
@@ -135,6 +148,34 @@ pub struct Starts {
     /// The class of each key.
     classes: Vec<u8>,
     tables: Vec<Table>,
+}
+
+/// The keys a group of alternatives starts with: a rule's set, or their own.
+enum Start<'a> {
+    Shared(&'a Set),
+    Owned(Vec<u32>),
+}
+
+impl Start<'_> {
+    fn keys(&self) -> &[u32] {
+        match self {
+            Self::Shared(set) => &set.keys,
+            Self::Owned(keys) => keys,
+        }
+    }
+}
+
+/// Two ascending lists as one, without repeats.
+fn merge(left: impl Iterator<Item = u32>, right: &[u32], out: &mut Vec<u32>) {
+    let mut right = right.iter().copied().peekable();
+    for item in left {
+        while let Some(next) = right.next_if(|next| *next < item) {
+            out.push(next);
+        }
+        right.next_if_eq(&item);
+        out.push(item);
+    }
+    out.extend(right);
 }
 
 fn class_mask(class: Class) -> u8 {
@@ -252,6 +293,8 @@ impl Starts {
             return;
         }
         let mut set = Set::default();
+        // Alternatives starting with the same rule add its set once.
+        let mut added: HashSet<*const Set> = HashSet::default();
         for alternative in &rules[rule as usize].alternatives {
             for sym in &alternative.syms {
                 let Sym::Rule(child) = sym else { break };
@@ -259,6 +302,16 @@ impl Starts {
                 if !nullable[*child as usize] {
                     break;
                 }
+            }
+            if let Some(&Sym::Rule(child)) = alternative.syms.first()
+                && !nullable[child as usize]
+                && let Some(first) = &sets[child as usize]
+            {
+                if added.insert(Arc::as_ptr(first)) {
+                    set.keys.extend_from_slice(&first.keys);
+                    set.open |= first.open;
+                }
+                continue;
             }
             let (keys, open, _) = self.leading(&alternative.syms, nullable, sets);
             set.keys.extend(keys);
@@ -286,44 +339,92 @@ impl Starts {
     }
 
     fn many(&mut self, rule: &Rule, nullable: &[bool], sets: &[Option<Arc<Set>>]) -> Many {
-        let mut by_key: HashMap<u32, Vec<u32>> = HashMap::default();
+        // Alternatives that start with the same rule share its keys, so each
+        // distinct key list is expanded once, as a group of alternatives.
+        let mut groups: Vec<(Start<'_>, Vec<u32>)> = Vec::new();
+        let mut shared: HashMap<*const Set, usize> = HashMap::default();
         let mut open: [Vec<u32>; CLASSES] = Default::default();
         for (index, alternative) in (0u32..).zip(&rule.alternatives) {
-            let (mut keys, mask, empty) = self.leading(&alternative.syms, nullable, sets);
-            keys.sort_unstable();
-            keys.dedup();
-            for key in keys {
-                by_key.entry(key).or_default().push(index);
-            }
-            let mask = if empty { EVERY_CLASS } else { mask };
+            let first = match alternative.syms.first() {
+                Some(Sym::Rule(child)) if !nullable[*child as usize] => {
+                    sets[*child as usize].as_ref()
+                }
+                _ => None,
+            };
+            let mask = match first {
+                Some(set) => {
+                    let group = *shared.entry(Arc::as_ptr(set)).or_insert_with(|| {
+                        groups.push((Start::Shared(set), Vec::new()));
+                        groups.len() - 1
+                    });
+                    groups[group].1.push(index);
+                    set.open
+                }
+                None => {
+                    let (mut keys, mask, empty) = self.leading(&alternative.syms, nullable, sets);
+                    keys.sort_unstable();
+                    keys.dedup();
+                    groups.push((Start::Owned(keys), vec![index]));
+                    if empty { EVERY_CLASS } else { mask }
+                }
+            };
             for (class, list) in open.iter_mut().enumerate() {
                 if mask & (1 << class) != 0 {
                     list.push(index);
                 }
             }
         }
+        // Every (key, group) pair, in key order and then group order.
+        let mut packed: Vec<u64> = Vec::new();
+        for (group, (start, _)) in (0u64..).zip(&groups) {
+            packed.extend(start.keys().iter().map(|&key| u64::from(key) << 32 | group));
+        }
+        packed.sort_unstable();
         let mut table = Many::default();
-        let mut held: HashMap<Vec<u32>, u32> = HashMap::default();
-        let mut intern = |list: Vec<u32>, lists: &mut Vec<Box<[u32]>>| -> u32 {
-            *held.entry(list).or_insert_with_key(|list| {
-                lists.push(list.as_slice().into());
-                u32::try_from(lists.len() - 1).unwrap_or(u32::MAX)
-            })
+        let mut held: HashMap<Box<[u32]>, u32> = HashMap::default();
+        let mut intern = |list: &[u32], lists: &mut Vec<Box<[u32]>>| -> u32 {
+            if let Some(&id) = held.get(list) {
+                return id;
+            }
+            let id = u32::try_from(lists.len()).unwrap_or(u32::MAX);
+            lists.push(list.into());
+            held.insert(list.into(), id);
+            id
         };
         for (class, list) in open.iter().enumerate() {
-            table.open[class] = intern(list.clone(), &mut table.lists);
+            table.open[class] = intern(list, &mut table.lists);
         }
-        let mut pairs: Vec<(u32, u32)> = Vec::with_capacity(by_key.len());
-        for (key, mut list) in by_key {
-            list.extend_from_slice(&open[usize::from(self.classes[key as usize])]);
-            list.sort_unstable();
-            list.dedup();
-            pairs.push((key, intern(list, &mut table.lists)));
+        // A key named by one group has that group's list, whatever the key.
+        let mut alone: HashMap<(usize, u8), u32> = HashMap::default();
+        let mut pairs: Vec<(u32, u32)> = Vec::new();
+        let (mut named_by, mut list) = (Vec::new(), Vec::new());
+        let group = |pair: &u64| *pair as u32 as usize;
+        for run in packed.chunk_by(|left, right| left >> 32 == right >> 32) {
+            let key = (run[0] >> 32) as u32;
+            let class = self.classes[key as usize];
+            let fallback = &open[usize::from(class)];
+            let id = if let [only] = run {
+                *alone.entry((group(only), class)).or_insert_with(|| {
+                    list.clear();
+                    merge(groups[group(only)].1.iter().copied(), fallback, &mut list);
+                    intern(&list, &mut table.lists)
+                })
+            } else {
+                named_by.clear();
+                for pair in run {
+                    named_by.extend_from_slice(&groups[group(pair)].1);
+                }
+                named_by.sort_unstable();
+                named_by.dedup();
+                list.clear();
+                merge(named_by.iter().copied(), fallback, &mut list);
+                intern(&list, &mut table.lists)
+            };
+            pairs.push((key, id));
         }
         table.named = if pairs.is_empty() {
             Lookup::Empty
         } else if pairs.len() <= SMALL_LIMIT {
-            pairs.sort_unstable();
             Lookup::Small(pairs.into_boxed_slice())
         } else if pairs.len() <= DENSE_THRESHOLD {
             Lookup::Map(pairs.into_iter().collect())

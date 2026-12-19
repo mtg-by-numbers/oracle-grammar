@@ -21,10 +21,6 @@ pub type RuleId = u32;
 
 /// One token class of `lexical.ebnf`; the tokenizer produces exactly these.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "compiled-grammar",
-    derive(serde::Serialize, serde::Deserialize)
-)]
 pub enum Class {
     Number,
     Word,
@@ -36,10 +32,6 @@ pub enum Class {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-#[cfg_attr(
-    feature = "compiled-grammar",
-    derive(serde::Serialize, serde::Deserialize)
-)]
 pub enum Sym {
     Word(String),
     Mark(char),
@@ -48,10 +40,6 @@ pub enum Sym {
 }
 
 #[derive(Debug, Clone)]
-#[cfg_attr(
-    feature = "compiled-grammar",
-    derive(serde::Serialize, serde::Deserialize)
-)]
 pub struct Alternative {
     pub syms: Vec<Sym>,
     /// For each `sym`, the hole it fills, if any.
@@ -59,10 +47,6 @@ pub struct Alternative {
 }
 
 #[derive(Debug, Clone)]
-#[cfg_attr(
-    feature = "compiled-grammar",
-    derive(serde::Serialize, serde::Deserialize)
-)]
 pub struct Rule {
     pub name: String,
     pub alternatives: Vec<Alternative>,
@@ -130,6 +114,13 @@ impl Grammar {
     }
     pub(crate) fn bind_style(&mut self, style: &crate::style::Model) {
         self.word_table.bind_style(style);
+    }
+
+    /// The print inverse indexed for `rule`; a conjunction inverse comes first.
+    pub(crate) fn inverse(&self, rule: RuleId) -> Option<&Pattern> {
+        self.conjunction_inverses
+            .get(&rule)
+            .or_else(|| self.literal_inverses.get(&rule))
     }
 
     #[inline]
@@ -543,6 +534,38 @@ pub(crate) fn load_with_vocabulary(
 }
 
 pub(crate) fn initialize(grammar: &mut Grammar) -> Result<(), String> {
+    initialize_with(grammar, None)
+}
+
+/// The indexes a compiled table carries: they decode in a fraction of the
+/// time they take to build. Start tables and the print index build faster
+/// than they decode, so every load builds them.
+pub(crate) struct Prepared {
+    pub(crate) literal_inverses: HashMap<RuleId, Pattern>,
+    pub(crate) conjunction_inverses: HashMap<RuleId, Pattern>,
+    pub(crate) list_shapes: crate::list_shapes::ListShapes,
+}
+
+impl Prepared {
+    fn build(rules: &[Rule]) -> Self {
+        let literal_inverses = literal_inverse::prepare(rules);
+        let conjunction_inverses = conjunction_inverse::prepare(rules, &literal_inverses);
+        let mut inverses = literal_inverses.clone();
+        inverses.extend(conjunction_inverses.clone());
+        let list_shapes = crate::list_shapes::ListShapes::build(rules, &inverses);
+        Self {
+            literal_inverses,
+            conjunction_inverses,
+            list_shapes,
+        }
+    }
+}
+
+/// Validate the rules and index them, building what `prepared` does not hold.
+pub(crate) fn initialize_with(
+    grammar: &mut Grammar,
+    prepared: Option<Prepared>,
+) -> Result<(), String> {
     for rule in &grammar.rules {
         // These validated literals classify presentation omission only. They
         // cannot change tokenization of unrelated rules or proper names.
@@ -557,18 +580,23 @@ pub(crate) fn initialize(grammar: &mut Grammar) -> Result<(), String> {
             }
         }
     }
-    finish(grammar)?;
+    let nullable = finish(grammar)?;
+    let prepared = match prepared {
+        Some(prepared) => prepared,
+        None => Prepared::build(&grammar.rules),
+    };
+    grammar.starts = crate::starts::Starts::build(&grammar.rules, &nullable);
     grammar.literal_reads = LiteralReads::build(&grammar.rules);
     grammar.terminal_prefixes = TerminalPrefixes::build(&grammar.rules, &mut grammar.starts);
     grammar.read_requirements = read_requirements::ReadRequirements::build(&grammar.rules);
-    grammar.literal_inverses = literal_inverse::prepare(&grammar.rules);
-    grammar.conjunction_inverses =
-        conjunction_inverse::prepare(&grammar.rules, &grammar.literal_inverses);
-    let mut inverses = grammar.literal_inverses.clone();
-    inverses.extend(grammar.conjunction_inverses.clone());
-    grammar.list_shapes = crate::list_shapes::ListShapes::build(&grammar.rules, &inverses);
-    grammar.net =
-        crate::heads::Net::with_inverses(&grammar.rules, &inverses, Some(&grammar.list_shapes));
+    grammar.literal_inverses = prepared.literal_inverses;
+    grammar.conjunction_inverses = prepared.conjunction_inverses;
+    grammar.list_shapes = prepared.list_shapes;
+    grammar.net = crate::heads::Net::with_inverses(
+        &grammar.rules,
+        |rule| grammar.inverse(rule),
+        Some(&grammar.list_shapes),
+    );
     grammar.word_table = crate::rtoken::WordTable::build(&grammar.rules);
     grammar.words = crate::render::words::Words::build(&grammar.rules);
     Ok(())
@@ -614,9 +642,9 @@ fn build_rule(
     Ok(())
 }
 
-pub(crate) fn fingerprint(source: &str) -> String {
+pub(crate) fn fingerprint(source: impl AsRef<[u8]>) -> String {
     let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
-    for byte in source.bytes() {
+    for &byte in source.as_ref() {
         hash = (hash ^ u64::from(byte)).wrapping_mul(0x0100_0000_01b3);
     }
     format!("{hash:016x}")
@@ -880,9 +908,9 @@ fn terminal(literal: &str) -> Result<Vec<Sym>, String> {
     Ok(syms)
 }
 
-/// Which rules can derive nothing, a refusal of left recursion, which the memoized
-/// recognizer cannot enter, and the tables that follow from both.
-fn finish(grammar: &mut Grammar) -> Result<(), String> {
+/// Which rules can derive nothing, after refusing left recursion, which the
+/// memoized recognizer cannot enter.
+fn finish(grammar: &Grammar) -> Result<Vec<bool>, String> {
     let mut nullable = vec![false; grammar.rules.len()];
     let mut changed = true;
     while changed {
@@ -904,8 +932,7 @@ fn finish(grammar: &mut Grammar) -> Result<(), String> {
     for id in 0..grammar.rules.len() {
         left_recursion(grammar, id, &nullable, &mut state)?;
     }
-    grammar.starts = crate::starts::Starts::build(&grammar.rules, &nullable);
-    Ok(())
+    Ok(nullable)
 }
 
 fn left_recursion(

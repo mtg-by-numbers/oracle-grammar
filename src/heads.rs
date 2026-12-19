@@ -254,12 +254,13 @@ impl Net {
     }
 
     pub fn build(rules: &[Rule]) -> Self {
-        Self::with_inverses(rules, &HashMap::default(), None)
+        Self::with_inverses(rules, |_| None, None)
     }
 
-    pub(crate) fn with_inverses(
+    /// Index every rule's pattern, and the print inverse `inverse` gives it.
+    pub(crate) fn with_inverses<'p>(
         rules: &[Rule],
-        inverses: &HashMap<RuleId, Pattern>,
+        inverse: impl Fn(RuleId) -> Option<&'p Pattern>,
         shapes: Option<&ListShapes>,
     ) -> Self {
         let mut net = Self {
@@ -279,7 +280,7 @@ impl Net {
                     } else {
                         net.insert(id, &path);
                     }
-                    if let Some(inverse) = inverses.get(&id) {
+                    if let Some(inverse) = inverse(id) {
                         let mut path = Vec::new();
                         net.pattern_path(inverse, &mut path);
                         net.insert(id, &path);
