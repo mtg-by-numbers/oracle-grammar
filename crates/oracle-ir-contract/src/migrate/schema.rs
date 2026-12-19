@@ -38,7 +38,6 @@ pub(super) fn legacy_authoring() -> &'static Schema {
 pub(super) fn input(version: u32) -> Result<&'static Schema, String> {
     static NAMED_TURNS: OnceLock<Schema> = OnceLock::new();
     static LINKED_HISTORY: OnceLock<Schema> = OnceLock::new();
-    static CURRENT: OnceLock<Schema> = OnceLock::new();
     static RECEIPTS_192: OnceLock<Schema> = OnceLock::new();
     static MANA_REPLACEMENTS_193: OnceLock<Schema> = OnceLock::new();
     match version {
@@ -73,9 +72,7 @@ pub(super) fn input(version: u32) -> Result<&'static Schema, String> {
             crate::value::from_value(&value["schema"]).expect("typed schema-193 descriptors")
         })),
         FIRST_FROZEN_EPOCH.. if version < crate::ir::SCHEMA_VERSION => Ok(frozen_input(version)),
-        version if version == crate::ir::SCHEMA_VERSION => {
-            Ok(CURRENT.get_or_init(|| Schema::of_ir().expect("current IR descriptors")))
-        }
+        version if version == crate::ir::SCHEMA_VERSION => crate::canonical::schema(),
         _ => Err("unsupported schema epoch for typed migration origins".into()),
     }
 }

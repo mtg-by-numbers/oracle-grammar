@@ -4,7 +4,6 @@
 use crate::model::ir_schema::{Fields, Schema, Ty, TypeDef};
 use crate::model::value::{Value, node};
 use std::collections::HashMap;
-use std::sync::OnceLock;
 
 #[derive(Clone, Copy, PartialEq)]
 enum Mode {
@@ -19,11 +18,7 @@ struct Walker {
 }
 
 fn schema() -> Result<&'static Schema, String> {
-    static SCHEMA: OnceLock<Result<Schema, String>> = OnceLock::new();
-    SCHEMA
-        .get_or_init(Schema::of_ir)
-        .as_ref()
-        .map_err(Clone::clone)
+    crate::model::canonical::schema()
 }
 
 pub(super) fn index(value: &Value) -> Result<Value, String> {

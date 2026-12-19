@@ -1,7 +1,6 @@
 use crate::model::ir_schema::{Fields, Schema, Ty, TypeDef};
 use crate::model::value::Value;
 use serde::{Deserialize, Serialize};
-use std::sync::OnceLock;
 
 /// An address in typed IR, independent of the Serde enum representation.
 /// A one-field tuple variant uses `Variant` followed by `Index(0)`.
@@ -39,8 +38,7 @@ impl From<WireRef<'_>> for WireStep {
 }
 
 pub(crate) fn schema() -> &'static Schema {
-    static SCHEMA: OnceLock<Schema> = OnceLock::new();
-    SCHEMA.get_or_init(|| Schema::of_ir().expect("the owned AST declarations have a valid schema"))
+    crate::model::canonical::schema().expect("the owned AST declarations have a valid schema")
 }
 
 impl AstPath {

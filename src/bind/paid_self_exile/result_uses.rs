@@ -2,14 +2,9 @@
 use crate::model::ir::Ability;
 use crate::model::ir_schema::{Fields, Schema, Ty, TypeDef};
 use crate::model::value::Value;
-use std::sync::OnceLock;
 
 fn schema() -> Result<&'static Schema, String> {
-    static SCHEMA: OnceLock<Result<Schema, String>> = OnceLock::new();
-    SCHEMA
-        .get_or_init(Schema::of_ir)
-        .as_ref()
-        .map_err(Clone::clone)
+    crate::model::canonical::schema()
 }
 
 /// The clone already has the exact proposed replacements, so the removed
