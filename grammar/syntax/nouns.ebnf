@@ -1,7 +1,7 @@
 /* Noun phrases. Filters compose: adjectives before a head, modifiers after. */
 object_set ::= object_set_without_personal_pronoun | self_object_set_him | self_object_set_her
 
-object_set_without_personal_pronoun ::= objects_each_controlled_five_subtypes | enchanted_creature_and_attached_population | objects_each_that_crewed_this_turn | objects_targets_common_creature_type | objects_each_controlled_chosen_land_type | graveyard_your_up_to_cards | graveyard_event_up_to_cards | graveyard_event_up_to_typed_cards | objects_each_three_mana | objects_prior_targets_filtered | objects_any_other_targets | objects_each_controlled_union | group_reference | drafted_cards_reference | graveyard_target_cards | qualified_set | created_reference | mined_set | object_one | objects_all_sharing | objects_all | objects_each | objects_all_other | objects_targets | objects_other_targets | objects_all_two | objects_random | objects_random_cards | objects_two_targets | objects_three_targets | objects_serial_targets | objects_target_and_all | objects_target_and_named | objects_pair_both | objects_that_and_self | objects_target_and_each_other | objects_self_and_target | ordered_cards | linked_exiled_cards | event_amount_library_end | objects_each_controlled_mana_ability | objects_each_controlled_exhaust | objects_team_targets | filtered_cards_in_target_hand | objects_each_controlled_and_or_union | objects_targets_different_controllers | all_private_library_cards | library_except_bottom | objects_optional_three_kinds | objects_up_to_count_without_mana | linked_battlefield_creature_set | objects_target_and_color_sharing | objects_each_chosen_land_type | mixed_target_graveyard_union | library_top_per_vote | target_linked_exiled_card_set | objects_target_total_budget | objects_up_to_sticker_letters | objects_it_and_target | graveyard_cards_arrived_battlefield_this_turn | same_name_graveyard_battlefield_population | personal_graveyard_named_cards | chosen_filtered_graveyard_cards | controlled_population_with_two_exceptions | objects_any_targets_different_controllers | opponents_private_zone_population | objects_self_and_plural | objects_each_entered_under_you_this_turn | objects_targets_and_attached | objects_each_attacked_this_turn | all_graveyards_postqualified_cards | objects_each_self_comparison_controlled | objects_each_self_comparison | object_and_other_controlled_sharing_type | graveyard_subtype_union_permanent_targets | objects_target_and_visited_up_to | cards_from_paired_player_zones | chosen_type_filtered_graveyard_cards | objects_each_historical_combat | objects_blocked_by | objects_each_controlled_modular | affected_controlled_three_kinds | objects_each_convoked | self_and_other_same_name | objects_it_and_all_population
+object_set_without_personal_pronoun ::= objects_each_controlled_five_subtypes | enchanted_creature_and_attached_population | objects_each_that_crewed_this_turn | objects_targets_common_creature_type | objects_each_controlled_chosen_land_type | graveyard_event_up_to_cards | graveyard_event_up_to_typed_cards | objects_each_three_mana | objects_prior_targets_filtered | objects_any_other_targets | objects_each_controlled_union | group_reference | drafted_cards_reference | graveyard_target_cards | qualified_set | created_reference | mined_set | object_one | objects_all_sharing | objects_all | objects_each | objects_all_other | objects_targets | objects_other_targets | objects_all_two | objects_random | objects_random_cards | objects_two_targets | objects_serial_targets | objects_target_and_all | objects_target_and_named | objects_pair_both | objects_that_and_self | objects_target_and_each_other | objects_self_and_target | ordered_cards | linked_exiled_cards | event_amount_library_end | objects_each_controlled_mana_ability | objects_each_controlled_exhaust | objects_team_targets | filtered_cards_in_target_hand | objects_each_controlled_and_or_union | objects_targets_different_controllers | all_private_library_cards | library_except_bottom | objects_optional_three_kinds | objects_up_to_count_without_mana | linked_battlefield_creature_set | objects_target_and_color_sharing | objects_each_chosen_land_type | mixed_target_graveyard_union | library_top_per_vote | target_linked_exiled_card_set | objects_target_total_budget | objects_it_and_target | graveyard_cards_arrived_battlefield_this_turn | same_name_graveyard_battlefield_population | personal_graveyard_named_cards | chosen_filtered_graveyard_cards | controlled_population_with_two_exceptions | objects_any_targets_different_controllers | opponents_private_zone_population | objects_self_and_plural | objects_each_entered_under_you_this_turn | objects_targets_and_attached | objects_each_attacked_this_turn | all_graveyards_postqualified_cards | objects_each_self_comparison_controlled | objects_each_self_comparison | object_and_other_controlled_sharing_type | graveyard_subtype_union_permanent_targets | objects_target_and_visited_up_to | cards_from_paired_player_zones | chosen_type_filtered_graveyard_cards | objects_each_historical_combat | objects_blocked_by | objects_each_controlled_modular | affected_controlled_three_kinds | objects_each_convoked | self_and_other_same_name | objects_it_and_all_population
 
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:UpTo(Expr::Constant(1)), filter:@and(ObjectFilter::Not(ObjectFilter::SameObject(@another_target_reference(ObjectFilter::$filter_phrase))), $filter_phrase)}), index:0} */
 other_target_up_to ::= "up" "to" "one" "other" "target" filter_phrase
@@ -73,9 +73,6 @@ object_or_spell_kind ::= filter_phrase | spell_instant | spell_sorcery
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AnyOf([SameObject($target_object), SameObject($target_object_2)])} */
 objects_two_targets ::= target_object "and" target_object
 
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AnyOf([SameObject($target_object), SameObject($target_object_2), SameObject($target_object_3)])} */
-objects_three_targets ::= target_object "," target_object "," "and" target_object
-
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AnyOf($target_object_series)} */
 objects_serial_targets ::= target_object_series
 
@@ -106,7 +103,7 @@ current_card_ref ::= "that" "card"
 /* @sem ObjectRef::@remember_object(ObjectRef::@activation_exiled_card(ObjectRef::Query{objects:Zone{scope:Shared(Exile), kind:Card, filter:ExiledWith(Source)}, index:0})) */
 linked_exiled_card ::= "the" "exiled" "card"
 
-target_card ::= target_card_opponent_graveyard_with | target_up_to_one_three_kind_qualified_graveyard | target_card_opponent_library_arrival | target_creature_card_up_to_one_your_graveyard | target_card_up_to_qualified_your_graveyard | target_card_qualified_after_your_graveyard | target_card_up_to_union_your_graveyard | target_card_other_your_graveyard | target_card_your_graveyard | target_any_card_your_graveyard | target_card_a_graveyard | target_any_card_a_graveyard | target_card_your_graveyard_with | target_card_opponent_graveyard | target_any_card_opponent_graveyard | target_card_that_player_graveyard | target_card_a_graveyard_up_to_one | target_card_ability_graveyard | target_typed_ability_graveyard | target_card_your_graveyard_opponent_choice | target_card_union_your_graveyard | target_card_exiled_with_source | target_card_exiled_with_artifact | target_non_subtype_union_graveyard | target_card_exile_counter | target_card_arrived_this_turn | target_card_subtype_union_your_graveyard | optional_opponent_graveyard_card | optional_opponent_graveyard_filtered_card | target_card_up_to_one_other_your_graveyard | target_card_milled_this_turn | target_any_card_that_player_graveyard | target_graveyard_recent_optional | target_card_from_graveyard_arrived | target_card_up_to_qualified_a_graveyard | target_any_other_your_graveyard
+target_card ::= target_card_opponent_graveyard_with | target_up_to_one_three_kind_qualified_graveyard | target_card_opponent_library_arrival | target_creature_card_up_to_one_your_graveyard | target_card_up_to_qualified_your_graveyard | target_card_qualified_after_your_graveyard | target_card_other_your_graveyard | target_card_your_graveyard | target_any_card_your_graveyard | target_card_a_graveyard | target_any_card_a_graveyard | target_card_your_graveyard_with | target_card_opponent_graveyard | target_any_card_opponent_graveyard | target_card_that_player_graveyard | target_card_a_graveyard_up_to_one | target_card_ability_graveyard | target_typed_ability_graveyard | target_card_your_graveyard_opponent_choice | target_card_union_your_graveyard | target_card_exiled_with_source | target_card_exiled_with_artifact | target_non_subtype_union_graveyard | target_card_exile_counter | target_card_arrived_this_turn | optional_opponent_graveyard_card | optional_opponent_graveyard_filtered_card | target_card_up_to_one_other_your_graveyard | target_card_milled_this_turn | target_any_card_that_player_graveyard | target_graveyard_recent_optional | target_card_from_graveyard_arrived | target_card_up_to_qualified_a_graveyard | target_any_other_your_graveyard
 
 /* A card target is announced after a departure, so `another` excludes the new
    card, rather than the departed permanent or the candidate being filtered. */
@@ -293,15 +290,10 @@ that_noun ::= qualified_noun
 /* Attachment subjects can name an object without replacing their host pronoun. */
 qualified_noun ::= named_attacking_creature | named_subtype | named_creature | named_permanent | named_artifact | named_enchantment | named_land | named_spell | named_planeswalker | named_creature_or_planeswalker | named_equipment | named_aura | named_vehicle
 
-target_object ::= target_kind_union_color_pair | target_opponent_kind_union_color | target_seat_controlled_permanent | target_saddler_of_event_subject | target_controller_controls_land | target_extreme_battlefield | target_controlled_kind_union | target_controlled_subtype_or_filter | target_attacking_alone | target_event_subject_choice | target_up_to_one_other_attacking | target_combat_counterpart | target_excluding_named | target_permanent | target_either_kind | target_another | target_up_to_one | other_target_up_to | target_event_player_choice | target_defending_player_choice | target_up_to_one_defending_controlled | target_blocking_controlled | target_opponent_choice_controlled | target_attacked_this_turn | target_relative_event_stat | target_attached_to_permanent | target_serial_subtype_union | target_up_to_controlled_lesser_event | target_optional_other_double_faced_controlled | target_attacking_same_event | target_attached_to_indefinite | target_controlled_without_counter
+target_object ::= target_kind_union_color_pair | target_opponent_kind_union_color | target_seat_controlled_permanent | target_saddler_of_event_subject | target_controller_controls_land | target_extreme_battlefield | target_controlled_subtype_or_filter | target_attacking_alone | target_event_subject_choice | target_combat_counterpart | target_excluding_named | target_permanent | target_either_kind | target_another | target_up_to_one | other_target_up_to | target_event_player_choice | target_defending_player_choice | target_up_to_one_defending_controlled | target_blocking_controlled | target_opponent_choice_controlled | target_attacked_this_turn | target_relative_event_stat | target_attached_to_permanent | target_serial_subtype_union | target_up_to_controlled_lesser_event | target_optional_other_double_faced_controlled | target_attacking_same_event | target_controlled_without_counter
 
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:UpTo(Expr::Constant(1)), filter:$filter_phrase}), index:0} */
 target_up_to_one ::= "up" "to" "one" "target" filter_phrase
-
-/* This attacking population keeps its optional slot and other-object anchor.
-   Wider optional-target spellings retain their existing receipt/role paths. */
-/* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:UpTo(Expr::Constant(1)), filter:@and(ObjectFilter::Not(ObjectFilter::SameObject(@another_target_reference(ObjectFilter::$filter_phrase))), @and(ObjectFilter::Attacking, $filter_phrase))}), index:0} */
-target_up_to_one_other_attacking ::= "up" "to" "one" "other" "target" "attacking" filter_phrase
 
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:Exactly(Expr::Constant(1)), filter:@and(ObjectFilter::Not(ObjectFilter::SameObject(@another_target_reference(ObjectFilter::$filter_phrase))), $filter_phrase)}), index:0} */
 target_another ::= "another" "target" filter_phrase
@@ -380,13 +372,9 @@ typed_filter_modified ::= typed_filter_head modifiers
 typed_filter_tail ::= typed_filter_head | typed_filter_modified
 typed_filter_head ::= filter_simple | noun_and | noun_list
 
-filter_compound_or ::= filter_compound_or_forward | filter_compound_or_reverse
-/* @sem ObjectFilter::AnyOf([@and($noun_atomic, $filter_simple), $noun]) */
-filter_compound_or_forward ::= noun_atomic filter_simple "or" noun
+filter_compound_or ::= filter_compound_or_reverse
 /* @sem ObjectFilter::AnyOf([$noun, @and($noun_atomic, $filter_simple)]) */
 filter_compound_or_reverse ::= noun_atomic filter_simple "or" noun
-/* @sem @and($filter_compound_or, $modifiers) */
-filter_compound_or_modified ::= filter_compound_or modifiers
 
 /* @sem @and($quality, $filter_plain) */
 filter_adjectives_comma ::= quality "," filter_plain
@@ -418,7 +406,7 @@ noun_commas_more ::= noun "," noun_commas
 /* @sem ObjectFilter::[$noun] */
 noun_commas_last ::= noun ","
 
-filter_tail ::= filter_head | filter_modified | filter_compound_or | filter_compound_or_modified
+filter_tail ::= filter_head | filter_modified | filter_compound_or
 
 filter_modified ::= filter_singular_relative_modified | filter_nonlist_modified | filter_list_modified | filter_creature_list_modified
 
@@ -528,7 +516,7 @@ noun_outlaw ::= "outlaw"
 /* @sem ObjectFilter::CardType(Battle) */
 noun_battle ::= "battle"
 
-filter_plural ::= referenced_and_each_filter | event_owned | plural_and_other_population | enchanted_ref_and_object | plural_everything | filter_plural_type_prefix | contextual_other_filter | filter_plural_tail | filter_plural_adjectives | filter_plural_comma | mined_plural | filter_plural_modified | color_outside_commander_identity | filter_each_property_among | filter_plural_except_shared | filter_plural_quantified_three | plural_nonattacker_except_unable | plural_controlled_chosen_name | shared_literal_fold_526071ba63ca | filter_plural_folded_vampire | referenced_and_other_sharing_type | plural_controlled_three_colors | plural_named_three | filter_plural_nameless | plural_quality_and_kind | explicit_self_or_object | unblocked_controlled_plural | filter_plural_goaded | folded_controlled_plural
+filter_plural ::= referenced_and_each_filter | event_owned | plural_and_other_population | plural_everything | filter_plural_type_prefix | contextual_other_filter | filter_plural_tail | filter_plural_adjectives | filter_plural_comma | mined_plural | color_outside_commander_identity | filter_each_property_among | filter_plural_except_shared | filter_plural_quantified_three | plural_nonattacker_except_unable | plural_controlled_chosen_name | filter_plural_folded_vampire | referenced_and_other_sharing_type | plural_controlled_three_colors | plural_named_three | filter_plural_nameless | plural_quality_and_kind | explicit_self_or_object | unblocked_controlled_plural | filter_plural_goaded | folded_controlled_plural
 
 /* @sem @and($filter_outer_adjectives, $filter_plural) */
 filter_plural_adjectives ::= filter_outer_adjectives filter_plural
@@ -557,7 +545,7 @@ filter_plural_tail ::= plural_head | plural_modified | plural_compound_or | plur
 /* @sem @and($plural_head, $modifiers) */
 plural_modified ::= plural_head modifiers
 
-plural_head ::= plural_six_creature_subtypes | plural | plural_either | plural_or | plural_and_or | plural_and_or_spacecraft | plural_three | plural_four | plural_five
+plural_head ::= plural_six_creature_subtypes | plural | plural_either | plural_or | plural_and_or | plural_three | plural_four | plural_five
 
 /* @sem ObjectFilter::AnyOf(@unordered([$plural, $plural_2])) */
 plural_or ::= plural "or" plural
@@ -715,7 +703,7 @@ modifier ::= modifier_matches_source_either_stat | modifier_enchanted_by_plural 
 modifier_nonattachment ::= modifier_mana_value_pair | modifier_nonnumeric | modifier_stat | modifier_stat_x | modifier_base_stat
 
 modifier_nonnumeric ::= modifier_with_keyword | modifier_nonnumeric_without_single_keyword
-modifier_nonnumeric_without_single_keyword ::= modifier_not_all_colors | modifier_with_nonmana_activated_ability | modifier_could_produce_referenced_mana | modifier_neither_own_nor_control | modifier_blocked_or_were_blocked_by_turn | modifier_shares_equipped_characteristic | modifier_attacking_one_of_your_opponents | modifier_not_chosen_type_plural | modifier_blocked_or_blocked_by_subtype_turn | modifier_has_named_counter | modifier_attacking_you_walkers | modifier_not_exactly_colors | modifier_relative_kind_union | modifier_with_keyword_pair | modifier_chosen_controller | modifier_neither_attacked_nor_entered | modifier_blocking_operand | modifier_blocked_this_combat | modifier_resolving_counterpart | modifier_you_own | modifier_relative_state | modifier_you_control | modifier_not_controlled | modifier_opponent_controls | modifier_without_keyword | modifier_opponents_control | modifier_player_controls | modifier_they_control | modifier_dealt_damage | modifier_was_dealt_damage | modifier_dealt_damage_this_turn | modifier_counter_on_it | modifier_pt_counter_on_it | modifier_pt_counters_on_them | modifier_chosen_name | modifier_chosen_type | modifier_chosen_color | modifier_kind_sticker | modifier_any_sticker | modifier_same_name | modifier_other_than_self | modifier_counters_on_them | modifier_positive_named_counters | modifier_minus_counter_on_it | modifier_named_counter_on_it | modifier_power_less_than_that | modifier_power_or_toughness | modifier_blocking_self | modifier_blocked_by_self | modifier_blocked_by_it | modifier_dealt_damage_to_you | modifier_not_enchanted | modifier_colored | modifier_entered_since | modifier_entered_this_turn | modifier_shares_color | modifier_shares_type_named | modifier_same_mana_value_as_spell | modifier_stat_compared | modifier_stat_compared_holder | modifier_source_name | modifier_not_named_self | modifier_referenced_name | modifier_banded_with | modifier_with_toxic_family | modifier_named_counters_on_them | modifier_that_have_named_counters_on_them | modifier_blocked_this_turn | modifier_with_level_up | modifier_shares_card_type | modifier_name_first_printed_in_homelands | modifier_bare_sticker_vowel | modifier_bare_sticker_consonant | modifier_attacking_last_chosen_player | modifier_attacking_enchanted_player | modifier_attacking_your_opponents | modifier_enchanted_or_equipped | modifier_controlled_by_last_choice | modifier_minimum_named_counters_on_them | modifier_draft_noted_self_type | modifier_draft_noted_creature_type | modifier_other_than_enchanted | modifier_were_dealt_damage | modifier_blocking_attached | modifier_relative_combat | modifier_controller_combat_damage | modifier_name_first_printed_in_antiquities | modifier_both_own_control | modifier_controlled_by_choice | modifier_controlled_not_owned | modifier_opponent_noted_type | modifier_created_with_scheme | modifier_named_counter_an_on_it | modifier_blocked_by_referent_combat | modifier_without_three_keywords | modifier_cast_by_you_this_turn | modifier_dealt_combat_damage_to_you | modifier_chosen_spell_mana_value | modifier_draft_chosen_colors | modifier_you_own_or_control | modifier_dealt_damage_to_object_this_turn | modifier_became_blocked_this_turn | modifier_monarch_controls | modifier_crewed_by_object_this_turn | modifier_attacked_you_this_turn | modifier_controlled_by_combat_damage_recipient | modifier_created_with_object | modifier_fewer_than_x_named_counters_on_it | modifier_owned_but_not_controlled | modifier_thats_not_quality | modifier_relative_color_union | modifier_blocked_or_was_blocked_this_turn | modifier_draft_noted_name | modifier_fought_this_turn | modifier_same_name_as_damage_history | modifier_did_not_enter_this_turn
+modifier_nonnumeric_without_single_keyword ::= modifier_not_all_colors | modifier_with_nonmana_activated_ability | modifier_could_produce_referenced_mana | modifier_neither_own_nor_control | modifier_blocked_or_were_blocked_by_turn | modifier_shares_equipped_characteristic | modifier_attacking_one_of_your_opponents | modifier_not_chosen_type_plural | modifier_blocked_or_blocked_by_subtype_turn | modifier_has_named_counter | modifier_attacking_you_walkers | modifier_not_exactly_colors | modifier_relative_kind_union | modifier_with_keyword_pair | modifier_chosen_controller | modifier_neither_attacked_nor_entered | modifier_blocking_operand | modifier_blocked_this_combat | modifier_resolving_counterpart | modifier_you_own | modifier_relative_state | modifier_you_control | modifier_not_controlled | modifier_opponent_controls | modifier_without_keyword | modifier_opponents_control | modifier_player_controls | modifier_they_control | modifier_dealt_damage | modifier_was_dealt_damage | modifier_dealt_damage_this_turn | modifier_counter_on_it | modifier_pt_counter_on_it | modifier_chosen_name | modifier_chosen_type | modifier_chosen_color | modifier_kind_sticker | modifier_any_sticker | modifier_same_name | modifier_other_than_self | modifier_counters_on_them | modifier_positive_named_counters | modifier_named_counter_on_it | modifier_power_less_than_that | modifier_power_or_toughness | modifier_blocking_self | modifier_blocked_by_self | modifier_blocked_by_it | modifier_dealt_damage_to_you | modifier_not_enchanted | modifier_colored | modifier_entered_since | modifier_entered_this_turn | modifier_shares_color | modifier_shares_type_named | modifier_same_mana_value_as_spell | modifier_stat_compared | modifier_stat_compared_holder | modifier_source_name | modifier_not_named_self | modifier_referenced_name | modifier_banded_with | modifier_with_toxic_family | modifier_named_counters_on_them | modifier_that_have_named_counters_on_them | modifier_blocked_this_turn | modifier_with_level_up | modifier_shares_card_type | modifier_name_first_printed_in_homelands | modifier_bare_sticker_vowel | modifier_bare_sticker_consonant | modifier_attacking_last_chosen_player | modifier_attacking_enchanted_player | modifier_attacking_your_opponents | modifier_enchanted_or_equipped | modifier_controlled_by_last_choice | modifier_minimum_named_counters_on_them | modifier_draft_noted_self_type | modifier_other_than_enchanted | modifier_were_dealt_damage | modifier_blocking_attached | modifier_controller_combat_damage | modifier_name_first_printed_in_antiquities | modifier_both_own_control | modifier_controlled_by_choice | modifier_controlled_not_owned | modifier_opponent_noted_type | modifier_created_with_scheme | modifier_named_counter_an_on_it | modifier_blocked_by_referent_combat | modifier_without_three_keywords | modifier_cast_by_you_this_turn | modifier_dealt_combat_damage_to_you | modifier_chosen_spell_mana_value | modifier_draft_chosen_colors | modifier_you_own_or_control | modifier_dealt_damage_to_object_this_turn | modifier_became_blocked_this_turn | modifier_monarch_controls | modifier_crewed_by_object_this_turn | modifier_attacked_you_this_turn | modifier_controlled_by_combat_damage_recipient | modifier_created_with_object | modifier_fewer_than_x_named_counters_on_it | modifier_owned_but_not_controlled | modifier_thats_not_quality | modifier_relative_color_union | modifier_blocked_or_was_blocked_this_turn | modifier_draft_noted_name | modifier_fought_this_turn | modifier_same_name_as_damage_history | modifier_did_not_enter_this_turn
 
 /* Band membership refers to the explicitly described object; it is neither
    a target nor a new group of creatures chosen by this effect. */
@@ -835,9 +823,6 @@ modifier_same_name_explicit ::= "with" "the" "same" "name" "as" self_ref
 /* @sem () */
 that_noun_word ::= "that" ("creature" | "permanent" | "artifact" | "enchantment" | "land")
 
-/* @sem ObjectFilter::Counters{kind:PowerToughness(-1, -1), comparison:Greater, value:Expr::Constant(0)} */
-modifier_minus_counter_on_it ::= "with" "a" "-" "1" "/" "-" "1" "counter" "on" "it"
-
 /* @sem ObjectFilter::Property{property:$stat, test:NumberTest::Compare{comparison:Less, value:Expr::ObjectProperty{object:$it_possessive, property:$stat_2, information:CurrentOrLastKnown}}} */
 modifier_power_less_than_that ::= "with" stat "less" "than" it_possessive stat
 
@@ -852,10 +837,7 @@ target_combat_counterpart ::= "target" filter_phrase combat_counterpart_filter
 
 /* Both directed relations name the same written object. Canonical order is
    BlockedByObject before BlockingObject, independently of word order. */
-combat_counterpart_filter ::= combat_counterpart_self | combat_counterpart_it | combat_blocked_by_self
-
-/* @sem ObjectFilter::AnyOf([BlockedByObject($self_explicit_ref), BlockingObject($self_explicit_ref)]) */
-combat_counterpart_self ::= "blocking" "or" "blocked" "by" self_explicit_ref
+combat_counterpart_filter ::= combat_counterpart_it | combat_blocked_by_self
 
 /* Announcement information preserves the antecedent's pre-effect identity. */
 /* @sem ObjectFilter::AnyOf([BlockedByObject(@it), BlockingObject(@it)]) */
@@ -912,8 +894,6 @@ modifier_named_counter_on_it ::= "with" "a" counter_kind "counter" "on" "it"
 
 /* @sem ObjectFilter::Counters{kind:PowerToughness(1, 1), comparison:Greater, value:Expr::Constant(0)} */
 modifier_pt_counter_on_it ::= "with" "a" "+" "1" "/" "+" "1" "counter" "on" "it"
-/* @sem ObjectFilter::Counters{kind:PowerToughness(1, 1), comparison:Greater, value:Expr::Constant(0)} */
-modifier_pt_counters_on_them ::= "with" "+" "1" "/" "+" "1" "counters" "on" "them"
 
 stat ::= stat_power | stat_toughness | stat_mana_value | stat_total_power_toughness
 
@@ -1035,7 +1015,7 @@ players_each_opponent ::= "each" "opponent" | "each" "of" "your" "opponents"
 players_each ::= "each" "player"
 
 /* Damage recipients. */
-recipients ::= recipients_target_creature_or_player | recipients_you_and_any_target | recipients_defined_up_to_targets | recipients_target_group_with_keyword | recipients_players_and_protected | recipients_attacked_player_target | mined_recipients | recipients_each_and_each | recipients_any_target | recipients_player_or_walker | recipients_opponent_or_walker | recipients_each | recipients_objects | recipients_players | recipients_you | recipients_both | recipients_many | recipients_them | recipients_attacked | recipients_opponents_and_theirs | recipients_player_and_theirs | recipients_opponent_and_theirs | recipients_objects_and_players | recipients_token_player_walker | recipients_player_or_battle | recipients_target_and_each_other | recipients_opponent_choice | recipients_each_opponents_pair | recipients_target_opponent_controls | recipients_opponent_or_two_controlled | recipients_target_spell_controller | recipients_target_described_spell_controller | recipients_attached_controller | recipients_each_two_types_that_player | recipients_damage_event_permanent_or_player | recipients_target_opponent_and_controlled | recipients_random_damage_target | recipients_previously_damaged_target | recipients_opponent_or_battle | recipients_any_target_not_subtype | recipients_chosen_player | recipients_each_without_keywords | recipients_each_three_types | recipients_you_and_each | recipients_you_and_target_object | recipients_another_event_object_or_opponent | recipients_any_target_not_commander | recipients_target_controlled_or_protected | recipients_affected_and_shared_type | recipients_random_target_opponent
+recipients ::= recipients_target_creature_or_player | recipients_you_and_any_target | recipients_defined_up_to_targets | recipients_target_group_with_keyword | recipients_players_and_protected | recipients_attacked_player_target | mined_recipients | recipients_each_and_each | recipients_any_target | recipients_player_or_walker | recipients_opponent_or_walker | recipients_each | recipients_objects | recipients_players | recipients_you | recipients_both | recipients_many | recipients_them | recipients_attacked | recipients_player_and_theirs | recipients_opponent_and_theirs | recipients_objects_and_players | recipients_token_player_walker | recipients_player_or_battle | recipients_target_and_each_other | recipients_opponent_choice | recipients_each_opponents_pair | recipients_target_opponent_controls | recipients_opponent_or_two_controlled | recipients_target_spell_controller | recipients_target_described_spell_controller | recipients_attached_controller | recipients_random_damage_target | recipients_previously_damaged_target | recipients_opponent_or_battle | recipients_any_target_not_subtype | recipients_chosen_player | recipients_each_without_keywords | recipients_each_three_types | recipients_you_and_each | recipients_you_and_target_object | recipients_another_event_object_or_opponent | recipients_any_target_not_commander | recipients_target_controlled_or_protected | recipients_affected_and_shared_type | recipients_random_target_opponent
 
 /* @sem Recipients::Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AnyOf(@unordered([$filter_phrase, $filter_phrase_2]))}) */
 recipients_each_and_each ::= "each" filter_phrase "and" "each" filter_phrase
@@ -1062,9 +1042,6 @@ recipients_them ::= "them"
 
 /* @sem Recipients::AttackedBy(@it) */
 recipients_attacked ::= "the" "player" "or" "planeswalker" ("it's" | "that" "creature" "is") "attacking"
-
-/* @sem Recipients::Union([Players(OpponentsOf(PlayerRef::AbilityController)), Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_head, ObjectFilter::ControlledBy(OpponentsOf(PlayerRef::AbilityController)))})]) */
-recipients_opponents_and_theirs ::= "each" "opponent" "and" "each" filter_head "they" "control"
 
 /* @sem Recipients::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:DamageRecipient, count:Exactly(Expr::Constant(1)), filter:CardType(Planeswalker), players:OpponentsOf(PlayerRef::AbilityController)})) */
 recipients_opponent_or_walker ::= "target" "opponent" "or" "planeswalker"
@@ -1125,11 +1102,9 @@ group_lands ::= "those" "lands"
 group_enchantments ::= "those" "enchantments"
 
 created_reference ::= created_singular_reference | created_group_reference | created_batch_reference | created_named_reference
-created_singular_reference ::= created_ordinary_singular | created_reflexive_singular
+created_singular_reference ::= created_ordinary_singular
 /* @sem ObjectSet::@created_reference_single */
 created_ordinary_singular ::= "it"
-/* @sem ObjectSet::@literal_damage_itself_objects(ObjectSet::@created_reference_single) */
-created_reflexive_singular ::= "itself"
 /* @sem ObjectSet::@created_reference */
 created_group_reference ::= "them" | "they" | "those" "creatures" | "those" "permanents"
 
@@ -1396,9 +1371,6 @@ players_fewest_permanents ::= "each" "player" "who" "controls" "the" "fewest" fi
 /* A library's top card: your own, or that of the player an event or target named. */
 top_library_owner ::= zone_your | zone_that_player
 
-/* Modified creatures of a kind. */
-/* @sem ObjectFilter::AllOf([$filter_plural, Modified]) */
-filter_plural_modified ::= "modified" filter_plural
 /* @sem ObjectFilter::AllOf([$filter_phrase, Modified]) */
 filter_phrase_modified ::= "modified" filter_phrase
 
@@ -1472,7 +1444,7 @@ filter_activated_or_tapped ::= noun "that" "was" "activated" "this" "turn" "or" 
 target_event_subject_choice ::= "target" adjective_nontype "permanent" "of" "that" "player's" "choice" "that" "one" "of" "your" "opponents" "controls"
 
 /* Stack selections are shared operands for counter effects. */
-counter_stack_objects ::= stack_all_spells | stack_all_abilities | counter_controlled_abilities | counter_one_ability_four_sources | counter_one_controlled_ability | receipt_counter_spells | counter_other_typed_spells | counter_targeting_spell_or_ability | counter_targeting_instant_or_subtype | counter_one_linked_name | counter_one_sourced_ability | counter_many_stack | counter_many_spells | counter_one_cast_from_zone | counter_one_ability_or_filtered_spell | counter_stack_union | counter_nth_cast | counter_opponents_stack | counter_named_spell | counter_one_spell
+counter_stack_objects ::= stack_all_spells | stack_all_abilities | counter_controlled_abilities | counter_one_ability_four_sources | counter_one_controlled_ability | receipt_counter_spells | counter_other_typed_spells | counter_targeting_spell_or_ability | counter_targeting_instant_or_subtype | counter_one_linked_name | counter_one_sourced_ability | counter_many_stack | counter_many_spells | counter_one_cast_from_zone | counter_one_ability_or_filtered_spell | counter_stack_union | counter_opponents_stack | counter_named_spell | counter_one_spell
 
 /* @sem ObjectSet::One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Ability, zones:[Stack]}), count:Exactly(Constant(1)), filter:AllOf([$counter_ability_kind, AbilityOf($counter_source_filter)])}), index:0}) */
 counter_one_sourced_ability ::= "target" counter_ability_kind "ability" "from" counter_source_filter "source"
@@ -1592,10 +1564,7 @@ counter_population_plain ::= filter_plural
 modifier_with_toxic_family ::= "with" "toxic"
 
 /* Hand selections compose with movement costs independently of the destination. */
-hand_cost_selection ::= hand_cost_selection_one | hand_cost_selection_many | hand_cost_selection_colored
-
-/* @sem CostObjectSelection::CostObjectSelection{objects:Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:Any}, choose:Exactly(Constant(1))} */
-hand_cost_selection_one ::= "a" "card" "from" "your" "hand"
+hand_cost_selection ::= hand_cost_selection_many | hand_cost_selection_colored
 
 /* @sem CostObjectSelection::CostObjectSelection{objects:Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:Any}, choose:Exactly($count_plural)} */
 hand_cost_selection_many ::= count_plural "cards" "from" "your" "hand"
@@ -1876,10 +1845,7 @@ mana_payment_produced_by ::= "mana" "produced" "by" filter_plural
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:$chosen_creature_filter} */
 chosen_creature_population ::= chosen_creature_filter
 
-chosen_creature_filter ::= plural_creature | chosen_creature_adjectives | chosen_creature_modified
-
-/* @sem @and($filter_outer_adjectives, $chosen_creature_filter) */
-chosen_creature_adjectives ::= filter_outer_adjectives chosen_creature_filter
+chosen_creature_filter ::= plural_creature | chosen_creature_modified
 
 /* @sem @and($chosen_creature_unmodified, $modifiers) */
 chosen_creature_modified ::= chosen_creature_unmodified modifiers
@@ -1907,10 +1873,6 @@ owned_exile_adventure ::= "in" "exile" "that" "has" "an" "Adventure"
 
 /* @sem ObjectSet::Zone(_{scope:Shared(Exile), kind:Card, filter:Counters(_{kind:$counter_kind, comparison:Greater, value:Constant(0)})}) */
 exile_counter_population ::= "exiled" "cards" "with" counter_kind "counters" "on" "them"
-
-/* A singular optional target shares a creature type union and graveyard owner. */
-/* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:UpTo(Expr::Constant(1)), filter:@and(ObjectFilter::AnyOf(@unordered([$subtype, $subtype_2])), $noun_creature, ObjectFilter::InZone(Players{zone:Graveyard, players:One(PlayerRef::AbilityController)}))}), index:0} */
-target_card_up_to_union_your_graveyard ::= "up" "to" "one" "target" subtype "or" subtype noun_creature "card" "from" "your" "graveyard"
 
 /* A singular card description retains its independently stated filter. */
 /* @sem ObjectFilter::$card_filter */
@@ -2145,10 +2107,7 @@ objects_each_counter_qualified ::= "each" singular_counter_qualified_filter
 /* @sem @and($counter_qualified_head, ObjectFilter::Counters(_{kind:$counter_kind, comparison:Greater, value:Constant(0)})) */
 singular_counter_qualified_filter ::= counter_qualified_head "with" "an" counter_kind "counter" "on" "it"
 
-counter_qualified_head ::= counter_qualified_nontype | filter_phrase
-
-/* @sem @and($adjective_nontype, $filter_phrase) */
-counter_qualified_nontype ::= adjective_nontype filter_phrase
+counter_qualified_head ::= filter_phrase
 
 /* @sem ObjectFilter::AttackingDefender(Players(One(AbilityController))) */
 attacking_defender_you ::= "attacking" "you"
@@ -2195,10 +2154,6 @@ combat_attacker_ref ::= "the" "attacking" "creature"
 /* A minimum applies to each member of the modified plural population. */
 /* @sem ObjectFilter::Counters{kind:$counter_kind, comparison:GreaterOrEqual, value:$value} */
 modifier_minimum_named_counters_on_them ::= "with" value "or" "more" counter_kind "counters" "on" "them"
-
-/* The craft link and the selected card's filter are independent. */
-/* @sem ObjectSet::Zone(_{scope:Shared(Exile), kind:Card, filter:AllOf([$filter_phrase, ExiledWith($object_ref)])}) */
-craft_exiled_filtered_card ::= "an" "exiled" filter_phrase "card" "used" "to" "craft" object_ref
 
 /* A target group controlled by any player on the ability controller's team. */
 /* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:$plural_target_count, filter:AllOf([$filter_plural, ControlledBy($life_history_team)])})) */
@@ -2264,9 +2219,6 @@ filtered_cards_in_target_hand ::= "the" filter_phrase "cards" "in" target_owner_
    the affected permanent and of the ability holder. */
 /* @sem ObjectFilter::DraftNoted(_{kind:CreatureType, player:AbilityController, card:@card_name}) */
 modifier_draft_noted_self_type ::= "of" "a" "type" "you" "noted" "for" "cards" "named" SELF_NAME
-
-/* @sem ObjectFilter::DraftNoted(_{kind:CreatureType, player:AbilityController, card:$referenced_card_name}) */
-modifier_draft_noted_creature_type ::= "of" "a" "type" "you" "noted" "for" "cards" "named" referenced_card_name
 
 /* A linked exile target carries its own card filter and source identity. */
 /* @prefer type(Creature) */
@@ -2529,10 +2481,6 @@ private_spell_population ::= filter_phrase "spell" "from" "your" "hand" "or" "gr
 /* @sem ObjectFilter::AnyOf([$filter_plural, $filter_plural_2, $filter_plural_3, $filter_phrase, $filter_plural_4]) */
 plural_five_and_or ::= filter_plural "," filter_plural "," filter_plural "," filter_phrase "," "and" "/" "or" filter_plural
 
-/* One target must match either kind and be controlled by the ability controller. */
-/* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([AnyOf([$noun, $noun_2]), ControlledBy(One(AbilityController))])}), index:0} */
-target_controlled_kind_union ::= "target" noun "or" noun "you" "control"
-
 /* Players are selected by their own mana-tap history, independently of the action they perform. */
 /* @sem PlayerSet::Matching{binding:0, condition:Compare{left:EventHistory{event:Player{event:TapsForMana, players:One(Bound(0)), objects:$filter_phrase}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$counter_amount}}} */
 players_tapped_for_mana_this_turn ::= "each" "player" "who" "tapped" counter_amount filter_phrase "for" "mana" "this" "turn"
@@ -2590,10 +2538,6 @@ subtype_spell_pair ::= subtype "spells" "and" filter_phrase
 /* Card types conjoined before a shared plural noun. */
 /* filter_card_type_and is shared as card_filter_and. */
 
-/* The enchanted object and the separately named object keep their identities. */
-/* @sem ObjectFilter::AnyOf([SameObject($enchanted_creature_ref), SameObject($object_ref)]) */
-enchanted_ref_and_object ::= enchanted_creature_ref "and" object_ref
-
 /* A singular selection retains its card filter. */
 hand_exile_single_filter ::= a_card_any | hand_singular_filtered
 
@@ -2622,9 +2566,6 @@ filter_three_heads ::= list_head "," list_head "," "or" list_head
 filter_three_heads_middle_keyword ::= noun "," noun modifier_with_keyword_family "," "or" noun
 
 modifier_with_keyword_family ::= modifier_with_disturb | modifier_with_decayed | modifier_with_soulbond
-
-/* @sem ObjectFilter::AnyOf([ObjectFilter::Attacking, ObjectFilter::Blocking]) */
-modifier_relative_combat ::= "that's" "attacking" "or" "blocking"
 
 /* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:UpTo($number), filter:AnyOf([$plural, $plural_2]), constraints:[DifferentControllers]})) */
 objects_targets_different_controllers ::= "up" "to" number "target" plural "and" "/" "or" plural "controlled" "by" "different" "players"
@@ -2670,11 +2611,6 @@ hand_card_filter ::= adjective_nontype | flashback_grant_filter | subtype
 /* @sem ObjectSet::Zone(_{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:$filter_phrase}) */
 random_hand_card_population ::= filter_phrase "card" "in" "your" "hand"
 
-/* @sem ObjectFilter::AllOf([ControlledBy(Matching{binding:0, condition:SameTeam{player:Bound(0), other:AbilityController}}), $team_controlled_observed_subtype_plural]) */
-shared_literal_fold_526071ba63ca ::= team_controlled_observed_subtype_plural "your" "team" "controls"
-
-team_controlled_observed_subtype_plural ::= st_dragon_pl | st_knight_pl
-
 /* Exile linkage and the mana value test are operands of the announced target. */
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Exile]}), count:Exactly(Constant(1)), filter:AllOf([Property{property:ManaValue, test:NumberTest::Compare{comparison:Equal, value:$number}}, ExiledWith($self_explicit_ref)])}), index:0} */
 linked_value_target ::= "target" "card" "with" "mana" "value" number "exiled" "with" self_explicit_ref
@@ -2704,7 +2640,7 @@ target_card_qualified_after_your_graveyard ::= "target" card_filter "card" "in" 
 graveyard_arrival_explicit_filtered_cards ::= "all" filter_phrase "cards" "that" "were" "put" "into" "your" "graveyard" "from" "the" "battlefield" "this" "turn"
 
 /* Graveyard populations retain their owner and current card filter. */
-your_graveyard_card_population ::= your_graveyard_chosen_type_cards | shuffle_any_number_from_your_graveyard | your_graveyard_filtered_cards
+your_graveyard_card_population ::= your_graveyard_chosen_type_cards | your_graveyard_filtered_cards
 
 /* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:AllOf([$filter_phrase, Chosen(CreatureType)])} */
 your_graveyard_chosen_type_cards ::= "all" filter_phrase "cards" "of" "that" "type" "from" "your" "graveyard"
@@ -2865,9 +2801,6 @@ counter_stack_qualified_spell ::= counter_stack_quality "spell"
 
 counter_stack_quality ::= adjective_legendary | adjective_snow | adjective_nontype
 
-/* @sem ObjectSet::One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Spell, zones:[Stack]}), count:Exactly(Constant(1)), filter:NthCast{ordinal:$ordinal, spells:Any, scope:Turn}}), index:0}) */
-counter_nth_cast ::= "target" "spell" "that's" "the" ordinal "spell" "cast" "this" "turn"
-
 /* @sem ObjectSet::Zone(_{scope:Shared(Stack), kind:Any, filter:ControlledBy($counter_stack_controlled_pair)}) */
 counter_opponents_stack ::= counter_stack_controlled_pair
 
@@ -2952,10 +2885,6 @@ block_capacity_defender_creature ::= "target" "creature" "defending" "player" "c
 /* The blocker and attacker remain distinct in combat history. */
 /* @sem ObjectFilter::Condition(Compare{left:EventHistory{event:Pair{event:BecomesBlockedBy, objects:SameObject(Candidate), others:SameObject($object_ref)}, window:ThisCombat, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}) */
 modifier_blocked_by_referent_combat ::= object_ref "blocked" "this" "combat"
-
-/* The damaged player remains the controller of both named populations. */
-/* @sem Recipients::Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([AnyOf([$noun, $noun_2]), ControlledBy(One(EventSubject))])}) */
-recipients_each_two_types_that_player ::= "each" noun "and" noun "that" "player" "controls"
 
 /* Select all players tied for the maximum in the stated comparison population. */
 /* @sem PlayerSet::Matching{binding:0, condition:Compare{left:PlayerNumber{player:Bound(0), number:Permanents($filter_plural)}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:AmongPlayers{players:$players_unqualified, number:Permanents($filter_plural), aggregation:Maximum}}}} */
@@ -3146,9 +3075,6 @@ announced_hand_card_selection ::= "X" card_filter "cards" "from" "your" "hand"
 /* @sem Operand::Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_phrase}) */
 choice_permanent ::= filter_phrase
 
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_plural, ObjectFilter::ChosenFilter)} */
-all_of_that_type ::= "all" filter_plural "of" "that" "type"
-
 /* The card target retains its opponent graveyard and its library arrival origin. */
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:Exactly(Expr::Constant(1)), filter:@and($card_filter, ObjectFilter::InZone(Players{zone:Graveyard, players:OpponentsOf(PlayerRef::AbilityController)}), ObjectFilter::ArrivedThisTurn{from:Library})}), index:0} */
 target_card_opponent_library_arrival ::= "target" card_filter "card" "in" "an" "opponent's" "graveyard" "that" "was" "put" "there" "from" "their" "library" "this" "turn"
@@ -3199,10 +3125,6 @@ hand_size_maximum ::= hand_size_maximum_all | hand_size_maximum_opponents
 /* An explicitly distributive target group retains its printed wording. */
 /* @sem Recipients::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:DamageRecipient, count:$target_count_any, filter:Any})) */
 recipients_each_of_targets ::= "each" "of" target_count_any "targets"
-
-/* The recipient is bound by the enclosing damage event. */
-/* @sem Recipients::DamagedByEvent */
-recipients_damage_event_permanent_or_player ::= "that" "permanent" "or" "player"
 
 /* @sem ObjectFilter::@and($filter_phrase, ObjectFilter::OwnedBy(OpponentsOf(AbilityController))) */
 owned_entrant_filter ::= filter_phrase "an" "opponent" "owns"
@@ -3293,10 +3215,6 @@ other_exiled_qualified_card ::= "target" "card" "you" "don't" "own" "in" "exile"
 
 exiled_card_qualifier ::= card_ability_qualifier | modifier_no_abilities
 
-/* A shared-head union preserves each subtype in the graveyard target. */
-/* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:Exactly(Expr::Constant(1)), filter:@and(ObjectFilter::AnyOf([$subtype, $subtype_2]), ObjectFilter::InZone(Players{zone:Graveyard, players:One(PlayerRef::AbilityController)}))}), index:0} */
-target_card_subtype_union_your_graveyard ::= "target" subtype "or" subtype "card" "from" "your" "graveyard"
-
 /* Optional singular targets retain the opponent's graveyard and card filter. */
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Graveyard]}), count:UpTo(Constant(1)), filter:InZone(Players{zone:Graveyard, players:OpponentsOf(AbilityController)})}), index:0} */
 optional_opponent_graveyard_card ::= "up" "to" "one" "target" "card" "from" "an" "opponent's" "graveyard"
@@ -3334,13 +3252,6 @@ graveyard_event_up_to_cards ::= "up" "to" number "target" "cards" "from" "that" 
 
 /* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Graveyard]}), count:UpTo($number), filter:@and($noun, ObjectFilter::InZone(Players{zone:Graveyard, players:One(EventSubject)}))})) */
 graveyard_event_up_to_typed_cards ::= "up" "to" number "target" noun "cards" "from" "that" "player's" "graveyard"
-
-/* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Graveyard]}), count:UpTo($number), filter:InZone(Players{zone:Graveyard, players:One(AbilityController)})})) */
-graveyard_your_up_to_cards ::= "up" "to" number "target" "cards" "from" "your" "graveyard"
-
-/* The targeted opponent also controls the named battlefield population. */
-/* @sem Recipients::Union([Players(One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Player, count:Exactly(Constant(1)), filter:Any, players:OpponentsOf(AbilityController)}), index:0})), Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$noun, ControlledBy(One(Target{slot:@last_slot, index:0}))])})]) */
-recipients_target_opponent_and_controlled ::= "target" "opponent" "and" "each" noun "they" "control"
 
 /* The source restriction is shared by both combat and unrestricted damage. */
 /* @sem ObjectSet::$affected */
@@ -3386,10 +3297,7 @@ equipped_shared_color ::= "color"
 equipped_shared_creature_type ::= "creature" "type"
 
 /* A card can have one filter or a conjunction of two exclusions. */
-discard_card_filter ::= filter_phrase | discard_card_exclusions
-
-/* @sem ObjectFilter::AllOf([$adjective_nontype, $adjective_nontype_2]) */
-discard_card_exclusions ::= adjective_nontype "," adjective_nontype
+discard_card_filter ::= filter_phrase
 
 /* A controlled population is restricted to the chosen land type. */
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_phrase, ControlledBy(One(AbilityController)), Chosen(LandType)])} */
@@ -3402,10 +3310,6 @@ owned_opponent_target ::= "target" owned_entrant_filter
 /* The minimum is taken over the entire named battlefield population. */
 /* @sem ObjectFilter::AllOf([$filter_phrase, Property{property:$stat, test:NumberTest::Compare{comparison:Equal, value:Aggregate{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_phrase}, property:$stat, aggregation:Minimum}}}]) */
 least_stat_battlefield ::= "the" filter_phrase "with" "the" "least" stat
-
-/* A colored permanent spell includes every permanent card type. */
-/* @sem ObjectFilter::AllOf([$adjective_color, AnyOf([CardType(Artifact), CardType(Battle), CardType(Creature), CardType(Enchantment), CardType(Land), CardType(Planeswalker)])]) */
-colored_permanent_spell_filter ::= adjective_color "permanent"
 
 /* A controlled optional target from a union, excluding a type and tokens. */
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:UpTo($number), filter:AllOf([AnyOf([$noun, $noun_2]), ControlledBy(One(AbilityController)), Not($noun_3), Not(Token)])}), index:0} */
@@ -3678,10 +3582,6 @@ limited_cast_spell ::= exile_cast_spell | foreign_owned_bounded_cast_spell
 /* @sem ObjectFilter::AllOf([OwnedBy(OthersThan(AbilityController)), $modifier_mana_value_bound]) */
 foreign_owned_bounded_cast_spell ::= "a" "spell" "you" "cast" "that" "you" "don't" "own" modifier_mana_value_bound
 
-/* A target ceiling defined by letters on name stickers of the named object. */
-/* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:UpTo($sticker_letter_count), filter:$filter_plural})) */
-objects_up_to_sticker_letters ::= "up" "to" "X" "target" filter_plural "," "where" "X" "is" sticker_letter_count
-
 /* @sem Expr::Stickers{objects:One($object_ref), measure:Letter(Term{family:Letter, form:SingleLetter, operands:[$sticker_count_letter]})} */
 sticker_letter_count ::= "the" "number" "of" sticker_count_letter "in" "name" "stickers" "on" object_ref
 
@@ -3734,10 +3634,6 @@ retirement_colored_creature ::= adjective_color noun_creature
 /* The defending player of the attacking event subject chooses the target. */
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:Exactly(Expr::Constant(1)), filter:$filter_phrase, chooser:DefendingPlayerOf(EventSubject)}), index:0} */
 target_defending_player_choice ::= "target" filter_phrase "of" "defending" "player's" "choice"
-
-/* This target is used only within a source-attacks trigger. */
-/* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:Exactly(Expr::Constant(1)), filter:$filter_phrase, chooser:DefendingPlayerOf(Source)}), index:0} */
-target_source_defender_choice ::= "target" filter_phrase "of" "defending" "player's" "choice"
 
 /* The ordinary lowercase token also denotes the Rat subtype in plural nouns. */
 /* @sem ObjectFilter::Subtype(Rat) */
@@ -3854,18 +3750,9 @@ linked_exile_card_source ::= "cards" "exiled" "with" object_ref
 recipients_target_group_with_keyword ::= "each" "of" "those" filter_plural "with" keyword_value
 
 /* A battlefield population excluding each of four independently specified keywords. */
-recipients_each_without_keywords ::= recipients_each_without_four_keywords | recipients_each_without_keywords_general
+recipients_each_without_keywords ::= recipients_each_without_four_keywords
 /* @sem Recipients::Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf(@unordered([$filter_phrase, Not(HasKeyword($keyword_value)), Not(HasKeyword($keyword_value_2)), Not(HasKeyword($keyword_value_3)), Not(HasKeyword($keyword_value_4))]))}) */
 recipients_each_without_four_keywords ::= "each" filter_phrase "that" "doesn't" "have" keyword_value "," keyword_value "," keyword_value "," "or" keyword_value
-/* @sem Recipients::Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_phrase, ...$excluded_keywords])}) */
-recipients_each_without_keywords_general ::= "each" filter_phrase "that" "doesn't" "have" excluded_keywords
-
-/* @sem ObjectFilter::[Not(HasKeyword($keyword_value)), ...$excluded_keywords_tail] */
-excluded_keywords ::= keyword_value "," excluded_keywords_tail
-
-excluded_keywords_tail ::= excluded_keywords_last_pair | excluded_keywords
-/* @sem ObjectFilter::[Not(HasKeyword($keyword_value)), Not(HasKeyword($keyword_value_2))] */
-excluded_keywords_last_pair ::= keyword_value "," "or" keyword_value
 
 /* A color choice qualifies the complete union of permanent kinds. */
 /* @sem ObjectFilter::AllOf([$noun_either, AnyOf([$adjective_color, $adjective_color_2])]) */
@@ -4147,10 +4034,7 @@ copy_target_freerunning ::= "freerunning"
 chosen_filtered_graveyard_cards ::= "all" "cards" next_spell_chosen_filter "from" "your" "graveyard"
 
 /* Each population retains its own zone and independently specified filter. */
-paired_perpetual_battlefield ::= paired_perpetual_other_controlled | damage_each_population
-
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and(ObjectFilter::Not(ObjectFilter::SameObject(ObjectRef::EventSubject)), $filter_phrase, ObjectFilter::ControlledBy(One(AbilityController)))} */
-paired_perpetual_other_controlled ::= "each" "other" filter_phrase "you" "control"
+paired_perpetual_battlefield ::= damage_each_population
 
 /* @sem ObjectSet::Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:$filter_phrase} */
 paired_perpetual_hand ::= "each" filter_phrase "card" "in" "your" "hand"
@@ -4239,9 +4123,6 @@ discard_event_card ::= "the" "discarded" "card"
 /* @sem ObjectSet::One(ObjectRef::Query{objects:InZone{objects:One($discard_event_card), zone:Graveyard}, index:0}) */
 discard_event_card_in_your_graveyard ::= discard_event_card "from" "your" "graveyard"
 
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($counter_qualified_head, ObjectFilter::Counters(_{kind:$counter_kind, comparison:Greater, value:Constant(0)}))} */
-each_positive_counter_population ::= "each" counter_qualified_head "with" "one" "or" "more" counter_kind "counters" "on" "it"
-
 /* A stack object eligible for a change to its existing targets. */
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Any, zones:[Stack]}), count:Exactly(Constant(1)), filter:TargetCount(GreaterOrEqual, $number_words)}), index:0} */
 retarget_announced_targeted ::= "target" "spell" "or" "ability" "with" number_words "or" "more" "targets"
@@ -4275,10 +4156,6 @@ modifier_vote_winner ::= "with" "the" "most" "votes" "or" "tied" "for" "most" "v
 
 /* @sem ObjectSet::@distributive_pump_subject(ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($vote_winner_noun, $modifier_vote_winner)}) */
 objects_each_vote_winner ::= "each" vote_winner_noun modifier_vote_winner
-
-/* A subtype token population keeps control separate from its type. */
-/* @sem @and($subtype_tokens, $modifier_you_control) */
-controlled_subtype_tokens ::= subtype_tokens modifier_you_control
 
 /* Each opponent supplies a separate optional target partition. */
 
@@ -4396,10 +4273,6 @@ modifier_controlled_by_combat_damage_recipient ::= "controlled" "by" "a" "player
 /* The referenced object remains an operand of the shared type test. */
 /* @sem ObjectFilter::Shares{property:PermanentTypes, with:$object_ref} */
 modifier_shares_permanent_type ::= "that" "shares" "a" "permanent" "type" "with" object_ref
-
-/* Another object is distinct from the established antecedent. */
-/* @sem @and(ObjectFilter::Not(ObjectFilter::SameObject(@it)), $filter_phrase) */
-another_antecedent_filter ::= "another" filter_phrase
 
 /* Either explicitly named object retains its own identity in the union. */
 /* @sem ObjectFilter::AnyOf([SameObject($object_ref), SameObject($self_explicit_ref)]) */
@@ -4683,10 +4556,6 @@ single_targeted_spell ::= retarget_single_spell | retarget_single_instant_sorcer
 /* @sem ObjectFilter::AnyOf([TargetsAny(Players(One(AbilityController))), TargetsAny(Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$noun, ControlledBy(One(Chosen))])}))]) */
 counter_targets_you_or_chosen_controlled ::= "targets" "you" "or" "a" noun "the" "chosen" "player" "controls"
 
-/* Spacecraft has the same spelling in the plural. */
-/* @sem ObjectFilter::AnyOf([$plural, $st_spacecraft]) */
-plural_and_or_spacecraft ::= plural "and" "/" "or" st_spacecraft
-
 /* A name recorded during the draft belongs to this card's draft record. */
 /* @sem ObjectFilter::AllOf([CardType(Creature), DraftNoted(_{kind:Name, player:AbilityController, card:@card_name})]) */
 draft_noted_name_creatures ::= "creatures" "with" "a" "name" "you" "noted" "for" "cards" "named" SELF_NAME
@@ -4968,10 +4837,6 @@ each_owned_exiled_card_counter ::= "each" "exiled" "card" modifier_you_own modif
 /* @sem ObjectSet::Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:Shares{property:CardTypes, with:$object_ref}} */
 hand_cards_sharing_card_type ::= "cards" "in" "your" "hand" "that" "share" "a" "card" "type" "with" object_ref
 
-/* Each announced target comes from the ability controller's own graveyard. */
-/* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Graveyard]}), count:$count_any_number, filter:InZone(Players{zone:Graveyard, players:One(AbilityController)})})) */
-shuffle_any_number_from_your_graveyard ::= count_any_number "target" "cards" "from" "your" "graveyard"
-
 /* Scoped by a trigger whose causing stack object establishes the opponent. */
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:@and($filter_phrase, ObjectFilter::ControlledBy(One(ControllerOf(EventStackObject))))}), index:0} */
 target_causing_opponent_controls ::= "target" filter_phrase "that" "opponent" "controls"
@@ -5062,10 +4927,6 @@ event_opponent_creature_filter ::= noun_creature | event_opponent_qualified_crea
 
 /* @sem @and($filter_outer_adjectives, $noun_creature) */
 event_opponent_qualified_creature ::= filter_outer_adjectives noun_creature
-
-/* A single target with the active player's continuous-control qualification. */
-/* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([$subtype_negated, $noun_creature, ControlledBy(One(Active)), State(ControlledSinceTurnBegan)])}), index:0} */
-combat_continuously_controlled_target ::= "target" subtype_negated noun_creature "the" "active" "player" "has" "controlled" "continuously" "since" "the" "beginning" "of" "the" "turn"
 
 /* A chosen creature type is tested against each member of the population. */
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plural, Not(Chosen(CreatureType))])} */
@@ -5184,10 +5045,6 @@ recipients_affected_and_shared_type ::= affected "and" other_shared_creature_typ
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_phrase, Not(SameObject($object_ref)), Shares{property:CreatureTypes, with:$object_ref}])} */
 other_shared_creature_type ::= "each" "other" filter_phrase "that" "shares" "a" "creature" "type" "with" object_ref
 
-/* The target and its host have independent filters. */
-/* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([$subtype, AttachedTo(InSet(Zone{scope:Shared(Battlefield), kind:Permanent, filter:$noun}))])}), index:0} */
-target_attached_to_indefinite ::= "target" subtype "attached" "to" "a" noun
-
 /* @sem ObjectSet::Zone{scope:Shared(Exile), kind:Card, filter:AllOf([InSet(Transition{result:@marked, phase:After}), $receipt_keyword_family])} */
 exiled_receipt_keyword_cards ::= "those" "cards" "that" "has" receipt_keyword_family
 
@@ -5256,18 +5113,9 @@ cards_from_possessive_paired_zones ::= "all" "cards" "from" paired_zone_owners p
 cards_from_all_paired_zones ::= "all" "cards" "from" "all" paired_card_zone "and" paired_card_zone_second
 
 /* Five subtype alternatives qualify the same population. */
-controlled_kind_union ::= controlled_kind_union_five | controlled_kind_union_general
+controlled_kind_union ::= controlled_kind_union_five
 /* @sem ObjectFilter::AnyOf(@unordered([$controlled_kind_spelled, $controlled_kind_spelled_2, $controlled_kind_spelled_3, $controlled_kind_spelled_4, $controlled_kind_spelled_5])) */
 controlled_kind_union_five ::= controlled_kind_spelled "," controlled_kind_spelled "," controlled_kind_spelled "," controlled_kind_spelled "," "or" controlled_kind_spelled
-/* @sem ObjectFilter::AnyOf($controlled_kind_members) */
-controlled_kind_union_general ::= controlled_kind_members
-
-/* @sem ObjectFilter::[$controlled_kind_spelled, ...$controlled_kind_members_tail] */
-controlled_kind_members ::= controlled_kind_spelled "," controlled_kind_members_tail
-
-controlled_kind_members_tail ::= controlled_kind_members_last_pair | controlled_kind_members
-/* @sem ObjectFilter::[$controlled_kind_spelled, $controlled_kind_spelled_2] */
-controlled_kind_members_last_pair ::= controlled_kind_spelled "," "or" controlled_kind_spelled
 
 controlled_kind_spelled ::= subtype | companion_folded_elemental | companion_folded_cat
 
@@ -5403,13 +5251,10 @@ modifier_matches_source_either_stat ::= "with" "the" "same" "power" "and" "/" "o
 target_opponent_kind_union_color ::= "target" noun "or" noun "an" "opponent" "controls" "that's" adjective_color "or" adjective_color
 
 /* The fixed spelling covers only this exact union; other unions retain their operands. */
-five_subtype_and_union ::= five_subtype_pest_spelling | five_subtype_and_generic
+five_subtype_and_union ::= five_subtype_pest_spelling
 
 /* @sem ObjectFilter::AnyOf([Subtype(Bat), Subtype(Insect), Subtype(Pest), Subtype(Snake), Subtype(Spider)]) */
 five_subtype_pest_spelling ::= "Pest" "," "Bat" "," "Insect" "," "Snake" "," "and" "Spider"
-
-/* @sem ObjectFilter::AnyOf([$subtype_spelled, $subtype_spelled_2, $subtype_spelled_3, $subtype_spelled_4, $subtype_spelled_5]) */
-five_subtype_and_generic ::= subtype_spelled "," subtype_spelled "," subtype_spelled "," subtype_spelled "," "and" subtype_spelled
 
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$five_subtype_and_union, ControlledBy(One(AbilityController))])} */
 objects_each_controlled_five_subtypes ::= "each" five_subtype_and_union "you" "control"

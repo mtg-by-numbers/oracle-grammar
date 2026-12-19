@@ -72,7 +72,7 @@ awaken_explanation ::= "if" "you" "cast" "this" "spell" "for" keyword_payment ",
 /* @sem Instruction::Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:KeywordAction::Awaken{object:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([CardType(Land), ControlledBy(One(AbilityController))])}), index:0}, amount:$number}}} */
 awaken_land ::= "awaken" number
 
-kicker_branch_program ::= kicker_target_additional_count_pump | seek_conditional_program | search_reveal_chosen_type_paid_destination | kicker_distinct_return_program | kicker_distinct_damage_program | kicker_exile_receipt_override | kicker_prevent_another_source | program_sentence | kicker_override_sentence | kicker_override_before | kicker_override_after | kicker_override_both | kicker_prevention_exception | retirement_target_damage_conditional | retirement_population_override | retirement_population_add_those | retirement_population_add_they | conditional_damage_to_creature_controller | program_discard_maximum_conditional | prevention_target_override_program | kicker_search_either_replacement | kicker_next_cast_conjure_discard | controlled_power_damage_kicked | kicker_population_conditional_additional | kicker_search_battlefield_animation | chosen_creatures_conditional_counter_fight | kicker_destroy_distinct_targets | kicker_conditional_extra_target_damage | conditional_then_opponent_damage_program | kicker_prior_action_spell_damage | kicker_destroy_target_property_damage | damage_recipient_conditional_program | kicker_return_duplicate_program | branch_program_gift_phase_lock_exile | kicker_override_after_sequence | destroy_creature_conditional_stat_damage | kicker_exile_top_override_permission | kicker_fraction_mill_override
+kicker_branch_program ::= kicker_target_additional_count_pump | seek_conditional_program | search_reveal_chosen_type_paid_destination | kicker_distinct_damage_program | kicker_exile_receipt_override | kicker_prevent_another_source | program_sentence | kicker_override_sentence | kicker_override_before | kicker_override_after | kicker_override_both | kicker_prevention_exception | retirement_target_damage_conditional | retirement_population_override | retirement_population_add_those | retirement_population_add_they | conditional_damage_to_creature_controller | program_discard_maximum_conditional | prevention_target_override_program | kicker_search_either_replacement | kicker_next_cast_conjure_discard | controlled_power_damage_kicked | kicker_population_conditional_additional | kicker_search_battlefield_animation | chosen_creatures_conditional_counter_fight | kicker_destroy_distinct_targets | kicker_conditional_extra_target_damage | conditional_then_opponent_damage_program | kicker_prior_action_spell_damage | kicker_destroy_target_property_damage | damage_recipient_conditional_program | kicker_return_duplicate_program | branch_program_gift_phase_lock_exile | kicker_override_after_sequence | destroy_creature_conditional_stat_damage | kicker_exile_top_override_permission | kicker_fraction_mill_override
 /* "Prevent all combat damage that would be dealt this turn. If this spell's additional
    cost was paid, this effect doesn't affect combat damage that would be dealt by red
    creatures": the paid prevention spares damage those sources deal. */
@@ -466,10 +466,6 @@ spell_cleave_pump_target_and_grant ::= "cleave" cost cleave_explanation? NEWLINE
 
 cleave_target_modifier ::= modifier_you_control | modifier_opponent_controls
 
-/* The conditional return announces a distinct second target only when kicked. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:Move{objects:One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:$filter_phrase}), index:0}), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, If{condition:ObjectMatches{object:Source, filter:State(Kicked)}, then:Program{instructions:[Effect{result:@next, operation:Move{objects:One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([Not(SameObject(Target{slot:0, index:0})), $filter_phrase_2])}), index:0}), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}]}, otherwise:Program{}}]} */
-kicker_distinct_return_program ::= "return" "target" filter_phrase "to" "its" "owner's" "hand" "." "if" "this" "spell" "was" "kicked" "," "return" "another" "target" filter_phrase "to" "its" "owner's" "hand" "."
-
 /* The cost test specializes a searched card's destination; the search and its
    reveal are shared within each branch, and the chosen-type test uses that
    exact selection. The two search operands are required to agree on printing. */
@@ -503,11 +499,6 @@ kicker_conditional_extra_target_damage ::= SELF_NAME "deals" number "damage" "to
 /* A conditional creation precedes the separately announced per-opponent damage. */
 /* @sem Program::Program{instructions:[If{condition:$condition_cast_kicked, then:Program{instructions:[Effect{result:@next, operation:$create_one_defined}]}, otherwise:Program{}}, ...$opponent_chosen_damage]} */
 conditional_then_opponent_damage_program ::= "if" condition_cast_kicked "," create_one_defined "." NEWLINE opponent_chosen_damage "."
-
-/* The common prefix is independently bound in each teamwork branch. */
-/* @sem Ability::CostBranch{keyword:Teamwork, cost:$teamwork_cast_cost, paid:@scope(Ability::Spell{announcement:@announcement, body:Program{instructions:[...$clause_top_exile_play_those, ...$clause]}}), unpaid:@scope(Ability::Spell{announcement:@announcement, body:Program{instructions:$clause_top_exile_play_those}})} */
-/* @prefer always */
-spell_teamwork_paid_exile_branch ::= teamwork_cast_cost NEWLINE clause_top_exile_play_those "." "if" "this" "spell" "was" "cast" "using" "teamwork" "," clause "."
 
 /* A kicked spell may add damage to a distinct target after an ordinary action. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:$spared_return}, If{condition:ObjectMatches{object:Source, filter:State(Kicked)}, then:Program{instructions:[$kicker_spell_damage_another]}, otherwise:Program{}}]} */

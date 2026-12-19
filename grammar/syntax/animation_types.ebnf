@@ -21,7 +21,7 @@ retention_type ::= "land" | "artifact" | "creature" | "enchantment" | "planeswal
 /* @sem () */
 retention_plural_type ::= "lands" | "artifacts" | "creatures" | "enchantments" | "planeswalkers"
 
-retained_animation ::= retained_anaphoric_colored_creature | retained_land_keyword_quote | retained_animation_while_tapped | retained_animation_each | retained_animation_after | retained_animation_before | retained_animation_indefinite | retained_animation_existing | retained_animation_quoted
+retained_animation ::= retained_land_keyword_quote | retained_animation_while_tapped | retained_animation_each | retained_animation_after | retained_animation_before | retained_animation_indefinite | retained_animation_existing | retained_animation_quoted
 /* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected)), changes:@retain_animation_types($changes), duration:$duration, evaluation:Snapshot} */
 retained_animation_after ::= affected changes ("↓")? duration "." retention_note
 /* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected)), changes:@retain_animation_types($changes), duration:$duration, evaluation:Snapshot} */
@@ -182,13 +182,6 @@ source_retained_turn_keyword_animation ::= "until" "end" "of" "turn" "," self_na
 
 /* @sem %two_effects($source_retained_turn_keyword_animation, $source_him_turn_prevention) */
 instructions_source_keyword_animation_prevention ::= source_retained_turn_keyword_animation "." source_him_turn_prevention
-
-/* A prior object can retain its land type as it gains a colored creature form. */
-/* @sem Change::[SetBasePowerToughness{power:Some($number), toughness:Some($number_2)}, Colors{mode:Set, colors:[$mana_color_word]}, Subtypes(Add($becomes_types)), AddCardType(Creature), GrantKeyword($keyword_name)] */
-retained_anaphoric_creature_form ::= "a" number "/" number mana_color_word becomes_types "creature" "with" keyword_name
-
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(One($it_ordinary_pronoun)), changes:$retained_anaphoric_creature_form, duration:Indefinite, evaluation:Snapshot} */
-retained_anaphoric_colored_creature ::= it_ordinary_pronoun "becomes" retained_anaphoric_creature_form "." "it's" "still" "a" "land"
 
 /* The following sentence refers to the one card drafted immediately before it. */
 /* @sem Instruction::[Effect{result:@next, operation:$draft_one_source_spellbook}, Effect{result:@next, operation:CreatePerpetualEffect{objects:One(Result{result:@prior, phase:After, index:0}), changes:$drafted_added_type}}] */

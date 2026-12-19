@@ -39,9 +39,7 @@ labelled_spell_program_override ::= instructions "." NEWLINE ability_label "—"
 labelled_spell_vote ::= vote_spell_prefix "." NEWLINE label_will_of_the_planeswalkers "—" clause_word_vote "." planeswalk_vote_outcomes "."
 vote_spell_prefix ::= instructions_discard_hand_mana_draw | instructions_mill_graveyard_entry | instructions
 
-labelled_spell_replacement ::= kicker_replacement_standard | labelled_spell_replacement_then
-/* @sem Vec<Instruction>::@then_sequence($clause_before_then, $clause) */
-labelled_spell_replacement_then ::= "instead" clause_before_then "," "then" clause
+labelled_spell_replacement ::= kicker_replacement_standard
 
 /* @sem Ability::WithPresentation{label:$ability_label, reminder:false, ability:Spell{announcement:@announcement, body:Program{instructions:[...$instructions, @leading_if(Instruction::If{condition:$condition, then:Program{instructions:$clause}, otherwise:Program{}})]}}} */
 labelled_spell_followup ::= instructions "." NEWLINE ability_label "—" "if" condition "," clause "."
@@ -54,16 +52,7 @@ spell_override_initial ::= spell_override_action | spell_override_initial_if
 /* @sem Instruction::[If{condition:$condition, then:Program{instructions:$spell_override_action}, otherwise:Program{}}] */
 spell_override_initial_if ::= spell_override_action "if" condition
 
-spell_override_action ::= spell_override_you | spell_override_imperative | clause_operation | spell_override_third | spell_override_they
-
-/* @sem @apply(PlayerSet::One(PlayerRef::AbilityController), $verbs_base_one) */
-spell_override_you ::= "you" verbs_base_one
-
-/* @sem @apply(PlayerSet::One(PlayerRef::AbilityController), $verbs_base_one) */
-spell_override_imperative ::= verbs_base_one
-
-/* @sem @apply($players_singular, $verbs_third_one) */
-spell_override_third ::= players_singular verbs_third_one
+spell_override_action ::= clause_operation | spell_override_they
 
 /* @sem @apply(PlayerSet::One(@that_player), $verbs_base_one) */
 spell_override_they ::= "they" verbs_base_one

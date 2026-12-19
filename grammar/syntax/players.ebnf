@@ -84,24 +84,13 @@ player_prohibition ::= player_prohibited_action
 /* @sem Change::[...$player_prohibition, ...$player_prohibitions] */
 player_prohibitions_more ::= player_prohibition ("or" | "and") player_prohibitions
 
-continuous_player_prohibition ::= continuous_repeated_controller_prohibitions | continuous_passive_player_rules | continuous_event_subject_next_turn | continuous_player_prohibition_last | continuous_player_prohibition_first | continuous_all_player_rules_turn | continuous_only_player_actions | continuous_player_prohibition_rest_game | continuous_target_repeated_prohibition | continuous_event_value_prohibition | continuous_target_controlled_attack_prohibition | continuous_event_subject_attack_defenders
+continuous_player_prohibition ::= continuous_repeated_controller_prohibitions | continuous_passive_player_rules | continuous_event_subject_next_turn | continuous_player_prohibition_last | continuous_player_prohibition_first | continuous_only_player_actions | continuous_player_prohibition_rest_game | continuous_target_repeated_prohibition | continuous_event_value_prohibition | continuous_target_controlled_attack_prohibition | continuous_event_subject_attack_defenders
 
 /* @sem Operation::CreateContinuousEffect{source:Source, affected:Players($player_rule_subject), changes:$player_prohibitions, duration:$duration, evaluation:LiveObjects} */
 continuous_player_prohibition_last ::= player_rule_subject "can't" player_prohibitions duration
 
 /* @sem Operation::CreateContinuousEffect{source:Source, affected:Players($player_rule_subject), changes:$player_prohibitions, duration:$duration, evaluation:LiveObjects} */
 continuous_player_prohibition_first ::= duration "," player_rule_subject "can't" player_prohibitions
-
-/* Repeating the same universal subject/deadline continues its rule list. */
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Players(All), changes:[...$all_player_rule_turn, ...$all_player_rule_list_turn], duration:EndOfTurn, evaluation:LiveObjects} */
-continuous_all_player_rules_turn ::= all_player_rule_turn "and" all_player_rule_list_turn
-
-/* @sem $player_prohibitions */
-all_player_rule_turn ::= "players" "can't" player_prohibitions "this" "turn"
-
-all_player_rule_list_turn ::= all_player_rule_turn | all_player_rule_more_turn
-/* @sem Change::[...$all_player_rule_turn, ...$all_player_rule_list_turn] */
-all_player_rule_more_turn ::= all_player_rule_turn "and" all_player_rule_list_turn
 
 /* @sem PlayerAction::PlayLand{filter:Any} */
 player_prohibit_land ::= "play" "lands"
@@ -204,15 +193,13 @@ uniform_player_verbs ::= uniform_player_one | uniform_player_more | uniform_play
 uniform_player_one ::= uniform_player_operation
 /* @sem %sequence($uniform_player_one, $uniform_player_verbs) */
 uniform_player_more ::= uniform_player_one "and" uniform_player_verbs
-uniform_player_operation ::= uniform_mill_defined | uniform_mill | uniform_draw | uniform_discard | uniform_discard_random | uniform_gain | uniform_lose
+uniform_player_operation ::= uniform_mill_defined | uniform_mill | uniform_draw | uniform_discard | uniform_discard_random | uniform_lose
 /* @sem Operation::Mill{players:@subject, amount:$uniform_card_count} */
 uniform_mill ::= "mill" uniform_card_count
 /* @sem Operation::Draw{players:@subject, amount:$uniform_card_count} */
 uniform_draw ::= "draw" uniform_card_count
 /* @sem Operation::Discard{players:@subject, amount:$uniform_card_count, random:false} */
 uniform_discard ::= "discard" uniform_card_count
-/* @sem Operation::GainLife{players:@subject, amount:$uniform_number} */
-uniform_gain ::= "gain" uniform_number "life"
 /* @sem Operation::LoseLife{players:@subject, amount:$uniform_number} */
 uniform_lose ::= "lose" uniform_number "life"
 uniform_number ::= number_digits | number_words
@@ -605,14 +592,6 @@ player_prohibit_become_monarch ::= "become" "the" "monarch"
 announced_fixed_target_players ::= announced_fixed_count "target" "players"
 
 announced_fixed_count ::= exiled_threshold_words | number
-
-/* Three separately announced opponents have independent prohibitions. The
-   trailing sentence supplies pairwise target distinctness for the entire list. */
-/* @sem %trigger_instructions($event_clause, $distinct_opponent_prohibitions) */
-triggered_distinct_opponent_prohibitions ::= event_clause "," distinct_opponent_prohibitions "." "you" "can't" "choose" "any" "player" "as" "a" "target" "more" "than" "once" "."
-
-/* @sem Instruction::[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Player, count:UpTo(Constant(1)), filter:Any, players:OpponentsOf(AbilityController)}))), changes:[PlayerRule(Prohibit($player_prohibited_action))], duration:$duration, evaluation:LiveObjects}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Player, count:UpTo(Constant(1)), filter:Any, players:OpponentsOf(AbilityController), constraints:[DifferentFromTarget(0)]}))), changes:[PlayerRule(Prohibit($prohibited_player_action))], duration:$duration, evaluation:LiveObjects}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Player, count:UpTo(Constant(1)), filter:Any, players:OpponentsOf(AbilityController), constraints:[DifferentFromTarget(0), DifferentFromTarget(1)]}))), changes:[PlayerRule(Prohibit($prohibited_player_action_2))], duration:$duration, evaluation:LiveObjects}}] */
-distinct_opponent_prohibitions ::= duration "," "up" "to" "one" "target" "opponent" "can't" player_prohibited_action "," "up" "to" "one" "target" "opponent" "can't" prohibited_player_action "," "and" "up" "to" "one" "target" "opponent" "can't" prohibited_player_action
 
 /* @sem PlayerSet::OpponentsOf(AbilityController) */
 willing_opponents ::= "any" "opponent"

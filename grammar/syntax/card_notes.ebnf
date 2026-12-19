@@ -135,22 +135,12 @@ station_rows ::= station_row_one | station_row_more
 station_row_one ::= NUMBER "⁺" "|" station_row_abilities
 /* @sem Ability::[...$station_row_one, ...$station_rows] */
 station_row_more ::= station_row_one NEWLINE station_rows
-station_row_abilities ::= station_row_keyword_have | stage_line | station_row_keywords | station_row_animation | station_row_keyword_lines
+station_row_abilities ::= station_row_keyword_have | stage_line | station_row_keywords | station_row_keyword_lines
 /* A row's keywords can head further lines of the same stage; the next row's
    threshold cannot start an ability line. */
 /* @sem Ability::[...$station_row_keywords, ...$stage_abilities] */
 station_row_keyword_lines ::= station_row_keywords NEWLINE stage_abilities
 station_row_keywords ::= station_row_keyword_one | station_row_keyword_more | station_row_keyword_more_titled
-
-/* A bounded row composes a turn event, one optional other target, current
-   base statistics, grants and duration. It has no cross-clause pronoun or
-   replacement-stat continuation whose scope could leak into another action. */
-/* @sem Ability::[Triggered{event:$turn_event, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$station_row_animation_effect}]}}] */
-station_row_animation ::= "at" turn_event "," station_row_animation_effect "."
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(One($station_animation_target)), changes:[AddCardType(Artifact), AddCardType(Creature), SetBasePowerToughness{power:Some($number), toughness:Some($number_2)}, ...$grants], duration:$duration, evaluation:Snapshot} */
-station_row_animation_effect ::= station_animation_target ("becomes" | "become") ("a" | "an") "artifact" "creature" "with" "base" "power" "and" "toughness" number "/" number "and" ("gains" | "gain") grants duration
-/* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:UpTo(Expr::Constant(1)), filter:@and(ObjectFilter::Not(ObjectFilter::SameObject(@other_reference(ObjectFilter::$filter_phrase))), $filter_phrase)}), index:0} */
-station_animation_target ::= "up" "to" "one" "other" "target" filter_phrase
 
 /* @sem Ability::[Keyword($keyword_value)] */
 station_row_keyword_one ::= keyword_value

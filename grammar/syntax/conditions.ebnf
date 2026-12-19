@@ -1,4 +1,4 @@
-condition ::= condition_death_and_type | condition_there_are_graveyard_cards_at_least | condition_controller_loyalty_history | condition_opponent_noncombat_damage | condition_scried_or_surveilled | condition_is_prepared | condition_isnt_prepared | condition_control_distinct_pair | condition_first_end_step | condition_other_hand_alternatives_shared | condition_one | condition_paired_life_bounds | condition_empty_hand_and_counters | condition_graveyard_card_and_counter | condition_before_control_test | condition_and | condition_or | condition_or_if | condition_control_three_alternatives | condition_event_player_conjunction | condition_control_except_and_hand_empty | condition_enduring_story
+condition ::= condition_there_are_graveyard_cards_at_least | condition_controller_loyalty_history | condition_opponent_noncombat_damage | condition_scried_or_surveilled | condition_is_prepared | condition_isnt_prepared | condition_control_distinct_pair | condition_first_end_step | condition_other_hand_alternatives_shared | condition_one | condition_paired_life_bounds | condition_graveyard_card_and_counter | condition_and | condition_or | condition_or_if | condition_control_three_alternatives | condition_event_player_conjunction | condition_control_except_and_hand_empty | condition_enduring_story
 
 /* @sem Condition::AllOf([$condition_one, $condition_one_2]) */
 condition_and ::= condition_one "and" condition_one
@@ -6,7 +6,7 @@ condition_and ::= condition_one "and" condition_one
 /* @sem Condition::AnyOf(@unordered([$condition_one, $condition_one_2])) */
 condition_or ::= condition_one "or" condition_one
 
-condition_one ::= condition_activation_counters_removed | condition_you_sacrificed_many_this_turn | condition_event_cast_for_emerge | condition_attacked_with_subtype | condition_entered_control_this_turn | condition_you_didnt_lose_life_this_turn | condition_defending_has_counter | condition_controller_put_counter_on_self_this_turn | condition_opponent_cast_any_this_turn | condition_rainbow_mana_spent | condition_no_extra_turn_begun | condition_feminine_power_at_least | condition_event_has_more_power_than_source | condition_event_spell_kind | condition_control_differently_named_minimum | condition_permanent_returned_to_hand_this_turn | condition_dilemma_this_turn | condition_object_and_other_attacked_combat | condition_first_combat_own_turn | condition_object_color_pair | condition_control_extreme_an | condition_control_extreme_a | condition_player_had_another_entered_turn | condition_not_monarch | activated_ability_nonmana_condition | condition_no_other_attacking_player | condition_history_controlled_damage_to | condition_player_identity | shared_literal_fold_de4a6c23fa99 | condition_control_distinct_names | condition_die_result_at_most | condition_activation_sacrificed_was | condition_number_bounded | condition_additional_paid | condition_beheld | condition_gift_promised | condition_gift_not_promised | condition_battlefield_none | condition_battlefield_threshold | condition_value_parity | condition_most_votes | condition_most_votes_or_tied | condition_planeswalked_this_turn | condition_battlefield_size | condition_battlefield_other_size | condition_above_starting_life | condition_starting_life_margin | condition_no_hollow_sentinel | condition_shares_card_type | condition_ring_bearer_choice | condition_ring_bearer_choice_other | condition_total_mana_spent | condition_typed_mana_spent | condition_symbol_spent | condition_symbol_pair_spent | condition_it_state | condition_left_battlefield_this_turn | condition_spell_warped_this_turn | condition_not_casters_turn | condition_no_opponent_more_life | condition_attached_named | condition_suspected | condition_not_suspected | condition_kicked_with | condition_kicked_twice | condition_linked_card | condition_it_card | mined_condition | condition_cast_kicked | condition_cast_main_phase | condition_kicked | condition_it_kicked | condition_tribute_unpaid | condition_hand_size | condition_hand_none | condition_control | condition_control_another | condition_attacked_or_blocked_combat | condition_not_your_turn | condition_hand_fewer_than | condition_cast_another_spell | condition_cast_another_typed_spell | condition_control_many | condition_opponents_control_many | condition_attacked | condition_lost_life | condition_self_is | condition_self_attached | condition_not_type | condition_source_not_creature | condition_it_was | condition_died | condition_left_under | condition_entered_under | condition_monarch | condition_cast | condition_graveyard_size | condition_graveyard_filtered_size | condition_graveyard_has | condition_life | condition_any_player_life | condition_opponent_count | condition_gained_life | condition_no_spell | condition_control_both | condition_card_types_graveyard | condition_distinct_types_two_zones | condition_land_types | condition_poison | condition_commander | condition_lost_amount | condition_no_creatures_died | condition_had_counter | condition_put_counter | condition_all_are | condition_not_their_turn | condition_damage_to_it | condition_that_entered | condition_opponents_control_none | condition_same_color_spent | condition_not_that_players_turn | graveyard_permanents_threshold | condition_entered_under_you | condition_defending_no | condition_property_bounded | condition_property_compared | condition_property_equal | condition_object_state | condition_object_color | condition_it_color | condition_escaped | condition_object_has_property | condition_controller_poison | condition_object_is_kind | condition_top_card_kind | condition_object_is_either_kind | condition_mana_values_graveyard | condition_committed_crime | condition_object_has_keyword | condition_object_lacks_keyword | condition_citys_blessing | condition_full_party | condition_counters_at_least | condition_there_are_counters_at_least | condition_has_counter | condition_no_counters | condition_you_cast | condition_you_cast_from_hand | condition_cast_from_graveyard | condition_no_spells_last_turn | condition_player_cast_spells_last_turn | condition_gained_life_this_turn | condition_drawn_at_least | condition_total_power_at_least | condition_searched_this_way | condition_opponent_controls_more | condition_different_powers | condition_equipped | condition_your_turn | condition_completed_dungeon | condition_bargained | condition_opponent_graveyard_at_least | condition_value_compared | condition_object_supertype | condition_entered_this_turn | condition_nth_resolution_this_turn | condition_descended_this_turn | condition_monstrous | condition_enchanted | condition_any_counter | condition_died_under_your_control | condition_died_this_turn_at_least | condition_attacked_total_power | condition_mana_from_spent | condition_cast_spells_this_turn | condition_more_cards_in_hand_than | condition_first_combat_phase | condition_have_initiative | condition_was_cast | condition_evidence_collected | condition_not_starting_player | condition_another_entered_this_turn | condition_permanent_left_this_turn | condition_not_cast_from_hand_this_turn | condition_object_was_predicate | condition_object_was_quality | condition_object_was_nth_cast | condition_it_matches_kind | condition_it_matches_predicate | condition_object_predicate | condition_object_not_predicate | condition_property_parity | condition_most_common_color_tied | condition_most_common_color_chosen_player | condition_control_at_least_other | condition_control_qualified_count | condition_control_shared_group | condition_control_chosen_type_more | condition_cast_instant_sorcery_threshold | condition_entry_and_history | condition_graveyard_count_have | condition_graveyard_count_are | condition_event_group_graveyard_count | condition_controlled_attacking | condition_control_each_color | condition_player_empty_hand | condition_cycled_at_least | condition_owned_graveyard_from_battlefield | condition_existential_hand | condition_no_opponent_history | condition_cast_filtered_threshold | condition_no_controller_history_this_turn | condition_any_graveyard_threshold | condition_object_attack_history | condition_its_night | condition_no_opponent_controls_a | condition_life_events_this_turn | condition_owned_card_arrival | condition_owned_cards_arrival_at_least | condition_object_shares_name | condition_object_lacks_shared_name | condition_library_none | condition_library_you_threshold | draw_library_threshold_condition | condition_player_life_history | condition_object_was_damage | condition_object_wasnt_damage | condition_named_permanent_present | condition_had_enter_under | condition_self_two_states_counter | condition_opponent_caused_history | condition_not_exerted_this_turn | condition_historical_object | condition_crewed_object | condition_damage_total_history | condition_damage_occurrence_history | condition_damage_excess_history | condition_maximum_life | condition_opponent_entry_plural | condition_opponent_entry_a | condition_opponent_entry_an | condition_defending_player_count | condition_devotion_pair_less | condition_control_unowned_count | condition_discard_history | condition_no_cast_this_turn | condition_history_token_this | condition_history_draw_last | condition_history_draw_this | condition_history_life_last | condition_history_life_total_this | condition_history_graveyard_departure | condition_you_history_this_turn | condition_you_roll_history_this_turn | condition_source_damage_threshold | condition_no_subtype_token | condition_exile_threshold | condition_own_exile_cards | condition_they_own_exile_cards | condition_opponent_cast_filtered_spell | condition_graveyard_cast_or_activation | condition_no_play_from_exile_this_turn | condition_event_wasnt_sacrifice | condition_object_wasnt_predicate | condition_opponent_hand_empty | condition_opponent_controls_count | condition_controller_history_this_turn | condition_you_guessed_named_card | condition_you_havent_history | condition_any_counters_at_least | condition_graveyard_position_above | condition_event_subject_attacked_history | condition_player_last_turn_history | condition_you_had_entry_last_turn | condition_object_has_no_named_counters | condition_control_the_extreme | condition_object_past_origin_alternative | condition_object_not_supertype | condition_attacking_threshold | condition_controller_graveyard_at_least | condition_control_counter_an | condition_hand_filtered_threshold | condition_any_player_controls | condition_any_library_size | condition_attacked_with_spacecraft | condition_owned_hand_from_battlefield | condition_exactly_one_attacking | condition_exactly_many_attacking | condition_you_control_object | condition_your_library_empty | condition_control_another_or_an | condition_owned_cards_elsewhere_threshold | condition_all_graveyards_filtered_size | condition_no_activation_this_turn | condition_control_counter_threshold | condition_you_had_entry_this_turn | condition_player_owns_exiled_cards | condition_exact_hand_cards | condition_exact_hand_card | condition_ring_temptations_at_least | condition_existential_discard_history | condition_control_either_named_permanent | condition_graveyard_no_cards | condition_targets_population | condition_as_cast_reveal_or_control | condition_controlled_counter_threshold | condition_control_no_suspected | condition_singular_filtered_card_in_graveyard | condition_opponent_owned_graveyard_arrivals | condition_no_exhaust_activation | condition_targets_permanent | condition_damage_distinct_sources_this_turn | condition_equipped_stat_comparison | condition_you_control_counter_attacked | condition_control_named_pair | condition_you_rolled_value_this_turn | condition_hand_exact_alternatives | condition_player_threshold_shared | condition_control_fewer_shared | condition_property_exact | condition_property_either | condition_possessive_base_change | condition_possessive_cost_paid | condition_attack_subject_pair | condition_attack_subject_single | condition_unspent_mana_at_least | condition_both_life_events_this_turn | condition_controlled_since | condition_cast_in_window | condition_graveyard_fewer_than | condition_graveyard_permanent_type_count | condition_another_attached | condition_control_excluding_two | condition_two_graveyard_card_kinds | condition_cast_not_from_caster_hand | condition_cast_from_caster_hand | condition_cast_other_named_game | condition_he_was_not_type | condition_source_damaged_opponent_turn | condition_object_was_dealt_damage_turn | condition_ability_activation_count | condition_coin_outcomes | condition_revealed_named_count | condition_all_players_life | condition_distinct_mana_spent | condition_excess_dealt | condition_graveyard_at_least | shared_literal_fold_764a98aa028f | condition_defending_hand_size | condition_exists_battlefield | condition_blocking_threshold | condition_control_shared_at_least | condition_controlled_object | condition_attached_controlled | condition_discard_family | condition_paid_event_cost | condition_starting_deck_threshold | condition_players_lost_game | condition_player_discarded_turn | condition_self_counters_fewer | condition_self_no_counters | condition_self_started_untapped | condition_life_threshold | condition_counter_history_singular | condition_counter_history_plural | replacement_object_has_toxic | condition_mana_spent_less_than | condition_among_at_least | condition_among_exact | condition_player_more_controlled | condition_it_shares_color_with_an | condition_it_shares_color_with_controlled | condition_attached_controller_other | condition_object_has_keyword_family | condition_card_pool_start | condition_active_card_pool_start | condition_possessive_phase | condition_phase_window | condition_player_damage_history | condition_this_creature_regenerated | condition_you_have_gained_life | condition_you_life_comparison | condition_past_object_predicate | condition_exists_bound_player | condition_exists_possessive_player | condition_you_have_player_state | condition_controller_is_state | condition_game_turn | condition_object_origin_history | condition_owned_named_across_zones | condition_cast_both_spells | condition_exactly_one_counter | condition_exactly_many_counters | condition_cast_using_named_cost | condition_mana_sources_threshold | condition_any_matching_dice | condition_any_damage_source | condition_her_additional_paid | condition_source_damage_history | condition_activation_sacrifice_filter | condition_counter_population_threshold | condition_self_power_at_least | condition_holder_on_battlefield | condition_three_zone_card_threshold | condition_spell_alternative_cost_paid | condition_damage_source_filter | condition_owned_three_zone_count | condition_die_result_comparison | condition_own_ordinal_turns | condition_event_group_none_cast | condition_event_group_no_mana_spent | condition_event_group_no_mana_spent_normalized | condition_no_colored_mana_spent | condition_singular_attacking_player | condition_alternative_mana_paid | condition_you_win_bidding | condition_linked_distinct_mana_values | condition_counter_removed_controlled | condition_counter_permanent_graveyard | condition_counter_permanent_graveyard_a | condition_self_on_battlefield | condition_controlled_graveyard_from_battlefield | condition_your_combat_phase | condition_counted_zone_history | condition_threshold_zone_history | condition_other_zone_history | condition_devotion_pair_minimum | condition_object_lacks_keyword_family | condition_exists_each_player | condition_targets_filtered_spell | condition_history_some_event_this_turn | condition_history_no_event_this_turn | condition_no_objects_with_history | linked_play_opponent_damage | condition_counters_at_least_him | condition_holder_unblocked | condition_object_counter_test | condition_quantified_player | condition_object_counter_threshold | condition_object_exact_counter | condition_player_combat_damage_threshold | condition_red_green_spent | condition_object_hasnt_dealt_damage_yet | condition_negated_event_outcome | condition_attached_controller_none_other | condition_absent_player_state | condition_event_player_no_counters | condition_objects_with_counter_threshold | condition_not_completed_named_dungeon | condition_combat_population | condition_it_least_stat_tied | condition_battlefield_subject_an | condition_battlefield_subject_a | condition_exists_battlefield_predicate | condition_control_none_keyword | condition_difference_bounded | condition_opponent_life_against_another | condition_not_all_colors | condition_player_starting_life_fraction | condition_player_exact_life | condition_any_linked_exile_cards | condition_snow_mana_spent | condition_self_damage_another_turn | condition_anaphoric_past_spell_kind | condition_active_opponent_turn | condition_dice_count_comparison | condition_the_player_guess_outcome | condition_object_prospective | condition_you_sacrificed_this_turn | condition_card_exile_this_turn | condition_opponent_cast_mana_value | condition_white_distinct_symbol_spent | condition_hand_any_card | condition_hand_more_one_card | condition_hand_more_cards | condition_green_pair_spent | condition_sneak_paid_this_turn | condition_mana_spent_below_value | condition_greatest_power_tied | condition_control_base_comparison_a | condition_control_base_comparison_an | condition_white_other_spent | condition_own_control_object_and_named | condition_opponent_draw_words | condition_opponent_draw_threshold | condition_they_attacked_defender | condition_object_has_relative_stats | condition_not_possessive_phase | condition_control_each_extreme | condition_it_hasnt_dealt_damage_yet | condition_it_shares_most_common_color | condition_this_creature_did_not_attack_turn | condition_you_cast_from_graveyard | condition_you_cast_from_library | condition_there_are_any_counters_at_least | condition_you_didnt_cast_from_zone | condition_play_land_or_cast_outside_hand | condition_opponent_speed_lead | condition_object_attack_or_new_control | condition_devotion_pair_less_words | condition_source_attacked_or_blocked_this_turn | condition_mana_from_spent_to_activate | condition_attack_batch_last_turn | condition_controller_played_land_history | condition_control_four | condition_no_other_or_only_named_hand | condition_was_monarch_turn_began | condition_object_didnt_have_keyword_family | condition_history_draw_more_than | condition_history_filtered_threshold | condition_named_source_entered_this_turn | condition_object_is_extreme_kind | condition_other_blocking_one | condition_no_blocking_plural | condition_event_name_linked_exile | condition_object_counter_parity | condition_control_no_named | condition_control_no_named_an | condition_blue_pair_spent | condition_player_more_than_players | condition_colorless_symbol_spent | condition_your_hand_at_least | condition_no_hand_population | condition_event_subject_mv_was_greater | condition_cast_named_spell_pair | condition_control_negated | condition_property_compared_past | condition_past_property_or_less_h3 | condition_put_counter_source | condition_graveyard_more_than_library | condition_control_an_or_a
+condition_one ::= condition_activation_counters_removed | condition_you_sacrificed_many_this_turn | condition_event_cast_for_emerge | condition_attacked_with_subtype | condition_you_didnt_lose_life_this_turn | condition_defending_has_counter | condition_controller_put_counter_on_self_this_turn | condition_opponent_cast_any_this_turn | condition_rainbow_mana_spent | condition_no_extra_turn_begun | condition_feminine_power_at_least | condition_event_has_more_power_than_source | condition_event_spell_kind | condition_control_differently_named_minimum | condition_permanent_returned_to_hand_this_turn | condition_dilemma_this_turn | condition_object_and_other_attacked_combat | condition_first_combat_own_turn | condition_control_extreme_an | condition_control_extreme_a | condition_player_had_another_entered_turn | condition_not_monarch | activated_ability_nonmana_condition | condition_no_other_attacking_player | condition_history_controlled_damage_to | condition_player_identity | shared_literal_fold_de4a6c23fa99 | condition_control_distinct_names | condition_die_result_at_most | condition_activation_sacrificed_was | condition_number_bounded | condition_additional_paid | condition_beheld | condition_gift_promised | condition_gift_not_promised | condition_battlefield_none | condition_battlefield_threshold | condition_value_parity | condition_most_votes | condition_most_votes_or_tied | condition_planeswalked_this_turn | condition_battlefield_size | condition_battlefield_other_size | condition_starting_life_margin | condition_no_hollow_sentinel | condition_shares_card_type | condition_ring_bearer_choice_other | condition_total_mana_spent | condition_typed_mana_spent | condition_symbol_spent | condition_symbol_pair_spent | condition_it_state | condition_left_battlefield_this_turn | condition_spell_warped_this_turn | condition_not_casters_turn | condition_no_opponent_more_life | condition_attached_named | condition_suspected | condition_not_suspected | condition_kicked_with | condition_kicked_twice | condition_linked_card | condition_it_card | mined_condition | condition_cast_kicked | condition_cast_main_phase | condition_kicked | condition_it_kicked | condition_tribute_unpaid | condition_hand_size | condition_hand_none | condition_control | condition_control_another | condition_attacked_or_blocked_combat | condition_not_your_turn | condition_hand_fewer_than | condition_cast_another_spell | condition_cast_another_typed_spell | condition_control_many | condition_opponents_control_many | condition_attacked | condition_self_is | condition_self_attached | condition_not_type | condition_source_not_creature | condition_it_was | condition_died | condition_left_under | condition_entered_under | condition_monarch | condition_cast | condition_graveyard_size | condition_graveyard_filtered_size | condition_graveyard_has | condition_life | condition_opponent_count | condition_gained_life | condition_control_both | condition_card_types_graveyard | condition_distinct_types_two_zones | condition_land_types | condition_poison | condition_commander | condition_lost_amount | condition_no_creatures_died | condition_had_counter | condition_put_counter | condition_all_are | condition_not_their_turn | condition_damage_to_it | condition_that_entered | condition_opponents_control_none | condition_same_color_spent | condition_not_that_players_turn | graveyard_permanents_threshold | condition_entered_under_you | condition_defending_no | condition_property_bounded | condition_property_compared | condition_property_equal | condition_object_state | condition_object_color | condition_it_color | condition_escaped | condition_object_has_property | condition_controller_poison | condition_object_is_kind | condition_top_card_kind | condition_object_is_either_kind | condition_mana_values_graveyard | condition_committed_crime | condition_object_has_keyword | condition_object_lacks_keyword | condition_citys_blessing | condition_full_party | condition_counters_at_least | condition_there_are_counters_at_least | condition_has_counter | condition_no_counters | condition_you_cast | condition_you_cast_from_hand | condition_cast_from_graveyard | condition_no_spells_last_turn | condition_player_cast_spells_last_turn | condition_gained_life_this_turn | condition_drawn_at_least | condition_total_power_at_least | condition_searched_this_way | condition_opponent_controls_more | condition_different_powers | condition_equipped | condition_your_turn | condition_completed_dungeon | condition_bargained | condition_opponent_graveyard_at_least | condition_value_compared | condition_object_supertype | condition_entered_this_turn | condition_nth_resolution_this_turn | condition_descended_this_turn | condition_monstrous | condition_enchanted | condition_any_counter | condition_died_under_your_control | condition_died_this_turn_at_least | condition_attacked_total_power | condition_mana_from_spent | condition_cast_spells_this_turn | condition_more_cards_in_hand_than | condition_first_combat_phase | condition_have_initiative | condition_was_cast | condition_evidence_collected | condition_not_starting_player | condition_another_entered_this_turn | condition_permanent_left_this_turn | condition_not_cast_from_hand_this_turn | condition_object_was_predicate | condition_object_was_quality | condition_object_was_nth_cast | condition_it_matches_kind | condition_it_matches_predicate | condition_object_predicate | condition_object_not_predicate | condition_property_parity | condition_most_common_color_tied | condition_most_common_color_chosen_player | condition_control_at_least_other | condition_control_qualified_count | condition_control_shared_group | condition_control_chosen_type_more | condition_cast_instant_sorcery_threshold | condition_entry_and_history | condition_graveyard_count_have | condition_graveyard_count_are | condition_event_group_graveyard_count | condition_control_each_color | condition_cycled_at_least | condition_owned_graveyard_from_battlefield | condition_existential_hand | condition_no_opponent_history | condition_cast_filtered_threshold | condition_no_controller_history_this_turn | condition_any_graveyard_threshold | condition_object_attack_history | condition_its_night | condition_no_opponent_controls_a | condition_life_events_this_turn | condition_owned_card_arrival | condition_owned_cards_arrival_at_least | condition_object_shares_name | condition_object_lacks_shared_name | condition_library_none | condition_library_you_threshold | draw_library_threshold_condition | condition_player_life_history | condition_object_was_damage | condition_object_wasnt_damage | condition_named_permanent_present | condition_had_enter_under | condition_self_two_states_counter | condition_opponent_caused_history | condition_not_exerted_this_turn | condition_historical_object | condition_crewed_object | condition_damage_total_history | condition_damage_occurrence_history | condition_damage_excess_history | condition_maximum_life | condition_opponent_entry_plural | condition_opponent_entry_a | condition_opponent_entry_an | condition_defending_player_count | condition_devotion_pair_less | condition_control_unowned_count | condition_discard_history | condition_no_cast_this_turn | condition_history_token_this | condition_history_draw_last | condition_history_draw_this | condition_history_life_last | condition_history_life_total_this | condition_history_graveyard_departure | condition_you_history_this_turn | condition_you_roll_history_this_turn | condition_source_damage_threshold | condition_no_subtype_token | condition_exile_threshold | condition_own_exile_cards | condition_they_own_exile_cards | condition_opponent_cast_filtered_spell | condition_graveyard_cast_or_activation | condition_no_play_from_exile_this_turn | condition_event_wasnt_sacrifice | condition_object_wasnt_predicate | condition_opponent_controls_count | condition_controller_history_this_turn | condition_you_guessed_named_card | condition_you_havent_history | condition_any_counters_at_least | condition_graveyard_position_above | condition_event_subject_attacked_history | condition_player_last_turn_history | condition_you_had_entry_last_turn | condition_object_has_no_named_counters | condition_control_the_extreme | condition_object_past_origin_alternative | condition_object_not_supertype | condition_attacking_threshold | condition_controller_graveyard_at_least | condition_control_counter_an | condition_hand_filtered_threshold | condition_any_player_controls | condition_any_library_size | condition_owned_hand_from_battlefield | condition_exactly_one_attacking | condition_exactly_many_attacking | condition_you_control_object | condition_your_library_empty | condition_control_another_or_an | condition_owned_cards_elsewhere_threshold | condition_all_graveyards_filtered_size | condition_no_activation_this_turn | condition_you_had_entry_this_turn | condition_player_owns_exiled_cards | condition_exact_hand_cards | condition_exact_hand_card | condition_ring_temptations_at_least | condition_existential_discard_history | condition_control_either_named_permanent | condition_graveyard_no_cards | condition_targets_population | condition_as_cast_reveal_or_control | condition_controlled_counter_threshold | condition_control_no_suspected | condition_singular_filtered_card_in_graveyard | condition_opponent_owned_graveyard_arrivals | condition_no_exhaust_activation | condition_targets_permanent | condition_damage_distinct_sources_this_turn | condition_equipped_stat_comparison | condition_you_control_counter_attacked | condition_control_named_pair | condition_you_rolled_value_this_turn | condition_hand_exact_alternatives | condition_player_threshold_shared | condition_control_fewer_shared | condition_property_exact | condition_property_either | condition_possessive_base_change | condition_possessive_cost_paid | condition_attack_subject_pair | condition_attack_subject_single | condition_unspent_mana_at_least | condition_both_life_events_this_turn | condition_controlled_since | condition_cast_in_window | condition_graveyard_fewer_than | condition_graveyard_permanent_type_count | condition_another_attached | condition_two_graveyard_card_kinds | condition_cast_not_from_caster_hand | condition_cast_from_caster_hand | condition_cast_other_named_game | condition_source_damaged_opponent_turn | condition_object_was_dealt_damage_turn | condition_ability_activation_count | condition_coin_outcomes | condition_revealed_named_count | condition_all_players_life | condition_distinct_mana_spent | condition_graveyard_at_least | shared_literal_fold_764a98aa028f | condition_defending_hand_size | condition_exists_battlefield | condition_blocking_threshold | condition_control_shared_at_least | condition_controlled_object | condition_attached_controlled | condition_discard_family | condition_paid_event_cost | condition_starting_deck_threshold | condition_self_counters_fewer | condition_self_no_counters | condition_self_started_untapped | condition_life_threshold | condition_counter_history_singular | condition_counter_history_plural | replacement_object_has_toxic | condition_mana_spent_less_than | condition_among_at_least | condition_among_exact | condition_player_more_controlled | condition_it_shares_color_with_an | condition_it_shares_color_with_controlled | condition_attached_controller_other | condition_object_has_keyword_family | condition_card_pool_start | condition_active_card_pool_start | condition_possessive_phase | condition_phase_window | condition_player_damage_history | condition_this_creature_regenerated | condition_you_have_gained_life | condition_you_life_comparison | condition_past_object_predicate | condition_exists_bound_player | condition_exists_possessive_player | condition_you_have_player_state | condition_controller_is_state | condition_game_turn | condition_object_origin_history | condition_owned_named_across_zones | condition_cast_both_spells | condition_exactly_one_counter | condition_exactly_many_counters | condition_cast_using_named_cost | condition_mana_sources_threshold | condition_any_matching_dice | condition_her_additional_paid | condition_source_damage_history | condition_activation_sacrifice_filter | condition_counter_population_threshold | condition_self_power_at_least | condition_holder_on_battlefield | condition_three_zone_card_threshold | condition_spell_alternative_cost_paid | condition_damage_source_filter | condition_die_result_comparison | condition_own_ordinal_turns | condition_event_group_none_cast | condition_event_group_no_mana_spent_normalized | condition_no_colored_mana_spent | condition_singular_attacking_player | condition_alternative_mana_paid | condition_you_win_bidding | condition_linked_distinct_mana_values | condition_counter_removed_controlled | condition_counter_permanent_graveyard | condition_counter_permanent_graveyard_a | condition_self_on_battlefield | condition_controlled_graveyard_from_battlefield | condition_your_combat_phase | condition_counted_zone_history | condition_threshold_zone_history | condition_other_zone_history | condition_devotion_pair_minimum | condition_object_lacks_keyword_family | condition_exists_each_player | condition_targets_filtered_spell | condition_history_some_event_this_turn | condition_history_no_event_this_turn | condition_no_objects_with_history | linked_play_opponent_damage | condition_counters_at_least_him | condition_holder_unblocked | condition_object_counter_test | condition_quantified_player | condition_object_counter_threshold | condition_object_exact_counter | condition_player_combat_damage_threshold | condition_red_green_spent | condition_object_hasnt_dealt_damage_yet | condition_negated_event_outcome | condition_attached_controller_none_other | condition_absent_player_state | condition_event_player_no_counters | condition_objects_with_counter_threshold | condition_not_completed_named_dungeon | condition_combat_population | condition_it_least_stat_tied | condition_battlefield_subject_an | condition_battlefield_subject_a | condition_exists_battlefield_predicate | condition_control_none_keyword | condition_difference_bounded | condition_opponent_life_against_another | condition_not_all_colors | condition_player_starting_life_fraction | condition_player_exact_life | condition_any_linked_exile_cards | condition_snow_mana_spent | condition_self_damage_another_turn | condition_anaphoric_past_spell_kind | condition_active_opponent_turn | condition_dice_count_comparison | condition_object_prospective | condition_you_sacrificed_this_turn | condition_card_exile_this_turn | condition_opponent_cast_mana_value | condition_hand_any_card | condition_hand_more_one_card | condition_hand_more_cards | condition_green_pair_spent | condition_sneak_paid_this_turn | condition_mana_spent_below_value | condition_greatest_power_tied | condition_control_base_comparison_a | condition_control_base_comparison_an | condition_white_other_spent | condition_own_control_object_and_named | condition_opponent_draw_words | condition_they_attacked_defender | condition_object_has_relative_stats | condition_not_possessive_phase | condition_control_each_extreme | condition_it_hasnt_dealt_damage_yet | condition_it_shares_most_common_color | condition_this_creature_did_not_attack_turn | condition_you_cast_from_graveyard | condition_you_cast_from_library | condition_there_are_any_counters_at_least | condition_you_didnt_cast_from_zone | condition_play_land_or_cast_outside_hand | condition_opponent_speed_lead | condition_object_attack_or_new_control | condition_devotion_pair_less_words | condition_source_attacked_or_blocked_this_turn | condition_mana_from_spent_to_activate | condition_attack_batch_last_turn | condition_controller_played_land_history | condition_control_four | condition_no_other_or_only_named_hand | condition_was_monarch_turn_began | condition_object_didnt_have_keyword_family | condition_history_draw_more_than | condition_history_filtered_threshold | condition_named_source_entered_this_turn | condition_object_is_extreme_kind | condition_other_blocking_one | condition_no_blocking_plural | condition_event_name_linked_exile | condition_object_counter_parity | condition_control_no_named | condition_control_no_named_an | condition_blue_pair_spent | condition_player_more_than_players | condition_colorless_symbol_spent | condition_your_hand_at_least | condition_no_hand_population | condition_event_subject_mv_was_greater | condition_cast_named_spell_pair | condition_control_negated | condition_property_compared_past | condition_past_property_or_less_h3 | condition_put_counter_source | condition_graveyard_more_than_library | condition_control_an_or_a
 
 /* @sem Condition::PlayerState{player:AbilityController, state:FullParty} */
 condition_full_party ::= "you" "have" "a" "full" "party"
@@ -156,9 +156,6 @@ condition_control_none ::= condition_control_subject "no" filter_plural
 /* @sem Condition::Compare{left:EventHistory{event:Player{event:Attacks, players:One(PlayerRef::AbilityController)}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Expr::Constant(1)}} */
 condition_attacked ::= "you" "attacked" ("with" "creatures")? "this" "turn"
 
-/* @sem Condition::ExistsPlayer{players:$event_player, binding:0, condition:Compare{left:EventHistory{event:Player{event:LosesLife, players:One(PlayerRef::Bound(0))}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Expr::Constant(1)}}} */
-condition_lost_life ::= event_player "lost" "life" "this" "turn"
-
 /* @sem Condition::ObjectMatches{object:ObjectRef::Source, filter:$condition_state} */
 condition_self_is ::= self_text "is" condition_state
 
@@ -225,17 +222,11 @@ condition_graveyard_has ::= ("there's" | "there" "is") ("a" | "an") card_filter 
 
 /* @sem Condition::Compare{left:Expr::PlayerNumber{player:$condition_player, number:Life}, test:NumberTest::Compare{comparison:$bound_words, value:$number}} */
 condition_life ::= condition_player ("has" | "have") number bound_words "life"
-/* Some player's life total is within the bound. */
-/* @sem Condition::ExistsPlayer{players:All, binding:0, condition:Compare{left:PlayerNumber{player:Bound(0), number:Life}, test:NumberTest::Compare{comparison:$bound_words, value:$number}}} */
-condition_any_player_life ::= "a" "player" "has" number bound_words "life"
 /* @sem Condition::Compare{left:CountPlayers(OpponentsOf(AbilityController)), test:NumberTest::Compare{comparison:$bound_words, value:$count}} */
 condition_opponent_count ::= "you" "have" count bound_words "opponents"
 
 /* @sem Condition::Compare{left:EventHistory{event:Player{event:GainsLife, players:One(PlayerRef::AbilityController)}, window:ThisTurn, measure:TotalAmount}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$number}} */
 condition_gained_life ::= "you" "gained" number "or" "more" "life" "this" "turn"
-
-/* @sem Condition::Not(Condition::Compare{left:EventHistory{event:Spell{event:Cast, players:One(@that_player), spells:Any}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Expr::Constant(1)}}) */
-condition_no_spell ::= "that" "player" "didn't" "cast" "a" "spell" "this" "turn"
 
 /* @sem Condition::Compare{left:Expr::CountDistinct{objects:Zone{scope:Players{zone:Graveyard, players:One(PlayerRef::AbilityController)}, kind:Card, filter:Any}, property:CardTypes}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$count}} */
 condition_card_types_graveyard ::= "there" "are" count "or" "more" "card" "types" "among" "cards" "in" "your" "graveyard"
@@ -347,14 +338,10 @@ condition_it_kicked ::= "it" "was" "kicked"
 /* @sem Condition::ObjectMatches{object:EventSubject, filter:State(TributeNotPaid)} */
 condition_tribute_unpaid ::= "tribute" "wasn't" "paid"
 
-condition_it_card ::= condition_card_single | condition_card_either
+condition_it_card ::= condition_card_single
 
 /* @sem Condition::ObjectMatches{object:@current_it, filter:$card_filter} */
 condition_card_single ::= "it's" ("a" | "an") card_filter "card"
-
-/* A card's current characteristics may differ from its departed permanent. */
-/* @sem Condition::ObjectMatches{object:@current_it, filter:AnyOf([$card_filter, $card_filter_2])} */
-condition_card_either ::= "it's" ("a" | "an") card_filter "or" (("a" | "an"))? card_filter "card"
 
 /* A paid named kicker remains distinct from being kicked at all or twice. */
 /* @sem %object_matches($kicked_subject, $kicker_test_with) */
@@ -444,9 +431,6 @@ condition_that_player_more_cards ::= "that" "player" "has" "more" "cards" "in" "
 /* @sem Condition::Compare{left:CountObjects(Zone{scope:Players{zone:Hand, players:One(Chosen)}, kind:Card, filter:Any}), test:NumberTest::Compare{comparison:Greater, value:CountObjects(Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:Any})}} */
 condition_chosen_player_more_cards ::= "that" "player" "has" "more" "cards" "in" "hand" "than" "you"
 
-/* This is the creature chosen during the Ring event, not a current bearer query. */
-/* @sem Condition::RingBearerChosen($filter_phrase) */
-condition_ring_bearer_choice ::= "you" "chose" ("a" | "an") filter_phrase "as" "your" "Ring-bearer"
 /* @sem Condition::RingBearerChosen(@and(ObjectFilter::Not(SameObject($object_ref)), $filter_phrase)) */
 condition_ring_bearer_choice_other ::= "you" "chose" ("a" | "an") filter_phrase "other" "than" object_ref "as" "your" "Ring-bearer"
 
@@ -463,9 +447,6 @@ condition_no_hollow_sentinel ::= "you" "don't" "control" "a" "creature" "named" 
 
 /* @sem Condition::Compare{left:PlayerNumber{player:AbilityController, number:Life}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Add([StartingLife(AbilityController), $value])}} */
 condition_starting_life_margin ::= "your" "life" "total" "is" "at" "least" value "greater" "than" "your" "starting" "life" "total"
-
-/* @sem Condition::Compare{left:PlayerNumber{player:AbilityController, number:Life}, test:NumberTest::Compare{comparison:Greater, value:StartingLife(AbilityController)}} */
-condition_above_starting_life ::= "your" "life" "total" "is" "greater" "than" "your" "starting" "life" "total"
 
 /* At least a number of counters of a kind on an object. */
 /* @sem Condition::ObjectMatches{object:$object_ref, filter:Counters(_{kind:$counter_kind, comparison:GreaterOrEqual, value:$value})} */
@@ -853,9 +834,6 @@ event_group_graveyard_origin ::= "entered" "from" "a" "graveyard" "or" "was" "ca
 /* @sem Condition::Compare{left:CountObjects(Matching{objects:EventGroup, filter:$event_group_graveyard_origin}), test:$condition_at_least} */
 condition_event_group_graveyard_count ::= condition_at_least "of" "them" event_group_graveyard_origin
 
-/* @sem Condition::Compare{left:CountObjects(Matching{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_phrase, ObjectFilter::ControlledBy(One(AbilityController)))}, filter:Attacking}), test:Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
-condition_controlled_attacking ::= ("a" | "an") filter_phrase "you" "control" "is" "attacking"
-
 /* @sem Condition::Compare{left:CountDistinct{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_phrase, ObjectFilter::ControlledBy(One(AbilityController)))}, property:Colors}, test:Compare{comparison:Equal, value:Constant(5)}} */
 condition_control_each_color ::= "you" "control" "a" filter_phrase "of" "each" "color"
 
@@ -874,9 +852,6 @@ condition_cycled_at_least ::= "you" "cycled" value "or" "more" "cards" "this" "t
 
 /* @sem Condition::Compare{left:EventHistory{event:ZoneChange{objects:@and($filter_phrase, ObjectFilter::OwnedBy(One(AbilityController))), from:Battlefield, to:Graveyard}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
 condition_owned_graveyard_from_battlefield ::= ("a" | "an") filter_phrase "was" "put" "into" "your" "graveyard" "from" "the" "battlefield" "this" "turn"
-
-/* @sem Condition::ExistsPlayer{players:$event_player, binding:0, condition:Compare{left:CountObjects(Zone{scope:Players{zone:Hand, players:One(Bound(0))}, kind:Card, filter:Any}), test:NumberTest::Compare{comparison:Equal, value:Constant(0)}}} */
-condition_player_empty_hand ::= event_player "has" "no" "cards" "in" "hand"
 
 /* A quantified player's hand and its independent numerical test. */
 /* @sem Condition::ExistsPlayer{players:$event_player, binding:0, condition:Compare{left:CountObjects(Zone{scope:Players{zone:Hand, players:One(Bound(0))}, kind:Card, filter:Any}), test:$existential_hand_test}} */
@@ -1291,10 +1266,6 @@ condition_event_wasnt_sacrifice ::= "it" "wasn't" "sacrificed"
 /* @sem Condition::ExistsPlayer{players:OpponentsOf(AbilityController), binding:0, condition:Compare{left:CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_plural, ObjectFilter::ControlledBy(One(Bound(0))))}), test:NumberTest::Compare{comparison:$bound_words, value:$count}}} */
 condition_opponent_controls_count ::= "an" "opponent" "controls" count bound_words filter_plural
 
-/* The empty hand belongs to the same existentially bound opponent. */
-/* @sem Condition::ExistsPlayer{players:OpponentsOf(AbilityController), binding:0, condition:Compare{left:CountObjects(Zone{scope:Players{zone:Hand, players:One(Bound(0))}, kind:Card, filter:Any}), test:NumberTest::Compare{comparison:Equal, value:Constant(0)}}} */
-condition_opponent_hand_empty ::= "an" "opponent" "has" "no" "cards" "in" "hand"
-
 /* The enlisted object filter and the subject of its history remain independent. */
 /* @sem ObjectFilter::History{event:Enlisted($filter_phrase), window:ThisCombat} */
 object_enlisted_combat ::= "enlisted" "a" filter_phrase "this" "combat"
@@ -1335,10 +1306,7 @@ object_attacked_defender_turn ::= "attacked" "a" filter_phrase "this" "turn"
 /* @sem Condition::NotedForDraft{player:AbilityController, note:_{kind:Guessed, player:AbilityController, card:$draft_guessed_card_name}} */
 condition_you_guessed_named_card ::= "you" "guessed" "correctly" "for" "a" "card" "named" draft_guessed_card_name
 
-draft_guessed_card_name ::= draft_guessed_self_name | referenced_card_name
-
-/* @sem String::@card_name */
-draft_guessed_self_name ::= SELF_NAME
+draft_guessed_card_name ::= referenced_card_name
 
 /* Player history, its negation and its time window remain independent operands. */
 /* @sem Condition::Not(Condition::PlayerDid{player:AbilityController, event:$you_past_history, window:$your_history_window}) */
@@ -1541,10 +1509,6 @@ library_size_test ::= condition_at_least | library_size_at_most
 /* @sem NumberTest::Compare{comparison:LessOrEqual, value:$value} */
 library_size_at_most ::= value "or" "fewer"
 
-/* The attacking object's controller is recorded at the attack event. */
-/* @sem Condition::Compare{left:EventHistory{event:Object{event:Attacks, objects:AllOf([Subtype(Spacecraft), ControlledBy(One(AbilityController))])}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
-condition_attacked_with_spacecraft ::= "you" "attacked" "with" "a" "Spacecraft" "this" "turn"
-
 /* @sem Condition::Compare{left:EventHistory{event:ZoneChange{objects:@and($filter_phrase, ObjectFilter::OwnedBy(One(AbilityController))), from:Battlefield, to:Hand}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
 condition_owned_hand_from_battlefield ::= ("a" | "an") filter_phrase "was" "put" "into" "your" "hand" "from" "the" "battlefield" "this" "turn"
 
@@ -1592,9 +1556,6 @@ condition_no_activation_this_turn ::= "you" "didn't" "activate" activated_abilit
 /* This restriction names the same card that holds the activation. */
 /* @sem ActivationLimits::ActivationLimits{condition:ObjectMatches{object:$self_ref_holder, filter:InZone(Players{zone:Graveyard, players:One(AbilityController)})}} */
 limit_self_in_your_graveyard ::= "activate" "only" "if" self_ref_holder "is" "in" "your" "graveyard"
-
-/* @sem Condition::Compare{left:CountObjects(Zone{scope:Players{zone:Battlefield, players:One($condition_control_subject)}, kind:Permanent, filter:AllOf([$filter_phrase, Counters(_{kind:$counter_kind, comparison:GreaterOrEqual, value:$value})])}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
-condition_control_counter_threshold ::= condition_control_subject "a" filter_phrase "with" value "or" "more" counter_kind "counters" "on" "it"
 
 /* The player bound by this state condition owns the counted graveyard. */
 /* @sem Condition::ExistsPlayer{players:One(AbilityController), binding:0, condition:Compare{left:CountObjects(Zone{scope:Players{zone:Graveyard, players:One(Bound(0))}, kind:Card, filter:$graveyard_counted_cards}), test:$graveyard_state_test}} */
@@ -1905,10 +1866,6 @@ condition_another_attached ::= "another" filter_phrase "is" "attached" "to" obje
 /* @sem PlayerSet::Matching{binding:0, condition:Compare{left:CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plural, ControlledBy(One(Bound(0)))])}), test:NumberTest::Compare{comparison:LessOrEqual, value:$value}}} */
 players_controlling_at_most ::= "that" "player" "controls" value "or" "fewer" filter_plural
 
-/* The two excluded references remain independent of the controller and filter. */
-/* @sem Condition::Compare{left:CountObjects(Zone{scope:Players{zone:Battlefield, players:One($condition_control_subject)}, kind:Permanent, filter:AllOf([$filter_phrase, Any, Not(SameObject($object_ref)), Not(SameObject($object_ref_2))])}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
-condition_control_excluding_two ::= condition_control_subject "a" filter_phrase "other" "than" object_ref "or" object_ref
-
 /* The following condition establishes the unique creature for its anaphor. */
 /* @sem Condition::Compare{left:CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([CardType(Creature), ControlledBy(One(AbilityController))])}), test:NumberTest::Compare{comparison:Equal, value:Constant(1)}} */
 condition_control_exactly_one_creature ::= "you" "control" "exactly" "one" "creature"
@@ -1947,10 +1904,6 @@ condition_cast_other_named_game ::= "you've" "cast" "another" "spell" "named" re
 
 /* @sem Condition::ObjectMatches{object:@self, filter:Not(Cast{from:Players{zone:Hand, players:One(CasterOf(Candidate))}})} */
 condition_cast_not_from_caster_hand ::= self_spell "was" "cast" "from" "anywhere" "other" "than" "your" "hand"
-
-/* The past-tense pronoun refers to the event subject in its enclosing frame. */
-/* @sem Condition::ObjectMatches{object:@it, filter:ObjectFilter::Not($filter_phrase)} */
-condition_he_was_not_type ::= "he" "wasn't" "a" filter_phrase
 
 /* @sem Condition::ObjectMatches{object:Source, filter:Condition(Compare{left:EventHistory{event:Damage(_{source_kind:Permanent, sources:SameObject(Candidate), recipients:Players(OpponentsOf(AbilityController)), kind:Any, grouping:SourceRecipient, subject:Source}), window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}})} */
 condition_source_damaged_opponent_turn ::= "this" "creature" "dealt" "damage" "to" "an" "opponent" "this" "turn"
@@ -1991,12 +1944,6 @@ activation_mana_colors ::= "colors" "of" "mana" "were" "spent" "to" "activate" "
 
 /* @sem Condition::Compare{left:$activation_mana_colors, test:NumberTest::Compare{comparison:Equal, value:$value}} */
 condition_distinct_mana_spent ::= "exactly" value activation_mana_colors
-
-/* @sem Expr::ExcessDamage{result:@prior, to:Any} */
-excess_damage_dealt ::= "excess" "damage" "was" "dealt" "this" "way"
-
-/* @sem Condition::Compare{left:$excess_damage_dealt, test:NumberTest::Compare{comparison:Greater, value:Constant(0)}} */
-condition_excess_dealt ::= excess_damage_dealt
 
 replacement_object_condition ::= condition_or_if_it_a | replacement_it_an | replacement_it_blocking | replacement_object_has_toxic
 
@@ -2082,14 +2029,6 @@ card_count_at_least ::= value "or" "more" "cards"
 /* Event history belongs to the named object, independent of a later effect's recipient. */
 /* @sem Condition::ObjectMatches{object:$object_ref, filter:Condition(Compare{left:EventHistory{event:Damage(_{source_kind:Any, sources:Any, recipients:Objects(SameObject(Candidate)), kind:Any, grouping:SourceRecipient, subject:Recipient}), window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}})} */
 condition_object_was_dealt_damage_turn ::= object_ref "was" "dealt" "damage" "this" "turn"
-
-/* The existential binds one player throughout the discard history query. */
-/* @sem Condition::ExistsPlayer{players:All, binding:0, condition:Compare{left:EventHistory{event:Discard(_{players:One(Bound(0)), cards:Any, kind:Any, grouping:Card}), window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$card_count}}} */
-condition_player_discarded_turn ::= "a" "player" "discarded" card_count "this" "turn"
-
-/* Count all players who have already lost the game. */
-/* @sem Condition::Compare{left:Game(PlayersWhoLost), test:NumberTest::Compare{comparison:GreaterOrEqual, value:$number}} */
-condition_players_lost_game ::= number "or" "more" "players" "have" "lost" "the" "game"
 
 /* Counter thresholds and turn-start state of the explicitly named source. */
 /* @sem Condition::ObjectMatches{object:$self_explicit_ref, filter:Counters(_{kind:$counter_kind, comparison:LessOrEqual, value:$number})} */
@@ -2483,13 +2422,6 @@ dice_results_at_least ::= "those" "results" "was" value "or" "higher"
 /* @sem Condition::Compare{left:$dice_results_at_least, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
 condition_any_matching_dice ::= "any" "of" dice_results_at_least
 
-/* Sources of the damage in the current event, filtered independently. */
-/* @sem ObjectSet::Matching{objects:Damage(Source), filter:$filter_phrase} */
-damage_sources_matching ::= "that" "damage" "was" "dealt" "by" "a" filter_phrase
-
-/* @sem Condition::Compare{left:CountObjects($damage_sources_matching), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
-condition_any_damage_source ::= "any" "of" damage_sources_matching
-
 /* The pronoun denotes the current ability's source or event subject. */
 /* @sem Condition::ObjectMatches{object:@self, filter:State(CostPaid(Additional))} */
 condition_her_additional_paid ::= "her" "additional" "cost" "was" "paid"
@@ -2568,10 +2500,6 @@ comparison_type ::= plural_creature | plural_artifact | plural_enchantment | plu
 /* @sem Condition::Compare{left:CountObjects(Matching{objects:Damage(Source), filter:$filter_phrase}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
 condition_damage_source_filter ::= "any" "of" "that" "damage" "was" "dealt" "by" "a" filter_phrase
 
-/* Count the same card filter across the controller's three printed zones. */
-/* @sem Condition::Compare{left:Expr::CountObjects(Union([Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$card_filter}, Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:$card_filter}, Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:$card_filter}])), test:NumberTest::Compare{comparison:GreaterOrEqual, value:$count}} */
-condition_owned_three_zone_count ::= "there" "are" count "or" "more" card_filter "cards" "among" "cards" "in" "your" "graveyard" "," "hand" "," "and" "library"
-
 /* Compare the latest die roll with a value computed in the current scope. */
 /* @sem Condition::Compare{left:$value_die_result, test:$die_result_comparison_test} */
 condition_die_result_comparison ::= value_die_result "is" die_result_comparison_test
@@ -2586,10 +2514,6 @@ condition_own_ordinal_turns ::= "it's" "your" resolution_ordinal "," resolution_
 /* The event group retains the cards whose entry caused this trigger. */
 /* @sem Condition::Compare{left:CountObjects(Matching{objects:EventGroup, filter:Cast{}}), test:NumberTest::Compare{comparison:Equal, value:Constant(0)}} */
 condition_event_group_none_cast ::= "none" "of" "them" "were" "cast"
-
-/* No member of the group had positive mana spent on its cast. */
-/* @sem Condition::Compare{left:CountObjects(Matching{objects:EventGroup, filter:Not(Condition(Compare{left:ManaSpent{object:Candidate, filter:_{}, aggregation:Count}, test:NumberTest::Compare{comparison:Equal, value:Constant(0)}}))}), test:NumberTest::Compare{comparison:Equal, value:Constant(0)}} */
-condition_event_group_no_mana_spent ::= "no" "mana" "was" "spent" "to" "cast" "them"
 
 /* Canonical object-bound negation has the same candidate scope. */
 /* @sem Condition::Compare{left:CountObjects(Matching{objects:EventGroup, filter:Condition(Not(Compare{left:ManaSpent{object:Candidate, filter:_{}, aggregation:Count}, test:NumberTest::Compare{comparison:Equal, value:Constant(0)}}))}), test:NumberTest::Compare{comparison:Equal, value:Constant(0)}} */
@@ -2834,16 +2758,13 @@ instructions_optional_destroy_graveyard_arrival_nested ::= "you" "may" "destroy"
 /* @sem %object_matches($object_ref, $object_counter_test) */
 condition_object_counter_test ::= object_ref object_counter_test
 
-object_counter_test ::= counter_test_lacks_named_an_it | counter_test_had_minimum_it | counter_test_has_named_him | counter_test_has_even_it
+object_counter_test ::= counter_test_lacks_named_an_it | counter_test_had_minimum_it | counter_test_has_named_him
 
 /* @sem ObjectFilter::Counters{kind:$counter_kind, comparison:GreaterOrEqual, value:$value} */
 counter_test_had_minimum_it ::= "had" value "or" "more" counter_kind "counters" "on" "it"
 
 /* @sem ObjectFilter::Counters{kind:$counter_kind, comparison:Greater, value:Constant(0)} */
 counter_test_has_named_him ::= "has" "a" counter_kind "counter" "on" "him"
-
-/* @sem ObjectFilter::Counters{comparison:SameParity, value:Constant(0)} */
-counter_test_has_even_it ::= "has" "an" "even" "number" "of" "counters" "on" "it"
 
 /* The active player and step both constrain a static effect's window. */
 /* @sem Condition::AllOf([PlayerIsActive(AbilityController), Window(EndStep)]) */
@@ -3030,7 +2951,7 @@ condition_battlefield_subject_a ::= "a" battlefield_singular_population "is" "on
 /* @sem Condition::Compare{left:CountObjects(Matching{objects:$counter_kind_source_population, filter:$battlefield_present_predicate}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
 condition_exists_battlefield_predicate ::= counter_kind_source_population battlefield_present_predicate
 
-battlefield_present_predicate ::= counter_test_has_named_it | counter_test_has_even_it
+battlefield_present_predicate ::= counter_test_has_named_it
 
 /* @sem ObjectFilter::Counters{kind:$counter_kind, comparison:Greater, value:Constant(0)} */
 counter_test_has_named_it ::= "has" "a" counter_kind "counter" "on" "it"
@@ -3226,11 +3147,6 @@ self_damage_another_history ::= "dealt" "damage" "to" "another" filter_phrase "t
 /* @sem ObjectFilter::$filter_or_nontype_adjective */
 single_exile_arrival_filter ::= "a" filter_or_nontype_adjective "card" "is" "exiled" "this" "way"
 
-/* Bind the condition to this controller's discard, including when printing edited IR. */
-/* @prefer always */
-/* @sem Instruction::[Effect{result:@next, operation:Draw{players:One(AbilityController), amount:$card_count}}, Effect{result:@mark, operation:Discard{players:One(AbilityController), amount:$card_count_2, random:false}}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:Before}, filter:$filter_phrase}), test:Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:$instructions}, otherwise:Program{}}] */
-instructions_you_draw_discard_filtered_receipt ::= "draw" card_count "," "then" "discard" card_count "." "if" "you" "discarded" "an" filter_phrase "card" "this" "way" "," instructions
-
 /* The prior object retains its identity when tested by its former spell characteristics. */
 /* @sem %object_matches($it_ordinary_pronoun, $filter_phrase) */
 condition_anaphoric_past_spell_kind ::= it_ordinary_pronoun "was" "a" filter_phrase "spell"
@@ -3336,9 +3252,6 @@ condition_dice_count_comparison ::= dice_results_you_rolled dice_count_test
 /* @sem Condition::Outcome(GuessedWrong) */
 guess_wrong_outcome ::= "guessed" "wrong"
 
-/* @sem Condition::$guess_wrong_outcome */
-condition_the_player_guess_outcome ::= "the" "player" guess_wrong_outcome
-
 /* Prospective actions describe the referenced object, retaining the affected filter. */
 /* @sem %object_matches($object_ref, $prospective_object_filter) */
 condition_object_prospective ::= object_ref prospective_object_filter
@@ -3400,12 +3313,6 @@ condition_attacked_or_blocked_turn ::= object_ref "attacked" "or" "blocked" "thi
 /* @sem Condition::ObjectMatches{object:EventSubject, filter:$filter_phrase} */
 event_subject_is_a_filter ::= "it's" "a" filter_phrase
 
-/* Two distinct colors paid for the same spell. Repeated white uses the separate count-two rule. */
-/* @sem Condition::AllOf([Compare{left:ManaSpent{object:$object_ref, filter:_{colors:[White]}, aggregation:Count}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}, Compare{left:ManaSpent{object:$object_ref, filter:_{colors:[$white_pair_second]}, aggregation:Count}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}]) */
-condition_white_distinct_symbol_spent ::= "{" "W" "}" "{" white_pair_second "}" "was" "spent" "to" "cast" object_ref
-
-white_pair_second ::= red_pair_blue | red_pair_black | conditional_green_pair_red | letter_green
-
 /* Both explicit tests concern the same triggering creature and are complements. */
 /* @sem Program::Program{instructions:[If{condition:ObjectMatches{object:EventSubject, filter:ControlledBy(One(AbilityController))}, then:$program, otherwise:Program{instructions:$event_creature_controller_clause}}]} */
 creature_control_branch ::= program "if" "you" "control" "that" "creature" "." "if" "you" "don't" "control" "it" "," event_creature_controller_clause
@@ -3463,11 +3370,7 @@ condition_green_pair_spent ::= "{" "G" "}" "{" green_pair_second "}" "was" "spen
 
 green_pair_second ::= red_pair_white | red_pair_blue | red_pair_black | conditional_green_pair_red
 
-condition_paid_alternative ::= condition_control_other_event | condition_control_another
-
-/* In this continuation, another excludes the subject of the triggering event. */
-/* @sem Condition::Compare{left:CountObjects(Zone{scope:Players{zone:Battlefield, players:One($condition_control_subject)}, kind:Permanent, filter:@and(ObjectFilter::Not(ObjectFilter::SameObject(ObjectRef::EventSubject)), $filter_phrase)}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
-condition_control_other_event ::= condition_control_subject "another" filter_phrase
+condition_paid_alternative ::= condition_control_another
 
 /* @sem Condition::ObjectMatches{object:Source, filter:State(Bargained)} */
 condition_this_spell_bargained ::= "this" "spell" "was" "bargained"
@@ -3651,10 +3554,6 @@ condition_event_player_relation ::= "your" "opponent"
 /* @sem Condition::Compare{left:CountObjects(Zone{scope:Players{zone:Hand, players:One(EventSubject)}, kind:Card, filter:Any}), test:NumberTest::Compare{comparison:$bound_words, value:$value}} */
 condition_event_player_hand_predicate ::= "has" value bound_words "cards" "in" "hand"
 
-/* One opponent independently satisfies the draw-history threshold. */
-/* @sem Condition::ExistsPlayer{players:OpponentsOf(AbilityController), binding:0, condition:Compare{left:EventHistory{event:Player{event:Draws, players:One(Bound(0))}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}}} */
-condition_opponent_draw_threshold ::= "an" "opponent" "has" "drawn" value "or" "more" "cards" "this" "turn"
-
 /* @prefer always */
 /* @sem Condition::ExistsPlayer{players:OpponentsOf(AbilityController), binding:0, condition:Compare{left:EventHistory{event:Player{event:Draws, players:One(Bound(0))}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$number_words}}} */
 condition_opponent_draw_words ::= "an" "opponent" "has" "drawn" number_words "or" "more" "cards" "this" "turn"
@@ -3747,9 +3646,6 @@ condition_control_extreme_a ::= condition_control_subject "a" filter_nonlist_hea
 
 /* @sem Condition::Compare{left:CountObjects(Zone{scope:Players{zone:Battlefield, players:One($condition_control_subject)}, kind:Permanent, filter:@and($filter_nonlist_head, $modifier_extreme_among)}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
 condition_control_extreme_an ::= condition_control_subject "an" filter_nonlist_head modifier_extreme_among
-
-/* @sem Condition::ObjectMatches{object:@remember_object($object_ref), filter:AnyOf(@unordered([$adjective_color, $adjective_color_2]))} */
-condition_object_color_pair ::= object_ref "is" adjective_color "or" adjective_color
 
 /* @sem Condition::AllOf([Window(FirstCombat), PlayerIsActive(AbilityController)]) */
 condition_first_combat_own_turn ::= "it's" "the" "first" "combat" "phase" "of" "your" "turn"
@@ -4073,10 +3969,6 @@ condition_history_filtered_threshold ::= condition_you history_filtered_action v
 /* @sem Condition::ObjectMatches{object:$self_ref_named, filter:Condition(Compare{left:EventHistory{event:ZoneChange{objects:SameObject(Candidate), to:Battlefield}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}})} */
 condition_named_source_entered_this_turn ::= self_ref_named "entered" "this" "turn"
 
-/* The enclosing trigger proves that its subject is the ability holder. */
-/* @sem Condition::Not(Compare{left:CountObjects(Zone{scope:Players{zone:Battlefield, players:One(AbilityController)}, kind:Permanent, filter:AllOf([Not(SameObject(EventSubject)), $filter_plural])}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}) */
-condition_control_no_other_shared ::= "you" "control" "no" "other" filter_plural
-
 /* @sem Condition::Window(FirstEndStep) */
 condition_first_end_step ::= "it's" "the" "first" "end" "step" "of" "the" "turn"
 
@@ -4304,10 +4196,7 @@ condition_control_not_an ::= "you" "don't" "control" "an" filter_phrase
 condition_property_compared_past ::= condition_property_subject stat "was" stat_comparison value
 
 /* Past-tense upper-bounded property comparison keeping explicit subject, stat, and threshold. */
-condition_past_property_subject_h3 ::= condition_property_subject | condition_that_spell_possessive_h3
-
-/* @sem ObjectRef::@remember_operand(ObjectRef::@qualified_object(ObjectKind::Spell, ObjectFilter::Any)) */
-condition_that_spell_possessive_h3 ::= "that" "spell's"
+condition_past_property_subject_h3 ::= condition_property_subject
 
 /* @sem Condition::ObjectMatches{object:$condition_past_property_subject_h3, filter:ObjectFilter::Property{property:$stat, test:NumberTest::Compare{comparison:LessOrEqual, value:$value}}} */
 condition_past_property_or_less_h3 ::= condition_past_property_subject_h3 stat "was" value "or" "less"
@@ -4409,13 +4298,6 @@ condition_control_an_or_a ::= condition_control_subject "an" filter_type_prefix 
 /* @sem Condition::Compare{left:EventHistory{event:Object{event:Attacks, objects:AllOf([$subtype, ControlledBy(One(AbilityController))])}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
 condition_attacked_with_subtype ::= "you" "attacked" "with" "a" subtype "this" "turn"
 
-/* @sem Condition::Compare{left:EventHistory{event:ZoneChange{objects:AllOf([$filter_phrase, ControlledBy(One(AbilityController))]), to:Battlefield}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
-condition_entered_control_this_turn ::= "a" filter_phrase "entered" "the" "battlefield" "under" "your" "control" "this" "turn"
-
-/* Both predicates are single leaves, so the written order can be replayed. */
-/* @sem Condition::AllOf(@unordered([$condition_died, $condition_object_is_kind])) */
-condition_death_and_type ::= condition_died "and" condition_object_is_kind
-
 /* @prefer always */
 /* @sem Condition::ObjectMatches{object:EventSubject, filter:State(CostPaid(Emerge))} */
 condition_event_cast_for_emerge ::= "it" "was" "cast" "for" "its" "emerge" "cost"
@@ -4431,11 +4313,5 @@ condition_activation_counters_removed ::= "you" "removed" number_words "or" "mor
 /* @sem Condition::AllOf(@unordered([$condition_life, ExistsPlayer{players:OpponentsOf(AbilityController), binding:0, condition:Compare{left:PlayerNumber{player:Bound(0), number:Life}, test:NumberTest::Compare{comparison:$bound_words, value:$number}}}])) */
 condition_paired_life_bounds ::= condition_life "and" "an" "opponent" "has" number bound_words "life"
 
-/* @sem Condition::AllOf(@unordered([$condition_hand_none, $condition_counters_at_least])) */
-condition_empty_hand_and_counters ::= condition_hand_none "and" condition_counters_at_least
-
 /* @sem Condition::AllOf(@unordered([$condition_graveyard_has, $condition_has_counter])) */
 condition_graveyard_card_and_counter ::= condition_graveyard_has "and" condition_has_counter
-
-/* @sem Condition::AllOf(@unordered([$condition_one, $condition_control])) */
-condition_before_control_test ::= condition_one "and" condition_control

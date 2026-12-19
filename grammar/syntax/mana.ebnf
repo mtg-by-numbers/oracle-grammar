@@ -6,7 +6,7 @@ mana_clause ::= mana_clause_plain | mana_clause_plain_you | mana_clause_optional
 mana_clause_plain ::= mana_clause_operation
 /* @sem %effect($add_mana) */
 mana_clause_plain_you ::= "you" add_mana
-mana_clause_operation ::= mana_add_equal_event_stat | mana_add_for_target_cards | add_mana | add_mana_player | add_mana_any_combination | mana_add_counted | mana_add_counted_chosen | mana_add_event_amount_one_color | mana_add_per_history | mana_add_event_combination | mana_defined_x_one_color | mana_add_per_snow_spent | add_mana_for_each | add_mana_for_affected
+mana_clause_operation ::= mana_add_equal_event_stat | mana_add_for_target_cards | add_mana | add_mana_player | add_mana_any_combination | mana_add_counted | mana_add_counted_chosen | mana_add_event_amount_one_color | mana_add_event_combination | mana_defined_x_one_color | mana_add_per_snow_spent | add_mana_for_each | add_mana_for_affected
 
 /* Count the cards in the targeted player's stated zone for each unit. */
 /* @sem Operation::AddMana{players:One(AbilityController), mana:Repeat{amount:$count_each_target_private_cards, production:$mana_for_each_existing, choice:Once}} */
@@ -46,7 +46,7 @@ mana_persists ::= until_end_of_turn "," "you" "don't" "lose" "this" "mana" "as" 
 /* @sem ManaUse::Persists($until_end_of_combat) */
 mana_persists_combat ::= until_end_of_combat "," "you" "don't" "lose" "this" "mana" "as" "steps" "end"
 
-mana_use ::= mana_use_cast_or_activated_reminded | mana_use_cast_or_equip_plural | mana_use_cast_and_activate_source | mana_use_manifest_morph | mana_use_power_up | mana_use_colorless_or_ability | mana_use_chosen_type_pair | mana_use_unowned_spells | mana_use_face_down_or_turn | mana_use_atom | mana_use_either | mana_use_comma_either | mana_use_ability_or_cast | mana_use_three | mana_use_artifact_cast_or_ability | mana_use_cast_activate_pay_colorless | mana_use_cast_chosen_or_activate | mana_use_foretell_or_cast | mana_use_class_level | mana_use_cast_and_unlock_doors
+mana_use ::= mana_use_cast_or_activated_reminded | mana_use_cast_or_equip_plural | mana_use_cast_and_activate_source | mana_use_manifest_morph | mana_use_power_up | mana_use_chosen_type_pair | mana_use_unowned_spells | mana_use_face_down_or_turn | mana_use_atom | mana_use_either | mana_use_comma_either | mana_use_ability_or_cast | mana_use_three | mana_use_artifact_cast_or_ability | mana_use_cast_activate_pay_colorless | mana_use_cast_chosen_or_activate | mana_use_class_level | mana_use_cast_and_unlock_doors
 /* @sem ManaUse::Either([$mana_use_atom, ...$mana_use_tail]) */
 mana_use_either ::= mana_use_atom "or" mana_use_tail
 mana_use_tail ::= mana_use_last | mana_use_more
@@ -224,10 +224,6 @@ mana_use_manifest_morph ::= "cast" "a" filter_phrase "spell" "," "pay" "a" "mana
 
 /* @sem ManaUse::Purpose(AbilityKeyword(PowerUp)) */
 mana_use_power_up ::= "activate" "power-up" "abilities"
-
-/* @prefer always */
-/* @sem ManaUse::Either([CastSpell(Colorless), ActivateAbility{sources:Any, permanents_only:false}]) */
-mana_use_colorless_or_ability ::= "cast" "a" "colorless" "spell" "or" "to" "activate" "an" "ability"
 
 /* @sem ManaUse::Either([CastSpell(AllOf([$filter_phrase, Chosen(CreatureType)])), ActivateAbility{sources:AllOf([$filter_phrase_2, Chosen(CreatureType)]), permanents_only:false}]) */
 mana_use_chosen_type_pair ::= "cast" "a" filter_phrase "spell" "of" "the" "chosen" "type" "or" "activate" "an" "ability" "of" "a" filter_phrase "source" "of" "the" "chosen" "type"
@@ -525,13 +521,6 @@ mana_add_equal_event_stat ::= "add" "an" "amount" "of" mana_production "equal" "
 /* @sem Operation::AddMana{players:One(AbilityController), mana:Repeat{amount:EventAmount, production:ChooseOne([Amount{color:White, amount:Constant(1)}, Amount{color:Blue, amount:Constant(1)}, Amount{color:Black, amount:Constant(1)}, Amount{color:Red, amount:Constant(1)}, Amount{color:Green, amount:Constant(1)}]), choice:Once}} */
 mana_add_event_amount_one_color ::= "add" "that" "much" "mana" "of" "any" "one" "color"
 
-/* The history quantity is independent of the mana produced and its spending restriction. */
-/* @sem Expr::EventHistory{event:Player{event:Draws, players:One(AbilityController)}, window:ThisTurn, measure:Occurrences} */
-mana_drawn_this_turn_count ::= "each" "card" "you've" "drawn" "this" "turn"
-
-/* @sem Operation::AddMana{players:One(AbilityController), mana:Repeat{amount:$mana_drawn_this_turn_count, production:$mana_production, choice:Once}} */
-mana_add_per_history ::= "add" mana_production "for" mana_drawn_this_turn_count
-
 /* A commander is identified by its commander state in the casting restriction. */
 /* @sem ObjectFilter::State(Commander) */
 mana_commander_cast_filter ::= "your" "commander"
@@ -694,11 +683,7 @@ mana_combination_total ::= "X" "mana" "in" "any" "combination" "of" "colors" ","
 mana_combination_total_restricted ::= "add" mana_combination_total "." mana_spend_only "." mana_persists
 
 /* Prefer the plural population when spelling an attacking total. */
-mana_total_population ::= mana_total_attacking | affected
-
-/* @prefer always */
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([Attacking, $attacking_type_plural])} */
-mana_total_attacking ::= "attacking" attacking_type_plural
+mana_total_population ::= affected
 
 /* The event body is independent of the mana production and spell filter. */
 /* @sem Instruction::[Effect{result:@next, operation:AddMana{players:One(AbilityController), mana:$mana_production, restriction:WhenSpent{spells:$spent_qualified_spell, body:Program($program)}}}] */
@@ -757,10 +742,6 @@ mana_use_foretell_cards ::= "foretell" "cards"
 
 /* @sem ObjectFilter::State(Foretold) */
 mana_cast_foretold_spells ::= "spells" "that" "have" "foretell"
-
-/* @prefer always */
-/* @sem ManaUse::Either([$mana_use_foretell_cards, ManaUse::CastSpell($mana_cast_foretold_spells)]) */
-mana_use_foretell_or_cast ::= mana_use_foretell_cards "or" "cast" mana_cast_foretold_spells
 
 /* @sem ManaUse::Purpose(ClassLevel) */
 mana_use_class_level ::= "gain" "a" "Class" "level"

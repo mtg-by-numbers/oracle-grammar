@@ -76,11 +76,9 @@ labelled_basic_landcycling_reminder ::= ability_label "—" "basic" "landcycling
 /* A nonmana payment can include mana before its worded components. */
 /* @sem CostPart::[$cost_mana, ...$keyword_after_mana] */
 keyword_mixed_cost ::= cost_mana "," keyword_after_mana
-keyword_after_mana ::= keyword_after_mana_one | keyword_after_mana_more
+keyword_after_mana ::= keyword_after_mana_one
 /* @sem CostPart::[$keyword_word_cost] */
 keyword_after_mana_one ::= "↑" keyword_word_cost
-/* @sem CostPart::[$keyword_word_cost, ...$cost_parts_later] */
-keyword_after_mana_more ::= "↑" keyword_word_cost "," cost_parts_later
 
 /* Worded keyword costs exclude bare mana shorthand; leaves own their meanings. */
 keyword_word_cost ::= casting_keyword_choice_part | cost_words_owned | keyword_word_cost_capital | keyword_nonmana_mined_cost | keyword_draw_cost
@@ -101,7 +99,7 @@ keyword_equip_three_types ::= "equip" equip_three_types keyword_payment
    in the activation announcement. The one-mana color rate is fixed. */
 /* @sem Ability::Activated{origin:Equip, cost:$keyword_payment, limits:_{sorcery:true, modifiers:[ActivationRule(Cost{modifier:Reduce{reductions:[_{amount:$equip_target_reduction}], spill_into_generic:true}})]}, announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:Attach{attachments:One(Source), host:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([CardType(Creature), ControlledBy(One(AbilityController))])}), index:0}}}]}} */
 keyword_equip_target_reduction ::= "equip" keyword_payment "." equip_target_reduction
- equip_target_reduction ::= equip_target_stat_reduction | equip_target_color_reduction | equip_target_counter_reduction
+equip_target_reduction ::= equip_target_stat_reduction | equip_target_color_reduction | equip_target_counter_reduction
 
 /* @sem Expr::ObjectProperty{object:Target{slot:0, index:0}, property:$stat, information:CurrentOrLastKnown} */
 equip_target_stat_reduction ::= "this" "ability" "costs" "{" "X" "}" "less" "to" "activate" "," "where" "X" "is" "the" stat "of" "the" "creature" "it" "targets" "."

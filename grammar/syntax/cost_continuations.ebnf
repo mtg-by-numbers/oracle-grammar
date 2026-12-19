@@ -136,7 +136,7 @@ escape_reminder_head ::= keyword_escape | mechanic_escape_cost | mechanic_escape
 
 /* Attachment continuations name the actual performed movement, not the old
    card, an entering event, or an unrelated token batch. */
-program_sentence_move_attachment ::= move_attachment_return | move_attachment_hand
+program_sentence_move_attachment ::= move_attachment_return
 
 /* The targeted return is a player action; its inner Move owns the receipt used
    by the separately optional attachment. The enclosing payment precedes it. */
@@ -145,11 +145,6 @@ move_attachment_return ::= "you" "may" "return" move_attachment_target "from" "y
 
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:Exactly(Constant(1)), filter:@and($filter_phrase, ObjectFilter::InZone(Players{zone:Graveyard, players:One(AbilityController)}))}), index:0} */
 move_attachment_target ::= "target" filter_phrase "card"
-
-/* The untargeted hand choice is a native move-cost component. Its performed
-   after objects are those that actually entered, under this ability's control. */
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[Move{selections:[_{objects:Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:$filter_phrase}, choose:Exactly(Constant(1))}], destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:Attach{attachments:One($self_explicit_ref), host:Query{objects:CostObjects{payment:Resolution(@marked), component:[0], view:Performed, phase:After}, index:0}}}]}, otherwise:Program{}}]} */
-move_attachment_hand ::= "you" "may" "put" "a" filter_phrase "card" "from" "your" "hand" "onto" "the" "battlefield" "and" "attach" self_explicit_ref "to" "it" "."
 
 /* The closing period owns the entire reflexive body. A preceding program is
    spliced before the payment without letting later clauses escape its scope. */
@@ -246,9 +241,7 @@ repeat_mana_phase_out ::= "put" "that" "many" counter_kind "counters" "on" self_
 repeat_mana_card_filter ::= card_filter | repeat_mana_card_union
 /* @sem ObjectFilter::AnyOf([$card_word, $card_word_2]) */
 repeat_mana_card_union ::= card_word "and" "/" "or" card_word
-repeat_mana_phase_filter ::= filter_plural | repeat_mana_plural_union
-/* @sem ObjectFilter::AnyOf([$plural, $plural_2, $plural_3]) */
-repeat_mana_plural_union ::= plural "," plural "," "and" "/" "or" plural
+repeat_mana_phase_filter ::= filter_plural
 
 /* @sem Ability::Mechanic{mechanic:CumulativeUpkeep, cost:$keyword_payment} */
 keyword_cumulative_upkeep ::= "cumulative" "upkeep" keyword_payment
@@ -290,13 +283,10 @@ hand_battlefield_paid_spell ::= "you" "may" hand_battlefield_payment "." hand_ba
 /* @sem Cost::Cost{parts:[Move{selections:[_{objects:Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:$filter_phrase}, choose:Exactly($counter_a)}], destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]} */
 hand_battlefield_payment ::= "put" counter_a filter_phrase "card" "from" "your" "hand" "onto" "the" "battlefield"
 
-hand_battlefield_followup ::= hand_battlefield_holder_triggers | hand_battlefield_unless_mana | hand_battlefield_granted_triggers | hand_battlefield_perpetual_then_sacrifice
+hand_battlefield_followup ::= hand_battlefield_holder_triggers | hand_battlefield_unless_mana | hand_battlefield_perpetual_then_sacrifice
 
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:Cost{parts:[ManaCostReduced{object:Query{objects:CostObjects{payment:Resolution(@marked), component:[0], view:Performed, phase:After}, index:0}, reduction:$generic_reduction_symbols}]}, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:Program{instructions:[Effect{result:@next, operation:Sacrifice{players:One(AbilityController), objects:One(Query{objects:CostObjects{payment:Resolution(@marked), component:[0], view:Performed, phase:After}, index:0})}}]}, otherwise:Program{}}]} */
 hand_battlefield_unless_mana ::= "if" "you" "do" "," "sacrifice" "it" "unless" "you" "pay" "its" "mana" "cost" "reduced" "by" generic_reduction_symbols "."
-
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One(Query{objects:CostObjects{payment:Resolution(@marked), component:[0], view:Performed, phase:After}, index:0})), changes:[GrantKeyword($keyword_value), GrantAbility(@scope(Ability::Triggered{event:$event_clause, limits:_{}, announcement:@announcement, body:$program})), GrantAbility(@scope(Ability::Triggered{event:$turn_event, limits:_{}, announcement:@announcement, body:$program_2}))], duration:Indefinite, evaluation:Snapshot}}]} */
-hand_battlefield_granted_triggers ::= "that" "permanent" "gains" keyword_value "," '"' event_clause "," program "," '"' "and" '"' "at" turn_event "," program "." '"'
 
 /* A conditional alternative grants the receiving card one of two flashback costs.
    The target is shared by both branches; the granted ability owns its source. */
@@ -361,13 +351,6 @@ paid_creature_grant_delayed_return ::= "that" "creature" "gains" keyword_name du
 
 /* @sem Operation::CreateDelayedTrigger{event:Turn{point:EndStepBegins, players:All}, start:Immediately, body:Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:Cost{parts:[Sacrifice{objects:CostObjects{payment:Resolution(@marked), component:[0], view:Performed, phase:After}}]}, optional:false}}, If{condition:PaymentChosen(@last_result), then:Program{instructions:[Effect{result:@next, operation:Move{objects:InZone{objects:One(Source), zone:Exile}, destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}}}]}, otherwise:Program{}}]}} */
 paid_creature_sacrifice_return ::= "at" "the" "beginning" "of" "the" "next" "end" "step" "," "sacrifice" "that" "creature" "." "if" "you" "do" "," "return" "this" "card" "to" "the" "battlefield"
-
-/* The activation's explicit holder spelling is retained for this continuation. */
-/* @prefer always */
-/* @sem Ability::Activated{origin:Ordinary, cost:Cost{parts:[...$cost_parts, $cost_exile_self_creature]}, limits:ActivationLimits{}, announcement:@announcement, body:$program_paid_creature_delayed_sacrifice_return} */
-activated_paid_creature_delayed_return ::= cost_parts "," "↑" cost_exile_self_creature ":" program_paid_creature_delayed_sacrifice_return
-/* @sem CostPart::Move{selections:[CostObjectSelection{objects:One(Source)}], destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}} */
-cost_exile_self_creature ::= "exile" "this" "creature"
 
 /* The continuation is conditional on the same optional reveal payment. */
 /* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[Reveal{count:Exactly(Constant(1)), filter:$subtype}]}, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:$clause_you_life}, otherwise:Program{}}] */

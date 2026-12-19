@@ -1,6 +1,6 @@
 /* Replacement effects, prevention and delayed triggers. */
 
-replacement_clause ::= controlled_connive_draw_then_connive | replacement_empower_to_controlled_jace | replacement_equipped_creature_double | replacement_opponent_permanent_source_stat | replacement_opponent_permanent_defined_bonus | replacement_controlled_permanent_counters_bonus | replacement_each_token_opponent_life_loss | replacement_prevent_attached_damage_counters | replacement_death_exile_controller_loss | replacement_destruction_remove_counter_and_heal | replacement_controlled_entry_distinct_types | replacement_controlled_entry_additional_counters | replacement_creatures_you_control_enter_attacking | replacement_own_token_recipe | replacement_typed_counter_bonus | replacement_typed_counter_double | replacement_controller_counter_kinds | replacement_battlefield_exile_and_operation | replacement_filtered_source_bonus | replacement_energy_bonus | discard_optional_destination_replacement | replacement_prevention_reflexive | replacement_player_draw_skip_shared | replacement_spell_or_permanent_bonus | replacement_draw_reveal_pay | replacement_extra_draw_discard_shared | team_counter_replacement | owned_extra_token_replacement | filtered_extra_token_replacement | combat_counter_mill_replacement | basic_tap_mana_replacement | replacement_player_draw_exile | replacement_permanent_damage_multiplier | replacement_redirect_all_damage | replacement_skip_extra_turn | replacement_choose_two_players_entering | replacement_matching_color_counterpart | replacement_chosen_player_counterpart | replacement_counters_double_minus | replacement_counters_double | replacement_effect_counters_double | replacement_counters_add | replacement_counters_add_each_kind | replacement_counters_subtract | replacement_counter_exile_play | replacement_prevent_all | replacement_prevent_to_by_permanents | replacement_prevent_to_by_sources | replacement_prevent_by_permanents | replacement_prevent_self_deals | replacement_prevent_to_and_by | replacement_prevent_population_to_and_by | replacement_prevent | replacement_dealt_prevent | replacement_dealt_prevent_and | replacement_dealt_prevent_then | replacement_dealt_instead | replacement_prevent_some | replacement_prevent_all_but | replacement_double_damage | replacement_plus_damage | replacement_draw_instead | replacement_draw_may_instead | replacement_draw_empty | replacement_tokens_twice_yours | replacement_tokens_twice_any | replacement_tokens_plus_yours | replacement_enter_cost_or_graveyard | replacement_scale_outgoing | replacement_redirect_controller | replacement_entry_creature | replacement_effect_token_copies | replacement_player_skip_extra | replacement_player_lose_instead | replacement_mana_color_choice | replacement_attached_destroyed_sacrifice | replacement_damage_prevent_draw | replacement_damage_half_down | replacement_damage_double_opponent | replacement_damage_prevent_half | replacement_damage_double_you | replacement_mana_produced | replacement_explore_scry | replacement_untap_counters | replacement_prevent_counted_damage | replacement_opponent_mill | replacement_search_top | replacement_extra_draw_skip | replacement_draw_each_one | replacement_opponent_counters_half | replacement_counter_plus_phrase | replacement_counter_each_double_phrase | replacement_filtered_token_phrase | replacement_self_damage_phrase | replacement_reveal_shuffle | replacement_counter_creature_double | replacement_you_extra_draw | replacement_you_gain_draw | replacement_you_lose_program | replacement_you_dice_extra | replacement_you_create_extra | replacement_owned_zone_redirect | replacement_zone_redirect | replacement_scry_amount | replacement_planar_extra | replacement_d6_exchange | replacement_life_transform | replacement_object_damage_player | replacement_prevention_followup | replacement_damage_opponent_permanent_factor | replacement_spell_damage_change | replacement_damage_counter_amount | replacement_damage_counters_instead | replacement_draw_while_after | replacement_draw_while_before | replacement_draw_before_reveal_split | replacement_prevent_self_combat_shuffle | replacement_draw_before_look_split | replacement_draw_after_look_split | replacement_damage_while_factor | replacement_life_during_factor | replacement_create_filtered_token_instead | replacement_dealt_prevent_followups | replacement_prevent_recipient_counters | replacement_parity_source_multiplier | replacement_each_created_tokens | replacement_draw_observed_conditional | replacement_draw_choose_reveal_partition | replacement_draw_subject_reveal_payment | death_redirect_ability | replacement_draw_required_payment | replacement_your_counter_bonus_phrase | replacement_draw_step_optional_skip | replacement_you_player_action_instead | replacement_controller_counters_scaled | replacement_planeswalk_planar_split | entry_optional_payment_redirect | qualified_each_entry_replacement | replacement_entered_damage | replacement_other_equipped_combat | replacement_player_counter_bonus | replacement_poison_receive_limit | replacement_coin_you | replacement_coin_each | replacement_scale_plural_damage | replacement_permanent_damage_prevention_followup | replacement_opponent_extra_draw_instead | replacement_repeated_object_damage_factor | replacement_measured_source_change | replacement_spell_damage_redirect_source_controller | replacement_creature_damage_adjusted | replacement_modular_counter_increase | replacement_permanent_damage_plus | entry_window_conditional | replacement_self_prevent_chosen_control | replacement_measured_damage_set | replacement_colored_spell_recipient_bonus | replacement_optional_counted_prevention | replacement_source_prevent_put_counters | replacement_damage_exile_payment_failure | replacement_filtered_death_counter | replacement_prevent_source_attached_computed_h3
+replacement_clause ::= controlled_connive_draw_then_connive | replacement_empower_to_controlled_jace | replacement_equipped_creature_double | replacement_opponent_permanent_source_stat | replacement_controlled_permanent_counters_bonus | replacement_each_token_opponent_life_loss | replacement_prevent_attached_damage_counters | replacement_death_exile_controller_loss | replacement_destruction_remove_counter_and_heal | replacement_controlled_entry_distinct_types | replacement_creatures_you_control_enter_attacking | replacement_own_token_recipe | replacement_typed_counter_bonus | replacement_typed_counter_double | replacement_controller_counter_kinds | replacement_battlefield_exile_and_operation | replacement_filtered_source_bonus | replacement_energy_bonus | discard_optional_destination_replacement | replacement_prevention_reflexive | replacement_player_draw_skip_shared | replacement_spell_or_permanent_bonus | replacement_draw_reveal_pay | replacement_extra_draw_discard_shared | team_counter_replacement | owned_extra_token_replacement | filtered_extra_token_replacement | combat_counter_mill_replacement | basic_tap_mana_replacement | replacement_player_draw_exile | replacement_permanent_damage_multiplier | replacement_redirect_all_damage | replacement_choose_two_players_entering | replacement_matching_color_counterpart | replacement_chosen_player_counterpart | replacement_counters_double_minus | replacement_counters_double | replacement_effect_counters_double | replacement_counters_add | replacement_counters_add_each_kind | replacement_counters_subtract | replacement_counter_exile_play | replacement_prevent_all | replacement_prevent_to_by_permanents | replacement_prevent_to_by_sources | replacement_prevent_by_permanents | replacement_prevent_self_deals | replacement_prevent_to_and_by | replacement_prevent_population_to_and_by | replacement_prevent | replacement_dealt_prevent | replacement_dealt_prevent_and | replacement_dealt_prevent_then | replacement_dealt_instead | replacement_prevent_some | replacement_prevent_all_but | replacement_double_damage | replacement_plus_damage | replacement_draw_instead | replacement_draw_may_instead | replacement_tokens_twice_yours | replacement_tokens_twice_any | replacement_tokens_plus_yours | replacement_enter_cost_or_graveyard | replacement_scale_outgoing | replacement_redirect_controller | replacement_entry_creature | replacement_effect_token_copies | replacement_player_skip_extra | replacement_player_lose_instead | replacement_mana_color_choice | replacement_attached_destroyed_sacrifice | replacement_damage_prevent_draw | replacement_damage_half_down | replacement_damage_double_opponent | replacement_damage_prevent_half | replacement_damage_double_you | replacement_mana_produced | replacement_explore_scry | replacement_untap_counters | replacement_prevent_counted_damage | replacement_opponent_mill | replacement_search_top | replacement_extra_draw_skip | replacement_draw_each_one | replacement_opponent_counters_half | replacement_counter_plus_phrase | replacement_counter_each_double_phrase | replacement_filtered_token_phrase | replacement_self_damage_phrase | replacement_reveal_shuffle | replacement_counter_creature_double | replacement_you_extra_draw | replacement_you_gain_draw | replacement_you_lose_program | replacement_you_dice_extra | replacement_you_create_extra | replacement_owned_zone_redirect | replacement_zone_redirect | replacement_scry_amount | replacement_planar_extra | replacement_d6_exchange | replacement_life_transform | replacement_object_damage_player | replacement_prevention_followup | replacement_damage_opponent_permanent_factor | replacement_spell_damage_change | replacement_damage_counter_amount | replacement_damage_counters_instead | replacement_draw_while_after | replacement_draw_while_before | replacement_draw_before_reveal_split | replacement_prevent_self_combat_shuffle | replacement_draw_before_look_split | replacement_draw_after_look_split | replacement_damage_while_factor | replacement_life_during_factor | replacement_create_filtered_token_instead | replacement_dealt_prevent_followups | replacement_prevent_recipient_counters | replacement_parity_source_multiplier | replacement_each_created_tokens | replacement_draw_observed_conditional | replacement_draw_choose_reveal_partition | replacement_draw_subject_reveal_payment | death_redirect_ability | replacement_draw_required_payment | replacement_your_counter_bonus_phrase | replacement_draw_step_optional_skip | replacement_you_player_action_instead | replacement_controller_counters_scaled | replacement_planeswalk_planar_split | entry_optional_payment_redirect | qualified_each_entry_replacement | replacement_entered_damage | replacement_other_equipped_combat | replacement_player_counter_bonus | replacement_poison_receive_limit | replacement_coin_you | replacement_coin_each | replacement_scale_plural_damage | replacement_permanent_damage_prevention_followup | replacement_opponent_extra_draw_instead | replacement_repeated_object_damage_factor | replacement_measured_source_change | replacement_spell_damage_redirect_source_controller | replacement_creature_damage_adjusted | replacement_modular_counter_increase | replacement_permanent_damage_plus | entry_window_conditional | replacement_self_prevent_chosen_control | replacement_measured_damage_set | replacement_colored_spell_recipient_bonus | replacement_optional_counted_prevention | replacement_source_prevent_put_counters | replacement_damage_exile_payment_failure | replacement_filtered_death_counter | replacement_prevent_source_attached_computed_h3
 
 /* A creature or permanent without the word card is a battlefield population.
    The counter kind is repeated in the replacement and must agree. */
@@ -144,26 +144,13 @@ draw_event ::= "you" "would" "draw" "a" "card"
 /* @sem %replace_event($draw_event, $instructions) */
 replacement_draw_instead ::= "if" draw_event "," instructions "instead" "."
 
-/* "If you would draw a card while your library has no cards in it, you win the game
-   instead": the replacement applies only while the library is empty. */
-replacement_draw_empty ::= replacement_draw_empty_after | replacement_draw_empty_before
-/* @sem Ability::Conditional{condition:Compare{left:CountObjects(Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}), test:Compare{comparison:Equal, value:Constant(0)}}, then:[Ability::Replacement{active:Battlefield, event:$draw_event, body:Program{instructions:[Instruction::Effect{result:@next, operation:Operation::ModifyEvent{change:Cancel}}, ...$instructions]}}]} */
-replacement_draw_empty_after ::= "if" draw_event "while" "your" "library" "has" "no" "cards" "in" "it" "," instructions "instead" "."
-/* @sem Ability::Conditional{condition:Compare{left:CountObjects(Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}), test:Compare{comparison:Equal, value:Constant(0)}}, then:[Ability::Replacement{active:Battlefield, event:$draw_event, body:Program{instructions:[Instruction::Effect{result:@next, operation:Operation::ModifyEvent{change:Cancel}}, ...$instructions]}}]} */
-replacement_draw_empty_before ::= "if" draw_event "while" "your" "library" "has" "no" "cards" "in" "it" "," "instead" instructions "."
-
 /* Declining the optional action keeps the draw (CR 614.1a): the choice is
    between the action and the draw itself, each in place of the event. */
 /* @sem Ability::Replacement{active:Battlefield, event:$draw_event, body:Program{instructions:[Instruction::Effect{result:@next, operation:Operation::ModifyEvent{change:Cancel}}, Instruction::Effect{result:@next, operation:Operation::ChooseAction{actor:One(PlayerRef::AbilityController), options:[Program{instructions:[Instruction::Effect{result:@next, operation:Operation::ModifyEvent{change:Cancel}}, ...$instructions]}, Program{instructions:[Instruction::Effect{result:@next, operation:Operation::ModifyEvent{change:Cancel}}, Instruction::Effect{result:@next, operation:Operation::Draw{players:One(PlayerRef::AbilityController), amount:Constant(1)}}]}]}}]}} */
 replacement_draw_may_instead ::= "if" draw_event "," "you" "may" instructions "instead" "."
 
 /* The shield an instant leaves behind. */
-prevent_clause ::= prevent_radiance_direct_target | prevent_all_combat_by_other | prevent_all_except_object | shield_next_prevent_tokens | redirect_unblocked_combat_timed | next_combat_redirect | next_adapt_replacement | next_entry_replacement | next_roll_replacement | shield_each_next | shield_by_next | shield_next_occurrence | redirect_next_occurrence | redirect_next_amount | redirect_next_pair | prevent_distributed_targets | prevent_combat_to_by | prevent_next | prevent_all | prevent_all_dealt | prevent_radiance | prevent_all_late_to | prevent_all_to_by_permanents | prevent_all_to_by_permanents_late | prevent_all_to_by_sources | prevent_all_by_permanents | prevent_all_by_permanents_late | prevent_all_by_sources | prevent_all_target_deals | prevent_from_event | prevent_except_event | prevent_named_plane_event | prevent_damage_target_range | prevent_spell_damage | prevent_would_deal | replacement_damage_fixed_amount | redirect_target_to_holder | prevent_all_with_receipt_to | prevent_all_with_receipt_by | prevent_next_with_receipt_to | prevent_next_each | prevent_next_late | prevent_next_granting_spell | redirect_all_to_by_permanents | prevent_next_with_receipt_shared | prevent_next_defined_receipt | prevent_group_to_and_by | prevent_colored_sources_to_objects | prevent_targeted_spell_caused_damage | prevent_all_with_receipt_to_by_sources | redirect_next_amount_implicit
-
-/* The named recipient is included even when colorless. The other population
-   must be creatures sharing its color, with the original object excluded. */
-/* @sem Operation::CreateReplacement{event:Damage{source_kind:Any, sources:Any, recipients:Objects(AnyOf([AllOf([CardType(Creature), Not(SameObject($object_ref)), Shares{property:Colors, with:$object_ref_2}]), SameObject($object_ref)])), kind:Any, grouping:SourceRecipient, subject:Recipient}, limit:DamageToEach($value), duration:$this_duration, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:PreventDamage(All)}}]}} */
-prevent_radiance ::= "prevent" "the" "next" value "damage" "that" "would" "be" "dealt" "to" object_ref "and" "each" "other" "creature" "that" "shares" "a" "color" "with" object_ref this_duration
+prevent_clause ::= prevent_radiance_direct_target | prevent_all_combat_by_other | prevent_all_except_object | shield_next_prevent_tokens | redirect_unblocked_combat_timed | next_combat_redirect | next_adapt_replacement | next_entry_replacement | next_roll_replacement | shield_each_next | shield_by_next | shield_next_occurrence | redirect_next_occurrence | redirect_next_amount | redirect_next_pair | prevent_distributed_targets | prevent_combat_to_by | prevent_next | prevent_all | prevent_all_dealt | prevent_all_late_to | prevent_all_to_by_permanents | prevent_all_to_by_permanents_late | prevent_all_to_by_sources | prevent_all_by_permanents | prevent_all_by_permanents_late | prevent_all_by_sources | prevent_all_target_deals | prevent_from_event | prevent_except_event | prevent_named_plane_event | prevent_damage_target_range | prevent_spell_damage | prevent_would_deal | replacement_damage_fixed_amount | redirect_target_to_holder | prevent_all_with_receipt_to | prevent_all_with_receipt_by | prevent_next_with_receipt_to | prevent_next_each | prevent_next_late | prevent_next_granting_spell | redirect_all_to_by_permanents | prevent_next_with_receipt_shared | prevent_next_defined_receipt | prevent_group_to_and_by | prevent_colored_sources_to_objects | prevent_targeted_spell_caused_damage | prevent_all_with_receipt_to_by_sources | redirect_next_amount_implicit
 
 /* @sem Operation::CreateReplacement{event:Damage(DamageEvent{source_kind:Any, sources:Any, recipients:$prevent_to, kind:$prevent_damage, grouping:SourceRecipient, subject:Recipient}), limit:TotalDamage($value), duration:$this_duration, body:Program{instructions:[Instruction::Effect{result:@next, operation:Operation::ModifyEvent{change:PreventDamage(All)}}]}} */
 prevent_next ::= "prevent" "the" "next" value prevent_damage "that" "would" "be" "dealt" "to" prevent_to this_duration
@@ -267,14 +254,12 @@ condition_consequent ::= clause_each_player_loses_counted_life | clause_operatio
    never an arbitrary program extending across independent later sentences. */
 /* @sem Instruction::[If{condition:$condition, then:$then_condition_program, otherwise:Program{}}] */
 clause_then_if ::= "then" "if" condition "," then_condition_program
-then_condition_program ::= then_condition_plain | then_condition_where | then_condition_where_snapshot
+then_condition_program ::= then_condition_plain | then_condition_where
 /* @sem %program($then_condition_body) */
 then_condition_plain ::= then_condition_body
 /* @sem Program::@where($then_condition_plain, $value) */
 then_condition_where ::= then_condition_plain "," "where" "X" "is" value
-/* @sem Program::@where_snapshot($then_condition_plain, $value) */
-then_condition_where_snapshot ::= then_condition_plain "," "where" "X" "is" value
-then_condition_body ::= conditional_put_current_tapped | conditional_put_current | clause_conditional_attach_chosen | then_condition_also | conditional_top_card_permission | conjoined | clause_conditional_closed | instructions_reveal_until | conditional_static_changes_indefinite | conditional_each_half_life | instructions_observed_pile_search_shuffle | conditional_artifact_animation_body | highest_life_win_with_tie | exile_until_energy_cast | tap_attacking_creatures_skip_controller_untap | clause_there_extra_step | clause_there_extra_steps | chosen_named_counter_placement
+then_condition_body ::= conditional_put_current_tapped | conditional_put_current | clause_conditional_attach_chosen | then_condition_also | conditional_top_card_permission | conjoined | clause_conditional_closed | instructions_reveal_until | conditional_static_changes_indefinite | instructions_observed_pile_search_shuffle | conditional_artifact_animation_body | highest_life_win_with_tie | exile_until_energy_cast | tap_attacking_creatures_skip_controller_untap | clause_there_extra_step | clause_there_extra_steps | chosen_named_counter_placement
 
 /* A postposed condition tests at resolution, even as a trigger's first instruction. */
 /* @sem Instruction::[@resolution(Instruction::If{condition:$condition, then:Program{instructions:$condition_consequent}, otherwise:Program{}})] */
@@ -299,12 +284,6 @@ clause_exile_return_delayed ::= exile_objects return_join "return" moved "to" "t
 
 /* @sem () */
 return_join ::= "," "then" | "."
-
-/* A permanent its own ability exiles names itself again on its return. */
-/* @sem Instruction::[Instruction::Effect{result:@mark, operation:$exile_self}, Instruction::Effect{result:@next, operation:Operation::CreateDelayedTrigger{event:Turn{point:EndStepBegins, players:All}, start:Immediately, body:Program{instructions:[Instruction::Effect{result:@next, operation:Operation::Move{objects:@exile_followup(InZone{objects:One(ObjectRef::Result{result:@marked, phase:After, index:0}), zone:Exile}), destination:$battlefield_control, qualifiers:[]}}]}}}] */
-clause_exile_self_return_delayed ::= exile_self "." "return" self_holder_text "to" "the" "battlefield" battlefield_control "at" "the" "beginning" "of" "the" "next" "end" "step"
-/* @sem Operation::@exile_result(Operation::Move{objects:One(Source), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}) */
-exile_self ::= "exile" self_holder_text
 
 /* @sem () */
 moved ::= "it" | "that" "card" | "the" "exiled" "card"
@@ -391,7 +370,7 @@ hand_subset_discard_single ::= "that" "player" "discards" "that" "card"
 clause_paid_hand_subset ::= "you" "may" payment "." "if" "you" "do" "," instructions_hand_pick_subset
 
 /* Only this actual exile supplies the conditional cast permission. */
-hand_subset_exile ::= hand_exile | hand_exile_owner | hand_exile_owner_it
+hand_subset_exile ::= hand_exile | hand_exile_owner_it
 
 /* @sem %sequence($instructions_hand_subset_choice, $hand_subset_permission_tail) */
 instructions_hand_subset_permission ::= instructions_hand_subset_choice "." hand_subset_permission_tail
@@ -424,13 +403,10 @@ hand_pick_source_modified ::= hand_pick "from" "it" modifiers
 
 hand_pick ::= a_card_any | top_reveal_kind
 
-hand_loss ::= hand_exile | hand_exile_owner | hand_exile_owner_it | hand_discard | hand_subset_discard_single | hand_put_library_depth
+hand_loss ::= hand_exile | hand_exile_owner_it | hand_discard | hand_subset_discard_single | hand_put_library_depth
 
 /* @sem Operation::Move{objects:Selected(@marked), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]} */
 hand_exile ::= "exile" "that" "card"
-
-/* @sem Operation::Move{objects:Selected(@marked), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]} */
-hand_exile_owner ::= "that" "player" "exiles" "that" "card"
 
 /* @sem Operation::Move{objects:Selected(@marked), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]} */
 hand_exile_owner_it ::= "that" "player" "exiles" "it"
@@ -442,7 +418,7 @@ hand_discard ::= "that" "player" "discards" "that" "card"
 /* @sem $replacement_prevent_all_phrase */
 replacement_prevent_all ::= replacement_prevent_all_phrase "."
 
-shield_to ::= damage_to_you | shield_to_self | prevent_to_attached | shield_to_group | shield_to_other_group | prevent_to_you_and
+shield_to ::= damage_to_you | shield_to_self | prevent_to_attached | shield_to_group | prevent_to_you_and
 
 /* @sem %object_recipient($self_ref) */
 shield_to_self ::= self_ref
@@ -475,10 +451,6 @@ prevent_by_kind_sources ::= adjective "sources"
 prevent_by_your_sources ::= "sources" "you" "control"
 /* @sem ObjectFilter::Chosen(Color) */
 prevent_by_chosen_color ::= "sources" "of" "the" "last"? "chosen" "color"
-
-/* A hand discarded, then a new one: each player acts in turn before anyone draws. */
-/* @sem Instruction::[Instruction::ForEachPlayer{players:All, binding:0, in_chosen_direction:false, body:Program{instructions:[Instruction::Effect{result:@next, operation:Operation::Discard{players:One(Bound(0)), amount:Expr::CountObjects(Zone{scope:Players{zone:Hand, players:One(Bound(0))}, kind:Card, filter:Any}), random:false}}]}}, Instruction::Effect{result:@next, operation:Operation::Draw{players:All, amount:$card_count}}] */
-instructions_wheel ::= "each" "player" "discards" "their" "hand" "," "then" "draws" card_count
 
 /* This broader wording shares a fixed or announced count. Per-player
    "that many" requires separate result bookkeeping, not a shared draw. */
@@ -887,14 +859,6 @@ redirect_damage_recipients ::= damage_to_you | redirect_you_and_other
 /* @sem DamageRecipients::ObjectsAndPlayers{objects:AllOf([Not(SameObject(Source)), $filter_plural]), players:One(AbilityController)} */
 redirect_you_and_other ::= "you" "and" "other" filter_plural
 
-/* The event and its cancellation are separate phrase meanings. */
-/* @sem Ability::Replacement{active:Battlefield, event:$extra_turn_event, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:$cancel_extra_turn}}]}} */
-replacement_skip_extra_turn ::= "if" extra_turn_event "," cancel_extra_turn "instead" "."
-/* @sem ReplacementEvent::Player{event:BeginExtraTurn, players:All} */
-extra_turn_event ::= "a" "player" "would" "begin" "an" "extra" "turn"
-/* @sem EventChange::Cancel */
-cancel_extra_turn ::= "that" "player" "skips" "that" "turn"
-
 /* Entry event and modification compose independently for plural populations. */
 /* @sem Ability::Replacement{active:Battlefield, event:$plural_entry_event, body:_{instructions:[Effect{result:@next, operation:$plural_entry_change}]}} */
 plural_entry_replacement ::= plural_entry_event plural_entry_change "."
@@ -905,7 +869,7 @@ plural_entry_event_plain ::= filter_plural "enter"
 /* @sem ReplacementEvent::Enter{objects:AllOf([$filter_plural, Cast{by:OpponentsOf(AbilityController)}])} */
 plural_entry_event_played ::= filter_plural "played" "by" "your" "opponents" "enter"
 
-plural_entry_event ::= plural_entry_event_other_controlled | plural_entry_event_plain | plural_entry_event_played
+plural_entry_event ::= plural_entry_event_plain | plural_entry_event_played
 
 plural_entry_change ::= plural_entry_counter_per_life_loss_opponent | plural_entry_counter_one | plural_entry_counter_additional_one | plural_entry_counter_additional_many | plural_entry_tapped | plural_entry_counter_per_controlled_death
 
@@ -981,10 +945,6 @@ entry_conditional_additional_counters ::= "if" condition "," object_ref "enters"
 
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:AddCounters(_{kind:$counter_kind, amount:$value})}}]} */
 entry_additional_counter_modification ::= "with" value "additional" counter_kind "counters" "on" "it"
-
-/* Other recipients exclude the holder while preserving the complete population. */
-/* @sem DamageRecipients::Objects(AllOf([Not(SameObject(Source)), $filter_plural])) */
-shield_to_other_group ::= "other" filter_plural
 
 /* Damage sources and the multiplier are independent operands of the replacement. */
 /* @sem Ability::Replacement{active:Battlefield, event:$replacement_outgoing_damage, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Multiply([$double_or_triple_factor, EventAmount]))}}]}} */
@@ -1321,10 +1281,6 @@ replacement_you_gain_twice ::= "you" "gain" "twice" "that" "much" "life"
 
 /* @sem Ability::Conditional{condition:$condition, then:[Replacement{active:Battlefield, event:$replacement_you_gain_event, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:Cancel}}, Effect{result:@next, operation:$replacement_you_gain_twice}]}}]} */
 replacement_gain_while ::= "if" replacement_you_gain_event "while" condition "," replacement_you_gain_twice "instead" "."
-
-/* The next combat end this turn bounds the delayed trigger's lifetime. */
-/* @sem Instruction::[Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:CombatEnds, players:All}, start:Immediately, expires:EndOfTurn, body:Program{instructions:$may_body}}}] */
-clause_delayed_this_combat ::= "at" "this" "turn's" "next" "end" "of" "combat" "," may_body
 
 /* The referenced player's upkeep and the return controller are the same player. */
 /* @sem Instruction::[Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:UpkeepBegins, players:One(@that_player)}, start:Immediately, body:Program{instructions:$return_under_that_player}}}] */
@@ -1678,7 +1634,7 @@ combat_prevention_an_counter ::= object_ref "has" "an" counter_kind "counter" "o
 /* @sem Operation::Search{searcher:AbilityController, library_owner:AbilityController, choices:[$draw_replacement_search_choice]} */
 search_draw_replacement_card ::= "search" "your" "library" "for" draw_replacement_search_choice
 
-draw_replacement_search_choice ::= search_choice_any | search_choice_filtered | search_choice_modified | search_named_one
+draw_replacement_search_choice ::= search_choice_any | search_choice_filtered | search_choice_modified
 
 /* Graveyard-scoped replacement phrases retain their own event and response. */
 /* graveyard_each_entry_event is shared as each_filtered_entry_event. */
@@ -1931,20 +1887,12 @@ replacement_owned_zone_redirect ::= "if" replacement_owned_death_or_card "," rep
 /* @sem Ability::Replacement{active:Battlefield, event:$replacement_graveyard_event, body:$replacement_zone_program} */
 replacement_zone_redirect ::= "if" replacement_graveyard_event "," replacement_zone_program "."
 
-replacement_graveyard_event ::= replacement_filtered_death | replacement_card_or_token_your_zone | replacement_typed_card_graveyard | replacement_enchanted_controlled_death | replacement_owned_battlefield_graveyard | replacement_death_controlled | replacement_owned_death_or_card | replacement_permanent_graveyard | replacement_opponent_card_graveyard | replacement_your_card_graveyard | replacement_controlled_card_graveyard | replacement_card_or_token_zone | replacement_colored_permanent_spell_card_graveyard | replacement_history_qualified_card_zone | replacement_uncast_entry_event
+replacement_graveyard_event ::= replacement_filtered_death | replacement_card_or_token_your_zone | replacement_typed_card_graveyard | replacement_owned_battlefield_graveyard | replacement_owned_death_or_card | replacement_permanent_graveyard | replacement_opponent_card_graveyard | replacement_your_card_graveyard | replacement_controlled_card_graveyard | replacement_card_or_token_zone | replacement_colored_permanent_spell_card_graveyard | replacement_history_qualified_card_zone | replacement_uncast_entry_event
 
-/* A singular object headed to its owner's graveyard retains its owner independently
-   of its battlefield controller. The two subtype words both constrain that object. */
-/* @sem ObjectFilter::AllOf([$creature_subtype, $creature_subtype_2]) */
-graveyard_two_creature_types ::= creature_subtype creature_subtype
-
-replacement_owned_graveyard_filter ::= graveyard_two_creature_types | filter_phrase
+replacement_owned_graveyard_filter ::= filter_phrase
 
 /* @sem ReplacementEvent::ZoneChange{objects:AllOf([$replacement_owned_graveyard_filter, OwnedBy(One(AbilityController))]), from:Battlefield, to:Graveyard} */
 replacement_owned_battlefield_graveyard ::= "a" replacement_owned_graveyard_filter "would" "be" "put" "into" "your" "graveyard" "from" "the" "battlefield"
-
-/* @sem ReplacementEvent::ZoneChange{objects:AllOf([Not(Token), $filter_phrase, ControlledBy(OpponentsOf(AbilityController))]), from:Battlefield, to:Graveyard} */
-replacement_death_controlled ::= "a" "nontoken" filter_phrase "an" "opponent" "controls" "would" "die"
 
 /* @sem ReplacementEvent::Either([ZoneChange{objects:AllOf([Not(Token), $filter_phrase, OwnedBy(OpponentsOf(AbilityController))]), from:Battlefield, to:Graveyard}, ZoneChange{objects:AllOf([$filter_phrase_2, IsCard, OwnedBy(OpponentsOf(AbilityController)), Not(InZone(Shared(Battlefield)))]), to:Graveyard}]) */
 replacement_owned_death_or_card ::= "a" "nontoken" filter_phrase "an" "opponent" "owns" "would" "die" "or" "a" filter_phrase "card" "not" "on" "the" "battlefield" "would" "be" "put" "into" "an" "opponent's" "graveyard"
@@ -2369,9 +2317,6 @@ exile_named_spell_after_loss_replacement ::= "exile" self_named
 /* @sem Instruction::Effect{result:@next, operation:Move{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Performed(@marked), from:Top}, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}} */
 prevention_exile_library_callback ::= "exile" "cards" "from" "the" "top" "of" "your" "library" "equal" "to" "the" "damage" "prevented" "this" "way"
 
-/* @sem %activate_instructions($cost, $instructions_prevention_receipt_callback) */
-activated_prevention_receipt ::= cost ":" instructions_prevention_receipt_callback "."
-
 /* This prevention body preserves the original event amount and both recipients. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:PreventDamage(All)}}, Effect{result:@next, operation:DealDamage{source:$object_ref, recipients:Union([Players(One(AbilityController)), $recipients]), amount:Divide{numerator:EventAmount, denominator:Constant(2), rounding:Up}, preventable:true, additional:[]}}]} */
 prevention_half_damage_body ::= "prevent" "that" "damage" "." object_ref "deals" "damage" "to" "you" "and" recipients "equal" "to" "half" "the" "damage" "prevented" "this" "way" "," "rounded" "up"
@@ -2491,10 +2436,6 @@ damage_event_colored_spell ::= replacement_colored_spell_filter "would" "deal" "
 /* @sem ObjectFilter::AllOf([$adjective_color, AnyOf([CardType(Instant), CardType(Sorcery)]), ControlledBy(One(AbilityController))]) */
 replacement_colored_spell_filter ::= "a" adjective_color "instant" "or" "sorcery" "spell" "you" "control"
 
-/* The other population is relative to the granted ability's holder. */
-/* @sem ReplacementEvent::Enter{objects:AllOf([Not(SameObject(Source)), AllOf([$filter_plural, ControlledBy(One(AbilityController))])])} */
-plural_entry_event_other_controlled ::= "other" filter_plural "you" "control" "enter"
-
 /* The event and the payment response are independently reusable. */
 /* @sem ReplacementEvent::Object{event:UntapsInUntapStep, objects:SameObject($object_ref)} */
 untap_step_replacement_event ::= "if" object_ref "would" "untap" "during" "your" "untap" "step"
@@ -2513,10 +2454,7 @@ clause_exile_return_face_down ::= exile_objects "," "then" "return" "it" "to" "t
 /* @sem Instruction::[Effect{result:@mark, operation:$plural_exile_producer}, Effect{result:@next, operation:Move{objects:InZone{objects:Transition{result:@marked, phase:After}, zone:Exile}, destination:Battlefield{controller:Owner, arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}] */
 clause_exile_two_return_group ::= plural_exile_producer "." "then" "return" "them" "to" "the" "battlefield" "under" "their" "owners'" "control"
 
-plural_exile_producer ::= exile_target_pair | exile_two_groups
-
-/* @sem Operation::@exile_result(Operation::Move{objects:$objects_two_targets, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}) */
-exile_target_pair ::= "exile" objects_two_targets
+plural_exile_producer ::= exile_two_groups
 
 /* A condition qualifies the whole damage replacement; event and multiplier are
    independently printable from their current operands. */
@@ -3418,10 +3356,6 @@ death_redirect_ability ::= "if" death_redirect_event "," death_redirect_outcome 
 /* @sem Operation::ModifyEvent{change:AddCounters(_{kind:$counter_kind, amount:$entry_death_count})} */
 plural_entry_counter_per_controlled_death ::= "with" "an" "additional" counter_kind "counter" "on" "them" "for" "each" entry_death_count
 
-/* The state and controller describe the object whose death is replaced. */
-/* @sem ReplacementEvent::ZoneChange{objects:AllOf([$filter_phrase, ControlledBy(One(AbilityController)), State(Enchanted)]), from:Battlefield, to:Graveyard} */
-replacement_enchanted_controlled_death ::= "a" filter_phrase "you" "control" "that's" "enchanted" "would" "die"
-
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetDestination(OwnersHand)}}]} */
 replacement_return_owner_hand ::= "return" "it" "to" "its" "owner's" "hand" "instead"
 
@@ -3823,11 +3757,6 @@ triggered_entry_controlled_damage_redirect ::= "when" event_self_enters "," temp
 /* A singular counter modifies the pending entry event. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:AddCounters(_{kind:$counter_kind, amount:$counter_amount})}}]} */
 entry_single_counter_him ::= "with" counter_amount counter_kind "counter" "on" "him"
-
-/* The payment condition guards the chosen-color mana action. */
-/* @prefer always */
-/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:FirstWilling(All), cost:Cost{parts:[$cost_mana]}, optional:true}}, If{condition:Not(PaymentChosen(@marked)), then:Program{instructions:[Effect{result:@next, operation:$add_mana_of_that_color}]}, otherwise:Program{}}] */
-clause_chosen_mana_unless_payment ::= add_mana_of_that_color "unless" "any" "player" "pays" cost_mana
 
 /* A plural permanent-source damage event can be used with an explicit multiplier. */
 /* @sem ReplacementEvent::Damage(_{source_kind:Permanent, sources:$filter_plural, recipients:Any, kind:Any, grouping:SourceRecipient, subject:Recipient}) */
@@ -4248,7 +4177,7 @@ replacement_draw_exiled_pile_top_hand ::= "if" "you" "would" "draw" "a" "card" "
 comma_hand_choice ::= player_ref "reveals" "their" "hand" "," "you" "choose" hand_pick_source
 
 /* Selected-card hand losses using Result(After) for single-card discard (matching Devour Intellect without hand_discard Selected duplication). */
-hand_loss_selected ::= hand_exile | hand_exile_owner | hand_exile_owner_it | hand_subset_discard_single
+hand_loss_selected ::= hand_exile | hand_exile_owner_it | hand_subset_discard_single
 
 /* The damage event supplies the amount removed from its recipient. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:PreventDamage(All)}}, Effect{result:@next, operation:$damage_holder_remove_counters}]} */
@@ -4479,9 +4408,6 @@ replacement_creatures_you_control_enter_attacking ::= "if" replacement_creature_
 /* @sem ObjectFilter::AllOf([CardType(Creature), ControlledBy(One(AbilityController))]) */
 replacement_creature_you_control ::= "a" "creature" "you" "control"
 
-/* @sem Ability::Replacement{active:Battlefield, event:Enter{objects:@and($plural, ObjectFilter::ControlledBy(One(AbilityController)))}, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:AddCounters{kind:$counter_kind, amount:$counter_amount}}}]}} */
-replacement_controlled_entry_additional_counters ::= plural "you" "control" "enter" "with" counter_amount "additional" counter_kind "counters" "on" "them" "."
-
 /* The type count uses the battlefield before the entry event. */
 /* @sem Ability::Replacement{active:Battlefield, event:Enter{objects:@and($plural, ObjectFilter::ControlledBy(One(AbilityController)))}, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:AddCounters{kind:$counter_kind, amount:$count_each_type_already_controlled}}}]}} */
 replacement_controlled_entry_distinct_types ::= plural "you" "control" "enter" "with" "an" "additional" counter_kind "counter" "on" "them" "for" "each" count_each_type_already_controlled "."
@@ -4542,9 +4468,6 @@ replacement_prevent_attached_damage_counters ::= "if" "equipped" "creature" "wou
 /* Replace one matching token creation at a time. The controller chooses the opponent. */
 /* @sem Ability::Replacement{active:Battlefield, event:ReplacementEvent::Tokens{tokens:$token_replacement_filtered, creators:All, each:true}, body:Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:Cancel}}, Effect{result:@next, operation:LoseLife{players:One(OneOf(OpponentsOf(AbilityController))), amount:$life_amount}}]}} */
 replacement_each_token_opponent_life_loss ::= "if" "a" "player" "would" "create" "a" token_replacement_filtered "," "instead" "an" "opponent" "of" "your" "choice" "loses" life_amount "."
-
-/* @sem Ability::Replacement{active:Battlefield, event:$damage_event_opponent_permanent, body:Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Add([EventAmount, $value]))}}]}} */
-replacement_opponent_permanent_defined_bonus ::= "if" damage_event_opponent_permanent "," "instead" "it" "deals" "that" "much" "damage" "plus" "X" "," "where" "X" "is" value "."
 
 /* @sem Ability::Replacement{active:Battlefield, event:Counters{objects:InSet(Zone{scope:Shared(Battlefield), kind:Permanent, filter:ControlledBy(One(AbilityController))}), by:One(AbilityController)}, body:Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Add([EventAmount, $number]))}}]}} */
 replacement_controlled_permanent_counters_bonus ::= "if" "you" "would" "put" "one" "or" "more" "counters" "on" "a" "permanent" "you" "control" "," "put" "that" "many" "plus" number "of" "each" "of" "those" "kinds" "of" "counters" "on" "that" "permanent" "instead" "."

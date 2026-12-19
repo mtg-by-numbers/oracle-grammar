@@ -1,5 +1,5 @@
 /* Trigger events. */
-event ::= event_unqualified_own_graveyard | event_opponent_artifact_or_creature_enters_untapped | event_you_give_gift | event_play_basic_or_foundations_core | event_self_enters_or_controlled_dies | event_two_card_kinds_leave_graveyard | event_cast_or_controlled_entry | event_tapped_for_teamwork | event_another_two_subtypes_or | event_other_controlled_returned_owner | colored_spell_causes_you_gain_life | source_or_controlled_spell_deals_player | event_other_loyalty | event_planeswalk_here | event_creature_blocks_holder | event_opponent_cast_or_activate_chosen_name | event_goaded_group_attacks | event_leaves_your_graveyard | event_opponent_draws_during_your_turn | event_filtered_batch_attacks_opponent | event_self_and_counted_subtypes_attack | event_player_dealt_damage_by_spell_or_permanent | event_many_enter_from_or_cast_from | event_chosen_walker_activation | event_chosen_walker_opponent_activation | event_player_attacks_with_plural | event_reference_or_another_crews | event_passive_attacked_batch | event_graveyard_batch_during_your_turn | event_filtered_graveyard_batch_during_your_turn | shared_literal_fold_6ff2c939a654 | event_player_attacks_defender | event_card_graveyard_anywhere | event_yours_counters_spell | event_target_by_you_first | event_target_by_you | event_source_damage | event_source_damage_you_or | event_source_noncombat_damage | event_you_put_kind_sticker | event_you_place_sticker | event_cast_from_hand | event_controlled_self_or_a_enters | event_controller_attacks | event_you_attack_player | event_you_attack_player_with | event_creatures_attack_player | event_several_attack_player | event_you_attack_player_or_with | event_chosen_player_attacked_or_targeted | event_bends_all_kinds | event_enchanted_player_entry | event_face_down_permanent_up | event_named_attack_or_block | event_land_or_spell_you | event_land_or_spell_player | event_damage_subject_player | event_combat_damage_subject_player | event_final_chapter_resolves | event_ring_tempts_you | event_conjures_other | event_own_or_other_faceup | event_self_enters_saddled_attack | event_attacks_or_blocks | event_attacks_player | event_two_owned_origins | event_pair_enters_owned_origin | event_enters_owned_origin | event_passive_combat_recipient | event_named_controller_own_turn | event_dies_or_exiled_battlefield | event_controlled_self_or_enters_original | event_controlled_enters_original | event_controlled_self_or_enters | event_controlled_enters | event_enters_and_sacrificed | event_self_sacrificed | event_blocks_or_blocked_once | event_enters_or_face_up | event_turns_face_up | event_holder_or_same_name_damage | event_spell_single_target_damage | mined_event | event_once | event_enters_or_dies | event_enters | event_dies | event_leaves | event_attacks | event_blocks | event_becomes_blocked | event_combat_damage_player | event_damage_player | event_damage_object | event_damage | event_cast | event_cast_opponents_turn | event_cast_third | event_cast_not_from_hand | event_cast_third_not_from_hand | event_gain_life | event_gain_life_third | event_lose_life | event_self_or_enters | event_self_or_dies | event_self_or_attacks | event_self_or_leaves | event_blocks_or_blocked | event_blocked_by | event_blocks_object | event_dealt_damage | event_dealt_combat_damage | event_put_graveyard | event_put_opponent_graveyard | event_becomes_tapped | event_combat_damage_opponent | event_damage_opponent | event_damage_you | event_draw | event_draw_third | event_discard | event_discard_third | event_opponent_discard | event_sacrifice_third | event_cast_nth | event_cast_nth_third | event_attack_with | event_attack_with_count | event_cast_or_copy | event_unblocked | event_becomes_untapped | event_target_spell_or_ability | event_target_spell | event_taps_for_mana | event_turned_up | event_scheme | event_specializes | event_creatures_attack | event_cards_leave | event_many_die | event_counters_put | event_draw_nth | event_enters_under_opponent | event_enters_under_opponent_original | event_you_lose_life | event_enters_or_attacks | event_enters_or_combat_damage | event_combat_damage | event_put_your_graveyard | event_attacks_with_count | event_self_and_others_attack | event_discard_many | event_sacrifice_many | event_many_controlled_enter | event_many_enter | event_attacks_you_walkers | event_attacks_opponents | event_combat_damage_object | event_damage_object_or_opponent | event_proliferate | event_surveil_first | event_loyalty | event_ability_of | event_creatures_attack_you | event_cast_from_graveyard | event_leaves_graveyard_your_turn | event_counter_put | event_die_many_your | event_countered | event_dealt_at_least | event_dice | event_first_spell_opponents_turn | event_create_or_sacrifice | event_target_by_opponent | event_dealt_damage_object | event_spell_deals_damage | event_card_to_graveyard_opponent | event_returned_to_hand | event_first_spell_player | event_self_enters_or_cast | event_attack_with_others | event_owned_by_other_to_graveyard | event_shuffle_caused | event_enters_or_unlock | event_card_from_elsewhere | event_counter_threshold | event_chaos_ensues | event_planeswalk_to | event_planeswalk_away | event_planeswalk_or_turn | event_group_combat_damage_to_player | event_second_draw_each_turn | event_a_attacks_alone | event_object_attacks_alone | event_unlock_this_door | event_attacks_while_saddled | event_control_none | event_damaged_by_dies | event_exploits | event_transforms_into_self | event_object_dies | event_that_noun_leaves | event_sacrifice_another | event_becomes_monstrous | event_tap_for_mana | event_tapped_for_mana | event_filtered_tapped_for_mana | event_you_roll_highest_natural | event_enters_or_leaves | event_enters_and_turn | event_player_attacked | event_player_dealt_damage | event_player_loses_game | event_expend | event_encounter_phenomenon | event_cycle_or_discard | event_cycle_card | event_cards_leave_your_graveyard | event_day_night_changes | event_enters_or_transforms_into | event_attacks_while | event_you_put_counters | event_becomes_level | event_cast_kicked_spell | event_player_cycles | event_attacks_you | event_enters_or_haunted_dies | event_cards_put_into_your_graveyard | event_you_are_dealt_damage | event_cast_first_spell_each_turn | event_discard_filtered_card | event_combat_damage_to_you | event_cast_spell_you_dont_own | event_first_targeted_each_turn | event_card_put_into_your_graveyard | event_commit_crime | event_enters_or_specializes | event_card_put_into_opponent_graveyard | event_cast_two_color_spell | event_attacks_first_each_turn | event_you_put_unspecified_counters | event_removed_counters | event_plural_put_counters | event_singular_put_counters | event_cast_filtered_from_graveyard | event_cast_filtered_from_library | event_group_combat_recipient | event_group_combat_batch | event_group_excess_noncombat | event_dealt_noncombat | event_filter_attacks_defender | event_object_attacks_defender | event_player_attacks | event_batch_objects | event_play_land | event_state_condition | event_opponent_graveyard_card_leaves | event_referenced_attack | event_you_tap_filtered | event_first_life_each_turn | event_first_life_own_turn | event_owned_cards_from_library | event_explores | event_gain_life_first_each_turn | event_you_object_action | event_player_sacrifices_another | event_players_sacrifice_many | event_becomes_attached | event_complete_dungeon | event_cast_or_activate_third | event_cast_or_copy_third | event_singular_attacks_or_dies | event_explores_filtered_card | event_you_copy_spell | event_player_puts_onto_battlefield | event_attack_with_selected | event_battlefield_state | event_reference_or_another_put_graveyard_or_exile | event_put_graveyard_or_exile | event_exile_cast | event_during_window | event_draw_revealed | event_first_each_turn_shared | event_cast_while | event_cast_during_your_turn | event_cast_during_your_main_phase | event_owned_library_to_hand | event_graveyard_to_hand | event_source_attacks_while | event_during_your_untap_step | event_exile_play_cast_you | event_exile_play_cast_player | event_linked_play_cast_you | event_referenced_or_another_dies | event_referenced_or_another_put_graveyard | event_referenced_or_another_dies_or_combat_player | event_filtered_while | event_filtered_controller_turn | event_filtered_subject_turn | event_filtered_opponent_turn | event_draw_except_first | event_cast_conditioned | event_cast_active_turn | event_controlled_spell_damage | event_player_noncombat_damage | event_damage_to_player | event_prevented_to_player | event_qualified_death | event_player_mills_filtered_card | event_phases_in | event_you_tap_for_mana_kind | event_passive_tapped_for_mana_kind | event_conditioned_while | event_conditioned_your_turn | event_first_during_your_turn | event_exile_cast_or_entry | event_exile_entry | event_player_choice_base | event_player_choice_third | event_spell_damage_opponent_or_object | player_discard_during_your_turn | event_plural_finish_voting | event_singular_fights | event_connives | event_object_devoured | event_echo_paid | event_seek_cards | event_you_keyword_action | event_singular_becomes_kind | event_object_action | event_foretell_card | event_energy_controller | event_final_chapter_triggers | event_faces_dilemma | event_you_coin_flip_outcome | event_natural_twenty | event_keyword_you | event_keyword_third | event_planar_roll | event_opens_attraction | event_player_shuffles_library | event_evidence_collection | event_planar_blank | event_cumulative_upkeep_paid | event_choose_ring_bearer | event_bottoms_while_scrying | event_player_commits_crime | event_batch_cards_to_library | event_player_becomes_monarch | event_you_play_card | event_player_plays_card | event_exploits_subject | event_searches_own_library | event_you_search_own_library | event_enchanted_player_dies | event_union_put_graveyard | event_enters_from_graveyard | event_put_opponent_graveyard_short | event_cards_put_zone | event_you_intransitive | event_you_player_action | event_third_player_action | event_you_roll_die | event_player_rolls_die | event_object_transforms | event_becomes_renowned | event_transforms_into_filtered | event_cast_spell_targeting_population | event_returned_to_your_hand | event_declines_cumulative_upkeep | event_draw_filtered_card | event_player_turns_object_face_up | event_championed_with | event_created_filtered_token | event_player_targeted_you | event_player_targeted_third | event_batch_plural | event_batch_discard | event_first_for_object_each_turn | event_causes_own_trigger | event_becomes_unattached | event_owned_put_command_anywhere | event_you_untap_in_own_step | event_unplayed_entry | event_you_pay_cumulative_upkeep | event_owned_cards_to_exile | event_first_each_turn_batch | event_you_activate_source_keyword | event_object_choice_third | event_controlled_object_action | event_enters_or_object_transition | event_transform_or_transformed_entry | event_filtered_transforms | event_filtered_enters_transformed | event_first_cards_to_your_graveyard | event_holder_transforms_into_face_or_dies | event_holder_transforms_into_face | event_reference_or_attached_action | event_while_you_activate | event_discard_or_mill_third | event_chosen_player_cast | event_you_sacrifice_reference_for_emerge | event_player_attacks_you_while | event_player_attacks_you_batch | event_caused_card_exile | event_you_put_counters_or_player | event_filtered_land_or_spell_you | event_referenced_or_indefinite_attacks_alone | event_caused_by_spell_or_ability | event_cards_exiled_from_graveyards_battlefield | event_state_or_damage | event_group_damage_opponents | event_group_combat_opponent | event_group_power_combat_player | event_target_ability_singular | event_target_ability_plural | event_activation_ninjutsu | event_activation_nonmana_owned_pair | event_referenced_or_another_controlled | event_entry_or_cast_outside_hand | event_entry_outside_hand | event_player_gains_control_from_you | event_sacrifice_referenced_or_another | event_blocks_or_blocked_group | event_batch_exiled_origins | event_cast_targeting_filtered | event_referenced_or_another_returned_owned | event_controlled_enters_or_leaves | event_cast_nth_filtered_from_graveyard | event_reference_or_another_enters_from_graveyard | event_batch_pair | event_phase_batch | event_exile_batch | event_named_become_state | event_combat_while | event_life_change_own_turn | event_entry_and_controller_nth_draw | event_cast_except_nth_or_copy | event_cast_except_nth | event_target_ability_of_controlled_named | event_source_departure_while | event_owned_filtered_library_to_graveyard | event_player_attacks_you_with_group | event_unblocked_player | event_player_attack_defender_group | event_enters_or_monstrous | event_cast_from_battlefield | event_activation_you | event_activation_opponent | event_activation_player_nonmana | shared_literal_fold_024fc5826bdc | event_player_mills_batch | event_cards_milled_batch | event_you_create_batch | event_batch_blocked | event_batch_blocks | event_player_attacks_opponents_batch | shared_literal_fold_10f9a45b6176 | event_first_for_object_counter | event_damage_during_your_turn | event_damage_threshold_source | event_damage_threshold_opponent | event_damage_threshold_recipient | event_combat_player_without_counter | event_named_and_other_controlled_enter | event_opponent_attack_you_count | event_passive_object_pair | event_damage_source_pair | event_damage_paired_recipients | event_damage_you_or_object | event_other_damaged_by_controlled_dies | event_controller_research_five | event_controller_research_list | event_goaded_combat_dies | event_becomes_crewed | event_player_kicks_spell | event_combat_damage_player_plural | event_combat_damage_defending | event_combat_ref_unqualified | event_combat_ref_to_player | event_controller_combat_subtype_group | event_singular_excess_damage | event_combat_damage_one_opponent | event_land_spell_linked_exile | event_control_loss_base | event_control_loss_third | event_phases_out_or_leaves | event_opponents_passive_damage_batch | event_opponent_attacks_you_walkers | event_your_library_card_to_your_graveyard | event_discard_non_type_card | event_named_attack | event_phases_out | event_plural_players_dealt_damage | event_noncombat_damage_player | event_scheme_other | event_you_set_qualified_scheme | event_player_sets_qualified_scheme | event_referenced_or_other_batch_enters | event_spell_or_ability_onto_stack | event_tapped_or_tapless_activation | event_tapless_all_player | event_exact_damage_object_or_player | event_controlled_enters_or_unlock | event_owned_entrant_under_control | event_ability_targets_only_source | event_you_gain_source_control_other | event_you_gain_source_control_opponent | event_first_draw_each_turn | event_one_other_attack | event_state_matching_object | event_pair_attack_different_players | event_controller_attack_with_pair | event_all_population_attacks | event_unblocked_attack_count | event_entry_tap_state | event_object_noncombat_damage_player | event_roll_result | event_reference_or_equipped_damage | event_indefinite_blocked_count | event_player_discards_filtered_card | event_leaves_or_becomes_untapped | event_you_discard_filtered_batch | event_named_counter_change | event_self_entry_from_zone | event_controlled_batch_combat_players | event_third_copy_spell | event_opponent_attacks_another_defender | event_cast_nth_in_a_turn | event_group_attacks_players | event_cast_ordinal_postqualified | event_quantified_plural_put_counters | event_you_put_sticker_on_object | event_batch_attack_opponents_walkers | event_batch_attack_opponents | event_team_attacks_exactly | event_owned_graveyard_alternatives | event_entry_or_death | event_reference_or_indefinite_death | event_four_alternatives_becomes_tapped | event_reference_and_one_other_attacks | event_reference_and_many_others_attack | event_player_attacks_plural_defenders | event_attack_at_least_qualified | event_you_attacks_named_defender | event_opponent_cast_nth_nontype | event_you_put_single_named_counter | event_you_draw_ordinal_pair | event_cast_during_turn_except_ordinal | event_ordinal_draw_during_steps | event_entry_during_combat | event_entry_while_condition | event_permanent_damage_you_or_object | event_damage_permanent_or_player | event_target_pair_by_stack_source | event_damage_player_or_object | event_subject_attacks_or_enters_attacking | event_controlled_entry_or_object_transition | event_linked_name_land_tapped_for_mana | event_battlefield_exile_put | event_controlled_entry_with_counter | event_entry_with_counter | event_exiled_from_battlefield | event_third_ability_of | event_entry_causes_trigger | event_a_player_cast_ordinal | event_cast_first_time_each_turn | event_player_plays_linked_exile | event_entry_or_target_spell | event_you_play_linked_exile_card | event_player_plays_linked_exile_card | event_entry_or_spell_target | event_passive_nth_filtered_spell_turn | event_you_discard_card_alternative | event_nth_spell_of_turn_cast | event_player_chooses_targets | event_qualified_controlled_source_damage | event_self_dies_or_another_put_graveyard | event_except_entry | first_object_unspecified_counters | event_counted_creatures_attack | event_play_linked_name | event_filtered_land_or_spell_outside_hand | event_you_attack_group_power | event_player_attacks_with_group | event_you_cast_another_filtered_spell | event_passive_ability_activation | event_controlled_attacks_shared | event_you_activate_any_ability | event_equipped_ability_activated | event_self_transforms_into_self_pref | event_cast_first_third | event_this_creature_specializes | event_player_casts_from_any_graveyard | event_created_unqualified_token | event_controlled_group_combat_player | event_controlled_enters_or_object_transition | event_enters_or_blocks | event_dies_or_attacks | event_player_casts_card | event_opponents_life_loss_batch | event_team_other_enters | event_tap_nonmana_activation | active_player_ordinal_cast | event_plural_enters_or_attacks | event_permanent_other_than_enters_h3 | event_self_entry_and_clause_h3 | event_damage_threshold_player | event_planeswalk_away_here | event_you_put_batch_other_controlled | event_you_put_single_counter_other | event_opponents_noncombat_batch | event_player_discard_many | graveyard_card_departure | event_discard_subtype_union | event_controlled_creature_attacks_player_alone | event_controlled_creature_mutates | event_opponents_each_exact_life_loss | event_opponent_cast_chosen_parity
+event ::= event_unqualified_own_graveyard | event_opponent_artifact_or_creature_enters_untapped | event_you_give_gift | event_play_basic_or_foundations_core | event_two_card_kinds_leave_graveyard | event_cast_or_controlled_entry | event_tapped_for_teamwork | event_another_two_subtypes_or | event_other_controlled_returned_owner | colored_spell_causes_you_gain_life | source_or_controlled_spell_deals_player | event_other_loyalty | event_planeswalk_here | event_creature_blocks_holder | event_opponent_cast_or_activate_chosen_name | event_leaves_your_graveyard | event_opponent_draws_during_your_turn | event_filtered_batch_attacks_opponent | event_self_and_counted_subtypes_attack | event_player_dealt_damage_by_spell_or_permanent | event_many_enter_from_or_cast_from | event_chosen_walker_activation | event_chosen_walker_opponent_activation | event_player_attacks_with_plural | event_reference_or_another_crews | event_passive_attacked_batch | event_graveyard_batch_during_your_turn | event_filtered_graveyard_batch_during_your_turn | shared_literal_fold_6ff2c939a654 | event_player_attacks_defender | event_card_graveyard_anywhere | event_yours_counters_spell | event_target_by_you_first | event_target_by_you | event_source_damage | event_source_damage_you_or | event_source_noncombat_damage | event_you_put_kind_sticker | event_you_place_sticker | event_cast_from_hand | event_controlled_self_or_a_enters | event_controller_attacks | event_you_attack_player | event_you_attack_player_with | event_creatures_attack_player | event_several_attack_player | event_you_attack_player_or_with | event_chosen_player_attacked_or_targeted | event_bends_all_kinds | event_enchanted_player_entry | event_face_down_permanent_up | event_named_attack_or_block | event_land_or_spell_player | event_damage_subject_player | event_combat_damage_subject_player | event_final_chapter_resolves | event_ring_tempts_you | event_conjures_other | event_own_or_other_faceup | event_self_enters_saddled_attack | event_attacks_or_blocks | event_attacks_player | event_two_owned_origins | event_pair_enters_owned_origin | event_enters_owned_origin | event_passive_combat_recipient | event_named_controller_own_turn | event_dies_or_exiled_battlefield | event_controlled_self_or_enters_original | event_controlled_enters_original | event_controlled_self_or_enters | event_controlled_enters | event_enters_and_sacrificed | event_self_sacrificed | event_blocks_or_blocked_once | event_enters_or_face_up | event_turns_face_up | event_holder_or_same_name_damage | event_spell_single_target_damage | mined_event | event_once | event_enters_or_dies | event_enters | event_dies | event_leaves | event_attacks | event_blocks | event_becomes_blocked | event_combat_damage_player | event_damage_player | event_damage_object | event_damage | event_cast | event_cast_third | event_cast_not_from_hand | event_cast_third_not_from_hand | event_gain_life | event_gain_life_third | event_lose_life | event_self_or_enters | event_self_or_dies | event_self_or_attacks | event_self_or_leaves | event_blocks_or_blocked | event_blocked_by | event_blocks_object | event_dealt_damage | event_dealt_combat_damage | event_put_graveyard | event_put_opponent_graveyard | event_becomes_tapped | event_combat_damage_opponent | event_damage_opponent | event_damage_you | event_draw | event_draw_third | event_discard | event_discard_third | event_opponent_discard | event_sacrifice_third | event_cast_nth | event_cast_nth_third | event_attack_with | event_attack_with_count | event_cast_or_copy | event_unblocked | event_becomes_untapped | event_target_spell_or_ability | event_target_spell | event_taps_for_mana | event_turned_up | event_scheme | event_specializes | event_creatures_attack | event_cards_leave | event_many_die | event_counters_put | event_draw_nth | event_enters_under_opponent | event_enters_under_opponent_original | event_you_lose_life | event_enters_or_attacks | event_enters_or_combat_damage | event_combat_damage | event_put_your_graveyard | event_attacks_with_count | event_self_and_others_attack | event_discard_many | event_sacrifice_many | event_many_controlled_enter | event_many_enter | event_attacks_you_walkers | event_attacks_opponents | event_combat_damage_object | event_damage_object_or_opponent | event_proliferate | event_surveil_first | event_loyalty | event_ability_of | event_creatures_attack_you | event_leaves_graveyard_your_turn | event_counter_put | event_die_many_your | event_countered | event_dealt_at_least | event_dice | event_first_spell_opponents_turn | event_create_or_sacrifice | event_target_by_opponent | event_dealt_damage_object | event_spell_deals_damage | event_card_to_graveyard_opponent | event_returned_to_hand | event_owned_by_other_to_graveyard | event_shuffle_caused | event_enters_or_unlock | event_card_from_elsewhere | event_counter_threshold | event_chaos_ensues | event_planeswalk_to | event_planeswalk_away | event_planeswalk_or_turn | event_group_combat_damage_to_player | event_second_draw_each_turn | event_a_attacks_alone | event_object_attacks_alone | event_unlock_this_door | event_attacks_while_saddled | event_control_none | event_damaged_by_dies | event_exploits | event_transforms_into_self | event_object_dies | event_that_noun_leaves | event_sacrifice_another | event_tap_for_mana | event_tapped_for_mana | event_filtered_tapped_for_mana | event_you_roll_highest_natural | event_enters_or_leaves | event_enters_and_turn | event_player_attacked | event_player_dealt_damage | event_player_loses_game | event_expend | event_encounter_phenomenon | event_cycle_or_discard | event_cycle_card | event_cards_leave_your_graveyard | event_day_night_changes | event_enters_or_transforms_into | event_attacks_while | event_you_put_counters | event_becomes_level | event_cast_kicked_spell | event_player_cycles | event_attacks_you | event_enters_or_haunted_dies | event_cards_put_into_your_graveyard | event_you_are_dealt_damage | event_cast_first_spell_each_turn | event_discard_filtered_card | event_combat_damage_to_you | event_cast_spell_you_dont_own | event_first_targeted_each_turn | event_card_put_into_your_graveyard | event_commit_crime | event_enters_or_specializes | event_card_put_into_opponent_graveyard | event_cast_two_color_spell | event_attacks_first_each_turn | event_you_put_unspecified_counters | event_removed_counters | event_plural_put_counters | event_singular_put_counters | event_cast_filtered_from_graveyard | event_cast_filtered_from_library | event_group_combat_recipient | event_group_combat_batch | event_group_excess_noncombat | event_dealt_noncombat | event_filter_attacks_defender | event_object_attacks_defender | event_player_attacks | event_batch_objects | event_play_land | event_state_condition | event_opponent_graveyard_card_leaves | event_referenced_attack | event_you_tap_filtered | event_first_life_each_turn | event_first_life_own_turn | event_owned_cards_from_library | event_explores | event_gain_life_first_each_turn | event_you_object_action | event_player_sacrifices_another | event_players_sacrifice_many | event_becomes_attached | event_complete_dungeon | event_cast_or_activate_third | event_cast_or_copy_third | event_singular_attacks_or_dies | event_explores_filtered_card | event_you_copy_spell | event_player_puts_onto_battlefield | event_attack_with_selected | event_battlefield_state | event_reference_or_another_put_graveyard_or_exile | event_put_graveyard_or_exile | event_exile_cast | event_during_window | event_draw_revealed | event_first_each_turn_shared | event_cast_while | event_cast_during_your_main_phase | event_owned_library_to_hand | event_graveyard_to_hand | event_source_attacks_while | event_during_your_untap_step | event_exile_play_cast_you | event_exile_play_cast_player | event_linked_play_cast_you | event_referenced_or_another_dies | event_referenced_or_another_put_graveyard | event_referenced_or_another_dies_or_combat_player | event_filtered_while | event_filtered_controller_turn | event_filtered_subject_turn | event_filtered_opponent_turn | event_draw_except_first | event_cast_conditioned | event_cast_active_turn | event_controlled_spell_damage | event_player_noncombat_damage | event_damage_to_player | event_prevented_to_player | event_qualified_death | event_player_mills_filtered_card | event_phases_in | event_you_tap_for_mana_kind | event_passive_tapped_for_mana_kind | event_conditioned_while | event_conditioned_your_turn | event_first_during_your_turn | event_exile_cast_or_entry | event_exile_entry | event_player_choice_base | event_player_choice_third | event_spell_damage_opponent_or_object | player_discard_during_your_turn | event_plural_finish_voting | event_singular_fights | event_connives | event_object_devoured | event_echo_paid | event_seek_cards | event_you_keyword_action | event_singular_becomes_kind | event_object_action | event_foretell_card | event_energy_controller | event_final_chapter_triggers | event_faces_dilemma | event_you_coin_flip_outcome | event_natural_twenty | event_keyword_you | event_keyword_third | event_planar_roll | event_opens_attraction | event_player_shuffles_library | event_evidence_collection | event_planar_blank | event_cumulative_upkeep_paid | event_choose_ring_bearer | event_bottoms_while_scrying | event_player_commits_crime | event_batch_cards_to_library | event_player_becomes_monarch | event_you_play_card | event_player_plays_card | event_exploits_subject | event_searches_own_library | event_you_search_own_library | event_enchanted_player_dies | event_union_put_graveyard | event_enters_from_graveyard | event_put_opponent_graveyard_short | event_cards_put_zone | event_you_intransitive | event_you_player_action | event_third_player_action | event_you_roll_die | event_player_rolls_die | event_object_transforms | event_becomes_renowned | event_transforms_into_filtered | event_cast_spell_targeting_population | event_returned_to_your_hand | event_declines_cumulative_upkeep | event_draw_filtered_card | event_player_turns_object_face_up | event_championed_with | event_created_filtered_token | event_player_targeted_you | event_player_targeted_third | event_batch_plural | event_batch_discard | event_first_for_object_each_turn | event_causes_own_trigger | event_becomes_unattached | event_owned_put_command_anywhere | event_you_untap_in_own_step | event_unplayed_entry | event_you_pay_cumulative_upkeep | event_owned_cards_to_exile | event_first_each_turn_batch | event_you_activate_source_keyword | event_object_choice_third | event_controlled_object_action | event_enters_or_object_transition | event_transform_or_transformed_entry | event_filtered_transforms | event_filtered_enters_transformed | event_first_cards_to_your_graveyard | event_holder_transforms_into_face_or_dies | event_holder_transforms_into_face | event_reference_or_attached_action | event_while_you_activate | event_discard_or_mill_third | event_chosen_player_cast | event_you_sacrifice_reference_for_emerge | event_player_attacks_you_while | event_player_attacks_you_batch | event_caused_card_exile | event_you_put_counters_or_player | event_filtered_land_or_spell_you | event_referenced_or_indefinite_attacks_alone | event_caused_by_spell_or_ability | event_cards_exiled_from_graveyards_battlefield | event_state_or_damage | event_group_damage_opponents | event_group_combat_opponent | event_group_power_combat_player | event_target_ability_singular | event_target_ability_plural | event_activation_ninjutsu | event_activation_nonmana_owned_pair | event_referenced_or_another_controlled | event_entry_or_cast_outside_hand | event_entry_outside_hand | event_player_gains_control_from_you | event_sacrifice_referenced_or_another | event_blocks_or_blocked_group | event_batch_exiled_origins | event_cast_targeting_filtered | event_referenced_or_another_returned_owned | event_controlled_enters_or_leaves | event_cast_nth_filtered_from_graveyard | event_reference_or_another_enters_from_graveyard | event_batch_pair | event_phase_batch | event_exile_batch | event_named_become_state | event_combat_while | event_life_change_own_turn | event_entry_and_controller_nth_draw | event_cast_except_nth_or_copy | event_cast_except_nth | event_target_ability_of_controlled_named | event_source_departure_while | event_player_attacks_you_with_group | event_unblocked_player | event_player_attack_defender_group | event_enters_or_monstrous | event_cast_from_battlefield | event_activation_you | event_activation_player_nonmana | shared_literal_fold_024fc5826bdc | event_player_mills_batch | event_cards_milled_batch | event_you_create_batch | event_batch_blocked | event_batch_blocks | event_player_attacks_opponents_batch | shared_literal_fold_10f9a45b6176 | event_damage_during_your_turn | event_damage_threshold_source | event_damage_threshold_opponent | event_damage_threshold_recipient | event_combat_player_without_counter | event_named_and_other_controlled_enter | event_opponent_attack_you_count | event_passive_object_pair | event_damage_source_pair | event_damage_paired_recipients | event_damage_you_or_object | event_other_damaged_by_controlled_dies | event_controller_research_five | event_controller_research_list | event_goaded_combat_dies | event_player_kicks_spell | event_combat_damage_player_plural | event_combat_damage_defending | event_combat_ref_to_player | event_controller_combat_subtype_group | event_singular_excess_damage | event_combat_damage_one_opponent | event_control_loss_base | event_control_loss_third | event_phases_out_or_leaves | event_opponent_attacks_you_walkers | event_your_library_card_to_your_graveyard | event_discard_non_type_card | event_named_attack | event_phases_out | event_plural_players_dealt_damage | event_noncombat_damage_player | event_scheme_other | event_you_set_qualified_scheme | event_player_sets_qualified_scheme | event_referenced_or_other_batch_enters | event_spell_or_ability_onto_stack | event_tapped_or_tapless_activation | event_tapless_all_player | event_controlled_enters_or_unlock | event_owned_entrant_under_control | event_ability_targets_only_source | event_you_gain_source_control_other | event_you_gain_source_control_opponent | event_first_draw_each_turn | event_one_other_attack | event_state_matching_object | event_pair_attack_different_players | event_controller_attack_with_pair | event_all_population_attacks | event_unblocked_attack_count | event_entry_tap_state | event_object_noncombat_damage_player | event_roll_result | event_reference_or_equipped_damage | event_indefinite_blocked_count | event_player_discards_filtered_card | event_leaves_or_becomes_untapped | event_you_discard_filtered_batch | event_named_counter_change | event_self_entry_from_zone | event_controlled_batch_combat_players | event_third_copy_spell | event_opponent_attacks_another_defender | event_cast_nth_in_a_turn | event_group_attacks_players | event_cast_ordinal_postqualified | event_quantified_plural_put_counters | event_you_put_sticker_on_object | event_batch_attack_opponents_walkers | event_batch_attack_opponents | event_team_attacks_exactly | event_owned_graveyard_alternatives | event_entry_or_death | event_reference_or_indefinite_death | event_four_alternatives_becomes_tapped | event_reference_and_one_other_attacks | event_reference_and_many_others_attack | event_player_attacks_plural_defenders | event_attack_at_least_qualified | event_you_attacks_named_defender | event_opponent_cast_nth_nontype | event_you_put_single_named_counter | event_you_draw_ordinal_pair | event_cast_during_turn_except_ordinal | event_ordinal_draw_during_steps | event_entry_during_combat | event_entry_while_condition | event_permanent_damage_you_or_object | event_damage_permanent_or_player | event_target_pair_by_stack_source | event_damage_player_or_object | event_subject_attacks_or_enters_attacking | event_controlled_entry_or_object_transition | event_linked_name_land_tapped_for_mana | event_battlefield_exile_put | event_controlled_entry_with_counter | event_exiled_from_battlefield | event_third_ability_of | event_entry_causes_trigger | event_cast_first_time_each_turn | event_entry_or_target_spell | event_you_play_linked_exile_card | event_player_plays_linked_exile_card | event_entry_or_spell_target | event_passive_nth_filtered_spell_turn | event_you_discard_card_alternative | event_nth_spell_of_turn_cast | event_player_chooses_targets | event_qualified_controlled_source_damage | event_self_dies_or_another_put_graveyard | first_object_unspecified_counters | event_counted_creatures_attack | event_play_linked_name | event_filtered_land_or_spell_outside_hand | event_you_attack_group_power | event_player_attacks_with_group | event_you_cast_another_filtered_spell | event_passive_ability_activation | event_controlled_attacks_shared | event_you_activate_any_ability | event_self_transforms_into_self_pref | event_cast_first_third | event_this_creature_specializes | event_player_casts_from_any_graveyard | event_created_unqualified_token | event_controlled_group_combat_player | event_controlled_enters_or_object_transition | event_enters_or_blocks | event_dies_or_attacks | event_player_casts_card | event_opponents_life_loss_batch | event_team_other_enters | event_tap_nonmana_activation | active_player_ordinal_cast | event_plural_enters_or_attacks | event_permanent_other_than_enters_h3 | event_self_entry_and_clause_h3 | event_damage_threshold_player | event_planeswalk_away_here | event_you_put_batch_other_controlled | event_you_put_single_counter_other | event_opponents_noncombat_batch | event_player_discard_many | graveyard_card_departure | event_discard_subtype_union | event_controlled_creature_attacks_player_alone | event_controlled_creature_mutates | event_opponents_each_exact_life_loss | event_opponent_cast_chosen_parity
 
 event_once ::= event_named_plural_dies | event_self_enters | event_self_dies | event_self_leaves
 
@@ -20,7 +20,7 @@ event_object ::= event_equal_stats_controlled | event_controlled_singular_relati
 
 /* A recalled singular object keeps its identity in face-up and source-damage
    events, including delayed triggers about a previously named object. */
-event_singular_subject ::= event_renowned_controlled | event_object | event_referenced_subject | event_equipped_controlled_other | event_singular_turned_up_this_turn | event_singular_turned_up_this_turn_an
+event_singular_subject ::= event_renowned_controlled | event_object | event_referenced_subject | event_singular_turned_up_this_turn | event_singular_turned_up_this_turn_an
 /* @sem ObjectFilter::SameObject($object_ref) */
 event_referenced_subject ::= object_ref
 
@@ -48,13 +48,10 @@ event_enters ::= event_object "enters" battlefield_entry_zone?
 
 /* The native player event retains the written controller restriction in its
    object filter. Its object binding is the entrant, not that controller. */
-event_controlled_enters ::= controlled_entry_prefix_tap_state | controlled_entry_prefix | controlled_entry_your_suffix | controlled_entry_opponent_suffix
+event_controlled_enters ::= controlled_entry_prefix_tap_state | controlled_entry_prefix | controlled_entry_opponent_suffix
 
 /* @sem EventSpec::Player{event:EntersUnderControl, players:All, objects:$controlled_entrant} */
 controlled_entry_prefix ::= controlled_entrant "enters" battlefield_entry_zone?
-
-/* @sem EventSpec::Player{event:EntersUnderControl, players:All, objects:@and($retrigger_holder, ObjectFilter::ControlledBy(One(PlayerRef::AbilityController)))} */
-controlled_entry_your_suffix ::= retrigger_holder "enters" battlefield_entry_zone? "under" "your" "control"
 
 /* @sem EventSpec::Player{event:EntersUnderControl, players:All, objects:@and($filter_phrase, ObjectFilter::ControlledBy(OpponentsOf(PlayerRef::AbilityController)))} */
 controlled_entry_opponent_suffix ::= ("a" | "an") filter_phrase "enters" battlefield_entry_zone? "under" "an" "opponent's" "control"
@@ -133,9 +130,6 @@ controlled_entry_modified ::= filter_phrase "you" "control" modifiers
 /* @sem ObjectFilter::@and($filter_phrase, ObjectFilter::ControlledBy(One(PlayerRef::AbilityController)), $self_toughness_greater_power) */
 controlled_entry_self_comparison ::= filter_phrase "you" "control" self_toughness_greater_power
 
-/* @sem EventSpec::Batch{event:Attack{attackers:@and(ObjectFilter::Not(ObjectFilter::SameObject(ObjectRef::Source)), $filter_plural), by:One(PlayerRef::AbilityController), defenders:Any}, per:Whole} */
-event_attack_with_others ::= "you" "attack" "with" "one" "or" "more" "other" filter_plural
-
 /* @sem EventSpec::ZoneChange{objects:@and($filter_phrase, ObjectFilter::OwnedBy(OthersThan(PlayerRef::AbilityController)), ObjectFilter::OwnedBy(All)), from:Battlefield, to:Graveyard} */
 event_owned_by_other_to_graveyard ::= ("a" | "an") filter_phrase "owned" "by" "another" "player" "is" "put" "into" "a" "graveyard" "from" "the" "battlefield"
 
@@ -191,13 +185,6 @@ event_card_to_graveyard_opponent ::= ("a" | "an") card_filter "card" "is" "put" 
 /* @sem EventSpec::ZoneChange{objects:@and($filter_phrase, ObjectFilter::OwnedBy(All)), from:Battlefield, to:Hand} */
 event_returned_to_hand ::= ("a" | "an") filter_phrase "is" "returned" "to" "a" "player's" "hand"
 
-/* @prefer always */
-/* @sem EventSpec::NthEachTurn{event:Spell{event:Cast, players:All, spells:$spell_adjectives}, test:NumberTest::Compare{comparison:Equal, value:Expr::Constant(1)}} */
-event_first_spell_player ::= "a" "player" "casts" "their" "first" spell_adjectives "spell" "each" "turn"
-
-/* @sem EventSpec::@either_event(EventSpec::ZoneChange{objects:$event_self, to:Battlefield}, EventSpec::Spell{event:Cast, players:One(PlayerRef::AbilityController), spells:$spell_filter}) */
-event_self_enters_or_cast ::= event_self "enters" "and" "whenever" "you" "cast" spell_filter
-
 /* @sem EventSpec::Attack{attackers:$filter_phrase, defenders:PlayersAndPlaneswalkers(One(PlayerRef::AbilityController))} */
 event_attacks_you_walkers ::= ("a" | "an") filter_phrase "attacks" "you" "or" "a" "planeswalker" "you" "control"
 
@@ -224,9 +211,6 @@ event_ability_of ::= "you" "activate" activated_ordinary_ability
 
 /* @sem EventSpec::Batch{event:Attack{attackers:$filter_plural, defenders:Players(One(PlayerRef::AbilityController))}, per:Defender} */
 event_creatures_attack_you ::= "one" "or" "more" filter_plural "attack" "you"
-
-/* @sem EventSpec::Spell{event:Cast, players:One(PlayerRef::AbilityController), spells:Cast{from:Players{zone:Graveyard, players:One(PlayerRef::AbilityController)}}} */
-event_cast_from_graveyard ::= "you" "cast" "a" "spell" "from" "your" "graveyard"
 
 /* @sem EventSpec::Filtered{event:Object{event:LeavesGraveyard, objects:InZone(Players{zone:Graveyard, players:One(PlayerRef::AbilityController)})}, condition:PlayerIsActive(AbilityController)} */
 event_leaves_graveyard_your_turn ::= "a" "card" "leaves" "your" "graveyard" "during" "your" "turn"
@@ -275,7 +259,7 @@ event_cards_leave ::= "one" "or" "more" "cards" "leave" "your" "graveyard"
 event_many_die ::= "one" "or" "more" event_many "die"
 
 /* This fragment is reachable only through the guarded once-per-turn ability. */
-event_many_die_limited ::= limited_many_die | limited_many_put_graveyard
+event_many_die_limited ::= limited_many_put_graveyard
 
 /* @sem $event_many_die_limited */
 limited_death_clause ::= ("when" | "whenever") event_many_die_limited
@@ -294,7 +278,7 @@ event_draw_nth ::= event_player "draws" "their" ordinal "card" "each" "turn"
 /* @sem EventSpec::Player{event:EntersUnderControl, players:All, objects:@and($filter_plain, ObjectFilter::ControlledBy(OpponentsOf(PlayerRef::AbilityController)))} */
 event_enters_under_opponent ::= ("a" | "an") filter_plain "an" "opponent" "controls" "enters"
 
-event_enters_under_opponent_original ::= event_enters_under_opponent_plain_original | event_qualified_controlled_entry | event_qualified_controlled_entry_filter
+event_enters_under_opponent_original ::= event_enters_under_opponent_plain_original | event_qualified_controlled_entry_filter
 
 /* @sem EventSpec::Player{event:LosesLife, players:One(PlayerRef::AbilityController)} */
 event_you_lose_life ::= "you" "lose" "life"
@@ -579,9 +563,6 @@ spell_sorcery ::= "sorcery"
 
 /* @sem EventSpec::Spell{event:Cast, players:One(PlayerRef::AbilityController), spells:$cast_spell_filter} */
 event_cast ::= "you" "cast" cast_spell_filter
-/* A cast during an opponent's turn. */
-/* @sem EventSpec::Filtered{event:Spell{event:Cast, players:One(PlayerRef::AbilityController), spells:$spell_filter}, condition:ExistsPlayer{players:OpponentsOf(PlayerRef::AbilityController), binding:0, condition:PlayerIsActive(Bound(0))}} */
-event_cast_opponents_turn ::= "you" "cast" spell_filter "during" "an" "opponent's" "turn"
 
 /* @sem EventSpec::Spell{event:Cast, players:$event_player, spells:$third_cast_spell_filter} */
 event_cast_third ::= event_player "casts" third_cast_spell_filter
@@ -787,9 +768,7 @@ target_union_counter ::= "counter" "that" "spell" "or" "ability" "unless" target
 /* @sem () */
 target_union_payer ::= "its" "controller" | "that" "player"
 
-target_union_payment ::= counter_unless_cost | target_union_life_cost
-/* @sem Cost::Cost{parts:[Life($number)]} */
-target_union_life_cost ::= number "life"
+target_union_payment ::= counter_unless_cost
 
 /* Bind tap and activation bodies separately: the activation's actor is a player,
    while its object subject is the permanent providing that ability. */
@@ -955,10 +934,6 @@ damage_subject_owner ::= "its" "owner"
 /* @sem PlayerRef::ControllerOf(Damage(Source)) */
 damage_subject_controller ::= "its" "controller"
 
-/* The same written actor participates in either event. */
-/* @sem EventSpec::@either_event(EventSpec::Player{event:PlaysLand, players:One(AbilityController), objects:CardType(Land)}, EventSpec::Spell{event:Cast, players:One(AbilityController), spells:$spell_post_base}) */
-event_land_or_spell_you ::= "you" "play" "a" "land" "or" "cast" spell_post_base
-
 /* @sem EventSpec::@either_event(EventSpec::Player{event:PlaysLand, players:$event_player, objects:CardType(Land)}, EventSpec::Spell{event:Cast, players:$event_player, spells:$spell_post_base}) */
 event_land_or_spell_player ::= event_player "plays" "a" "land" "or" "casts" spell_post_base
 
@@ -1110,10 +1085,6 @@ event_that_noun_leaves ::= that_noun "leaves" "the" "battlefield"
 /* Sacrificing a matching permanent other than this one. */
 /* @sem EventSpec::Player{event:Sacrifices, players:One(AbilityController), objects:AllOf([Not(SameObject(Source)), $filter_phrase])} */
 event_sacrifice_another ::= "you" "sacrifice" "another" filter_phrase
-
-/* Becoming monstrous. */
-/* @sem EventSpec::Object{event:BecomesMonstrous, objects:SameObject($object_ref)} */
-event_becomes_monstrous ::= object_ref "becomes" "monstrous"
 
 /* You tapping a matching or referenced permanent for mana. */
 /* @sem EventSpec::Player{event:TapsForMana, players:One(AbilityController), objects:$event_mana_tap_subject} */
@@ -1614,9 +1585,6 @@ owned_card_graveyard_arrival ::= ("a" | "an") filter_phrase "card" "was" "put" "
 /* @sem EventSpec::ZoneChange{objects:OwnedBy(One(AbilityController)), to:Graveyard} */
 owned_cards_graveyard_arrival ::= "cards" "were" "put" "into" "your" "graveyard"
 
-/* @sem ObjectFilter::AllOf([Not(SameObject($object_ref)), AllOf([State(Equipped), $filter_phrase, ControlledBy(One(AbilityController))])]) */
-event_equipped_controlled_other ::= "an" "equipped" filter_phrase "you" "control" "other" "than" object_ref
-
 /* @sem EventSpec::AnyOf([Object{event:Attacks, objects:$event_singular_subject}, ZoneChange{objects:$event_singular_subject, from:Battlefield, to:Graveyard}]) */
 event_singular_attacks_or_dies ::= event_singular_subject "attacks" "or" "dies"
 
@@ -1683,9 +1651,6 @@ event_mana_tap_subject ::= event_a | event_referenced_subject
 /* The linked creature retains the source of the earlier battlefield move. */
 /* @sem ObjectFilter::MadeBy($object_ref) */
 event_linked_battlefield_creature ::= "the" "creature" "put" "onto" "the" "battlefield" "with" object_ref
-
-/* @sem EventSpec::ZoneChange{objects:$event_many, from:Battlefield, to:Graveyard} */
-limited_many_die ::= "one" "or" "more" event_many "die"
 
 /* @sem EventSpec::ZoneChange{objects:@and($controlled_entry_plural_filter, ObjectFilter::OwnedBy(All)), from:Battlefield, to:Graveyard} */
 limited_many_put_graveyard ::= "one" "or" "more" controlled_entry_plural_filter "are" "put" "into" "a" "graveyard" "from" "the" "battlefield"
@@ -1799,7 +1764,7 @@ selected_damage_any ::= "choose" "target" selected_damage_creature "." "whenever
 selected_damage_attacker ::= "choose" "target" selected_damage_creature "." "whenever" "that" "creature" "is" "dealt" "damage" "by" "an" "attacking" "creature"
 
 /* The window modifies the actual event, preserving its subject. */
-event_during_window ::= event_zone_during_window | event_controlled_during_window
+event_during_window ::= event_zone_during_window
 
 /* A revealed draw retains the written player and the card predicate independently. */
 /* @sem EventSpec::Player{event:DrawsRevealedCard, players:$revealed_draw_player, objects:$revealed_draw_card} */
@@ -1819,14 +1784,11 @@ revealed_draw_modified_card ::= "card" modifier_chosen_name
 /* @sem EventSpec::FirstEachTurn($event_first_each_turn_operand) */
 event_first_each_turn_shared ::= event_first_each_turn_operand "for" "the" "first" "time" "each" "turn"
 
-event_first_each_turn_operand ::= event_you_attack_group_power | event_combat_damage_player | event_dealt_damage | event_object_becomes_crewed | event_you_investigate | event_holder_counters_put | event_you_scry | event_discard_many | event_active_discard_many | event_cycle_card | event_you_discard_filtered_batch
+event_first_each_turn_operand ::= event_you_attack_group_power | event_combat_damage_player | event_dealt_damage | event_object_becomes_crewed | event_you_investigate | event_you_scry | event_discard_many | event_active_discard_many | event_cycle_card | event_you_discard_filtered_batch
 
 /* Filter the cast itself by the stated condition or controller timing. */
 /* @sem EventSpec::Filtered{event:Spell{event:Cast, players:One(PlayerRef::AbilityController), spells:$spell_filter}, condition:$condition} */
 event_cast_while ::= "you" "cast" spell_filter "while" condition
-
-/* @sem EventSpec::Filtered{event:Spell{event:Cast, players:One(PlayerRef::AbilityController), spells:$spell_filter}, condition:PlayerIsActive(AbilityController)} */
-event_cast_during_your_turn ::= "you" "cast" spell_filter "during" "your" "turn"
 
 /* @sem EventSpec::Filtered{event:Spell{event:Cast, players:One(PlayerRef::AbilityController), spells:$spell_filter}, condition:AllOf([PlayerIsActive(AbilityController), Window(MainPhase)])} */
 event_cast_during_your_main_phase ::= "you" "cast" spell_filter "during" "your" "main" "phase"
@@ -1885,10 +1847,6 @@ event_referenced_or_another_put_graveyard ::= object_ref "or" "another" filter_p
 /* @sem EventSpec::AnyOf([ZoneChange{objects:SameObject($object_ref), from:Battlefield, to:Graveyard}, ZoneChange{objects:@and(ObjectFilter::Not(ObjectFilter::SameObject($object_ref)), $filter_phrase), from:Battlefield, to:Graveyard}, Damage(_{source_kind:Permanent, sources:SameObject($object_ref), recipients:Players(All), kind:Combat, grouping:SourceRecipient, subject:Source}), Damage(_{source_kind:Permanent, sources:@and(ObjectFilter::Not(ObjectFilter::SameObject($object_ref)), $filter_phrase), recipients:Players(All), kind:Combat, grouping:SourceRecipient, subject:Source})]) */
 event_referenced_or_another_dies_or_combat_player ::= object_ref "or" "another" filter_phrase "dies" "or" "deals" "combat" "damage" "to" "a" "player"
 
-/* The counter's antecedent is the stack object in this specific event. */
-/* @sem %trigger_instructions($event_target_by_opponent, $target_union_counter) */
-targeted_by_opponent_counter_ability ::= "whenever" event_target_by_opponent "," target_union_counter "."
-
 /* @sem EventSpec::BecomesTarget{objects:$event_object, kind:Spell, by:Filter(ControlledBy(OpponentsOf(AbilityController)))} */
 event_target_spell_by_opponent ::= event_object "becomes" "the" "target" "of" "a" "spell" "an" "opponent" "controls"
 
@@ -1932,10 +1890,7 @@ event_cast_conditioned ::= cast_event cast_event_condition
 
 cast_event ::= event_cast | event_cast_third | event_cast_from_hand
 
-cast_event_condition ::= window_your_turn | window_during | cast_event_while
-
-/* @sem $condition */
-cast_event_while ::= "while" condition
+cast_event_condition ::= window_your_turn | window_during
 
 /* The caster is the active player from the named player set, including in multiplayer games. */
 /* @sem EventSpec::Filtered{event:Spell{event:Cast, players:One(Active), spells:$spell_filter}, condition:ExistsPlayer{players:$event_player, binding:0, condition:PlayerIsActive(Bound(0))}} */
@@ -3224,7 +3179,7 @@ activated_ability_object ::= activated_loyalty_ability | activated_ordinary_abil
 
 activated_loyalty_ability ::= activated_loyalty_filtered | activated_loyalty_referenced | activated_loyalty_any
 
-activated_ordinary_ability ::= activated_ability_of_filter | activated_ability_unqualified | activated_referenced_tap_nonmana
+activated_ordinary_ability ::= activated_ability_of_filter
 
 /* A referenced permanent and a distinct matching object returning to their owner's hand.
    The origin remains an operand of both event alternatives. */
@@ -3239,10 +3194,6 @@ return_pair_graveyard ::= "the" "graveyard"
 /* The event amount is the number of targets of the cast spell. */
 /* @sem EventSpec::SpellTargeting{players:One(AbilityController), spells:Any, count:[GreaterOrEqual, $value]} */
 cast_spell_target_threshold ::= "whenever" "you" "cast" "a" "spell" "with" value "or" "more" "targets"
-
-/* The event-scoped body may refer to that target count. */
-/* @sem %trigger_instructions($cast_spell_target_threshold, $target_count_instructions) */
-triggered_spell_target_count ::= cast_spell_target_threshold "," target_count_instructions "."
 
 /* The normalized entry event keeps the same controlled subject as the leave event. */
 /* @sem EventSpec::@either_event(EventSpec::Player{event:EntersUnderControl, players:All, objects:$controlled_entrant}, EventSpec::Object{event:LeavesBattlefield, objects:$controlled_entrant}) */
@@ -3271,10 +3222,6 @@ cast_turn_origin_graveyard ::= "graveyard"
 cast_turn_origin_library ::= "library"
 
 cast_turn_origin ::= cast_turn_origin_graveyard | cast_turn_origin_library
-
-/* The attaching object, host filter and craft-card choice retain their own operands. */
-/* @sem Ability::AsEvent{object:$object_ref, event:BecomesAttachedTo($tap_event_singular_a), actions:List([$attachment_choose_craft_card])} */
-as_attached_choose_craft_card ::= "as" object_ref "becomes" "attached" "to" tap_event_singular_a "," attachment_choose_craft_card "."
 
 /* The two event operands retain their own filters and origin zones. */
 /* @sem EventSpec::Spell{event:Cast, players:One(AbilityController), spells:@and($spell_filter, ObjectFilter::Cast{from:Players{zone:$your_zone, players:One(AbilityController)}})} */
@@ -3414,7 +3361,7 @@ spell_postqualified ::= spell_post_base spell_post_constraint
 
 spell_post_base ::= spell_any | spell_filtered
 
-spell_post_constraint ::= spell_with_hybrid_cost | spell_using_teamwork | spell_with_cascade | spell_with_phyrexian_cost | spell_with_single_target | spell_targeting_self | spell_not_sharing_creature_type | spell_with_keyword_shared | spell_same_name_in_your_graveyard
+spell_post_constraint ::= spell_with_hybrid_cost | spell_using_teamwork | spell_with_cascade | spell_with_phyrexian_cost | spell_with_single_target | spell_targeting_self | spell_not_sharing_creature_type | spell_same_name_in_your_graveyard
 
 /* @sem ObjectFilter::State(CostPaid(Teamwork)) */
 spell_using_teamwork ::= "using" "teamwork"
@@ -3520,10 +3467,7 @@ collector_once_conjure_trigger ::= "when" collector_ordinal_event "," conjure_na
 first_spell_cast_or_create_trigger ::= "whenever" event_cast_first_spell_each_turn "," cast_or_create_program "."
 
 /* A combat event and its qualifying condition retain their independent operands. */
-combat_while_event ::= event_attacks_or_blocks | event_referenced_attacks_or_blocks | event_group_combat_recipient
-
-/* @sem EventSpec::AnyOf([Object{event:Attacks, objects:SameObject($object_ref)}, Object{event:Blocks, objects:SameObject($object_ref)}]) */
-event_referenced_attacks_or_blocks ::= object_ref "attacks" "or" "blocks"
+combat_while_event ::= event_attacks_or_blocks | event_group_combat_recipient
 
 /* @sem %filtered_event($combat_while_event, $condition) */
 event_combat_while ::= combat_while_event "while" condition
@@ -3572,9 +3516,6 @@ event_source_death_or_exile ::= event_self "dies" "or" "is" "put" "into" "exile"
 /* A haunted creature dying triggers the exiled card's ability. */
 /* event_haunted_source_dies is shared as haunted_creature_death. */
 
-/* @sem Ability::Scoped{zones:[Exile], ability:@scope(Ability::Triggered{event:$haunted_creature_death, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence})} */
-triggered_haunted_source_dies ::= "when" haunted_creature_death "," program_sentence
-
 /* Escape entry actions retain the counter and reflexive program operands. */
 /* @sem Ability::AsEvent{object:$object_ref, event:Escapes, actions:List([$escape_counter_action, $escape_reflexive_action])} */
 as_escape_counter_reflexive ::= object_ref "escapes" escape_counter_action "." escape_reflexive_action "."
@@ -3620,13 +3561,6 @@ triggered_receipt_followup ::= event_clause "," receipt_followup_program
 
 receipt_followup_program ::= tap_selected_receipt_pump_program | optional_mill_receipt_return_program | returned_target_perpetual_program | each_graveyard_exile_reflexive_program | named_exile_search_permission_program | exile_card_suspend_program | hand_exile_draw_play_program | face_down_exile_look_play_program | optional_exile_copy_quoted_program | returned_target_cast_grant_it | exile_library_tops_cast_program | revealed_hands_exile_until_program | hidden_exile_value_access_program
 
-/* A card entering its owner’s graveyard from that owner’s library. */
-/* @sem EventSpec::ZoneChange{objects:AllOf([$library_to_graveyard_card_type, OwnedBy(One(AbilityController))]), from:Library, to:Graveyard} */
-event_owned_filtered_library_to_graveyard ::= "a" library_to_graveyard_card_type "card" "is" "put" "into" "your" "graveyard" "from" "your" "library"
-
-/* Permanent cards collectively retain their separate type-union reading. */
-library_to_graveyard_card_type ::= noun_land | noun_creature | noun_artifact | noun_enchantment | noun_planeswalker | noun_battle
-
 /* A singular subject keeps its own current filter and its face-up history. */
 /* @sem ObjectFilter::@and($filter_phrase, $singular_turned_up_this_turn) */
 event_singular_turned_up_this_turn ::= "a" filter_phrase singular_turned_up_this_turn
@@ -3645,14 +3579,6 @@ first_object_action_event ::= event_singular_subject first_object_action
 
 /* @sem EventSpec::Damage(DamageEvent{source_kind:Permanent, sources:$event_a, recipients:Players(All), kind:Any, grouping:SourceRecipient, subject:Source}) */
 first_object_damage_players ::= event_a "deals" "damage" "to" "one" "or" "more" "players"
-
-/* The haunting card's triggered ability functions from exile. Its event and
-   resolving program remain independent, including any announced targets. */
-/* @sem Ability::Scoped{zones:[Exile], ability:@scope(Ability::Triggered{event:$haunted_creature_death, limits:TriggerLimits{}, announcement:@announcement, body:$program})} */
-triggered_haunted_creature_death ::= "when" haunted_creature_death "," program "."
-
-/* @sem EventSpec::ZoneChange{objects:SameObject(HauntedBy(Source)), from:Battlefield, to:Graveyard} */
-haunted_creature_death ::= "the" "creature" "this" "card" "haunts" "dies"
 
 /* The intervening condition and the resolving capture share one historical
    event; the count is evaluated again as the ability resolves. */
@@ -3712,9 +3638,6 @@ triggered_haunted_creature_dies ::= "when" "the" "creature" "this" "card" "haunt
 /* Activation actors and ability filters compose independently. */
 /* @sem EventSpec::Activated{players:One(PlayerRef::AbilityController), abilities:$activation_controller_keyword} */
 event_activation_you ::= "you" "activate" activation_controller_keyword
-
-/* @sem EventSpec::Activated{players:OpponentsOf(PlayerRef::AbilityController), abilities:$activation_nonmana_ability} */
-event_activation_opponent ::= "an" "opponent" "activates" activation_nonmana_ability
 
 activation_controller_keyword ::= activation_keyword_a | activation_keyword_an | activation_keyword_an_pair
 
@@ -3795,14 +3718,6 @@ ordinal_first ::= "first"
 /* @sem EventSpec::NthEachTurn{event:Spell{event:Cast, players:One(PlayerRef::AbilityController), spells:Any}, test:NumberTest::Compare{comparison:Equal, value:$spell_ordinal}} */
 event_cast_nth_random_damage ::= "you" "cast" "your" spell_ordinal "spell" "each" "turn"
 
-/* @prefer always */
-/* @sem EventSpec::Batch{event:Counters{change:Put, kind:$counter_kind, objects:$event_holder}, per:Subject} */
-event_holder_counters_put ::= "one" "or" "more" counter_kind "counters" "are" "put" "on" event_holder
-
-/* Per-object first occurrence retains the complete counter event and subject. */
-/* @sem EventSpec::FirstForObjectEachTurn($event_holder_counters_put) */
-event_first_for_object_counter ::= event_holder_counters_put "for" "the" "first" "time" "each" "turn"
-
 /* @sem ObjectFilter::AnyOf(@unordered([OnStack($activation_keyword_vowel), OnStack($activation_keyword_vowel_2)])) */
 activation_keyword_an_pair ::= "an" activation_keyword_vowel "or" activation_keyword_vowel "ability"
 
@@ -3867,10 +3782,6 @@ event_passive_object_pair ::= article_filter_phrase "is" "sacrificed" "or" "dest
 /* @sem EventSpec::Player{event:EntersUnderControl, players:OpponentsOf(PlayerRef::AbilityController), objects:$filter_plain} */
 event_enters_under_opponent_plain_original ::= ("a" | "an") filter_plain "an" "opponent" "controls" "enters"
 
-/* A controller and a linked-name qualification are independent entry operands. */
-/* @sem EventSpec::Player{event:EntersUnderControl, players:$entry_named_controller, objects:@and($filter_phrase, $linked_name_filter)} */
-event_qualified_controlled_entry ::= "a" filter_phrase entry_named_controller linked_name_filter "enters"
-
 /* @sem PlayerSet::OpponentsOf(PlayerRef::AbilityController) */
 entry_named_controller ::= "an" "opponent" "controls"
 
@@ -3908,13 +3819,10 @@ event_other_damaged_by_controlled_dies ::= "another" filter_phrase "dealt" "dama
 /* @sem EventSpec::AnyOf(@unordered([$controller_research_action, ...$controller_research_tail])) */
 event_controller_research_list ::= "you" controller_research_action controller_research_tail
 
-controller_research_tail ::= controller_research_final | controller_research_more
+controller_research_tail ::= controller_research_final
 
 /* @sem EventSpec::[$controller_research_action] */
 controller_research_final ::= ","? "or" controller_research_action
-
-/* @sem EventSpec::[$controller_research_action, ...$controller_research_tail] */
-controller_research_more ::= "," controller_research_action controller_research_tail
 
 controller_research_action ::= controller_discovers | controller_investigates | controller_scries | controller_surveils | controller_seeks_cards
 
@@ -3943,9 +3851,6 @@ combat_attacking_or_blocking ::= adjective_attacking "or" adjective_blocking
 
 /* @sem EventSpec::ZoneChange{objects:@and($adjective_goaded, $combat_attacking_or_blocking, $filter_phrase), from:Battlefield, to:Graveyard} */
 event_goaded_combat_dies ::= "a" adjective_goaded combat_attacking_or_blocking filter_phrase "dies"
-
-/* @sem EventSpec::Object{event:Crewed, objects:$event_object} */
-event_becomes_crewed ::= event_object "becomes" "crewed"
 
 /* A combat-damage recipient supplies the antecedent for these independent
    postconditions. Each sentence tests its own condition at resolution. */
@@ -3993,9 +3898,6 @@ event_combat_damage_player_plural ::= event_referenced_subject "deal" "combat" "
 /* @sem ObjectRef::$object_ref */
 combat_ref_deals ::= object_ref "deals" "combat" "damage"
 
-/* @sem EventSpec::Damage(DamageEvent{source_kind:Permanent, sources:SameObject($combat_ref_deals), recipients:Any, kind:Combat, grouping:Source, subject:Source}) */
-event_combat_ref_unqualified ::= combat_ref_deals
-
 /* @sem EventSpec::Damage(DamageEvent{source_kind:Permanent, sources:SameObject($combat_ref_deals), recipients:Players($player_or_opponent_subject), kind:Combat, grouping:SourceRecipient, subject:Source}) */
 event_combat_ref_to_player ::= combat_ref_deals "to" player_or_opponent_subject
 
@@ -4004,19 +3906,6 @@ player_or_opponent_subject ::= event_a_player | fewer_an_opponent
 /* The defending player is determined by the same object that dealt damage. */
 /* @sem EventSpec::Damage(DamageEvent{source_kind:Permanent, sources:SameObject($combat_ref_deals), recipients:Players(One(DefendingPlayerOf($combat_ref_deals))), kind:Combat, grouping:SourceRecipient, subject:Source}) */
 event_combat_damage_defending ::= combat_ref_deals "to" "defending" "player"
-
-/* A passive card event supplies its own player and object identities; the
-   batch wrapper can also compose with other player events. */
-/* @sem EventSpec::Player{event:MillsCard, players:All, objects:$adjective_nontype} */
-passive_filtered_mill ::= adjective_nontype "cards" "are" "milled"
-
-/* @sem EventSpec::Batch{event:$passive_filtered_mill, per:Whole} */
-event_clause_batch_passive_player ::= "whenever" "one" "or" "more" passive_filtered_mill
-
-/* The repeated nonland restriction proves that X counts this mill event's
-   filtered batch; no unrelated event may supply this EventAmount. */
-/* @sem Ability::Triggered{event:Batch{event:Player{event:MillsCard, players:All, objects:Not(CardType(Land))}, per:Whole}, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:UpTo(EventAmount), filter:$filter_plural}))), kind:$counter_kind, amount:Constant(1)}]}}]}} */
-triggered_nonland_mill_batch_counters ::= "whenever" "one" "or" "more" "nonland" "cards" "are" "milled" "," "put" "a" counter_kind "counter" "on" "each" "of" "up" "to" "X" "target" filter_plural "," "where" "X" "is" "the" "number" "of" "nonland" "cards" "milled" "this" "way" "."
 
 /* Singular excess damage retains the damaged object's identity and the kind. */
 /* @sem EventSpec::Damage(_{source_kind:Any, sources:Any, recipients:Objects($event_singular_subject), kind:$excess_damage_kind, grouping:Recipient, subject:Recipient}) */
@@ -4038,10 +3927,6 @@ event_combat_damage_one_opponent ::= event_one_opponent_subject "deals" "combat"
 
 /* @sem EventSpec::Damage(_{source_kind:Permanent, sources:AllOf([ControlledBy(One(AbilityController)), $four_kind_union]), recipients:Players(All), kind:Combat, grouping:SourceRecipient, subject:Source}) */
 event_controller_combat_subtype_group ::= "a" four_kind_union "you" "control" "deals" "combat" "damage" "to" "a" "player"
-
-/* Both event alternatives are restricted to the same linked exile population. */
-/* @sem EventSpec::AnyOf([Player{event:PlaysLandFromExile, players:One(AbilityController), objects:AllOf([CardType(Land), InSet(Zone(_{scope:Shared(Exile), kind:Card, filter:ExiledWith($self_explicit_ref)}))])}, Spell{event:Cast, players:One(AbilityController), spells:AllOf([$spell_post_base, CastFromAmong(Zone(_{scope:Shared(Exile), kind:Card, filter:ExiledWith($self_explicit_ref)}))])}]) */
-event_land_spell_linked_exile ::= "you" "play" "a" "land" "or" "cast" spell_post_base "from" "among" "cards" "exiled" "with" self_explicit_ref
 
 /* The active opponent supplies the subject of this turn event. */
 /* @sem PlayerSet::OpponentsOf(PlayerRef::AbilityController) */
@@ -4112,11 +3997,6 @@ graveyard_symbol_counter_put ::= "put" "a" counter_kind "counter" "on" scoped_so
 /* @sem Instruction::If{condition:Compare{left:CountCounters(_{recipients:Objects(Zone(_{scope:Players{zone:Graveyard, players:All}, kind:Card, filter:SameObject(Source)})), kind:$counter_kind, information:CurrentOrLastKnown}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:$number}}, then:_{instructions:[Effect{result:@next, operation:Move{objects:One(Source), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:CreatePerpetualEffect{objects:One(Result{result:@prior, phase:After, index:0}), changes:[Pump{power:$signed, toughness:$signed_2}]}}]}, otherwise:_{}} */
 graveyard_counter_return_perpetual ::= "if" scoped_source_card "has" number "or" "more" counter_kind "counters" "on" "it" "," "return" "it" "to" "the" "battlefield" "and" "it" "perpetually" "gets" signed "/" signed
 
-/* A whole batch can combine an owned private-zone movement with a separately
-   caused battlefield movement. Each branch keeps its own object filter. */
-/* @sem EventSpec::Batch{event:AnyOf([$private_exile_batch_event, $controlled_exile_batch_event]), per:Whole} */
-private_or_controlled_exile_batch_clause ::= "whenever" private_exile_batch_event "or" controlled_exile_batch_event
-
 /* @sem EventSpec::ZoneChange{objects:$event_owned_cards, from:$private_exile_origin, to:Exile} */
 private_exile_batch_event ::= "one" "or" "more" event_owned_cards "are" "put" "into" "exile" "from" "your" private_exile_origin
 
@@ -4125,7 +4005,7 @@ private_exile_origin ::= shuffle_own_hand | ordered_zone
 /* @sem EventSpec::Caused{cause:ControlledBy(One(AbilityController)), event:ZoneChange{objects:$controlled_exile_permanents, from:Battlefield, to:Exile}} */
 controlled_exile_batch_event ::= "a" "spell" "or" "ability" "you" "control" "exiles" "one" "or" "more" controlled_exile_permanents "from" "the" "battlefield"
 
-controlled_exile_permanents ::= plural_permanent | sacrifice_plural_one
+controlled_exile_permanents ::= plural_permanent
 
 /* The canonical event union may present the same alternatives in reverse order. */
 /* @sem EventSpec::Batch{event:AnyOf([$controlled_exile_batch_event, $private_exile_batch_event]), per:Whole} */
@@ -4134,20 +4014,6 @@ private_or_controlled_exile_batch_clause_reverse ::= "whenever" private_exile_ba
 /* The combined event is the canonical inverse of the two independently bound triggers. */
 /* @sem EventSpec::@either_event(EventSpec::Object{event:PhasesOut, objects:$event_self}, EventSpec::Object{event:LeavesBattlefield, objects:$event_self}) */
 event_phases_out_or_leaves ::= event_self "phases" "out" "or" "leaves" "the" "battlefield"
-
-/* A card's plotted trigger functions in every zone and owns its body and targets. */
-/* @sem EventSpec::Object{event:Plotted, objects:SameObject(Source)} */
-plotted_source_event ::= "when" "this" "card" "becomes" "plotted"
-
-/* @sem Ability::Scoped{zones:[Battlefield, Graveyard, Hand, Library, Stack, Exile, Command, Ante], ability:@scope(Ability::Triggered{event:$plotted_source_event, limits:TriggerLimits{}, announcement:@announcement, body:$plotted_source_body})} */
-plotted_source_trigger ::= plotted_source_event "," plotted_source_body
-
-plotted_source_body ::= plotted_source_damage | program_sentence
-
-/* The event introduces the source card, so its pronoun can name that source. */
-/* @prefer always */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:DealDamage{source:Source, recipients:$recipients, amount:$number, preventable:true, additional:[]}}]} */
-plotted_source_damage ::= "it" "deals" number "damage" "to" recipients "."
 
 /* Casting the holder from its graveyard makes the triggered ability graveyard-local. */
 /* @sem %graveyard_trigger($event_clause, $cast_source_from_graveyard_program) */
@@ -4160,10 +4026,6 @@ triggered_revealed_type_program ::= event_clause "," revealed_type_program "."
 /* The same holder is the attacking object and determines the defender. */
 /* @sem Ability::Triggered{event:Object{event:Attacks, objects:SameObject(@self)}, limits:_{}, announcement:@announcement, body:$defending_choice_graveyard_draw} */
 triggered_attack_defender_choice_draw ::= "whenever" self_holder_text "attacks" "," defending_choice_graveyard_draw
-
-/* A batch of damage to opponents is grouped by the recipient event. */
-/* @sem EventSpec::Damage(_{source_kind:Any, sources:Any, recipients:Players(OpponentsOf(AbilityController)), kind:$shared_damage_kind, grouping:Batch, subject:Recipient}) */
-event_opponents_passive_damage_batch ::= "your" "opponents" "are" "dealt" shared_damage_kind
 
 retirement_timed_event ::= retirement_attacks_you_or_self | retirement_combat_damage_self
 
@@ -4244,10 +4106,6 @@ covercast_mana_condition ::= spent_least "mana" "was" "spent" "to" "cast" "it"
 
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:Intensify{cards:SameObject(Source), owner:AbilityController}}]} */
 covercast_program ::= "this" "card" "intensifies" "."
-
-/* The actor and the controller of the counter recipient are independent roles. */
-/* @sem EventSpec::Counters{change:Put, kind:$counter_kind, objects:@and($filter_phrase, ObjectFilter::ControlledBy(One(AbilityController))), by:One(AbilityController)} */
-event_clause_you_put_single_counter_controlled ::= "whenever" "you" "put" "a" counter_kind "counter" "on" "a" filter_phrase "you" "control"
 
 /* Explicit presence in the controller's graveyard scopes this trigger there. */
 /* @sem Ability::Scoped{zones:[Graveyard], ability:@scope(Ability::Triggered{event:$event_clause, intervening_if:$condition_self_in_your_graveyard_and, limits:TriggerLimits{}, announcement:@announcement, body:$graveyard_presence_body})} */
@@ -4425,10 +4283,6 @@ as_transform_emblem ::= "as" object_ref "transforms" "into" transform_emblem_act
 /* @sem Operand::Term{family:TransformAction, form:GetAnEmblem, operands:[Ability($token_quoted_sentence)]} */
 transform_emblem_action ::= SELF_NAME "," "you" "get" "an" "emblem" "with" token_quoted_sentence
 
-/* Each recipient is a separate event, with the same printed damage amount. */
-/* @sem EventSpec::AnyOf([Filtered{event:Damage(_{source_kind:Any, sources:$damage_source, recipients:Players(All), kind:Any, grouping:SourceRecipient, subject:Source}), condition:Compare{left:EventAmount, test:NumberTest::Compare{comparison:Equal, value:$value}}}, Filtered{event:Damage(_{source_kind:Any, sources:$damage_source, recipients:Objects($filter_phrase), kind:Any, grouping:SourceRecipient, subject:Source}), condition:Compare{left:EventAmount, test:NumberTest::Compare{comparison:Equal, value:$value}}}]) */
-event_exact_damage_object_or_player ::= damage_source "deals" "exactly" value "damage" "to" ("a" | "an") filter_phrase "or" "player"
-
 /* A closed action can end with a quoted ability whose period is inside the quote. */
 /* @sem Ability::AsEvent{object:$object_ref, event:EntersOrTurnsFaceUp, actions:List([$entry_face_optional_copy])} */
 as_entry_or_face_up_closed ::= "as" object_ref "enters" "or" "is" "turned" "face" "up" "," entry_face_optional_copy
@@ -4549,11 +4403,6 @@ event_ability_targets_only_source ::= event_self "becomes" "the" "target" "of" "
 /* The quoted trigger is scoped to its newly granted ability holder. */
 /* @sem Operand::Term{family:PerpetualEffect, form:AddAbility, operands:[Ability(@scope(Ability::Triggered{event:$turn_event, limits:_{}, announcement:@announcement, body:$program}))]} */
 perpetual_granted_trigger ::= "gains" '"' "at" turn_event "," program "." '"'
-
-/* Independent event alternatives retain their event identities. */
-/* @prefer always */
-/* @sem EventSpec::AnyOf(@unordered([$event_when, $graveyard_card_departure])) */
-event_when_and_graveyard_departure ::= event_when "and" "whenever" graveyard_card_departure
 
 /* @sem EventSpec::Object{event:LeavesGraveyard, objects:AllOf([$graveyard_departure_filter, InZone(Players{zone:Graveyard, players:One(AbilityController)})])} */
 graveyard_card_departure ::= "a" graveyard_departure_filter "card" "leaves" "your" "graveyard"
@@ -4709,9 +4558,6 @@ event_one_other_attack ::= self_explicit_ref "and" "at" "least" "one" "other" fi
 /* @prefer always */
 /* @sem EventSpec::ClassLevel{objects:SameObject(Source), level:$value} */
 event_clause_class_level_when ::= "when" "this" "Class" "becomes" "level" value
-
-/* @sem %trigger($event_clause, $hand_exile_owner_tax_program) */
-triggered_hand_exile_owner_tax ::= event_clause "," hand_exile_owner_tax_program
 
 /* @sem ObjectFilter::State(Modal) */
 spell_modal_adjective ::= "modal"
@@ -4888,14 +4734,6 @@ event_player_discards_filtered_card ::= event_player "discards" "a" discard_card
 /* @sem Ability::Triggered{event:$event_clause, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[...$conjoined, ...$resolution_count_callback]}} */
 triggered_resolution_count_callback ::= event_clause "," conjoined "." resolution_count_callback "."
 
-/* A battlefield departure retains the opponent controller and its owner separately. */
-/* @sem EventSpec::ZoneChange{objects:@and($noun, ObjectFilter::ControlledBy(OpponentsOf(AbilityController)), ObjectFilter::OwnedBy(All)), from:Battlefield, to:Graveyard} */
-event_opponent_controlled_graveyard ::= "a" noun "an" "opponent" "controls" "is" "put" "into" "a" "graveyard"
-
-/* The payer refers to the controller of the event subject, not its owner. */
-/* @sem %trigger($event_opponent_controlled_graveyard, $event_controller_unless_life_program) */
-triggered_opponent_departure_unless_life ::= "whenever" event_opponent_controlled_graveyard "," event_controller_unless_life_program "."
-
 /* Another object controlled by the ability controller. */
 /* @sem ObjectFilter::@and(ObjectFilter::Not(SameObject(Source)), $filter_phrase, ObjectFilter::ControlledBy(One(AbilityController))) */
 event_another_controlled ::= "another" filter_phrase "you" "control"
@@ -4921,11 +4759,7 @@ graveyard_return_attacking ::= "return" self_card "from" "your" "graveyard" "to"
 /* @sem %trigger($counter_choice_turn_event, $program_event_counter_choice_threshold) */
 triggered_turn_counter_choice_threshold ::= "at" counter_choice_turn_event "," program_event_counter_choice_threshold "."
 
-counter_choice_turn_event ::= counter_choice_each_upkeep | turn_event
-
-/* @prefer always */
-/* @sem EventSpec::Turn{point:UpkeepBegins, players:All} */
-counter_choice_each_upkeep ::= "the" "beginning" "of" "each" "player's" "upkeep"
+counter_choice_turn_event ::= turn_event
 
 /* The limit permits the guarded scalar entry form when the body does not read the event. */
 /* @sem Ability::@event_free_once(Ability::Triggered{event:$limited_entry_clause, limits:TriggerLimits{per_turn:1}, announcement:@announcement, body:Program{instructions:$clause_seek_then_tapped_battlefield}}) */
@@ -4935,10 +4769,7 @@ triggered_once_entry_seek_arrival ::= limited_entry_clause "," clause_seek_then_
 /* @sem %trigger($suspended_each_player_upkeep, $upkeep_counter_land_body) */
 upkeep_counter_land_trigger ::= "at" suspended_each_player_upkeep "," upkeep_counter_land_body
 
-/* @sem EventSpec::Turn{point:UpkeepBegins, players:All} */
-parity_each_upkeep ::= "the" "beginning" "of" "each" "upkeep"
-
-parity_count_turn ::= parity_each_upkeep | turn_event
+parity_count_turn ::= turn_event
 
 /* @sem Ability::Triggered{event:$parity_count_turn, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[@resolution($parity_odd_pump_mana), $parity_even_pump_mana]}} */
 parity_count_trigger ::= "at" parity_count_turn "," "count" "the" "number" "of" "permanents" "." parity_odd_pump_mana parity_even_pump_mana
@@ -5039,11 +4870,7 @@ counter_target_placement ::= "put" "an" vowel_named_counter "counter" "on" "anot
 /* @sem Instruction::Effect{result:@next, operation:CreateDelayedTrigger{event:ZoneChange{objects:SameObject(Target{slot:0, index:0}), from:Battlefield, to:Graveyard}, start:Immediately, intervening_if:ObjectMatches{object:EventSubject, filter:Counters{kind:$vowel_named_counter, comparison:Greater, value:Constant(0)}}, body:$counter_target_death_body}} */
 counter_target_death_followup ::= "when" "that" "creature" "dies" "," "if" "it" "has" "an" vowel_named_counter "counter" "on" "it" "," counter_target_death_body
 
-counter_target_death_body ::= counter_target_joined_body | program
-
-/* @prefer always */
-/* @sem %program($instructions_more_and) */
-counter_target_joined_body ::= instructions_more_and
+counter_target_death_body ::= program
 
 /* The article is valid for both supported named counter forms. */
 vowel_named_counter ::= cn_egg | cn_oil
@@ -5214,12 +5041,6 @@ aura_upkeep_enchantment ::= "at" aura_upkeep_enchantment_event "," aura_upkeep_p
 
 /* @sem EventSpec::Turn{point:UpkeepBegins, players:One(ControllerOf(@enchanted_operand(ObjectRef::AttachedTo(Source))))} */
 aura_upkeep_enchantment_event ::= "the" "beginning" "of" "the" "upkeep" "of" "enchanted" "enchantment's" "controller"
-
-/* The entry event has no announced target, so the shared limit points to the
-   first target introduced by the following operation. */
-/* @prefer always */
-/* @sem Ability::Triggered{event:ZoneChange{objects:$event_self, to:Battlefield}, limits:_{}, announcement:@announcement, body:_{instructions:[Optional{decider:AbilityController, body:_{instructions:[Effect{result:@next, operation:$exile_shared_battlefield_graveyard_targets}]}}]}} */
-shared_entry_optional_exile_groups ::= "when" event_self "enters" "," "you" "may" exile_shared_battlefield_graveyard_targets "."
 
 /* A controlled entrant is the event subject, independently of its controller. */
 /* event_controlled_entrant_zone is shared as controlled_entry_prefix. */
@@ -5713,16 +5534,6 @@ retirement_trigger_attacker_return ::= "whenever" event_controller_attacks "," r
 /* @sem %trigger($turn_event, $exile_graveyard_card_copy_token_program) */
 triggered_turn_exile_graveyard_copy ::= "at" turn_event "," exile_graveyard_card_copy_token_program
 
-/* Name the active player explicitly when a trigger body refers to that player. */
-/* @sem EventSpec::Turn{point:$explicit_each_player_step, players:All} */
-explicit_each_player_turn ::= "the" "beginning" "of" "each" "player's" explicit_each_player_step
-
-explicit_each_player_step ::= post_grant_upkeep | scheduled_draw_step | scheduled_end_step
-
-/* @prefer always */
-/* @sem %trigger_instructions($explicit_each_player_turn, $instructions_random_hand_exile_play_cleanup) */
-triggered_each_player_random_hand_permission ::= "at" explicit_each_player_turn "," instructions_random_hand_exile_play_cleanup "."
-
 /* The defending population shares the batch across all attacks. */
 /* @sem EventSpec::Batch{event:Attack{attackers:Any, defenders:Players($combat_batch_recipients)}, per:Whole} */
 event_passive_attacked_batch ::= combat_batch_recipients "are" "attacked"
@@ -5741,14 +5552,6 @@ shared_damage_or_death_clause ::= "whenever" event_singular_subject "deals" shar
 /* Compose independently specified entry and death events. */
 /* @sem EventSpec::AnyOf([$event_enters, $event_dies]) */
 event_entry_or_death ::= event_enters "or" event_dies
-
-/* The pronoun refers to the trigger's event subject; the placement remains
-   reusable across event clauses and retains the counter operands. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One(EventSubject)), kind:$counter_kind, amount:$counter_amount}]}}]} */
-event_subject_her_counter_program ::= "put" counter_amount counter_kind named_event_counter_word "on" "her"
-
-/* @sem %trigger($event_clause, $event_subject_her_counter_program) */
-triggered_event_subject_her_counter ::= event_clause "," event_subject_her_counter_program "."
 
 /* The referenced group is the batch of attacking creatures, not all attackers. */
 /* @sem EventSpec::Batch{event:Attack{attackers:@and($subtype_negated, ObjectFilter::CardType(Creature)), by:One(AbilityController), defenders:Any}, per:Whole, count:[GreaterOrEqual, $count]} */
@@ -5778,18 +5581,9 @@ triggered_event_counter_kind_transfer ::= event_clause "," "if" object_ref "had"
 /* @sem EventSpec::@either_event(EventSpec::ZoneChange{objects:$event_referenced_subject, from:Battlefield, to:Graveyard}, EventSpec::ZoneChange{objects:$event_a, from:Battlefield, to:Graveyard}) */
 event_reference_or_indefinite_death ::= event_referenced_subject "or" event_a "dies"
 
-/* The event binds the recipient used by the compositional counter action. */
-/* @sem %trigger_effect($event_clause, $put_event_subject_him_counters) */
-triggered_event_subject_him_counters ::= event_clause "," put_event_subject_him_counters "."
-
 /* @sem StackTrait::Keyword(Boast) */
 /* @prefer always */
 activation_trait_boast ::= "boast"
-
-/* A repeated trigger word joins two independently specified events. */
-/* @sem EventSpec::@either_event($event_enters, $event_activation_you) */
-/* @prefer always */
-entry_and_activation_clause ::= "whenever" event_enters "and" "whenever" event_activation_you
 
 /* The native controlled-entry form also prints its current operands. */
 /* @sem EventSpec::@either_event($event_controlled_enters, $event_activation_you) */
@@ -5912,12 +5706,7 @@ event_cast_single_opponent_permanent ::= "you" "cast" "an" spell_adjectives "spe
 triggered_first_cast_types_offer ::= "whenever" event_cast "," "if" condition_first_three_cast_types "," optional_opponent_draw_followup
 
 /* This cast event proves that the spell's sole target is the ability source. */
-event_cast_only_source ::= event_cast_only_source_either | event_cast_only_source_general
-
-/* Prefer the ordinary two-branch spelling over a comma-list for this event. */
-/* @prefer always */
-/* @sem EventSpec::Spell{event:Cast, players:One(AbilityController), spells:@and($spell_adjective_either, @and(ObjectFilter::OnStack(SingleTarget), ObjectFilter::TargetsAny(Objects(One($self_ref)))))} */
-event_cast_only_source_either ::= "you" "cast" ("a" | "an") spell_adjective_either "spell" "that" "targets" "only" self_ref
+event_cast_only_source ::= event_cast_only_source_general
 
 /* @sem EventSpec::Spell{event:Cast, players:One(AbilityController), spells:$spell_targets_only_self} */
 event_cast_only_source_general ::= "you" "cast" spell_targets_only_self
@@ -5948,11 +5737,7 @@ triggered_unblocked_defending_controller ::= "whenever" event_unblocked "," "if"
 /* @sem ObjectFilter::OnStack(SingleTarget) */
 single_controlled_target_cast_intro ::= "you" "cast" "a" "spell" "that" "targets" "only" "a" "single"
 
-controlled_target_kind_pair ::= controlled_target_noncreature_or_creature | graveyard_card_type_union
-
-/* @sem ObjectFilter::AnyOf([$noun_noncreature, $noun_creature]) */
-/* @prefer always */
-controlled_target_noncreature_or_creature ::= noun_noncreature "or" noun_creature
+controlled_target_kind_pair ::= graveyard_card_type_union
 
 /* Zone-entry spelling retains the entrant's controller restriction. */
 /* @sem EventSpec::ZoneChange{objects:$controlled_entry_filter, to:Battlefield} */
@@ -6027,10 +5812,6 @@ roll_test_followup_more ::= roll_test_followup "." roll_test_followups
 /* A continuous effect cannot replace the triggering roll before its tests. */
 /* @sem %effect($continuous_snapshot) */
 roll_effect ::= continuous_snapshot
-
-/* Compose an event with two actions that independently refer to its subject. */
-/* @sem %trigger($event_clause, $event_subject_him_counters_then_grant) */
-triggered_event_subject_him_counter_then_grant ::= event_clause "," event_subject_him_counters_then_grant "."
 
 /* The pair is fixed by the attack event, and the damage trigger refers to the
    snapshot result rather than re-evaluating the attacking population. */
@@ -6120,22 +5901,11 @@ next_player_attack_event ::= "you" "next" "attack"
 /* @sem EventSpec::Batch{event:Attack{attackers:$attack_qualified_plural, by:One(AbilityController), defenders:Any}, per:Whole, count:[GreaterOrEqual, $attack_threshold]} */
 event_attack_at_least_qualified ::= "you" "attack" "with" "at" "least" attack_threshold attack_qualified_plural
 
-attack_threshold ::= attack_threshold_words | value
+attack_threshold ::= value
 
-/* @prefer always */
-attack_threshold_words ::= count_plural
-
-attack_qualified_plural ::= attack_qualified_four | attack_qualified_general
+attack_qualified_plural ::= attack_qualified_four
 /* @sem ObjectFilter::AllOf([$filter_plural, AnyOf(@unordered([HasKeyword($keyword_name), HasKeyword($keyword_name_2), HasKeyword($keyword_name_3), HasKeyword($keyword_name_4)]))]) */
 attack_qualified_four ::= filter_plural "that" "have" keyword_name "," keyword_name "," keyword_name "," "and" "/" "or" keyword_name
-/* @sem ObjectFilter::AllOf([$filter_plural, AnyOf($attack_keyword_options)]) */
-attack_qualified_general ::= filter_plural "that" "have" attack_keyword_options
-/* @sem ObjectFilter::[HasKeyword($keyword_name), ...$attack_keyword_options_tail] */
-attack_keyword_options ::= keyword_name "," attack_keyword_options_tail
-
-attack_keyword_options_tail ::= attack_keyword_options_last_pair | attack_keyword_options
-/* @sem ObjectFilter::[HasKeyword($keyword_name), HasKeyword($keyword_name_2)] */
-attack_keyword_options_last_pair ::= keyword_name "," "and" "/" "or" keyword_name
 
 /* The attacker and defending player are independently represented in the batch. */
 /* @sem EventSpec::Batch{event:Attack{attackers:Any, by:One(AbilityController), defenders:Players($attack_player_defender)}, per:Defender} */
@@ -6236,10 +6006,6 @@ defending_source_attack_when ::= "when" event_self "attacks"
 defending_source_attack_whenever ::= "whenever" event_self "attacks"
 
 defending_source_attack_event ::= defending_source_attack_when | defending_source_attack_whenever
-
-/* The source named in the condition is the antecedent of the counter recipient. */
-/* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition_self_damage_another_turn, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One(Source)), kind:$counter_kind, amount:$counter_a}]}}]}} */
-triggered_self_history_counter_him ::= "at" turn_event "," "if" condition_self_damage_another_turn "," "put" counter_a counter_kind "counter" "on" "him" "."
 
 /* A combat window qualifies the entering event without changing its subject. */
 /* entry_combat_event is shared as conditioned_entry_event. */
@@ -6343,17 +6109,6 @@ triggered_named_counter_him_callback ::= "when" condition_named_counters_fewer_h
 /* @sem %trigger($event_clause, $operation_delayed_return_program) */
 triggered_operation_delayed_return ::= event_clause "," operation_delayed_return_program
 
-/* The named holder supplies the antecedent of the later source pronoun. */
-/* @sem EventSpec::State{condition:ObjectMatches{object:$self_ref_named, filter:Counters(_{kind:$counter_kind, comparison:Equal, value:Constant(0)})}} */
-event_named_no_counters ::= "when" self_ref_named "has" "no" counter_kind "counters" "on" "it"
-
-/* The sacrifice is a required resolution payment; its result gates the followup. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:Cost{parts:[Sacrifice{objects:One(Source)}]}, optional:false}}, If{condition:PaymentChosen(@last_result), then:Program{instructions:$conjoined}, otherwise:Program{}}]} */
-program_sacrifice_named_source_if_done ::= "sacrifice" "it" "." "if" "you" "do" "," conjoined
-
-/* @sem %trigger($event_named_no_counters, $program_sacrifice_named_source_if_done) */
-triggered_named_no_counters_sacrifice ::= event_named_no_counters "," program_sacrifice_named_source_if_done "."
-
 /* The named object and the distinct filtered alternatives share the entry controller. */
 /* @sem ObjectFilter::AnyOf([AllOf([Not(SameObject($object_ref)), $filter_phrase]), SameObject($object_ref)]) */
 history_referenced_or_another ::= object_ref "or" "another" filter_phrase
@@ -6367,13 +6122,6 @@ granted_controlled_greater_stat_death ::= granted_greater_death_trigger_words "a
 granted_greater_death_trigger_words ::= granted_greater_death_when | own_graveyard_whenever
 /* @sem () */
 granted_greater_death_when ::= "when"
-
-/* A controlled entrant expressed as a zone change, preserving the entrant as subject. */
-/* @sem EventSpec::ZoneChange{objects:$controlled_entrant, to:Battlefield} */
-event_controlled_entrant_zone_change ::= controlled_entrant "enters" battlefield_entry_zone?
-
-/* @sem EventSpec::$event_controlled_entrant_zone_change */
-whenever_controlled_entrant_zone_change ::= "whenever" event_controlled_entrant_zone_change
 
 /* The same subject qualifies both the attack and the attacking entry. */
 /* @sem EventSpec::AnyOf([Object{event:Attacks, objects:$controlled_entrant}, Player{event:EntersUnderControl, players:All, objects:@and($controlled_entrant, ObjectFilter::Attacking)}]) */
@@ -6391,10 +6139,6 @@ creature_death_characteristic_counter_trigger ::= "whenever" creature_death_for_
 /* The entry normal form records the entrant's written controller filter. */
 /* @sem EventSpec::AnyOf([Object{event:$event_object_transition, objects:$controlled_entrant}, Player{event:EntersUnderControl, players:All, objects:$controlled_entrant}]) */
 event_controlled_entry_or_object_transition ::= controlled_entrant "enters" "or" event_object_transition
-
-/* The controller of the dying object is the payer named by the following pronoun. */
-/* @sem EventSpec::ZoneChange{objects:AllOf([$filter_phrase, ControlledBy(OpponentsOf(AbilityController))]), from:Battlefield, to:Graveyard} */
-event_opponent_controlled_dies ::= "whenever" "a" filter_phrase "an" "opponent" "controls" "dies"
 
 /* An existential state trigger keeps the opponent bound within the life test. */
 /* @sem EventSpec::State{condition:ExistsPlayer{players:OpponentsOf(AbilityController), binding:0, condition:Compare{left:PlayerNumber{player:Bound(0), number:Life}, test:NumberTest::Compare{comparison:LessOrEqual, value:$number}}}} */
@@ -6486,19 +6230,8 @@ discard_cause_active_opponent ::= "a" "spell" "or" "ability" "an" "opponent" "of
 /* @sem EventSpec::ZoneChange{objects:$event_object, from:Battlefield, to:$put_zone_exile} */
 event_battlefield_exile_put ::= event_object "is" "put" "into" put_zone_exile "from" "the" "battlefield"
 
-/* Both alternatives retain the same controlled object population. */
-/* @prefer always */
-/* @sem EventSpec::@either_event(EventSpec::Object{event:Attacks, objects:@and($filter_phrase, ObjectFilter::ControlledBy(One(AbilityController)))}, EventSpec::Player{event:EntersUnderControl, players:All, objects:@and(@and($filter_phrase, ObjectFilter::ControlledBy(One(AbilityController))), ObjectFilter::Attacking)}) */
-controlled_attacks_or_enters_attacking ::= "whenever" "a" filter_phrase "you" "control" "attacks" "or" "enters" "attacking"
-
-/* A singular entrant carries its own filter independently of the counter state. */
-entry_counter_subject ::= controlled_entrant | event_singular_subject
-
 /* @sem ObjectFilter::Counters(_{comparison:GreaterOrEqual, value:Constant(1)}) */
 entry_one_counter ::= "with" "a" "counter" "on" "it"
-
-/* @sem EventSpec::ZoneChange{objects:AllOf([$entry_counter_subject, $entry_one_counter]), to:Battlefield} */
-event_entry_with_counter ::= entry_counter_subject "enters" entry_one_counter
 
 /* The controlled-entry canonical form retains the same entrant and counter filter. */
 /* @sem EventSpec::Player{event:EntersUnderControl, players:All, objects:AllOf([$controlled_entrant, $entry_one_counter])} */
@@ -6543,10 +6276,7 @@ exact_attack_team ::= "your" "team" "attacks"
 /* @sem %trigger_instructions($event_once, $fight_opponent_death_replacement) */
 triggered_fight_opponent_death_replacement ::= "when" event_once "," fight_opponent_death_replacement "."
 
-exiled_battlefield_subject ::= event_object | exiled_battlefield_other_subject
-
-/* @sem ObjectFilter::@and($filter_phrase, ObjectFilter::Not(ObjectFilter::SameObject($object_ref))) */
-exiled_battlefield_other_subject ::= "a" filter_phrase "other" "than" object_ref
+exiled_battlefield_subject ::= event_object
 
 /* Third-person activators retain the described ability holder. */
 /* @sem EventSpec::Activated{players:$event_player, abilities:$activated_ordinary_ability} */
@@ -6699,10 +6429,6 @@ source_zone_perpetual_permission_body ::= (looked_card_pronoun | self_named) "pe
 /* @sem %attack_trigger($event_self, $source_attack_next_main_program) */
 source_attack_next_main_trigger ::= "whenever" event_self "attacks" "," source_attack_next_main_program
 
-/* A player's ordinal spell is counted separately for that casting player. */
-/* @sem EventSpec::NthEachTurn{event:Spell{event:Cast, players:All, spells:Any}, test:NumberTest::Compare{comparison:Equal, value:$spell_ordinal}} */
-event_a_player_cast_ordinal ::= "a" "player" "casts" "their" spell_ordinal "spell" "each" "turn"
-
 /* A colored spell is any spell that is not colorless. */
 /* @sem ObjectFilter::Not(Colorless) */
 spell_colored ::= "colored"
@@ -6714,14 +6440,6 @@ event_cast_first_time_each_turn ::= event_cast "for" "the" "first" "time" "each"
 /* Any supported event can trigger the shared owned-name intensification. */
 /* @sem %trigger_effect($event_clause, $intensify_owned_named) */
 triggered_owned_named_intensify ::= event_clause "," intensify_owned_named "."
-
-/* @prefer always */
-/* @sem Ability::[Triggered{event:ZoneChange{objects:$event_self, to:Battlefield}, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence}, Triggered{event:ZoneChange{objects:$event_self, from:Battlefield, to:Graveyard}, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence}] */
-line_pair_self_enters_or_dies ::= "when" event_self "enters" "or" "dies" "," program_sentence
-
-/* @prefer always */
-/* @sem Ability::[...$line_pair_self_enters_or_dies] */
-line_entry_death_pair ::= line_pair_self_enters_or_dies
 
 cast_another_spell_qualifier ::= cast_spell_keyword_qualifier | cast_spell_qualifier
 
@@ -6754,10 +6472,6 @@ filtered_combat_damage_would_deal ::= "combat" "damage" filter_plural "would" "d
 /* @sem Ability::Triggered{event:$event_clause, limits:$trigger_once_each_turn_suffix, announcement:@announcement, body:$program_conjure_duplicate_perpetual_sentence} */
 triggered_duplicate_program_with_limit ::= event_clause "," program_conjure_duplicate_perpetual_sentence trigger_once_each_turn_suffix
 
-/* The player and the linked exile population remain independent operands. */
-/* @sem EventSpec::Player{event:PlaysCardFromExile, players:$event_player, objects:InSet($exile_linked_population)} */
-event_player_plays_linked_exile ::= event_player "plays" "a" "card" exile_linked_population
-
 /* A completed operation may be followed by a counter-threshold instruction. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:$operation}, ...$clause_counter_threshold_remove_and]} */
 program_then_counter_threshold ::= operation "." "then" clause_counter_threshold_remove_and
@@ -6774,9 +6488,6 @@ line_snow_spent_entry_reminded ::= triggered_snow_spent_entry_counter "(" snow_m
 
 /* @sem EventSpec::Spell{event:Cast, players:One(AbilityController), spells:$additional_creature_spell_filter} */
 cast_creature_snow_event ::= "whenever" "you" "cast" "a" additional_creature_spell_filter "spell"
-
-/* @sem %trigger_effect($event_clause, $graveyard_cards_perpetual) */
-triggered_graveyard_cards_perpetual ::= event_clause "," graveyard_cards_perpetual "."
 
 /* A turn trigger can perform an operation before a resolution-time branch. */
 /* @sem Ability::Triggered{event:$turn_event, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$operation}, $resolution_if_otherwise]}} */
@@ -6807,11 +6518,6 @@ triggered_graveyard_event_paid_entry ::= "whenever" event_card_to_graveyard_oppo
 /* A past event-subject test can qualify a named-land return program. */
 /* @sem Ability::Triggered{event:$event_clause, intervening_if:$condition_she_was_kind, limits:TriggerLimits{}, announcement:@announcement, body:$program_return_tapped_named_land} */
 triggered_she_past_named_land_return ::= event_clause "," "if" condition_she_was_kind "," program_return_tapped_named_land
-
-/* The source's explicit return establishes the graveyard scope; the draw
-   ordinal and destination remain independent operands. */
-/* @sem Ability::Scoped{zones:[Graveyard], ability:@scope(Ability::Triggered{event:$collector_draw_event, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$delayed_graveyard_self_move}]}})} */
-graveyard_ordinal_draw_self_return ::= "when" collector_draw_event "," delayed_graveyard_self_move "."
 
 /* The repeated type scopes the ordinal to casts of that same spell type. */
 /* @sem NumberTest::Compare{comparison:NotEqual, value:$spell_ordinal} */
@@ -6899,11 +6605,6 @@ event_reference_attacks_an_opponent ::= object_ref "attacks" "an" "opponent"
 /* @sem %trigger_instructions($event_reference_attacks_an_opponent, $optional_hand_entry_attacked_opponent) */
 trigger_attack_opponent_hand_entry ::= "whenever" event_reference_attacks_an_opponent "," optional_hand_entry_attacked_opponent "."
 
-/* The damage event establishes the antecedent of its base power. */
-/* @sem Ability::Triggered{event:$event_combat_damage_player, limits:_{}, announcement:@announcement, body:$draw_damage_source_base_power} */
-/* @prefer always */
-triggered_combat_draw_source_base_power ::= "whenever" event_combat_damage_player "," draw_damage_source_base_power "."
-
 /* @sem %trigger($turn_event, $paid_removed_counters_program) */
 triggered_paid_removed_counters_reward ::= "at" turn_event "," paid_removed_counters_program
 
@@ -6948,10 +6649,6 @@ source_hidden_graveyard_holder ::= self_creature | self_named
 /* @sem %trigger_effect($source_death_or_owned_hidden_graveyard, $conjure_self_unspecified_owner_graveyard) */
 source_hidden_graveyard_conjure_trigger ::= source_death_or_owned_hidden_graveyard "," conjure_self_unspecified_owner_graveyard "."
 
-/* The granted ability's event and payment body retain their own scope. */
-/* @sem %trigger($turn_event, $holder_declined_payment_program) */
-holder_unless_trigger ::= "at" turn_event "," holder_declined_payment_program "."
-
 /* A goaded qualifier composes with the written singular population. */
 /* @prefer always */
 /* @sem @and($adjective_goaded, $filter_phrase) */
@@ -6968,9 +6665,6 @@ combat_group_suspected_controlled ::= "one" "or" "more" suspected_controlled_plu
 
 /* @sem EventSpec::Batch{event:Attack{attackers:$suspected_controlled_plural, defenders:Any}, per:Whole} */
 event_suspected_controlled_attack ::= "whenever" "one" "or" "more" suspected_controlled_plural "attack"
-
-/* @sem %trigger($turn_event, $program_top_exile_play_those) */
-triggered_turn_top_exile_play ::= "at" turn_event "," program_top_exile_play_those
 
 /* The damage event supplies the amount used by both later X operands. */
 retirement_damage_player_event ::= event_combat_damage_player | event_damage_player | event_combat_damage_opponent | event_damage_opponent
@@ -7241,12 +6935,6 @@ event_equal_stats_controlled ::= ("a" | "an") entry_controlled_equal_stats
 /* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition_enchanted_host_attached_creature, limits:TriggerLimits{}, announcement:@announcement, body:$attached_host_creature_program} */
 triggered_turn_attached_host_creature ::= "at" turn_event "," "if" condition_enchanted_host_attached_creature "," attached_host_creature_program
 
-/* @sem EventSpec::ZoneChange{objects:$entry_subject_except_kind, to:Battlefield} */
-event_except_entry ::= entry_subject_except_kind "enters"
-
-/* @sem ObjectFilter::Not($filter_phrase) */
-entry_subject_except_kind ::= "a" "permanent" "other" "than" "a" filter_phrase
-
 /* Unspecified counters retain the referenced event subject within its ability scope. */
 /* @sem EventSpec::Batch{event:Counters{change:Put, objects:SameObject($object_ref)}, per:Subject} */
 first_object_unspecified_counters ::= "one" "or" "more" "counters" "are" "put" "on" object_ref
@@ -7299,11 +6987,6 @@ shared_named_counter_removal ::= "whenever" "one" "or" "more" counter_kind "coun
 shared_counter_removal_damage_trigger ::= shared_named_counter_removal "," shared_she_event_amount_damage "."
 
 /* One batch for each referenced recipient of unspecified counter placements. */
-
-/* A whole attack batch counts the qualifying creatures, even when different
-   opponents control them. The controller filter is not the attack actor. */
-/* @sem EventSpec::Batch{event:Attack{attackers:AllOf([$plural, ControlledBy(OpponentsOf(AbilityController))]), defenders:Any}, per:Whole, count:[GreaterOrEqual, $number]} */
-event_opponents_controlled_attack_count ::= "whenever" number "or" "more" plural "your" "opponents" "control" "attack"
 
 /* A whole combat attack batch meeting a printed minimum. */
 /* @sem EventSpec::Batch{event:Attack{attackers:$filter_plural, defenders:Any}, per:Whole, count:[GreaterOrEqual, $count_plural]} */
@@ -7476,10 +7159,6 @@ enchanted_opponent_combat_event ::= "the" "beginning" "of" "combat" "on" "enchan
 /* @sem %trigger($enchanted_opponent_combat_event, $event_player_repeated_payment_program) */
 triggered_enchanted_opponent_combat_payment ::= "at" enchanted_opponent_combat_event "," event_player_repeated_payment_program
 
-/* Each trigger has its own modal announcement and mode scopes. */
-/* @sem Ability::[Triggered{event:ZoneChange{objects:$entry_or_leave_subject, to:Battlefield}, limits:TriggerLimits{}, announcement:Announcement{modes:$mode_selection}, body:Program{}}, Triggered{event:Object{event:LeavesBattlefield, objects:$entry_or_leave_subject}, limits:TriggerLimits{}, announcement:Announcement{modes:$mode_selection}, body:Program{}}] */
-line_enters_or_leaves_modal_shared ::= "when" entry_or_leave_subject "enters" "or" "leaves" "the" "battlefield" "," mode_selection
-
 /* A type list ending in a subtype describes one cast event, not three casts. */
 /* @sem EventSpec::NthEachTurn{event:Spell{event:Cast, players:One(AbilityController), spells:AnyOf([CardType(Instant), CardType(Sorcery), $subtype])}, test:NumberTest::Compare{comparison:Equal, value:Constant(1)}} */
 event_first_instant_sorcery_subtype ::= "you" "cast" "your" "first" "instant" "," "sorcery" "," "or" subtype "spell" "each" "turn"
@@ -7520,10 +7199,6 @@ triggered_death_exile_reflexive ::= "when" event_self_dies "," death_exile_refle
 /* @sem Ability::Triggered{event:ZoneChange{objects:$event_self, to:Battlefield}, intervening_if:AllOf(@unordered([ObjectMatches{object:Source, filter:Cast{by:One(AbilityController)}}, $condition_one])), limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
 triggered_plural_entry_cast_and_condition ::= "when" event_self "enter" "," "if" "you" "cast" "them" "and" condition_one "," program_sentence
 
-/* Separate triggered abilities share the modal announcement. */
-/* @sem Ability::[@scope(Ability::Triggered{event:ZoneChange{objects:$event_self, to:Battlefield}, limits:TriggerLimits{}, announcement:Announcement{modes:$mode_selection}, body:Program{}}), @scope(Ability::Triggered{event:Object{event:LeavesBattlefield, objects:$event_self}, limits:TriggerLimits{}, announcement:Announcement{modes:$mode_selection}, body:Program{}})] */
-line_enter_or_leave_modal ::= "when" event_self "enters" "or" "leaves" "the" "battlefield" "," mode_selection
-
 /* A cast event keeps the spell filter independent of its X-cost qualifier. */
 /* @sem EventSpec::Spell{event:Cast, players:One(AbilityController), spells:AllOf([$spell_filter, State(HasX)])} */
 event_cast_spell_cost_contains_x ::= "whenever" "you" "cast" spell_filter "with" "a" "mana" "cost" "that" "contains" "{" "X" "}"
@@ -7561,10 +7236,6 @@ first_draw_reveal_own_turn ::= "reveal" "the" "first" "card" "you" "draw" "on" "
 /* Limit the spell anaphor in the damage phrase to a cast event. */
 /* @sem %trigger_effect($event_cast, $cast_spell_color_damage) */
 cast_spell_color_damage_trigger ::= "whenever" event_cast "," cast_spell_color_damage "."
-
-/* A keyword qualifies the spell independently of its type. */
-/* @sem ObjectFilter::HasKeyword($keyword_value) */
-spell_with_keyword_shared ::= "with" keyword_value
 
 /* Three distinct printed mana-value alternatives qualify the same spell. */
 /* @sem ObjectFilter::Property{property:ManaValue, test:NumberTest::AnyOf([NumberTest::Compare{comparison:Equal, value:$value}, NumberTest::Compare{comparison:Equal, value:$value_2}, NumberTest::Compare{comparison:Equal, value:$value_3}])} */
@@ -7624,14 +7295,6 @@ source_entry_or_leave_return_trigger ::= "when" source_entry_or_leave_event "," 
 /* @sem EventSpec::Filtered{event:Spell{event:Cast, players:One(AbilityController), spells:SameObject($object_ref)}, condition:$condition} */
 event_you_cast_ref_while ::= "you" "cast" object_ref "while" condition
 
-/* The batch supplies its count directly to the token operation. */
-/* @sem Ability::Triggered{event:Batch{event:Attack{attackers:$controlled_plural_population, defenders:Any}, per:Whole}, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$create_named_event_quantity}]}} */
-controlled_attack_named_event_tokens ::= "whenever" "one" "or" "more" controlled_plural_population "attack" "," create_named_event_quantity "."
-
-/* The damage source is sacrificed; the event supplies the token quantity. */
-/* @sem Ability::Triggered{event:$event_combat_damage_player, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:@sacrificed_result(Operation::Sacrifice{players:One(AbilityController), objects:One(Damage(Source))})}, Effect{result:@next, operation:$create_named_event_quantity}]}} */
-combat_damage_sacrifice_named_event_tokens ::= "when" event_combat_damage_player "," "sacrifice" "it" "and" create_named_event_quantity "."
-
 /* This intervening condition belongs to this source-grouped damage event. */
 /* @sem Ability::Triggered{event:Damage(_{source_kind:Any, sources:ControlledBy(One(AbilityController)), recipients:Any, kind:Any, grouping:Source, subject:Source}), intervening_if:Compare{left:EventAmount, test:NumberTest::Compare{comparison:Equal, value:$number}}, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
 trigger_controlled_source_damage_exact ::= "whenever" "a" "source" "you" "control" "deals" "damage" "," "if" "at" "least" "one" "permanent" "or" "player" "was" "dealt" "exactly" number "of" "that" "damage" "," program_sentence
@@ -7667,11 +7330,7 @@ graveyard_suspected_death_trigger ::= "whenever" graveyard_suspected_opponent_de
 /* @sem Ability::Triggered{event:$event_you_set_qualified_scheme, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$scheme_repeat_payment, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:SetSchemeInMotion{object:Source}}}]}, otherwise:Program{}}]}} */
 qualified_scheme_repeat_trigger ::= "whenever" event_you_set_qualified_scheme "," "you" "may" scheme_repeat_payment "." "if" "you" "do" "," "set" "that" "scheme" "in" "motion" "again" "."
 
-/* The optional action is a payment, preserving its independent operands. */
-/* @sem Cost::Cost{parts:[PlayerAction{player:AbilityController, body:Program{instructions:[Effect{result:@next, operation:$abandon_this_scheme}]}}]} */
-scheme_abandon_payment ::= abandon_this_scheme
-
-scheme_repeat_payment ::= scheme_abandon_payment | payment
+scheme_repeat_payment ::= payment
 
 /* The repeated pair names the other participant of either event. */
 /* @sem EventSpec::Filtered{event:AnyOf([Pair{event:Saddles, objects:SameObject($object_ref), others:@agree($filter_phrase, $filter_phrase_3)}, Pair{event:Crews, objects:SameObject($object_ref), others:@agree($filter_phrase_2, $filter_phrase_4)}]), condition:AllOf([PlayerIsActive(AbilityController), Window(MainPhase)])} */
@@ -7713,9 +7372,6 @@ activated_ability_of_filter ::= "an" "ability" "of" ("a" | "an") battlefield_abi
 /* A bare permanent type in an activation refers to its holder before costs. */
 /* @sem @and($filter_phrase, ObjectFilter::InZone(Shared(Battlefield))) */
 battlefield_ability_source ::= filter_phrase
-
-/* @sem ObjectFilter::Any */
-activated_ability_unqualified ::= "an" "ability"
 
 /* An activation preserves the holder filter and does not restrict the activator. */
 /* @sem EventSpec::Activated{players:All, abilities:$activated_ability_object} */
@@ -7781,10 +7437,6 @@ counter_copy_creature_entry ::= "a" "creature" "you" "control" "enters"
 /* @sem $counter_copy_nontoken_entry */
 counter_copy_when_nontoken_entry ::= "when" counter_copy_nontoken_entry
 
-/* @sem $counter_copy_nontoken_entry */
-/* @prefer recurs */
-counter_copy_whenever_nontoken_entry ::= "whenever" counter_copy_nontoken_entry
-
 /* @sem $counter_copy_creature_entry */
 counter_copy_whenever_creature_entry ::= "whenever" counter_copy_creature_entry
 
@@ -7807,7 +7459,7 @@ counter_copy_when_nontoken_canonical ::= "when" counter_copy_nontoken_entry_cano
 /* @sem $counter_copy_creature_entry_canonical */
 counter_copy_whenever_creature_canonical ::= "whenever" counter_copy_creature_entry_canonical
 
-counter_copy_entry ::= counter_copy_when_nontoken_entry | counter_copy_whenever_nontoken_entry | counter_copy_whenever_creature_entry | counter_copy_whenever_nontoken_canonical | counter_copy_when_nontoken_canonical | counter_copy_whenever_creature_canonical
+counter_copy_entry ::= counter_copy_when_nontoken_entry | counter_copy_whenever_creature_entry | counter_copy_whenever_nontoken_canonical | counter_copy_when_nontoken_canonical | counter_copy_whenever_creature_canonical
 
 /* The antecedent explicitly names the source whose counters are copied. */
 /* @sem Condition::ObjectMatches{object:$self_explicit_ref, filter:Counters{comparison:Greater, value:Constant(0)}} */
@@ -7844,9 +7496,6 @@ triggered_damage_source_other ::= "whenever" event_damage_source_death "," mento
 /* Activation events retain the player and the ability holder independently. */
 /* @sem EventSpec::Activated{players:One(AbilityController), abilities:Any} */
 event_you_activate_any_ability ::= "you" "activate" "an" "ability"
-
-/* @sem EventSpec::Activated{players:All, abilities:AbilityOf(SameObject(AttachedTo(Source)))} */
-event_equipped_ability_activated ::= "an" "ability" "of" "equipped" "creature" "is" "activated"
 
 /* @sem Expr::EventHistory{event:Spell{event:Cast, players:One(AbilityController), spells:AnyOf([$spell_adjective, $spell_adjective_2])}, window:ThisTurn, measure:Occurrences} */
 cast_spell_history_plural ::= spell_adjective "and" spell_adjective "spells" "you've" "cast" "this" "turn"
@@ -7946,16 +7595,9 @@ triggered_cast_mana_source_copy ::= "whenever" "you" "cast" spell_filter "using"
 /* @sem %trigger_instructions($event_creatures_attack, $attack_batch_search_instructions) */
 attack_batch_search_trigger ::= "whenever" event_creatures_attack "," attack_batch_search_instructions "."
 
-/* The whole attack batch can also supply EventAmount for a draw followed by an optional hand entry. */
-/* @sem Ability::Triggered{event:$event_creatures_attack, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:Draw{players:One(AbilityController), amount:EventAmount}}, Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:$return_other_card_filter}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}]}}]}} */
-attack_batch_draw_optional_hand_entry ::= "whenever" event_creatures_attack "," "draw" "that" "many" "cards" "," "then" "you" "may" "put" "a" return_other_card_filter "card" "from" "your" "hand" "onto" "the" "battlefield" "."
-
 /* Counter-placement batches supply the quantity for this optional draw. */
 /* @sem Operation::Draw{players:One(AbilityController), amount:EventAmount} */
 counter_batch_draw ::= "draw" "that" "many" "cards"
-
-/* @sem Ability::Triggered{event:$event_you_put_counters, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:PlayersDo{players:One(AbilityController), any_one:false, optional:true, once_each_turn:true, body:[Program{instructions:[Effect{result:@next, operation:$counter_batch_draw}]}], otherwise:[]}}]}} */
-counter_batch_optional_once_trigger ::= "whenever" event_you_put_counters "," "you" "may" counter_batch_draw "." "do" "this" "only" "once" "each" "turn" "."
 
 /* The selected source and both recipient domains belong to the same damage trigger. */
 /* @sem EventSpec::AnyOf([Damage(_{source_kind:Permanent, sources:SameObject($chosen_controlled_fighter), recipients:Players(All), kind:$shared_damage_kind, grouping:SourceRecipient, subject:Source}), Damage(_{source_kind:Permanent, sources:SameObject($chosen_controlled_fighter), recipients:Objects($filter_phrase), kind:$shared_damage_kind, grouping:SourceRecipient, subject:Source})]) */
@@ -7964,19 +7606,6 @@ selected_source_damage_player_or_object ::= "choose" chosen_controlled_fighter "
 /* A spell and a battlefield population retain independent filters. */
 /* @sem ObjectFilter::@and($spell_filtered, ObjectFilter::Not(ObjectFilter::SharesColorWithAny($attach_destination))) */
 spell_unshared_battlefield_color ::= spell_filtered "that" "doesn't" "share" "a" "color" "with" attach_destination
-
-/* A composed attack event with an optional player action and conditional result. */
-/* @sem %trigger($visibility_source_attack_event, $optional_defender_visibility_followup) */
-triggered_unblocked_visibility_followup ::= "whenever" visibility_source_attack_event "," optional_defender_visibility_followup
-
-visibility_source_attack_event ::= visibility_source_unblocked | visibility_source_attacks
-
-/* @prefer always */
-/* @sem EventSpec::Object{event:AttacksAndIsNotBlocked, objects:SameObject(Source)} */
-visibility_source_unblocked ::= self_creature "attacks" "and" "isn't" "blocked"
-
-/* @sem EventSpec::Object{event:Attacks, objects:SameObject(Source)} */
-visibility_source_attacks ::= self_creature "attacks"
 
 /* The later condition refers to the spell of this cast event. */
 /* @sem Ability::Triggered{event:$event_cast, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[...$clause, If{condition:$cast_spell_value_condition, then:Program{instructions:$clause_2}, otherwise:Program{}}]}} */
@@ -7988,10 +7617,6 @@ cast_spell_value_condition ::= "that" "spell" "has" "mana" "value" number "or" b
 /* Leaving the battlefield regains the life lost to the source's linked entry trigger. */
 /* @sem Ability::Triggered{event:$event_self_leaves, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:Game(LifeLostThisWay)}}]}} */
 triggered_leaves_gain_entry_life_lost ::= "when" event_self_leaves "," "you" "gain" "life" "equal" "to" "the" "life" "you" "lost" "when" "it" "entered" "."
-
-/* The holder is the attacker and the excluded object of the follow-up. */
-/* @sem Ability::Triggered{event:Attack{attackers:$event_holder, defenders:Players(All)}, intervening_if:$trigger_condition, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$holder_other_defined_pump}]}} */
-holder_attack_source_other_trigger ::= "whenever" event_holder "attacks" "a" "player" "," "if" trigger_condition "," holder_other_defined_pump "."
 
 /* An independently filtered entrant and the source or another object turning face up. */
 /* @prefer always */
@@ -8008,17 +7633,6 @@ entry_and_reference_faceup_clause ::= "whenever" event_controlled_enters "and" "
 /* A counter batch supplies the draw count inside its own trigger. */
 /* @sem Ability::Triggered{event:$event_you_put_counters, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:PlayersDo{players:One(AbilityController), any_one:false, optional:true, once_each_turn:true, body:[Program{instructions:$target_count_instructions}], otherwise:[]}}]}} */
 triggered_counted_event_optional_draw ::= "whenever" event_you_put_counters "," "you" "may" target_count_instructions "." "do" "this" "only" "once" "each" "turn" "."
-
-/* The attack batch is the antecedent of the draw, independently of the entry choice. */
-/* @sem Ability::Triggered{event:$event_creatures_attack, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[...$target_count_instructions, ...$optional_controller_hand_entry]}} */
-triggered_attacking_event_draw_entry ::= "whenever" event_creatures_attack "," target_count_instructions "," "then" optional_controller_hand_entry "."
-
-/* A selected source and a damage event jointly license the event count. */
-/* @sem EventSpec::AnyOf([Damage(_{source_kind:Permanent, sources:SameObject($chosen_controlled_fighter), recipients:Players(All), kind:Combat, grouping:SourceRecipient, subject:Source}), Damage(_{source_kind:Permanent, sources:SameObject($chosen_controlled_fighter), recipients:Objects($filter_phrase), kind:Combat, grouping:SourceRecipient, subject:Source})]) */
-selected_source_damage_event ::= "choose" chosen_controlled_fighter "." "whenever" "that" "creature" "deals" "combat" "damage" "to" "a" "player" "or" filter_phrase
-
-/* @sem Ability::Spell{announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:CreateTrigger{event:$selected_source_damage_event, duration:$this_duration, announcement:_{}, body:Program{instructions:$target_count_instructions}, once:false}}]}} */
-spell_selected_source_count_draw ::= selected_source_damage_event this_duration "," target_count_instructions "."
 
 /* A damage event supplies all three amounts in its success branch. */
 /* @prefer always */
@@ -8212,19 +7826,8 @@ whenever_you_play_exiled_card ::= "whenever" "you" "play" "a" played_card_filter
 /* @sem EventSpec::Player{event:CreatesToken, players:$token_creation_actor, objects:Token} */
 event_created_unqualified_token ::= token_creation_actor "a" "token"
 
-/* Combat damage whose event subject is the ability holder. */
-/* @sem EventSpec::Damage(DamageEvent{source_kind:Permanent, sources:$event_holder, recipients:Players($combat_damage_player_set), kind:Combat, grouping:SourceRecipient, subject:Source}) */
-holder_combat_damage_player ::= event_holder "deals" "combat" "damage" "to" combat_damage_player_set
-
-/* @sem Ability::Triggered{event:$holder_combat_damage_player, intervening_if:$condition_control_no_other_shared, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
-holder_combat_no_other_trigger ::= "whenever" holder_combat_damage_player "," "if" condition_control_no_other_shared "," program_sentence
-
 /* @sem %filtered_event($event_enters, $cast_window_declare_attackers) */
 event_zone_during_window ::= event_enters "during" cast_window_declare_attackers
-
-/* @prefer always */
-/* @sem EventSpec::Filtered{event:Player{event:EntersUnderControl, players:All, objects:$controlled_entrant}, condition:$cast_window_combat} */
-event_controlled_during_window ::= controlled_entrant "enters" "during" cast_window_combat
 
 /* @sem PlayerEvent::WinsClash */
 you_action_clash_win ::= "clash" "and" "win"
@@ -8435,10 +8038,6 @@ turn_optional_mana_life_paid ::= "at" turn_event "," optional_mana_life_paid_pro
 /* @sem EventSpec::Filtered{event:Turn{point:CombatEnds, players:All}, condition:PlayerIsActive(AbilityController)} */
 turn_end_combat_bare ::= "end" "of" "combat" "on" "your" "turn"
 
-/* The activation cost and mana-ability exclusion qualify the referenced ability. */
-/* @sem ObjectFilter::AllOf([$activated_referenced_ability, OnStack(TapSymbolInCost), Not(OnStack(Mana))]) */
-activated_referenced_tap_nonmana ::= activated_referenced_ability "with" "{" "T" "}" "in" "its" "activation" "cost" "that" "isn't" "a" "mana" "ability"
-
 /* @sem PlayerSet::One(PlayerRef::EnchantedBy(Source)) */
 owner_enchanted_opponent ::= "enchanted" "opponent's"
 
@@ -8552,9 +8151,6 @@ event_leaves_your_graveyard ::= "a" "card" "leaves" "your" "graveyard"
 
 /* @sem EventSpec::Filtered{event:Player{event:Draws, players:OpponentsOf(AbilityController)}, condition:PlayerIsActive(AbilityController)} */
 event_opponent_draws_during_your_turn ::= "an" "opponent" "draws" "a" "card" "during" "your" "turn"
-
-/* @sem EventSpec::Batch{event:Attack{attackers:$group_goaded_creatures, defenders:Any}, per:Whole} */
-event_goaded_group_attacks ::= "one" "or" "more" group_goaded_creatures "attack"
 
 /* Each branch binds its actual actor. The ability branch checks its source's name. */
 /* @sem EventSpec::AnyOf([Spell{event:Cast, players:OpponentsOf(AbilityController), spells:Chosen(CardName)}, Activated{players:OpponentsOf(AbilityController), abilities:AbilityOf(Chosen(CardName))}]) */
@@ -8771,9 +8367,6 @@ triggered_ranked_opponent_creature_dies ::= "whenever" event_ranked_opponent_cre
 /* @sem EventSpec::Filtered{event:ZoneChange{objects:AllOf([CardType(Creature), ControlledBy(OpponentsOf(AbilityController))]), from:Battlefield, to:Graveyard}, condition:Compare{left:ObjectProperty{object:EventSubject, property:$stat, information:CurrentOrLastKnown}, test:NumberTest::Compare{comparison:Equal, value:Aggregate{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([CardType(Creature), ControlledBy(One(ControllerOf(EventSubject)))])}, property:$stat, aggregation:Maximum}}}} */
 event_ranked_opponent_creature_dies ::= "a" "creature" "an" "opponent" "controls" "with" "the" "greatest" stat "among" "creatures" "that" "player" "controls" "dies"
 
-/* @sem Ability::Triggered{event:AnyOf([Object{event:Attacks, objects:SameObject(AttachedTo(Source))}, Object{event:Blocks, objects:SameObject(AttachedTo(Source))}]), limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:Attach{attachments:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:AnyNumber, filter:AllOf([$subtype, ControlledBy(One(AbilityController))])})), host:EventSubject}}]}} */
-triggered_enchanted_combat_attach_targets ::= "whenever" "enchanted" "creature" "attacks" "or" "blocks" "," "attach" "any" "number" "of" "target" subtype "you" "control" "to" "it" "."
-
 /* The turn's opponent receives control. The pronoun after the second named
    mention still refers to the untapped source, which the controller goads. */
 /* @sem Ability::Triggered{event:Turn{point:CombatBegins, players:OpponentsOf(AbilityController)}, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One($self_explicit_ref)), changes:[SetController(EventSubject)], duration:$until_end_of_turn, evaluation:Snapshot}}, Effect{result:@next, operation:SetTapped{objects:One($self_explicit_ref_2), tapped:false}}, Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:KeywordAction::Goad{object:Source}}}]}}]}} */
@@ -8929,10 +8522,6 @@ controlled_entry_prefix_tap_state ::= controlled_entrant "enters" battlefield_en
 /* @sem Ability::WithPresentation{reminder:true, ability:Static{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(SpellsHaveAbilities{spells:$noun_creature, abilities:List([OptionalCastCostOnEntry{cost:$keyword_payment, trigger:@scope(Ability::Triggered{event:ZoneChange{objects:Any, from:Stack, to:Battlefield}, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:DealDamage{source:EventSubject, recipients:Objects(One($chosen_opponent_creature_target)), amount:ObjectProperty{object:EventSubject, property:Power, information:CurrentOrLastKnown}, preventable:true, additional:[]}}]}})}])})]}} */
 bloom_cast_cost_entry ::= "as" "an" "additional" "cost" "to" "cast" noun_creature "spells" "," "you" "may" "pay" keyword_payment "." "if" "you" "do" "," "when" "that" "creature" "enters" "," "it" "bites" chosen_opponent_creature_target "." "(" "it" "deals" "damage" "equal" "to" "its" "power" "to" "that" "creature" "." ")"
 
-/* Entry of the holder and death of a controlled object are independent events. */
-/* @sem EventSpec::@either_event(EventSpec::ZoneChange{objects:$event_self, to:Battlefield}, EventSpec::ZoneChange{objects:$controlled_entrant_a, from:Battlefield, to:Graveyard}) */
-event_self_enters_or_controlled_dies ::= event_self "enters" "or" controlled_entrant_a "dies"
-
 /* Both thresholds independently inspect the cast spell. The counter and
    final damage refer to this ability's source. */
 /* @prefer always */
@@ -9073,9 +8662,6 @@ strix_enroll ::= "when" event_planeswalk_here "," "each" "player" "enrolls" "in"
 /* @sem Ability::Triggered{event:Spell{event:Cast, players:One(AbilityController), spells:SharesPlaneAffiliationColor{plane:Source, player:AbilityController, catalog:StrixhavenColleges}}, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:UpTo(Constant(1)), filter:CardType(Creature)}), index:0})), kind:$counter_kind, amount:$counter_amount}]}}]}} */
 strix_cast ::= "whenever" "you" "cast" "a" "spell" "that" "shares" "a" "color" "with" "your" "college" "," "put" counter_amount counter_kind "counter" "on" "up" "to" "one" "target" "creature" "."
 
-/* @sem Ability::Triggered{event:$event_chaos_ensues, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:DoubleCounters{objects:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:AnyNumber, filter:ControlledBy(One(AbilityController))})), kind:None}}]}} */
-strix_chaos ::= "whenever" event_chaos_ensues "," "double" "the" "number" "of" "each" "kind" "of" "counter" "on" "any" "number" "of" "target" "permanents" "you" "control" "."
-
 /* The format's subgame rules already move supplementary decks and leave the face-up source.
    Only a completed subgame supplies the winner information for its own loss calculation. */
 /* @sem Ability::WithPresentation{reminder:true, ability:Triggered{event:$event_chaos_ensues, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@mark, operation:StartSubgame{agreement:All, retain_in_main:[Source]}}, If{condition:PlayedSubgame(@marked), then:Program{instructions:[ForEachPlayer{players:Matching{binding:0, condition:Not(WonSubgame{player:Bound(0), result:@marked})}, binding:0, body:Program{instructions:[Effect{result:@next, operation:LoseLife{players:One(Bound(0)), amount:Divide{numerator:PlayerNumber{player:Bound(0), number:Life}, denominator:$fraction_denominator, rounding:$rounding_words}}}]}}]}, otherwise:Program{}}]}}} */
@@ -9083,5 +8669,3 @@ triggered_planar_agreement_subgame ::= "whenever" event_chaos_ensues "," "all" "
 
 /* @sem EventSpec::Player{event:EntersUnderControl, players:All, objects:AllOf(@unordered([AnyOf(@unordered([$noun_artifact, $noun_creature])), ControlledBy(OpponentsOf(AbilityController)), Not(Tapped)]))} */
 event_opponent_artifact_or_creature_enters_untapped ::= "an" noun_artifact "or" noun_creature "an" "opponent" "controls" "enters" "untapped"
-/* @sem Ability::Triggered{event:ZoneChange{objects:SameObject(Source), to:Battlefield}, intervening_if:ObjectMatches{object:Source, filter:Not(Token)}, limits:TriggerLimits{}, announcement:Announcement{}, body:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:$players_singular, tokens:[TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:Copy{object:Source, exceptions:[]}}], entry:BattlefieldArrival{}}}]}} */
-triggered_teammates_copy_self_explicit ::= "when" self_enchantment "enters" "," "if" "it's" "not" "a" "token" "," players_singular "creates" "a" "token" "that's" "a" "copy" "of" self_enchantment "."

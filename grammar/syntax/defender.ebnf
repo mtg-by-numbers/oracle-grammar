@@ -7,7 +7,7 @@ defender_subject_sg ::= object_one | objects_each | objects_each_other | objects
 
 defender_subject_pl ::= affected_plural | affected_other | objects_all | objects_all_other
     | objects_targets | objects_other_targets | objects_all_two | objects_two_targets
-    | objects_three_targets | objects_serial_targets | objects_pair_both
+    | objects_serial_targets | objects_pair_both
 
 /* @sem Change::[Change::Rule(AttackException{ignore:Defender, defenders:Any})] */
 rule_attack_defender_sg ::= "can" "attack" "as" "though" "it" "didn't" "have" "defender"

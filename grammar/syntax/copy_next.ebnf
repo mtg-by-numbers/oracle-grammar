@@ -7,11 +7,8 @@ copy_stack_spell ::= "copy" target_stack_spell
 /* "Copy target instant or sorcery spell. You may choose new targets for the copy." */
 /* @sem Instruction::[Effect{result:@next, operation:CopyOnStack{actor:One(AbilityController), object:$copy_stack_target, times:Constant(1), targets:May}}] */
 clause_copy_new_targets ::= "copy" copy_stack_target "." "you" "may" "choose" "new" "targets" "for" ("the" | "that") "copy"
-copy_stack_target ::= target_single_stack_object | target_uncast_controlled_spell | target_stack_spell | target_your_stack_ability | target_your_stack_ability_from | target_your_triggered_ability | target_spell_or_stack_ability_kinds | target_spell_targeting_you
+copy_stack_target ::= target_single_stack_object | target_uncast_controlled_spell | target_stack_spell | target_your_stack_ability_from | target_your_triggered_ability | target_spell_or_stack_ability_kinds | target_spell_targeting_you
 
-/* "Target activated or triggered ability you control", perhaps "from an artifact source". */
-/* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Ability, zones:[Stack]}), count:Exactly(Expr::Constant(1)), filter:AllOf([AnyOf([OnStack(Activated), OnStack(Triggered)]), ControlledBy(One(AbilityController))])}), index:0} */
-target_your_stack_ability ::= "target" "activated" "or" "triggered" "ability" "you" "control"
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Ability, zones:[Stack]}), count:Exactly(Expr::Constant(1)), filter:AllOf([AnyOf([OnStack(Activated), OnStack(Triggered)]), ControlledBy(One(AbilityController)), AbilityOf($adjectives)])}), index:0} */
 target_your_stack_ability_from ::= "target" "activated" "or" "triggered" "ability" "you" "control" "from" ("a" | "an") adjectives "source"
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Ability, zones:[Stack]}), count:Exactly(Expr::Constant(1)), filter:AllOf([OnStack(Triggered), ControlledBy(One(AbilityController))])}), index:0} */
@@ -52,7 +49,7 @@ copy_ref_for_each ::= "copy" object_ref "for" "each" count_each
 /* @sem Instruction::[Effect{result:@next, operation:CopyOnStack{actor:One(AbilityController), object:$object_ref, times:$count_each, targets:May}}] */
 clause_copy_ref_for_each_new_targets ::= "copy" object_ref "for" "each" count_each "." "you" "may" "choose" "new" "targets" "for" "the" "copies"
 
-next_spell_filter ::= next_any_spell | cast_history_filtered_spell | next_modified_spell | next_described_spell | next_mana_bounded_spell
+next_spell_filter ::= next_any_spell | cast_history_filtered_spell | next_modified_spell | next_described_spell
 
 /* @sem ObjectFilter::Any */
 next_any_spell ::= "spell"
@@ -164,16 +161,6 @@ clause_copy_conditional_twice ::= "copy" target_stack_spell "." "if" condition "
 /* @sem EventSpec::ZoneChange{objects:CardType(Creature), from:Battlefield, to:Graveyard} */
 event_a_creature_dies_for_copy ::= "a" "creature" "dies"
 
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(One(Source)), changes:[CopyOf{object:EventSubject, exceptions:[CopyException::AddCurrentAbility]}], duration:Indefinite, evaluation:Snapshot} */
-copy_dying_creature_keep_current_ability ::= "this" "creature" "becomes" "a" "copy" "of" "that" "creature" "," "except" "it" "has" "this" "ability"
-
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:$pay_mana, optional:true}}, If{condition:PaymentChosen(@last_result), then:Program{instructions:[Effect{result:@next, operation:$copy_dying_creature_keep_current_ability}]}, otherwise:Program{}}]} */
-paid_dying_creature_copy ::= "you" "may" pay_mana "." "if" "you" "do" "," copy_dying_creature_keep_current_ability "."
-
-/* @prefer always */
-/* @sem %trigger($event_a_creature_dies_for_copy, $paid_dying_creature_copy) */
-triggered_paid_dying_creature_copy ::= "whenever" event_a_creature_dies_for_copy "," paid_dying_creature_copy
-
 /* @sem Operation::CopyOnStack{actor:One(AbilityController), object:EventSubject, times:Constant(1), targets:May} */
 copy_cast_event_with_new_targets ::= "copy" "that" "spell" "." "you" "may" "choose" "new" "targets" "for" "the" "copy"
 
@@ -233,10 +220,6 @@ clause_exile_arrived_copy_cast ::= exile_arrived_card "." copy_singular_exile_re
 /* Two independently conditional copies of referenced stack objects share the retarget permission. */
 /* @sem Instruction::[If{condition:$condition_one, then:Program{instructions:[Effect{result:@next, operation:CopyOnStack{actor:One(AbilityController), object:$object_ref, times:Constant(1), targets:May}}]}, otherwise:Program{}}, If{condition:$condition_one_2, then:Program{instructions:[Effect{result:@next, operation:CopyOnStack{actor:One(AbilityController), object:$object_ref_2, times:Constant(1), targets:May}}]}, otherwise:Program{}}] */
 conditional_copy_pair ::= "copy" object_ref "if" condition_one "," "then" "copy" object_ref "if" condition_one "." "you" "may" "choose" "new" "targets" "for" "the" "copies"
-
-/* A spell's type and mana-value bound are independent filter operands. */
-/* @sem @and($spell_adjectives, $modifier_mana_value_bound) */
-next_mana_bounded_spell ::= spell_adjectives "spell" modifier_mana_value_bound
 
 /* The conditional continuation supplies both branches of the future copy. */
 /* @sem Instruction::If{condition:$condition, then:_{instructions:[Effect{result:@next, operation:CopyOnStack{actor:One(AbilityController), object:EventSubject, times:Constant(1), targets:May}}, Effect{result:@next, operation:CopyOnStack{actor:One(AbilityController), object:EventSubject, times:Constant(1), targets:May}}]}, otherwise:_{instructions:[Effect{result:@next, operation:CopyOnStack{actor:One(AbilityController), object:EventSubject, times:Constant(1), targets:May}}]}} */

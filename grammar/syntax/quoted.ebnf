@@ -2,7 +2,7 @@
    closed productions record that grammatical fact; no punctuation is inserted
    by the tokenizer and an unquoted program still needs its final period. */
 /* A leading time is a program only inside an already announced ability. */
-program_sentence ::= program_may_have_event_connive_once | draw_then_grant_named_base_power_sentence | optional_source_repeat_event_damage_once | program_destroy_then_search_by_controller | program_counter_on_him_and_targets | program_draw_lose_drawn_count | program_exile_opponent_permanent_free_cast | program_exile_all_then_cast_in_turn_order | program_look_qualified_hand_exile_conjure | program_each_reveal_capped_permanent_left | program_secret_vote_destroy_other_counters | program_control_next_turn_then_extra | program_payment_return_participant_loyalty | program_minimum_treasure_from_opponents | program_event_player_add_produced_mana | program_reveal_until_hand_perpetual_bottom | program_may_sacrifice_scaled_pump_haste | program_destroy_target_controller_reveal_bottom | program_event_controller_target_destroy | program_reveal_cast_optional_free | program_discard_hand_draw_actual | program_shuffle_exile_until_grant_copy | program_active_draw_prevents_attacking | program_paid_mana_graveyard_exile_callback | program_feminine_counter_draw_sacrifice | program_reveal_counted_put_all_and_rest | program_draw_group_then_counted | program_exile_attacking_token_end_combat | program_future_artifact_affinity_reminded | program_future_artifact_affinity_cast_reminded | program_blocked_counter_grants | program_sentence_each_random_destroy | program_player_exile_until_cast_grant | program_return_duplicate_perpetual | program_untap_target_linked_phasing | program_revealed_hand_choice_cast_grant | program_sentence_perpetual_quoted_activation | program_sentence_animated_quoted_static | program_exile_copy_return | program_sentence_observed_event_hand_exile | program_sentence_perpetual_casting_grants | program_sentence_action_once | program_sentence_delayed_combat | ordinary_program_sentence | counter_receipt_double_sentence | counter_receipt_goad_sentence | program_sentence_conditional_instead | program_sentence_hand_perpetual | program_sentence_random_hand_perpetual | program_search_exile_permission | program_search_exile_cast_one | program_each_search_exile_cast | program_sentence_chosen_hand_spell_perpetual | program_sentence_revealed_mana_entry | program_sentence_chosen_combat_damage | program_sentence_face_down_hand | program_sentence_exile_grant_cast | program_sentence_seek_free_cast | program_each_exiles_top_play_permission | program_sentence_graveyard_cast_tax | program_sentence_reveal_die_result | program_sentence_random_hand_type_branch | program_self_bonus_controller_sacrifice | program_sentence_mana_next_entry | program_sentence_if_quoted_type_change | emblem_turn_pair_sentence | program_sentence_each_hand_perpetual | receipt_sacrifice_sentence | program_exile_copy_grant | program_chosen_opponent_permanent_restrictions | counter_target_land_followup_quoted | program_sentence_look_permanents_total_value | program_transform_enchantment_attach_controlled | program_chosen_color_combat_trigger | program_random_library_conditional_cast | program_sentence_attached_aura_grant | program_quoted_defining_token_creation | program_sentence_target_discard_draw | optional_copy_quoted_sentence | program_sentence_counter_animated | program_sentence_attached_named_aura | program_optional_untap_control_then_grant | program_counter_land_type_duration | program_sentence_target_vehicle_grants | opponent_targets_phasing_program | program_tap_population_divided_damage | program_event_controller_payment_draw | program_animated_quoted_turn | exchange_failure_sentence | program_untap_optional_retained_land | program_sentence_graveyard_each_grant | returned_target_cast_grant_sentence | counter_land_grant_program | event_subject_payment_sentence | event_controller_mana_sentence | program_damage_players_emblem | event_subject_declined_payment_sentence | optional_event_spell_copy_sentence | program_operation_then_threshold | program_sentence_graveyard_mechanic_grant | returned_card_granted_trigger_sentence | program_conditional_optional_untap_instead | event_subject_required_discard_followup | program_sentence_chaos | program_draw_discard_filtered_followup | event_owned_exile_move_followup | program_optional_choice_damage_remainder | player_optional_payment_continuation | program_exile_self_owner_combat_return | event_subject_payment_they_sentence | program_sentence_unless_control_since_turn | attached_copy_payment_fallback | counter_ability_source_loss_program | program_sentence_hand_card_add_type | program_sentence_damage_unless_payment_receipt | program_sacrifice_token_return_grant | retirement_exile_graveyard_permission | program_sentence_arrival_grant_pair | program_copy_quoted_then_change | receipt_exile_event_grant_sentence | program_sentence_leading_quoted_grant | program_sentence_post_move_quoted_replacement | program_attacking_type_and_grant | program_paid_activation_continuation | program_sentence_event_controller_exchange | program_optional_mana_exile_return | program_optional_hand_spell_incorporate_damage | target_change_controller_sacrifice_sentence | program_sentence_operation_closed_grant | conditional_graveyard_animation_sentence | program_sentence_discard_count_counters_draw | program_sentence_event_player_unless_counter_mana | program_attached_history_counter_adjustment | program_sentence_loses_quoted_replacement | program_sentence_player_quoted_token_pair | program_sentence_operation_quoted_grant | program_sentence_self_condition_quoted | linked_card_copy_cast_sentence | program_optional_other_linked_copy | program_exile_visit_copy | program_look_top_cast_once | program_die_token_table | hidden_exile_value_access_program | program_sentence_damage_and_closed_grant | program_sentence_loss_quoted_static | program_revealed_hand_graveyard_partition | program_choose_controller_color_preservation | program_reveal_hand_move_then_discard | program_event_subject_counter_or_draw | program_exile_highest_mana_draw_lose | program_exile_granted_land_search
+program_sentence ::= draw_then_grant_named_base_power_sentence | optional_source_repeat_event_damage_once | program_destroy_then_search_by_controller | program_counter_on_him_and_targets | program_draw_lose_drawn_count | program_exile_opponent_permanent_free_cast | program_exile_all_then_cast_in_turn_order | program_look_qualified_hand_exile_conjure | program_each_reveal_capped_permanent_left | program_secret_vote_destroy_other_counters | program_control_next_turn_then_extra | program_payment_return_participant_loyalty | program_minimum_treasure_from_opponents | program_event_player_add_produced_mana | program_reveal_until_hand_perpetual_bottom | program_may_sacrifice_scaled_pump_haste | program_destroy_target_controller_reveal_bottom | program_event_controller_target_destroy | program_reveal_cast_optional_free | program_discard_hand_draw_actual | program_shuffle_exile_until_grant_copy | program_active_draw_prevents_attacking | program_paid_mana_graveyard_exile_callback | program_feminine_counter_draw_sacrifice | program_reveal_counted_put_all_and_rest | program_draw_group_then_counted | program_future_artifact_affinity_reminded | program_future_artifact_affinity_cast_reminded | program_blocked_counter_grants | program_sentence_each_random_destroy | program_player_exile_until_cast_grant | program_return_duplicate_perpetual | program_untap_target_linked_phasing | program_revealed_hand_choice_cast_grant | program_sentence_perpetual_quoted_activation | program_sentence_animated_quoted_static | program_exile_copy_return | program_sentence_observed_event_hand_exile | program_sentence_perpetual_casting_grants | program_sentence_action_once | program_sentence_delayed_combat | ordinary_program_sentence | counter_receipt_double_sentence | counter_receipt_goad_sentence | program_sentence_hand_perpetual | program_sentence_random_hand_perpetual | program_search_exile_permission | program_search_exile_cast_one | program_each_search_exile_cast | program_sentence_chosen_hand_spell_perpetual | program_sentence_revealed_mana_entry | program_sentence_chosen_combat_damage | program_sentence_face_down_hand | program_sentence_exile_grant_cast | program_sentence_seek_free_cast | program_each_exiles_top_play_permission | program_sentence_graveyard_cast_tax | program_sentence_reveal_die_result | program_sentence_random_hand_type_branch | program_self_bonus_controller_sacrifice | program_sentence_mana_next_entry | program_sentence_if_quoted_type_change | emblem_turn_pair_sentence | program_sentence_each_hand_perpetual | receipt_sacrifice_sentence | program_exile_copy_grant | program_chosen_opponent_permanent_restrictions | counter_target_land_followup_quoted | program_sentence_look_permanents_total_value | program_transform_enchantment_attach_controlled | program_chosen_color_combat_trigger | program_random_library_conditional_cast | program_sentence_attached_aura_grant | program_quoted_defining_token_creation | program_sentence_target_discard_draw | optional_copy_quoted_sentence | program_sentence_counter_animated | program_sentence_attached_named_aura | program_optional_untap_control_then_grant | program_counter_land_type_duration | program_sentence_target_vehicle_grants | opponent_targets_phasing_program | program_tap_population_divided_damage | program_event_controller_payment_draw | program_animated_quoted_turn | exchange_failure_sentence | program_untap_optional_retained_land | program_sentence_graveyard_each_grant | returned_target_cast_grant_sentence | counter_land_grant_program | event_subject_payment_sentence | event_controller_mana_sentence | program_damage_players_emblem | event_subject_declined_payment_sentence | optional_event_spell_copy_sentence | program_operation_then_threshold | program_sentence_graveyard_mechanic_grant | returned_card_granted_trigger_sentence | program_conditional_optional_untap_instead | event_subject_required_discard_followup | program_sentence_chaos | program_draw_discard_filtered_followup | event_owned_exile_move_followup | program_optional_choice_damage_remainder | player_optional_payment_continuation | program_exile_self_owner_combat_return | event_subject_payment_they_sentence | program_sentence_unless_control_since_turn | attached_copy_payment_fallback | counter_ability_source_loss_program | program_sentence_hand_card_add_type | program_sentence_damage_unless_payment_receipt | program_sacrifice_token_return_grant | retirement_exile_graveyard_permission | program_sentence_arrival_grant_pair | program_copy_quoted_then_change | receipt_exile_event_grant_sentence | program_sentence_leading_quoted_grant | program_sentence_post_move_quoted_replacement | program_attacking_type_and_grant | program_paid_activation_continuation | program_sentence_event_controller_exchange | program_optional_hand_spell_incorporate_damage | target_change_controller_sacrifice_sentence | program_sentence_operation_closed_grant | conditional_graveyard_animation_sentence | program_sentence_discard_count_counters_draw | program_sentence_event_player_unless_counter_mana | program_attached_history_counter_adjustment | program_sentence_loses_quoted_replacement | program_sentence_player_quoted_token_pair | program_sentence_operation_quoted_grant | program_sentence_self_condition_quoted | linked_card_copy_cast_sentence | program_optional_other_linked_copy | program_exile_visit_copy | program_look_top_cast_once | program_die_token_table | hidden_exile_value_access_program | program_sentence_damage_and_closed_grant | program_sentence_loss_quoted_static | program_revealed_hand_graveyard_partition | program_choose_controller_color_preservation | program_reveal_hand_move_then_discard | program_event_subject_counter_or_draw | program_exile_highest_mana_draw_lose | program_exile_granted_land_search
 
 /* This limits a successful performance, not the number of triggers. The
    offer owns the complete coordinated program. Declining it or failing a
@@ -14,7 +14,7 @@ program_sentence_action_once ::= "you" "may" program "." action_once_suffix
 /* @sem () */
 action_once_suffix ::= "do" "this" "only" "once" "each" "turn" "."
 
-ordinary_program_sentence ::= hand_exile_draw_play_program | program_counter_target_land_animation | program_paid_creature_delayed_sacrifice_return | program_private_choice_incorporate | program_conditional_copy_exception | program_sentence_may_reflexive_quoted | program_sentence_mana_life_persists | program_sentence_search_and_move | program_sentence_die_table | program_sentence_added_die_table | program_sentence_seek_engines | program_sentence_delayed_coin | program_sentence_indefinite_bonus | program_sentence_repeat_mana | program_sentence_move_attachment | program_sentence_plain | program_sentence_quoted | program_sentence_reflexive_modal | program_sentence_reduced_payment | program_tap_x_attack_rewards | explored_self_optional_copy | program_sentence_counter_choice_reflexive_modal | program_sentence_chosen_attackers | program_look_attacking_return | program_damage_other_controller_type_grant | active_control_payment_sentence | program_sentence_indefinite_keyword_trigger | program_counters_controlled_target_conditional_animation | program_target_retarget_added_table | program_choice_timed_player_rule | program_exile_receipt_die_table | program_sentence_grouped_die_table | program_sentence_chosen_counter_grant | program_choose_blocking_population | source_type_then_pump_sentence | program_tap_remove_counter_mana | program_sentence_then_hand_grant | program_sentence_hand_granted_mechanic | program_counted_graveyard_die_table | program_chosen_target_die_table
+ordinary_program_sentence ::= hand_exile_draw_play_program | program_paid_creature_delayed_sacrifice_return | program_private_choice_incorporate | program_conditional_copy_exception | program_sentence_may_reflexive_quoted | program_sentence_mana_life_persists | program_sentence_search_and_move | program_sentence_die_table | program_sentence_added_die_table | program_sentence_seek_engines | program_sentence_delayed_coin | program_sentence_indefinite_bonus | program_sentence_repeat_mana | program_sentence_move_attachment | program_sentence_plain | program_sentence_quoted | program_sentence_reflexive_modal | program_sentence_reduced_payment | program_tap_x_attack_rewards | explored_self_optional_copy | program_sentence_counter_choice_reflexive_modal | program_sentence_chosen_attackers | program_look_attacking_return | program_damage_other_controller_type_grant | active_control_payment_sentence | program_sentence_indefinite_keyword_trigger | program_counters_controlled_target_conditional_animation | program_target_retarget_added_table | program_choice_timed_player_rule | program_exile_receipt_die_table | program_sentence_grouped_die_table | program_sentence_chosen_counter_grant | program_choose_blocking_population | source_type_then_pump_sentence | program_tap_remove_counter_mana | program_sentence_then_hand_grant | program_counted_graveyard_die_table | program_chosen_target_die_table
 
 /* @sem $program */
 program_sentence_plain ::= program "."
@@ -63,7 +63,7 @@ instructions_between_quoted ::= clause_quoted instructions_quoted
 /* @sem %sequence($clause_quoted, $instructions) */
 instructions_after_quoted ::= clause_quoted NEWLINE? "then"? instructions
 
-clause_quoted ::= clause_perpetual_static_activation | clause_perpetual_keyword_two_quotes | clause_target_emblem_quoted | clause_operation_create_quoted | clause_perpetual_grant_quoted | clause_entry_counter_boon | clause_continuous_grant_quoted | clause_continuous_pump_grant_quoted | clause_post_move_grant_quoted | clause_imperative_quoted | clause_you_quoted | clause_third_quoted | clause_may_quoted | clause_emblem_quoted | clause_emblem_pair_quoted | clause_emblem_graveyard_permission | clause_emblem_hand_and_trigger | clause_copy_quoted | clause_emblem_single_quoted | clause_exile_grant_turn_ability | clause_named_spell_grant_quoted | clause_one_time_boon | clause_next_cast_boon | clause_copy_permanent_grants | clause_one_time_cast_perpetual_boon | clause_created_gains_quoted | clause_prior_aura_two_activations | goaded_grant_quoted | clause_operation_you_create_quoted | clause_opponent_emblem_quoted | clause_timed_type_grant_quoted | clause_opponent_entry_boon | clause_one_time_cast_boon | clause_one_time_cast_granted_boon | clause_each_player_emblem_quoted | clause_emblem_player_rule_pair | clause_create_twice_quoted_pref | clause_recipient_payment_boon | clause_copy_permanent_grants_sentence
+clause_quoted ::= clause_perpetual_static_activation | clause_perpetual_keyword_two_quotes | clause_target_emblem_quoted | clause_operation_create_quoted | clause_perpetual_grant_quoted | clause_entry_counter_boon | clause_continuous_grant_quoted | clause_continuous_pump_grant_quoted | clause_post_move_grant_quoted | clause_imperative_quoted | clause_you_quoted | clause_third_quoted | clause_may_quoted | clause_emblem_quoted | clause_emblem_pair_quoted | clause_emblem_graveyard_permission | clause_emblem_hand_and_trigger | clause_copy_quoted | clause_emblem_single_quoted | clause_exile_grant_turn_ability | clause_named_spell_grant_quoted | clause_one_time_boon | clause_next_cast_boon | clause_copy_permanent_grants | clause_one_time_cast_perpetual_boon | clause_created_gains_quoted | clause_prior_aura_two_activations | goaded_grant_quoted | clause_operation_you_create_quoted | clause_timed_type_grant_quoted | clause_opponent_entry_boon | clause_one_time_cast_boon | clause_one_time_cast_granted_boon | clause_each_player_emblem_quoted | clause_emblem_player_rule_pair | clause_create_twice_quoted_pref | clause_recipient_payment_boon | clause_copy_permanent_grants_sentence
 
 /* An emblem's final quoted sentence also closes its enclosing sentence. */
 /* @sem Instruction::[Instruction::Effect{result:@next, operation:Operation::CreateEmblem{actor:One(PlayerRef::AbilityController), abilities:[$token_quoted_sentence]}}] */
@@ -81,13 +81,10 @@ clause_third_quoted ::= players_singular verbs_third_quoted
 /* @sem Instruction::[Instruction::Optional{decider:AbilityController, body:Program{instructions:$clause_imperative_quoted}}] */
 clause_may_quoted ::= "you" "may" clause_imperative_quoted
 
-verbs_base_quoted ::= verb_base_tapped_quoted_list | verb_base_quoted_list | verb_base_attacking_quoted_list | verbs_base_before_quoted
+verbs_base_quoted ::= verb_base_tapped_quoted_list | verb_base_quoted_list | verb_base_attacking_quoted_list
 
 /* @sem Instruction::[$verb_base_quoted] */
 verb_base_quoted_list ::= verb_base_quoted
-
-/* @sem %sequence($verbs_base, $verb_base_quoted_list) */
-verbs_base_before_quoted ::= verbs_base "and" verb_base_quoted_list
 
 /* @sem Instruction::Effect{result:@next, operation:$create_quoted_operation} */
 verb_base_quoted ::= create_quoted_operation
@@ -157,7 +154,7 @@ token_description_with_then_quoted ::= "with" token_abilities token_description_
 /* @sem Ability::[...$token_abilities, ...$token_description_quoted] */
 token_description_after_then_quoted ::= "." token_ability_subject token_abilities token_description_quoted
 
-token_abilities_quoted ::= nested_token_abilities_quoted | token_abilities_quoted_one | token_abilities_quoted_pair | token_abilities_quoted_list | token_abilities_single_one | token_abilities_single_pair | token_abilities_single_list
+token_abilities_quoted ::= token_abilities_quoted_one | token_abilities_quoted_pair | token_abilities_quoted_list | token_abilities_single_one | token_abilities_single_pair | token_abilities_single_list
 
 /* @sem Ability::[$token_quoted_sentence] */
 token_abilities_quoted_one ::= token_quoted_sentence
@@ -177,7 +174,7 @@ token_abilities_quoted_last ::= "and" token_quoted_sentence
 /* @sem Ability::@holder($token_ability_sentence) */
 token_quoted_sentence ::= '"' token_ability_sentence '"'
 
-token_ability_sentence ::= token_leaves_put_counters_on_controlled_typed_walker | static_once_per_turn_own_free_spell | token_controlled_entry_self_pump | triggered_colored_cast_copy | triggered_combat_draw_source_base_power | quoted_attack_subject_pump_trigger | static_controlled_land_single_quote | static_controlled_subtype_single_quote | static_assign_as_unblocked | departure_granted_triggers | triggered_counter_receipt_opponent | triggered_counter_receipt_optional | ordered_named_reveal_discard | paired_combat_leave_delayed | triggered_once_entry | harnessed_turn_trigger | replacement_holder_combat_half_draw | casting_spend_any_type | triggered_cast_entry_counters | replacement_mana_type_single | static_player_color_spending | static_quoted_grant | max_speed_sentence | reminded_action_ability | labelled_action_reminder | spell_ability | activated_ability | activated_forecast | activated_boast | activated_power_up | activated_limited | activated_loyalty | triggered_ability | triggered_once | triggered_if | triggered_cast_if | triggered_turn | triggered_turn_if | static_ability | static_conditional | static_conditional_first | static_conditional_first_closed | static_during_turn | static_player_prohibition | static_player_prohibition_if | replacement_ability | replacement_clause | token_defining_both | token_defining_power | token_defining_toughness | token_labelled_sentence | emblem_cast_spell_grant | emblem_cast_spell_cost | triggered_life_amount_pump | quoted_cumulative_mana | quoted_cumulative_words | quoted_bands_with_others | static_untap_each_other_untap | activated_untap_symbol | source_cast_trigger | additional_trigger_source_or_emblem | graveyard_optional_library_replacement | activated_creature_damage_override | replacement_untap_counter_payment | plural_entry_replacement | emblem_play_linked_any_color | static_free_cast_from_own_zone | token_death_subject_trigger | static_keyword_and_single_quoted_activation | static_cant_attack_or_block_alone | triggered_activation_copy | shared_holder_block_trigger | quoted_combat_payment_static | loyalty_activation_permission | static_opponents_untap_limit | holder_attack_source_other_trigger | triggered_conjure_named_battlefield_tapped_attacking | shared_if_player_rule | shared_conditional_game_protection | shared_life_shortfall_trigger | controlled_basic_land_single_grant
+token_ability_sentence ::= token_leaves_put_counters_on_controlled_typed_walker | static_once_per_turn_own_free_spell | token_controlled_entry_self_pump | triggered_colored_cast_copy | static_controlled_land_single_quote | static_controlled_subtype_single_quote | static_assign_as_unblocked | departure_granted_triggers | triggered_counter_receipt_opponent | triggered_counter_receipt_optional | ordered_named_reveal_discard | paired_combat_leave_delayed | triggered_once_entry | harnessed_turn_trigger | replacement_holder_combat_half_draw | casting_spend_any_type | triggered_cast_entry_counters | replacement_mana_type_single | static_player_color_spending | static_quoted_grant | max_speed_sentence | reminded_action_ability | labelled_action_reminder | spell_ability | activated_ability | activated_forecast | activated_boast | activated_power_up | activated_limited | activated_loyalty | triggered_ability | triggered_once | triggered_if | triggered_cast_if | triggered_turn | triggered_turn_if | static_ability | static_conditional | static_conditional_first | static_conditional_first_closed | static_during_turn | static_player_prohibition | static_player_prohibition_if | replacement_ability | replacement_clause | token_defining_both | token_defining_power | token_defining_toughness | token_labelled_sentence | emblem_cast_spell_grant | emblem_cast_spell_cost | triggered_life_amount_pump | quoted_cumulative_mana | quoted_cumulative_words | quoted_bands_with_others | static_untap_each_other_untap | source_cast_trigger | additional_trigger_source_or_emblem | graveyard_optional_library_replacement | activated_creature_damage_override | replacement_untap_counter_payment | plural_entry_replacement | emblem_play_linked_any_color | static_free_cast_from_own_zone | token_death_subject_trigger | static_keyword_and_single_quoted_activation | static_cant_attack_or_block_alone | triggered_activation_copy | shared_holder_block_trigger | loyalty_activation_permission | static_opponents_untap_limit | triggered_conjure_named_battlefield_tapped_attacking | shared_if_player_rule | shared_conditional_game_protection | shared_life_shortfall_trigger | controlled_basic_land_single_grant
 
 /* A final quoted sentence closes a duration-led grant too. The existing
    token_quoted_sentence enforces its inner period and resets the holder. */
@@ -254,7 +251,7 @@ departure_granted_separate ::= ("when" | "whenever") death_exile_object "," prog
 /* @sem Ability::Triggers([@scope(Ability::Triggered{event:@either_event(EventSpec::ZoneChange{objects:$death_exile_object, from:Battlefield, to:Graveyard}, EventSpec::ZoneChange{objects:$death_exile_object, from:Battlefield, to:Exile}), limits:TriggerLimits{}, announcement:@announcement, body:$departure_independent_sentence})]) */
 departure_granted_joined ::= ("when" | "whenever") death_exile_object "," departure_independent_sentence
 
-departure_independent_sentence ::= departure_draw_sentence | departure_life_sentence | departure_damage_sentence | departure_destroy_sentence | death_library_independent_sentence
+departure_independent_sentence ::= departure_draw_sentence | departure_life_sentence | departure_damage_sentence | departure_destroy_sentence
 
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:Draw{players:One(AbilityController), amount:$card_count}}]} */
 departure_draw_sentence ::= "draw" card_count "."
@@ -300,7 +297,7 @@ verb_base_attacking_quoted_list ::= verb_base_attacking_quoted
 /* @sem Instruction::Effect{result:@next, operation:$create_prefix_attacking_quoted} */
 verb_base_attacking_quoted ::= create_prefix_attacking_quoted
 
-token_recipe_quote_base ::= token_recipe_base | token_named_artifact_base
+token_recipe_quote_base ::= token_recipe_base
 
 /* The entry modifier belongs to the creation, not to the token recipe. */
 /* @sem Operation::@created_result(Operation::CreateTokens{players:@subject, tokens:[$token_prefix_attacking_quoted], entry:BattlefieldArrival{tapped:true, counters:[], states:[Attacking{}]}}) */
@@ -308,10 +305,6 @@ create_prefix_attacking_quoted ::= "create" token_prefix_attacking_quoted
 
 /* @sem TokenSpec::TokenSpec{amount:$token_amount, words:CreatingEffect, recipe:$token_recipe_quoted} */
 token_prefix_attacking_quoted ::= token_amount "tapped" "and" "attacking" token_recipe_quoted
-
-/* An explicit token name remains separate from its colors and types. */
-/* @sem TokenRecipe::Defined{name:Explicit($created_token_name), colors:$token_colors, card_types:[Artifact]} */
-token_named_artifact_base ::= token_colors "artifact" "token" "named" created_token_name
 
 /* The emblem owns its quoted graveyard permission; the loyalty cost is supplied by the enclosing activation. */
 /* @sem Instruction::[Effect{result:@next, operation:CreateEmblem{actor:One(AbilityController), abilities:[$emblem_graveyard_permission]}}] */
@@ -335,10 +328,6 @@ emblem_open_hand_size ::= '"' "you" "have" "no" "maximum" "hand" "size" '"'
 /* This return is tied to the destination of the card entering its owner's graveyard. */
 /* @sem Ability::@scope(Ability::Triggered{event:ZoneChange{objects:AllOf([$a_card_any, OwnedBy(One(AbilityController)), Not(Token)]), to:Graveyard}, limits:_{}, announcement:@announcement, body:_{instructions:[Optional{decider:AbilityController, body:_{instructions:[Effect{result:@next, operation:Move{objects:One(Query{objects:InZone{objects:One(EventDestination), zone:Graveyard}, index:0}), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}]}}]}}) */
 emblem_owned_card_return ::= '"' "whenever" a_card_any "is" "put" "into" "your" "graveyard" "from" "anywhere" "," "you" "may" "return" "it" "to" "your" "hand" "." '"'
-
-/* A later conditional replaces the earlier instruction rather than following it. */
-/* @sem Program::Program{instructions:[If{condition:$condition_control_named_pair, then:$program_2, otherwise:$program}]} */
-program_sentence_conditional_instead ::= program "." "if" condition_control_named_pair "," program "instead" "."
 
 /* The granted exhaust activation retains the holder and its own scope. */
 /* @sem Change::[GrantAbility(@holder($activated_exhaust))] */
@@ -668,25 +657,6 @@ before_quoted_reveal_split ::= dig_reveal_split "." instructions_quoted
 /* @sem %effect_program($counter_animated_operation) */
 program_sentence_counter_animated ::= counter_animated_operation
 
-/* A nested quotation switches delimiters while each ability binds its own holder. */
-/* @sem Ability::[$nested_token_quoted] */
-nested_token_abilities_quoted ::= nested_token_quoted
-
-/* @sem Ability::@holder($nested_token_trigger) */
-nested_token_quoted ::= '"' nested_token_trigger '"'
-
-/* @sem %trigger($event_clause, $nested_token_creation_program) */
-nested_token_trigger ::= event_clause "," nested_token_creation_program
-
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:@created_result(Operation::CreateTokens{players:One(AbilityController), tokens:[$nested_token_group], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}})}]} */
-nested_token_creation_program ::= "create" nested_token_group
-
-/* @sem TokenSpec::TokenSpec{amount:$token_amount, words:CreatingEffect, recipe:@token_abilities($token_recipe_quote_base, $nested_single_ability_list)} */
-nested_token_group ::= token_amount token_recipe_quote_base "with" nested_single_ability_list
-
-/* @sem Ability::[@holder($triggered_ability)] */
-nested_single_ability_list ::= "'" triggered_ability "'"
-
 /* @sem %program($instructions_attached_named_aura_quoted) */
 program_sentence_attached_named_aura ::= instructions_attached_named_aura_quoted
 
@@ -732,17 +702,6 @@ clause_operation_you_create_quoted ::= operation "and" "you" "create" token_grou
 /* The recipient creates the emblem; the quoted ability has its own holder. */
 /* @sem Instruction::[Effect{result:@next, operation:CreateEmblem{actor:One($target_opponent_or_player), abilities:[$token_quoted_sentence]}}] */
 clause_target_emblem_quoted ::= target_opponent_or_player "gets" "an" "emblem" "with" token_quoted_sentence
-
-/* The recipient owns the emblem and therefore controls its quoted ability. */
-/* @sem Instruction::[Effect{result:@next, operation:CreateEmblem{actor:One($target_opponent), abilities:[$token_quoted_sentence]}}] */
-clause_opponent_emblem_quoted ::= target_opponent "gets" "an" "emblem" "with" token_quoted_sentence
-
-/* The attack event supplies the antecedent for the singular pronoun. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One(EventSubject)), changes:[Pump{power:$signed, toughness:$signed_2}, GrantKeyword($keyword_name)], duration:$duration, evaluation:Snapshot}}]} */
-attack_subject_pump_keyword ::= "it" "gets" signed "/" signed "and" "gains" keyword_name duration
-
-/* @sem %trigger($event_attacks_you, $attack_subject_pump_keyword) */
-quoted_attack_subject_pump_trigger ::= "whenever" event_attacks_you "," attack_subject_pump_keyword "."
 
 /* @prefer always */
 /* @sem %effect_program($add_event_controller_mana) */
@@ -837,13 +796,6 @@ before_quoted_return_hand_emblem ::= return_all_private_cards_hand sequencer NEW
 /* A final quoted ability supplies the enclosing sentence punctuation. */
 /* @sem Instruction::[Effect{result:@next, operation:CreatePerpetualEffect{objects:$perpetual_affected_subject, changes:$perpetual_keyword_two_quoted_abilities}}] */
 clause_perpetual_keyword_two_quotes ::= perpetual_affected_subject "perpetually" perpetual_keyword_two_quoted_abilities
-
-/* The quoted trigger is an ability of the object receiving the grant. */
-/* @sem Change::[GrantAbility(@holder($holder_unless_trigger))] */
-closed_holder_unless_trigger ::= '"' holder_unless_trigger '"'
-
-/* @sem %sequence($clause_one_time_cast_boon, $instructions) */
-instructions_after_boon_line ::= clause_one_time_cast_boon NEWLINE instructions
 
 /* A boon installs one trigger; its quoted cast event and spell changes are
    independently composed with any following instructions. */
@@ -996,12 +948,6 @@ instructions_chosen_hand_trigger_no_inner_period ::= "choose" "a" perpetual_chos
 /* @sem %sequence($clause, $instructions_chosen_hand_trigger_no_inner_period) */
 instructions_clause_and_chosen_hand_trigger_no_inner_period ::= clause "." instructions_chosen_hand_trigger_no_inner_period
 
-/* @sem MovementDestination::Battlefield{controller:Owner, arrival:$transformed_entry} */
-return_it_transformed_owner_destination ::= "return" "it" "to" "the" "battlefield" transformed_entry "under" "its" "owner's" "control"
-
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:Cost{parts:[Mana($mana_symbols)]}, optional:true}}, If{condition:PaymentChosen(@last_result), then:Program{instructions:[Effect{result:@next, operation:$exile_one_for_return}, Effect{result:@next, operation:Move{objects:@exile_followup(InZone{objects:One(Result{result:@prior, phase:After, index:0}), zone:Exile}), destination:$return_it_transformed_owner_destination, qualifiers:[]}}]}, otherwise:Program{}}]} */
-program_optional_mana_exile_return ::= "you" "may" "pay" mana_symbols "." "if" "you" "do" "," exile_one_for_return "," "then" return_it_transformed_owner_destination "."
-
 /* Scoped named-or-other controlled entry with owned-zone origin check, avoiding event_controlled_self_or_enters collision. */
 /* @sem Ability::Triggered{event:ZoneChange{objects:AnyOf([SameObject(Source), AllOf([Not(SameObject(Source)), $noun, ControlledBy(One(AbilityController))])]), to:Battlefield}, intervening_if:$condition_event_entered_or_cast_from_owned_zone, limits:TriggerLimits{}, announcement:@announcement, body:$program_sentence} */
 triggered_named_entry_entered_or_cast_if ::= "whenever" SELF_NAME "or" "another" noun "you" "control" "enters" "," "if" condition_event_entered_or_cast_from_owned_zone "," program_sentence
@@ -1049,14 +995,6 @@ program_tap_remove_counter_mana ::= "tap" it_ref "and" "remove" "all" "charge" "
 /* @sem %effect_program($continuous_leading_loses_quoted_replacement) */
 program_sentence_loses_quoted_replacement ::= continuous_leading_loses_quoted_replacement
 
-/* Prefer the explicit sequencer after a tapped quoted creation. */
-/* @prefer always */
-/* @sem %sequence($clause_tapped_quoted, $instructions) */
-instructions_tapped_quoted_then ::= clause_tapped_quoted "then" instructions
-
-/* @sem @apply(PlayerSet::One(PlayerRef::AbilityController), $verb_base_tapped_quoted_list) */
-clause_tapped_quoted ::= verb_base_tapped_quoted_list
-
 /* @sem Instruction::[$verb_base_tapped_quoted] */
 verb_base_tapped_quoted_list ::= verb_base_tapped_quoted
 
@@ -1103,10 +1041,6 @@ clause_recipient_payment_boon ::= players_singular "gets" "a" "one-time" "boon" 
 /* The conditional refers to the payment just offered in the quoted program. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:$cost, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:$program, otherwise:Program{}}]} */
 boon_declined_payment_program ::= "you" "may" "pay" cost "." "if" "you" "don't" "," program "."
-
-/* A final quoted grant ends at the period inside its quotation. */
-/* @sem Program::Program{instructions:[...$instructions, Effect{result:@next, operation:$hand_cards_perpetual_mechanic}]} */
-program_sentence_hand_granted_mechanic ::= instructions "." hand_cards_perpetual_mechanic
 
 /* Preserve an explicit then when this quoted grant follows a then-sequence. */
 /* @sem Program::Program{instructions:[...$instructions_more_then, Effect{result:@next, operation:$hand_cards_perpetual_mechanic}]} */
@@ -1281,10 +1215,6 @@ optional_source_repeat_event_damage_once ::= "you" "may" "have" self_explicit_re
 /* @prefer always */
 /* @sem %program($draw_then_grant_named_base_power) */
 draw_then_grant_named_base_power_sentence ::= draw_then_grant_named_base_power "." '"'
-
-/* The object and actor are the same event subject; the offer is once per turn. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:PlayersDo{players:One(AbilityController), any_one:false, optional:true, once_each_turn:true, body:[Program{instructions:[Effect{result:@next, operation:Keyword{actor:One(ControllerOf(EventSubject)), action:KeywordAction::Connive{object:EventSubject}}}]}], otherwise:[]}}]} */
-program_may_have_event_connive_once ::= "you" "may" "have" "it" "connive" "." "do" "this" "only" "once" "each" "turn" "."
 
 /* Choose a planeswalker during resolution and place counters on that choice. */
 /* @sem Ability::Triggered{event:Object{event:LeavesBattlefield, objects:SameObject(AbilityHolder)}, limits:_{}, announcement:Announcement{}, body:Program{instructions:[Effect{result:@mark, operation:ChooseObjects{player:AbilityController, objects:$a_typed_walker_you_control, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:PutCounters{placements:[CounterPlacement{recipients:Objects(Selected(@marked)), kind:$counter_kind, amount:$counter_amount}]}}]}} */

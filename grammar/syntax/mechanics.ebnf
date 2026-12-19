@@ -68,7 +68,7 @@ background_reminded_text ::= deck_rule_choose_background "(" "you" "can" "have" 
 doctor_companion_reminded_text ::= deck_rule_doctors_companion "(" "you" "can" "have" "two" "commanders" "if" "the" "other" "is" "the" "Doctor" "." ")"
 
 triggered_mechanic_reminded_text ::= exalted_reminded_text | cascade_reminded_text | cascade_mana_value_reminded_text | rebound_reminded_text
-    | persist_reminded_text | undying_reminded_text | exploit_reminded_text | soulbond_reminded_text
+    | undying_reminded_text | exploit_reminded_text | soulbond_reminded_text
     | haunt_creature_reminded_text | haunt_spell_reminded_text
 /* @sem $bare_exalted */
 exalted_reminded_text ::= bare_exalted "(" "whenever" "a" "creature" "you" "control" "attacks" "alone" "," "that" "creature" "gets" "+" "1" "/" "+" "1" "until" "end" "of" "turn" "." ")"
@@ -76,8 +76,6 @@ exalted_reminded_text ::= bare_exalted "(" "whenever" "a" "creature" "you" "cont
 cascade_reminded_text ::= bare_cascade "(" cascade_this_spell_explanation ")"
 /* @sem $bare_rebound */
 rebound_reminded_text ::= bare_rebound "(" "if" "you" "cast" "this" "spell" "from" "your" "hand" "," "exile" "it" "as" "it" "resolves" "." "at" "the" "beginning" "of" "your" "next" "upkeep" "," "you" "may" "cast" "this" "card" "from" "exile" "without" "paying" "its" "mana" "cost" "." ")"
-/* @sem $bare_persist */
-persist_reminded_text ::= bare_persist "(" "when" "this" "creature" "dies" "," "if" "it" "had" "no" "-" "1" "/" "-" "1" "counters" "on" "it" "," "return" "it" "to" "the" "battlefield" "under" "its" "owner's" "control" "with" "a" "-" "1" "/" "-" "1" "counter" "on" "it" "." ")"
 /* @sem $bare_undying */
 undying_reminded_text ::= bare_undying "(" "when" "this" "creature" "dies" "," "if" "it" "had" "no" "+" "1" "/" "+" "1" "counters" "on" "it" "," "return" "it" "to" "the" "battlefield" "under" "its" "owner's" "control" "with" "a" "+" "1" "/" "+" "1" "counter" "on" "it" "." ")"
 /* @sem $bare_exploit */
@@ -186,7 +184,7 @@ undaunted_reminded_text ::= bare_undaunted "(" "this" "spell" "costs" "{" "1" "}
 conspire_short_reminded_text ::= bare_conspire "(" "as" "you" "cast" "this" "spell" "," "you" "may" "tap" "two" "untapped" "creatures" "you" "control" "that" "share" "a" "color" "with" "it" "." "when" "you" "do" "," "copy" "it" "." ")"
 
 /* Repeated payments denote the same native mechanic cost. */
-typed_cost_mechanic_reminded_text ::= beam_paid_return_reminded_text | artifact_emerge_reminded_text | fortify_detached_reminded_text | transfigure_reminded_text | commander_ninjutsu_reminded_text | sneak_enters_it_cost_reminded_text | fortify_cost_reminded_text | offspring_cost_reminded_text | squad_cost_reminded_text | encore_cost_reminded_text | transmute_cost_reminded_text | scavenge_cost_reminded_text | outlast_cost_reminded_text | more_than_meets_the_eye_cost_reminded_text | sneak_cost_reminded_text | sneak_enters_he_cost_reminded_text | sneak_enters_she_cost_reminded_text | squad_implicit_cost_reminded_text | disturb_cost_reminded_text
+typed_cost_mechanic_reminded_text ::= beam_paid_return_reminded_text | artifact_emerge_reminded_text | fortify_detached_reminded_text | transfigure_reminded_text | commander_ninjutsu_reminded_text | sneak_enters_it_cost_reminded_text | fortify_cost_reminded_text | offspring_cost_reminded_text | squad_cost_reminded_text | encore_cost_reminded_text | transmute_cost_reminded_text | scavenge_cost_reminded_text | outlast_cost_reminded_text | more_than_meets_the_eye_cost_reminded_text | sneak_cost_reminded_text | sneak_enters_he_cost_reminded_text | sneak_enters_she_cost_reminded_text | squad_implicit_cost_reminded_text
 
 /* @sem Ability::Mechanic{mechanic:$mechanic_offspring_name, cost:Cost::@agree($keyword_payment, $keyword_payment_2)} */
 offspring_cost_reminded_text ::= mechanic_offspring_name keyword_payment "(" "you" "may" "pay" "an" "additional" keyword_payment "as" "you" "cast" "this" "spell" "." "if" "you" "do" "," "when" "this" "creature" "enters" "," "create" "a" "1" "/" "1" "token" "copy" "of" "it" "." ")"
@@ -224,9 +222,6 @@ sneak_enters_she_cost_reminded_text ::= mechanic_sneak_name keyword_payment "(" 
 
 /* @sem Ability::Mechanic{mechanic:$mechanic_squad_name, cost:$keyword_payment} */
 squad_implicit_cost_reminded_text ::= mechanic_squad_name keyword_payment "(" "as" "an" "additional" "cost" "to" "cast" "this" "spell" "," "you" "may" "pay" "its" "squad" "cost" "any" "number" "of" "times" "." "when" "this" "creature" "enters" "," "create" "that" "many" "tokens" "that" "are" "copies" "of" "it" "." ")"
-
-/* @sem Ability::Mechanic{mechanic:$mechanic_disturb_name, cost:$keyword_payment} */
-disturb_cost_reminded_text ::= mechanic_disturb_name keyword_payment "(" "you" "may" "cast" "this" "card" "from" "your" "graveyard" "transformed" "for" "its" "disturb" "cost" "." ")"
 
 /* An independent kicker retains its payment even if the ability following it
    uses a specialised kicker-triggered clause. */
@@ -630,16 +625,9 @@ companion_type ::= chosen_permanent_card_filter | companion_card_type | adjectiv
 companion_type_filter ::= companion_type_list | companion_type_pair | companion_type
 /* @sem ObjectFilter::AnyOf([$companion_type, $companion_type_2]) */
 companion_type_pair ::= companion_type "or" companion_type
-companion_type_list ::= companion_type_five | companion_type_list_general
+companion_type_list ::= companion_type_five
 /* @sem ObjectFilter::AnyOf(@unordered([$companion_type, $companion_type_2, $companion_type_3, $companion_type_4, $companion_type_5])) */
 companion_type_five ::= companion_type "," companion_type "," companion_type "," companion_type "," "or" companion_type
-/* @sem ObjectFilter::AnyOf([...$companion_type_commas, $companion_type]) */
-companion_type_list_general ::= companion_type_commas "or" companion_type
-companion_type_commas ::= companion_type_comma_more | companion_type_comma_last
-/* @sem ObjectFilter::[$companion_type, ...$companion_type_commas] */
-companion_type_comma_more ::= companion_type "," companion_type_commas
-/* @sem ObjectFilter::[$companion_type] */
-companion_type_comma_last ::= companion_type ","
 
 /* The tokenizer preserves inner capitals after commas as an explicit mark
    when a lowercase spelling is already grammar vocabulary. */
@@ -877,14 +865,12 @@ exert_targeted_return ::= "return" target_card "to" "the" "battlefield"
 /* Backup's comma lists stay local to its closed all-following-abilities body.
    Level/Class stage boundaries retain their previous grammar. */
 backup_stage_abilities ::= backup_stage_keywords | stage_line | stage_keyword
-    | backup_stage_lines_more | backup_stage_keyword_more
+    | backup_stage_lines_more
 /* @sem Ability::[...$stage_line, ...$backup_stage_abilities] */
 backup_stage_lines_more ::= stage_line NEWLINE backup_stage_abilities
-/* @sem Ability::[...$stage_keyword, ...$backup_stage_abilities] */
-backup_stage_keyword_more ::= stage_keyword NEWLINE backup_stage_abilities
 /* @sem Ability::[...$stage_keyword, ...$backup_stage_keyword_tail] */
 backup_stage_keywords ::= stage_keyword "," backup_stage_keyword_tail
-backup_stage_keyword_tail ::= stage_keyword | backup_stage_keywords | backup_stage_keyword_more
+backup_stage_keyword_tail ::= stage_keyword | backup_stage_keywords
 
 /* A commander deck-building action occurs before play, separately from the
    source's continuing color property. Neither is an in-game ChooseValue effect. */
@@ -1333,10 +1319,6 @@ defined_amount_mechanic_name ::= "firebending"
 defined_x_amount ::= "X" "," "where" "X" "is" value "."
 
 splice_payment ::= cost | keyword_payment
-
-/* Non-mana splice costs are introduced by an em dash. */
-/* @sem Ability::Mechanic{mechanic:SpliceOnto, cost:$cost, filter:$filter_phrase} */
-mechanic_splice_onto_dashed ::= "splice" "onto" filter_phrase "―" cost "."
 
 /* A charge threshold wraps a single independently parsed stage ability. */
 /* @sem Ability::CounterStages{counter:Named(ChargeCounter), stages:[_{minimum:$number, abilities:$stage_line}]} */

@@ -2,7 +2,7 @@
    carries one presentation flag; explanation words create no extra program. */
 /* A shared game rule can be explained after several effects. The native
    operand remains part of the immediately preceding ability. */
-line_contextual_reminder ::= line_owner_library_then_announced_connive | lorwyn_new_type_reminded | line_granted_offspring_copy_exceptions | line_random_oracle_search_advice | sea_monster_reanimate_reminded | line_enchanted_pump_two_abilities_ward_reminded | line_raid_junk_opponents_reminded | line_milled_symbols_mana_reminded | line_scry_surveil_paid_draw_reminded | line_indefinite_self_definition_reminded | line_self_undamaged_hexproof_reminded | line_two_color_equal_stats_reminded | line_tap_twice_x_stun_reminded | line_controlled_spells_split_second_reminded | line_hone_counter_reminded | line_assimilate_linked_or_exile | line_opponent_exile_until_assimilate | line_reveal_each_assimilate_remainder | line_dilemma_paid_graveyard_return | line_next_pair_undaunted_reminded | line_pump_cant_block_replace_types_reminded | line_artifact_spells_replicate_reminded | line_once_graveyard_artifact_cast_reminded | line_stun_and_investigate_modes_reminded | line_dilemma_history_exile_cast | line_goad_source_and_chosen_reminded | line_graveyard_card_beam_up_grant | line_assimilate_linked_card_reminded | line_assimilate_each_opponent_reminded | line_self_and_target_phaseout_reminded | combat_reselection_reminded | line_vehicle_token_crew_reminded | line_named_perpetual_equipped_death | line_hand_choice_shield_reminded | line_vibranium_entry_reminded | line_counter_fight_adamant_reminded | line_exile_even_adamant_reminded | line_surveil_void_reminded | line_aggregate_discover_reminded | line_perpetual_enchantment_reminded | line_harness_infinity_reminded | line_raid_named_header | line_conditional_top_land_play_reminded | line_blight_cap_reminded | line_revealed_card_copy_reminded | line_optional_copy_until_turn_reminded | line_damage_unpreventable_reminded | line_win_empty_library_reminded | line_enchantment_control_reminded | line_snow_landwalk_reminded | line_combined_keywords_reminded | line_shapeshifter_full_text_reminded | line_mulligan_optional_reminded | line_no_life_change_reminded | line_conjure_secret_hand_reminded | line_hidden_top_look_reminded | line_hand_graveyard_shuffle_reminded | line_ordered_creature_pump_reminded | line_named_protection_reminded | line_opponents_protection_reminded | line_commander_guest_protection_reminded | line_targeted_extra_turn_protection_reminded | line_planeswalk_phasing_reminded | line_loyalty_phasing_reminded | line_discard_simultaneous_reminded | hideaway_doubled_reminded | line_attraction_destroy_after_discard_reminded | line_shared_demonstrate_reminded | line_spell_replicate_mana_reminded | line_spell_replicate_paid_reminded | line_evolution_token_reminded | line_monarch_loss_reminded | line_scry_then_energy_reminded | line_descended_count_reminded | line_assimilate_reminded | line_optional_reveal_damage_reminded | line_one_exile_choice_reminded | line_host_poisonous_reminded | line_sliver_poisonous_reminded | line_static_subtype_provoke_reminded | line_triggered_subtype_provoke_reminded | line_shared_exploit_reminded | line_host_mobilize_reminded | line_static_modular_one_reminded | line_static_ripple_reminded | line_temporary_graveyard_escape_reminded | line_paying_symbol_infect_reminded | line_granted_sticker_kicker_reminded | line_granted_offspring_reminded | line_granted_hand_warp_reminded | line_labelled_graveyard_mayhem_reminded | line_granted_web_slinging_reminded | line_generic_reduction_reminded | line_graveyard_warp_reminded | line_behold_optional_type_reminded | line_colored_reduction_spill_reminded | line_protection_group_reminded | line_graveyard_batch_battlefield_reminded | line_remove_from_combat_untap_reminded | line_trample_over_planeswalkers_reminded | line_party_choice_reminded | line_divided_damage_kicker_reminded | line_single_fateseal_grant_reminded | line_double_fateseal_spell_reminded | line_untap_counter_replacement_reminded | line_landwalk_sacrificed_reminded | line_combat_declaration_payment_reminded | line_random_single_retarget_reminded | line_copy_sacrificial_activation_reminded | line_counter_grant_last_reminded | line_variant_phyrexian_toxic_reminded | line_lands_mountain_reminded | line_enchantment_only_reminded | line_vehicle_crew_type_reminded | line_face_clue_type_reminded | line_attached_creature_type_loss_reminded | line_forest_creatures_reminded | line_villainous_repeat_reminded | line_devour_cast_group_reminded | line_damage_source_counters_reminded | line_granted_umbra_reminded | line_kind_replacement_reminded | line_mutate_loss_reminded | line_counted_ability_once_reminded | line_life_infect_reminded | line_enchant_modified_reminded | line_sacrifice_powerstones_reminded | line_graveyard_dredge_reminded | line_scry_and_surveil_draw_reminded | line_moonmist_transform_note | line_reminded_annihilator_equipment | line_reminded_rampage_choice | line_rebound_cast_from_hand_reminded | line_soulshift_defined_reminded | line_temporary_melee_delayed_main | line_reminded_graveyard_mechanic_grant | line_reminded_madness_grant | line_reminded_blitz_discount | line_reminded_blitz_from_hand | line_reminded_evoke_from_hand | line_reminded_saddle_grant | line_reminded_annihilator_aura | line_added_land_no_mana_reminded | line_group_ward_reminded | line_attach_filtered_ward_reminded | line_all_colors_protection_keeps_reminded | line_colored_subtype_reduction_example | line_creature_type_pump_example | line_mana_cost_diversity_example | line_untapped_spell_cost_floor_example | line_contextual_group | line_combat_notes | line_measured_reminder | line_explicit_self_regeneration_reminder | line_controller_flash_reminder | line_stun_counter_removal_reminder | line_word_replacement_example | line_redirect_and_death_reminded | line_suspend_access_reminded | line_own_cast_grants_suspend_reminded | line_dying_creature_suspend_reminded | line_dash_reduction_reminded | line_named_spell_prohibition_reminded | line_graveyard_type_choice_reminded | line_morph_cost_reminded | line_top_card_copied_abilities_reminded | line_granted_subtype_affinity_reminded | line_granted_spell_casualty_reminded | line_granted_vanishing_reminded | line_assist_with_payer_reminder | line_preserved_loyalty_reminded | line_animated_planeswalkers_reminded | line_block_all_reminded | line_activation_color_prevention_reminded | line_noncreature_conspire_reminded | line_bushido_defined_reminder | line_life_loss_energy_reminder | line_blocker_destroy_reminder | line_exile_damaged_creature_reminder | line_sliver_grant_reminder | line_exchange_spell_controller_reminder | line_cost_symbol_reminder | line_ward_grant_reminder | line_equip_payment_reminder | line_unearth_grant_reminder | line_cycling_grant_reminder | line_spent_pair_reminder | line_hexproof_indestructible_reminder | line_phaseout_group_reminder | line_behold_choice_explained | line_behold_flash_explained | line_behold_exile_explained | line_milling_mana_note | line_token_description_reminder | line_two_contextual_claims | line_measured_then_contextual_claims | line_contextual_then_measured_claims | line_two_measured_claims | line_next_creature_cascade_reminded | line_next_that_spell_cascade_reminded | line_loyalty_retrace_emblem_reminded | line_labelled_self_connive_reminded | line_hone_count_attach_reminded | line_entry_shield_him_reminded
+line_contextual_reminder ::= line_owner_library_then_announced_connive | lorwyn_new_type_reminded | line_granted_offspring_copy_exceptions | line_random_oracle_search_advice | sea_monster_reanimate_reminded | line_enchanted_pump_two_abilities_ward_reminded | line_raid_junk_opponents_reminded | line_milled_symbols_mana_reminded | line_scry_surveil_paid_draw_reminded | line_indefinite_self_definition_reminded | line_self_undamaged_hexproof_reminded | line_two_color_equal_stats_reminded | line_tap_twice_x_stun_reminded | line_controlled_spells_split_second_reminded | line_hone_counter_reminded | line_assimilate_linked_or_exile | line_opponent_exile_until_assimilate | line_reveal_each_assimilate_remainder | line_dilemma_paid_graveyard_return | line_next_pair_undaunted_reminded | line_pump_cant_block_replace_types_reminded | line_artifact_spells_replicate_reminded | line_once_graveyard_artifact_cast_reminded | line_stun_and_investigate_modes_reminded | line_dilemma_history_exile_cast | line_goad_source_and_chosen_reminded | line_graveyard_card_beam_up_grant | line_assimilate_linked_card_reminded | line_assimilate_each_opponent_reminded | line_self_and_target_phaseout_reminded | combat_reselection_reminded | line_vehicle_token_crew_reminded | line_named_perpetual_equipped_death | line_vibranium_entry_reminded | line_counter_fight_adamant_reminded | line_exile_even_adamant_reminded | line_surveil_void_reminded | line_aggregate_discover_reminded | line_perpetual_enchantment_reminded | line_harness_infinity_reminded | line_raid_named_header | line_conditional_top_land_play_reminded | line_blight_cap_reminded | line_revealed_card_copy_reminded | line_optional_copy_until_turn_reminded | line_damage_unpreventable_reminded | line_win_empty_library_reminded | line_enchantment_control_reminded | line_snow_landwalk_reminded | line_combined_keywords_reminded | line_shapeshifter_full_text_reminded | line_mulligan_optional_reminded | line_no_life_change_reminded | line_conjure_secret_hand_reminded | line_hidden_top_look_reminded | line_hand_graveyard_shuffle_reminded | line_ordered_creature_pump_reminded | line_named_protection_reminded | line_opponents_protection_reminded | line_commander_guest_protection_reminded | line_targeted_extra_turn_protection_reminded | line_planeswalk_phasing_reminded | line_loyalty_phasing_reminded | line_discard_simultaneous_reminded | hideaway_doubled_reminded | line_attraction_destroy_after_discard_reminded | line_shared_demonstrate_reminded | line_spell_replicate_mana_reminded | line_spell_replicate_paid_reminded | line_evolution_token_reminded | line_monarch_loss_reminded | line_scry_then_energy_reminded | line_descended_count_reminded | line_assimilate_reminded | line_optional_reveal_damage_reminded | line_one_exile_choice_reminded | line_host_poisonous_reminded | line_sliver_poisonous_reminded | line_static_subtype_provoke_reminded | line_triggered_subtype_provoke_reminded | line_shared_exploit_reminded | line_host_mobilize_reminded | line_static_modular_one_reminded | line_static_ripple_reminded | line_temporary_graveyard_escape_reminded | line_paying_symbol_infect_reminded | line_granted_sticker_kicker_reminded | line_granted_offspring_reminded | line_granted_hand_warp_reminded | line_labelled_graveyard_mayhem_reminded | line_granted_web_slinging_reminded | line_generic_reduction_reminded | line_graveyard_warp_reminded | line_behold_optional_type_reminded | line_colored_reduction_spill_reminded | line_protection_group_reminded | line_graveyard_batch_battlefield_reminded | line_remove_from_combat_untap_reminded | line_trample_over_planeswalkers_reminded | line_party_choice_reminded | line_divided_damage_kicker_reminded | line_single_fateseal_grant_reminded | line_double_fateseal_spell_reminded | line_untap_counter_replacement_reminded | line_landwalk_sacrificed_reminded | line_combat_declaration_payment_reminded | line_random_single_retarget_reminded | line_copy_sacrificial_activation_reminded | line_counter_grant_last_reminded | line_variant_phyrexian_toxic_reminded | line_lands_mountain_reminded | line_enchantment_only_reminded | line_vehicle_crew_type_reminded | line_face_clue_type_reminded | line_attached_creature_type_loss_reminded | line_forest_creatures_reminded | line_villainous_repeat_reminded | line_devour_cast_group_reminded | line_granted_umbra_reminded | line_kind_replacement_reminded | line_mutate_loss_reminded | line_counted_ability_once_reminded | line_life_infect_reminded | line_enchant_modified_reminded | line_sacrifice_powerstones_reminded | line_graveyard_dredge_reminded | line_scry_and_surveil_draw_reminded | line_moonmist_transform_note | line_reminded_annihilator_equipment | line_reminded_rampage_choice | line_rebound_cast_from_hand_reminded | line_soulshift_defined_reminded | line_temporary_melee_delayed_main | line_reminded_graveyard_mechanic_grant | line_reminded_madness_grant | line_reminded_blitz_discount | line_reminded_blitz_from_hand | line_reminded_evoke_from_hand | line_reminded_saddle_grant | line_reminded_annihilator_aura | line_added_land_no_mana_reminded | line_group_ward_reminded | line_attach_filtered_ward_reminded | line_all_colors_protection_keeps_reminded | line_colored_subtype_reduction_example | line_creature_type_pump_example | line_mana_cost_diversity_example | line_untapped_spell_cost_floor_example | line_contextual_group | line_combat_notes | line_measured_reminder | line_controller_flash_reminder | line_stun_counter_removal_reminder | line_word_replacement_example | line_redirect_and_death_reminded | line_suspend_access_reminded | line_own_cast_grants_suspend_reminded | line_dying_creature_suspend_reminded | line_dash_reduction_reminded | line_named_spell_prohibition_reminded | line_graveyard_type_choice_reminded | line_morph_cost_reminded | line_top_card_copied_abilities_reminded | line_granted_subtype_affinity_reminded | line_granted_spell_casualty_reminded | line_granted_vanishing_reminded | line_assist_with_payer_reminder | line_preserved_loyalty_reminded | line_animated_planeswalkers_reminded | line_block_all_reminded | line_activation_color_prevention_reminded | line_noncreature_conspire_reminded | line_bushido_defined_reminder | line_life_loss_energy_reminder | line_blocker_destroy_reminder | line_exile_damaged_creature_reminder | line_sliver_grant_reminder | line_exchange_spell_controller_reminder | line_cost_symbol_reminder | line_ward_grant_reminder | line_equip_payment_reminder | line_unearth_grant_reminder | line_cycling_grant_reminder | line_spent_pair_reminder | line_phaseout_group_reminder | line_behold_choice_explained | line_behold_flash_explained | line_behold_exile_explained | line_token_description_reminder | line_two_contextual_claims | line_measured_then_contextual_claims | line_contextual_then_measured_claims | line_two_measured_claims | line_next_creature_cascade_reminded | line_next_that_spell_cascade_reminded | line_loyalty_retrace_emblem_reminded | line_labelled_self_connive_reminded | line_hone_count_attach_reminded | line_entry_shield_him_reminded
 /* @sem Vec<Ability>::@contextual_reminder($remindable_line, $ability_explanation) */
 line_contextual_group ::= remindable_line "(" ability_explanation ")"
 remindable_line ::= line_one | line_prototype | line_named_flash_if | line_counter_exile_free_permission
@@ -77,9 +77,6 @@ lord_of_the_pit_description ::= "it's" "a" "{" "4" "}" "{" "B" "}" "{" "B" "}" "
 /* @sem Vec<Ability>::@contextual_reminder($line_one, $phaseout_each_controller_explanation) */
 line_phaseout_group_reminder ::= line_one "(" phaseout_each_controller_explanation ")"
 
-/* @sem Vec<Ability>::@contextual_reminder(@contextual_reminder($remindable_line, $grant_hexproof_explanation), $grant_indestructible_explanation) */
-line_hexproof_indestructible_reminder ::= remindable_line "(" grant_hexproof_explanation grant_indestructible_explanation ")"
-
 /* @sem String::'Fight' */
 fight_creatures_explanation ::= "creatures" "that" "fight" "each" "deal" "damage" "equal" "to" "their" "power" "to" "the" "other" "."
 
@@ -94,10 +91,6 @@ equip_reduced_line ::= equip_live_reduction | keyword_equip_target_reduction | e
 line_spent_pair_reminder ::= remindable_line "(" spent_pair_explanation ")"
 /* @sem Operand::Cost(Cost{parts:[Mana($mana_symbols)]}) */
 spent_pair_explanation ::= "do" "both" "if" mana_symbols "was" "spent" "."
-
-/* The activation and the explanation designate the same source creature. */
-/* @sem Ability::[WithPresentation{reminder:true, ability:Activated{origin:Ordinary, cost:$cost, limits:ActivationLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:CreateRegenerationShields{objects:One(Source)}}]}}}] */
-line_explicit_self_regeneration_reminder ::= cost ":" "regenerate" "this" "creature" "." "(" self_regeneration_rule_words ")"
 
 /* An explanation following a payment belongs to the ability's own cost. */
 /* @sem Ability::[@cost_symbol_reminder($ability, $cost_note)] */
@@ -961,7 +954,7 @@ behold_exile_note ::= "exile" ("a" | "an") creature_subtype "you" "control" "or"
 
 /* Explanations of the keyword that the current ability grants. */
 combat_keyword_explanation ::= deathtouch_they_explanation | deathtouch_destroy_it_explanation | defender_definition_explanation
-    | fear_definition_explanation | flying_definition_explanation | flying_it_explanation
+    | fear_definition_explanation | flying_definition_explanation
     | double_strike_definition_explanation | first_strike_definition_explanation | indestructible_it_explanation
     | indestructible_him_explanation | indestructible_creature_explanation | indestructible_those_creatures_explanation
     | menace_it_explanation | horsemanship_group_explanation | haste_attack_anytime_explanation
@@ -981,9 +974,6 @@ fear_definition_explanation ::= "a" "creature" "with" "fear" "can't" "be" "block
 
 /* @sem String::'Flying' */
 flying_definition_explanation ::= "a" "creature" "with" "flying" flying_blocks_rule
-
-/* @sem String::'Flying' */
-flying_it_explanation ::= "it" flying_blocks_rule
 
 /* @sem String::'DoubleStrike' */
 double_strike_definition_explanation ::= "a" "creature" "with" "double" "strike" "deals" "both" "first" "-" "strike" "and" "regular" "combat" "damage" "."
@@ -1025,19 +1015,15 @@ flying_blocks_rule ::= "can't" "be" "blocked" "except" "by" "creatures" "with" "
 destroy_text_reminder ::= "damage" "and" "effects" "that" "say" '"' "↓" "destroy" '"' "don't" "destroy"
 
 /* Both sentences prove a claim in the same native ability. */
-line_combat_notes ::= line_lifelink_target_indestructible_note | line_vigilance_fear_note | line_first_strike_immediate_haste_note | line_deathtouch_lifelink_note | line_vigilance_lifelink_note | line_first_strike_lifelink_note | line_menace_mana_note | line_flying_haste_note | line_hexproof_haste_note | line_menace_treasure_note
+line_combat_notes ::= line_lifelink_target_indestructible_note | line_vigilance_fear_note | line_first_strike_immediate_haste_note | line_deathtouch_lifelink_note | line_menace_treasure_note
 
 deathtouch_lifelink_head ::= deathtouch_creature_explanation | deathtouch_they_explanation | deathtouch_destroy_it_explanation
 deathtouch_lifelink_tail ::= lifelink_keyword_explanation | lifelink_this_explanation | lifelink_those_creatures_explanation
 /* @sem String::'Lifelink' */
 lifelink_those_creatures_explanation ::= "damage" "dealt" "by" "those" "creatures" "also" "causes" "their" "controller" "to" "gain" "that" "much" "life" "."
-menace_mana_explanation ::= snow_explanation | colorless_explanation
 
 /* @sem Vec<Ability>::@contextual_reminder(@contextual_reminder($remindable_line, $deathtouch_lifelink_head), $deathtouch_lifelink_tail) */
 line_deathtouch_lifelink_note ::= remindable_line "(" deathtouch_lifelink_head deathtouch_lifelink_tail ")"
-
-/* @sem Vec<Ability>::@contextual_reminder(@contextual_reminder($remindable_line, $menace_it_explanation), $menace_mana_explanation) */
-line_menace_mana_note ::= remindable_line "(" menace_it_explanation menace_mana_explanation ")"
 
 /* A permission grants access to a card with the written cost and timing terms. */
 payment_permission_explanation ::= pay_costs_explanation | pay_costs_timing_explanation
@@ -1101,20 +1087,8 @@ player_control_rule_words ::= "you" "see" "all" "cards" "that" "player" "could" 
 /* @sem String::'Investigate' */
 colorless_clue_explanation ::= "create" "a" "colorless" "Clue" "artifact" "token" "with" clue_reminder_cost
 
-/* @sem String::'Haste' */
-haste_comes_under_control_explanation ::= "it" "can" "attack" "and" "{" "T" "}" "as" "soon" "as" "it" "comes" "under" "your" "control" "."
-
-/* @sem String::'Hexproof' */
-hexproof_it_explanation ::= "it" "can't" "be" "the" "target" "of" "spells" "or" "abilities" "your" "opponents" "control" "."
-
 /* @sem String::'TreasureToken' */
 treasure_token_recipe_explanation ::= "the" "token" "is" "an" "artifact" "with" treasure_reminder_cost
-
-/* @sem Vec<Ability>::@contextual_reminder(@contextual_reminder($remindable_line, $flying_it_explanation), $haste_comes_under_control_explanation) */
-line_flying_haste_note ::= remindable_line "(" flying_it_explanation haste_comes_under_control_explanation ")"
-
-/* @sem Vec<Ability>::@contextual_reminder(@contextual_reminder($remindable_line, $hexproof_it_explanation), $haste_attack_anytime_explanation) */
-line_hexproof_haste_note ::= remindable_line "(" hexproof_it_explanation haste_attack_anytime_explanation ")"
 
 /* @sem Vec<Ability>::@contextual_reminder(@contextual_reminder($remindable_line, $menace_it_explanation), $treasure_token_recipe_explanation) */
 line_menace_treasure_note ::= remindable_line "(" menace_it_explanation treasure_token_recipe_explanation ")"
@@ -1165,30 +1139,18 @@ forecast_this_ability_explanation ::= "activate" "this" "ability" "only" "during
 /* @sem String::'Flashback' */
 granted_flashback_card_explanation ::= "you" "may" "cast" "a" "card" "from" "your" "graveyard" "for" "its" "flashback" "cost" "." "then" "exile" "it" "."
 
-/* @sem Ability::[@contextual_reminder(@contextual_reminder($ability, $instant_activation_context_explanation), $mill_explanation)] */
-line_milling_mana_note ::= ability "(" instant_activation_context_explanation mill_explanation ")"
-
 /* @sem String::'BeginningPhase' */
 beginning_phase_steps_explanation ::= "the" "beginning" "phase" "includes" "the" "untap" "," "upkeep" "," "and" "draw" "steps" "."
 
 /* @sem String::'Changeling' */
 changeling_created_group_explanation ::= "they're" "every" "creature" "type" "."
 
-/* @sem String::'OwnSourceLifelink' */
-lifelink_source_controller_explanation ::= "damage" "dealt" "by" "it" "also" "causes" "you" "to" "gain" "that" "much" "life" "."
 /* @sem String::'OwnCreatureLifelink' */
 lifelink_card_controller_explanation ::= "damage" "dealt" "by" "the" "creature" "also" "causes" "you" "to" "gain" "that" "much" "life" "."
 /* @sem String::'OwnGroupLifelink' */
 lifelink_group_controller_explanation ::= "damage" "dealt" "by" "those" "creatures" "also" "causes" "you" "to" "gain" "that" "much" "life" "."
 /* @sem String::'OwnSliverLifelink' */
 lifelink_sliver_controller_explanation ::= "damage" "dealt" "by" "a" "Sliver" "creature" "you" "control" "also" "causes" "you" "to" "gain" "that" "much" "life" "."
-
-/* @sem String::'Vigilance' */
-vigilance_attack_explanation ::= "attacking" "doesn't" "cause" "it" "to" "tap" "."
-/* @sem Vec<Ability>::@contextual_reminder(@contextual_reminder($remindable_line, $vigilance_attack_explanation), $lifelink_source_controller_explanation) */
-line_vigilance_lifelink_note ::= remindable_line "(" vigilance_attack_explanation lifelink_source_controller_explanation ")"
-/* @sem Vec<Ability>::@contextual_reminder(@contextual_reminder($remindable_line, $first_strike_it_context_explanation), $lifelink_source_controller_explanation) */
-line_first_strike_lifelink_note ::= remindable_line "(" first_strike_it_context_explanation lifelink_source_controller_explanation ")"
 
 /* @sem String::'ReverseTurnOrder' */
 reverse_turn_order_example ::= "for" "example" "," "if" "play" "had" "proceeded" "clockwise" "around" "the" "table" "," "it" "now" "goes" "counterclockwise" "."
@@ -2436,10 +2398,6 @@ crime_return_from_battlefield_reminded ::= "whenever" event_commit_crime "," "yo
 /* @sem Ability::[WithPresentation{reminder:true, ability:Triggered{event:Spell{event:Cast, players:All, spells:AllOf([CardType(Creature), AnyOf([Color(Black), Color(Green), Color(Red)])])}, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:$devour_spell_reminded}}}] */
 line_devour_cast_group_reminded ::= "whenever" "a" "player" "casts" "a" "creature" "spell" "that's" "black" "," "red" "," "or" "green" "," devour_spell_reminded
 
-/* The counters require the actual damage event and its surviving source. */
-/* @sem Ability::[WithPresentation{reminder:true, ability:Triggered{event:$event_damage_during_your_turn, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:$event_damage_counters_survival_reminded}}}] */
-line_damage_source_counters_reminded ::= "whenever" event_damage_during_your_turn "," event_damage_counters_survival_reminded
-
 /* @sem String::'Indefinite' */
 indefinite_effect_explanation ::= "this" "effect" "doesn't" "end" "."
 /* @sem String::'BeginningPhase' */
@@ -2956,12 +2914,6 @@ line_perpetual_enchantment_reminded ::= instructions_exile_perpetual_type "." "a
 /* Only the departed holder or its attached creature acquires the grant. */
 /* @sem Ability::[Triggered{event:$named_holder_or_equipped_death, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:$named_perpetual_death_granted_trigger}}] */
 line_named_perpetual_equipped_death ::= named_holder_or_equipped_death "," named_perpetual_death_granted_trigger
-
-/* The reminder describes the shield in either branch. */
-/* @sem Vec<Ability>::@contextual_reminder([Ability::Triggered{event:$event_clause, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:$instructions_optional_hand_choice_perpetual}}], $shield_it_replacement_explanation) */
-line_hand_choice_shield_reminded ::= event_clause "," instructions_optional_hand_choice_perpetual "." "(" shield_it_replacement_explanation ")"
-/* @sem String::'Shield' */
-shield_it_replacement_explanation ::= "if" "it" "would" "be" "dealt" "damage" "or" "destroyed" "," "remove" "a" "shield" "counter" "from" "it" "instead" "."
 
 /* The activation creates one named token with its own flying and Crew abilities. */
 /* @sem Ability::[WithPresentation{reminder:true, ability:Activated{origin:Ordinary, cost:$activation_cost, limits:ActivationLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:$named_crew_token_reminded}], entry:BattlefieldArrival{}}}]}}}] */

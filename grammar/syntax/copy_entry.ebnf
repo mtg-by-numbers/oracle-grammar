@@ -37,7 +37,7 @@ copy_exception_plain_more ::= copy_exception_plain "and" copy_exceptions_plain
 /* @sem Vec<CopyException>::[$copy_granted_sentence, ...$copy_exceptions_plain] */
 copy_exception_quote_then_plain ::= copy_granted_sentence ("↓")? "and" copy_exceptions_plain
 
-copy_exceptions_closed ::= copy_current_then_quote | copy_same_name_goad_list | copy_exception_closed_one | copy_exception_plain_then_quote | copy_exception_quote_more | copy_keyword_then_quote
+copy_exceptions_closed ::= copy_current_then_quote | copy_exception_closed_one | copy_exception_plain_then_quote | copy_exception_quote_more | copy_keyword_then_quote
 
 /* @sem Vec<CopyException>::[$copy_granted_sentence] */
 copy_exception_closed_one ::= copy_granted_sentence
@@ -100,10 +100,7 @@ copy_keyword_current ::= "it" "has" copy_added_keyword "and" copy_current_payloa
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([Not(Supertype(Legendary)), CardType(Creature)])}), index:0} */
 chosen_nonlegendary_creature ::= "choose" "target" "nonlegendary" "creature"
 
-/* @sem ObjectFilter::AnyOf(@unordered([$plural_creature, $plural])) */
-copy_entry_creature_disjunction ::= plural_creature "or" plural
-
-copy_entry_population ::= copy_entry_creature_disjunction | filter_plural
+copy_entry_population ::= filter_plural
 
 /* @sem Instruction::[Effect{result:@next, operation:CreateReplacement{event:Enter{objects:$copy_entry_population}, limit:NextOccurrence, duration:$this_duration, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:Entry(CopyOf{objects:One($chosen_nonlegendary_creature), exceptions:[]})}}]}}}] */
 clause_next_entries_copy_target ::= chosen_nonlegendary_creature "." "the" "next" "time" "one" "or" "more" copy_entry_population "enter" this_duration "," "they" "enter" "as" "copies" "of" "the" "chosen" "creature"
@@ -114,8 +111,6 @@ entry_copy_exile_counter ::= aura_target_object_type "card" "in" "exile" "with" 
 /* Entry-copy exceptions are scoped to the copy's own replacement. */
 /* @sem Vec<CopyException>::[CopyException::SetPowerToughness{power:$number_digits, toughness:$number_digits_2}] */
 entry_copy_stats_tail ::= "," "except" "it's" number_digits "/" number_digits "."
-/* @sem Vec<CopyException>::[CopyException::Subtypes(Add($becomes_types))] */
-entry_copy_creature_types_tail ::= "," "except" "it's" "a" becomes_types "in" "addition" "to" "its" "other" "creature" "types" "."
 /* @sem Vec<CopyException>::[CopyException::Subtypes(Add($becomes_types)), CopyException::AddCardTypes([Artifact, Creature])] */
 entry_copy_artifact_creature_tail ::= "," "except" "it's" "a" becomes_types "artifact" "creature" "in" "addition" "to" "its" "other" "types" "."
 /* @sem Vec<CopyException>::[CopyException::RemoveSupertypes([Legendary]), CopyException::AddCardTypes([Artifact]), CopyException::AddAbilities([@scope($mechanic_bare)])] */
@@ -136,7 +131,7 @@ entry_copy_reflexive_exceptions ::= "it's" "a" becomes_types "in" "addition" "to
 /* An explicit battlefield population is part of these exception sentences. */
 /* @sem Ability::@entering_controller(Ability::Replacement{active:SourceEntering, event:Enter{objects:SameObject($self_explicit_ref)}, body:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:Entry(CopyOf{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$entry_copy_any}, exceptions:$entry_copy_explicit_tail})}}]}}]}}) */
 entry_copy_explicit ::= "you" "may" "have" self_explicit_ref "enter" "as" "a" "copy" "of" entry_copy_any entry_copy_explicit_tail
-entry_copy_explicit_tail ::= entry_copy_stats_tail | entry_copy_creature_types_tail | entry_copy_artifact_creature_tail | entry_copy_nonlegendary_artifact_tail
+entry_copy_explicit_tail ::= entry_copy_stats_tail | entry_copy_artifact_creature_tail | entry_copy_nonlegendary_artifact_tail
 
 /* Entry-copy-specific qualifications preserve the chosen population and additions. */
 /* @sem ObjectFilter::AllOf([$filter_phrase, Property{property:ManaValue, test:NumberTest::Compare{comparison:LessOrEqual, value:ManaSpent{object:$self_explicit_ref, filter:_{}, aggregation:Count}}}]) */
@@ -147,9 +142,6 @@ copy_artifact_creature_stats_list ::= "it's" "an" "artifact" "creature" "in" "ad
 
 /* @sem Vec<CopyException>::[CopyException::SetCardTypes([Artifact]), CopyException::AddAbilities([@scope(Ability::Activated{origin:Ordinary, cost:$cost, limits:_{}, announcement:@announcement, body:$program})])] */
 copy_artifact_activated_list ::= "it's" "an" "artifact" "and" "it" "has" '"' cost ":" program "." '"'
-
-/* @sem Vec<CopyException>::[CopyException::AddAbilities([Static(_{kind:Ordinary, affected:Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([Not(SameObject($object_ref)), $filter_plural, SharesNameWith($object_ref_2)])}), changes:[Rule(GoadedBy(AbilityController))]})])] */
-copy_same_name_goad_list ::= object_ref "has" '"' "other" filter_plural "with" "the" "same" "name" "as" object_ref "are" "goaded" "." '"'
 
 /* @sem Ability::@entering_controller(Ability::Replacement{active:SourceEntering, event:Enter{objects:SameObject($self_explicit_ref)}, body:_{instructions:[Optional{decider:AbilityController, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:Entry(CopyOf{objects:$entry_copy_objects, exceptions:[]})}}, Effect{result:@next, operation:ModifyEvent{change:AddCounters(_{kind:$counter_kind, amount:$number})}}]}}]}}) */
 entry_copy_additional_counters ::= "you" "may" "have" self_explicit_ref "enter" "as" "a" "copy" "of" entry_copy_objects "," "except" "it" "enters" "with" number "additional" counter_kind "counters" "on" "it" "."
@@ -223,7 +215,7 @@ copy_exception_oxford_more ::= copy_exception_plain "," "and" copy_exceptions_pl
 /* @sem CopyException::AddSupertypes([Legendary]) */
 copy_add_legendary_retained ::= "it's" "legendary" "in" "addition" "to" "its" "other" "types"
 
-entry_copy_actions ::= entry_copy_holder_stat_actions | entry_copy_conditional_actions | entry_copy_plain_actions | entry_copy_added_type_actions | entry_copy_temporary_actions | entry_copy_controlled_counter_one | entry_copy_controlled_counter_many | entry_copy_creature_keep_color | entry_copy_artifact_keep_color | entry_copy_conditional_counters_actions | entry_copy_keyword_mechanic_actions | entry_copy_counters_of_actions
+entry_copy_actions ::= entry_copy_holder_stat_actions | entry_copy_conditional_actions | entry_copy_plain_actions | entry_copy_added_type_actions | entry_copy_temporary_actions | entry_copy_controlled_counter_one | entry_copy_controlled_counter_many | entry_copy_creature_keep_color | entry_copy_artifact_keep_color | entry_copy_conditional_counters_actions | entry_copy_counters_of_actions
 
 /* @sem Instruction::[Effect{result:@next, operation:ModifyEvent{change:Entry(CopyOf{objects:$entry_copy_objects, exceptions:$entry_copy_tail})}}] */
 entry_copy_plain_actions ::= "a" "copy" "of" entry_copy_objects entry_copy_tail
@@ -301,11 +293,7 @@ conditional_entry_copy_ability ::= "if" condition "," "you" "may" "have" self_ex
 
 /* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:$conditional_entry_copy_action_choices}}] */
 entry_copy_optional_actions ::= conditional_entry_copy_action_choices
-conditional_entry_copy_action_choices ::= conditional_entry_copy_any_actions | entry_copy_actions
-
-/* @prefer always */
-/* @sem Instruction::[Effect{result:@next, operation:ModifyEvent{change:Entry(CopyOf{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$entry_copy_any}, exceptions:$entry_copy_tail})}}] */
-conditional_entry_copy_any_actions ::= "a" "copy" "of" entry_copy_any entry_copy_tail
+conditional_entry_copy_action_choices ::= entry_copy_actions
 
 /* A singular copy retains its types while gaining the stated creature type. */
 /* @sem Vec<CopyException>::[$copy_not_legendary, CopyException::SetPowerToughness{power:$value, toughness:$value_2}, CopyException::Subtypes(Add($becomes_types))] */
@@ -488,11 +476,6 @@ copy_legendary_named_types ::= "it's" "a" "legendary" becomes_types "named" refe
 /* Both abilities are copiable additions on the copied holder, with their own scopes. */
 /* @sem Vec<CopyException>::[CopyException::AddAbilities([@scope(Ability::Keyword($keyword_value))]), CopyException::AddAbilities([@scope($mechanic_bare)])] */
 copy_keyword_mechanic ::= "it" "has" keyword_value "and" mechanic_bare
-
-/* Keep the stated battlefield population on copies with two added abilities. */
-/* @prefer always */
-/* @sem Instruction::[Effect{result:@next, operation:ModifyEvent{change:Entry(CopyOf{objects:$entry_copy_battlefield_explicit, exceptions:$copy_keyword_mechanic})}}] */
-entry_copy_keyword_mechanic_actions ::= "a" "copy" "of" entry_copy_battlefield_explicit "," "except" copy_keyword_mechanic "."
 
 /* Entry copy retaining the card's remaining printed abilities in both the copy
    exceptions and the card itself. */

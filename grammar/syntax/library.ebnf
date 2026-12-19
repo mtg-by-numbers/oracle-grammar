@@ -1,7 +1,7 @@
 /* Searching and inspecting a library. */
 
 /* What was found stays the referent of `it` until the search is over. */
-clause_search ::= clause_search_three_zones_attached | clause_search_reveal_one_battlefield_other | clause_search_counted_tapped | clause_search_owned_three_zones | clause_search_reveal_split_plural_tapped_hand | clause_search_repeat_values | clause_search_player_margin_split | clause_search_constrained_plural | clause_search_general | clause_search_any_number | clause_search_graveyard_pair | clause_search_sentence_follow | clause_search_counted | clause_search_single_depth | clause_search_three_colors_graveyard | clause_search_conditional_entry | clause_search_library_pair | clause_search_pair_those | clause_search_reveal_branch | clause_search_reveal_named_branch | clause_search_three_reveal_hand | clause_search_basic_types_tapped | clause_search_named_each | clause_search_conditional_additional | clause_search_exile_create_tokens | clause_search_keyword_graveyard | clause_search_five_choices | clause_search_then_operation | clause_search_if_found | clause_search_sacrificed_reveal | clause_random_search | clause_search_named_population | clause_search_attacking_where | clause_search_single_sentence_hand | clause_search_instead_reveal | clause_search_reveal_distinct_random | search_two_zones_exile_rest_reorder | clause_search_enchant_attached | clause_search_reveal_opponent_partition | clause_search_four_choices | clause_search_choices_reveal_hand | clause_search_more_players_split | clause_search_opponent_graveyard_hand | clause_search_reveal_value_route | clause_search_single_cast | clause_search_each_type | clause_search_plain_single | clause_search_plain_many | search_permanent_subtype_temporary_change | clause_search_any_number_reveal_top | clause_search_unrestricted_random_one | clause_search_unrestricted_random_many | clause_search_optional_entry_fallback | clause_search_revealed_cast_origin | clause_search_reveal_shuffle_branch | clause_search_enchant_battlefield_or_hand | clause_search_reveal_hand_if_card | clause_search_revealed_pair_split | clause_search_target_same_name | clause_search_opponent_partition | clause_search_pair_reveal_split | clause_search_conditional_opponent_partition | clause_search_later_death_option | search_distinct_reveal_hand | clause_search_distinct_battlefield_h3
+clause_search ::= clause_search_three_zones_attached | clause_search_reveal_one_battlefield_other | clause_search_counted_tapped | clause_search_owned_three_zones | clause_search_reveal_split_plural_tapped_hand | clause_search_repeat_values | clause_search_player_margin_split | clause_search_constrained_plural | clause_search_general | clause_search_any_number | clause_search_graveyard_pair | clause_search_sentence_follow | clause_search_counted | clause_search_single_depth | clause_search_three_colors_graveyard | clause_search_conditional_entry | clause_search_library_pair | clause_search_pair_those | clause_search_reveal_branch | clause_search_reveal_named_branch | clause_search_three_reveal_hand | clause_search_basic_types_tapped | clause_search_named_each | clause_search_conditional_additional | clause_search_exile_create_tokens | clause_search_keyword_graveyard | clause_search_five_choices | clause_search_if_found | clause_search_sacrificed_reveal | clause_random_search | clause_search_named_population | clause_search_attacking_where | clause_search_single_sentence_hand | clause_search_instead_reveal | clause_search_reveal_distinct_random | search_two_zones_exile_rest_reorder | clause_search_enchant_attached | clause_search_reveal_opponent_partition | clause_search_choices_reveal_hand | clause_search_more_players_split | clause_search_opponent_graveyard_hand | clause_search_reveal_value_route | clause_search_single_cast | clause_search_each_type | clause_search_plain_single | clause_search_plain_many | search_permanent_subtype_temporary_change | clause_search_any_number_reveal_top | clause_search_unrestricted_random_one | clause_search_unrestricted_random_many | clause_search_optional_entry_fallback | clause_search_revealed_cast_origin | clause_search_reveal_shuffle_branch | clause_search_enchant_battlefield_or_hand | clause_search_reveal_hand_if_card | clause_search_revealed_pair_split | clause_search_target_same_name | clause_search_opponent_partition | clause_search_pair_reveal_split | clause_search_conditional_opponent_partition | clause_search_later_death_option | search_distinct_reveal_hand | clause_search_distinct_battlefield_h3
 /* @sem %mark_and_continue($search, $search_follow) */
 clause_search_general ::= search search_follow
 /* @sem %mark_and_continue($search_plural, $search_plural_follow) */
@@ -83,14 +83,14 @@ player_search_many_choice ::= search_choice_many | search_choice_many_any
 /* After milling, you may put one matching card of those milled into your hand. */
 /* @sem Instruction::[Effect{result:@mark, operation:Mill{players:One(AbilityController), amount:$card_count}}, Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Matching{objects:Transition{result:@marked, phase:After}, filter:$mill_take_choice}, count:Exactly(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}]}}] */
 clause_mill_take ::= "mill" card_count "." "you" "may" "put" mill_take_choice mill_take_origin "into" "your" "hand"
-mill_take_choice ::= mill_take_has_x | mill_take_filtered | mill_take_modified | mill_take_either_card
+mill_take_choice ::= mill_take_has_x | mill_take_filtered | mill_take_modified
 /* @sem $search_filter */
 mill_take_filtered ::= ("a" | "an") search_filter
 /* @sem $modifier */
 mill_take_modified ::= "a" "card" modifier
 
 /* What a search looks for: one find clause. */
-search_choice ::= search_choice_sacrificed_creature_name | search_choice_shared_color | search_choice_filtered | search_choice_any | search_choice_modified | search_choice_many | search_choice_many_any | search_named_one | search_named_many | search_choice_many_where | search_choice_basic_land_type | search_choice_enchant_host | search_choice_could_enchant | search_choice_two_names | search_choice_keyword_family_pair | search_choice_counter_mana_value | search_choice_distinct_land_type | search_choice_another_controlled_name | search_choice_target_same_name | search_choice_any_card | search_choice_filtered_or_named
+search_choice ::= search_choice_sacrificed_creature_name | search_choice_shared_color | search_choice_filtered | search_choice_any | search_choice_modified | search_choice_many | search_choice_many_any | search_named_many | search_choice_many_where | search_choice_basic_land_type | search_choice_enchant_host | search_choice_could_enchant | search_choice_two_names | search_choice_keyword_family_pair | search_choice_distinct_land_type | search_choice_another_controlled_name | search_choice_target_same_name | search_choice_any_card | search_choice_filtered_or_named
 /* An unrestricted plural choice composes with the ordinary search follow-ups. */
 search_choice_any_number ::= search_choice_any_number_filtered | search_choice_any_number_colorless | search_choice_prior_card_name | search_choice_any_number_total_mana | search_choice_chosen_name | search_choice_any_number_mana_value
 
@@ -163,7 +163,7 @@ search_either_one ::= "and" found_action
 /* @sem %two_effects($found_action, $found_action_2) */
 search_either_two ::= "," found_action "," ("and" | "then") found_action
 
-search_filter ::= search_filter_serial_keywords | search_filter_permanent_kind | search_filter_subtype_list | exiled_card_test | search_filter_modified | search_filter_either | search_filter_either_bare | search_filter_distinct_controlled_name | search_filter_shared_object_name | search_filter_keyword_alternative | search_filter_basic_plains_list | search_filter_no_abilities | search_filter_mana_ceiling | search_filter_three_repeated | search_filter_mana_ability_or | search_filter_either_mana_ceiling | search_filter_same_total_event | search_filter_same_name_graveyard | search_filter_head_union
+search_filter ::= search_filter_serial_keywords | search_filter_subtype_list | exiled_card_test | search_filter_modified | search_filter_either | search_filter_either_bare | search_filter_distinct_controlled_name | search_filter_shared_object_name | search_filter_keyword_alternative | search_filter_basic_plains_list | search_filter_no_abilities | search_filter_mana_ceiling | search_filter_three_repeated | search_filter_mana_ability_or | search_filter_either_mana_ceiling | search_filter_same_total_event | search_filter_same_name_graveyard | search_filter_head_union
 
 /* "A basic land card or a Desert card": either kind, each with its own noun. */
 /* @sem ObjectFilter::AnyOf(@unordered([$card_filter, $card_filter_2])) */
@@ -338,7 +338,7 @@ look_battlefield_tapped ::= "onto" "the" "battlefield" "tapped"
 /* Looking at or revealing the top of your library, taking some of those cards and
    putting the rest away. The take chooses from the observed cards still in the
    library; the rest excludes what the move took. Later sentences follow the block. */
-instructions_dig ::= exile_mana_threshold_free_cast | conjure_random_creature_event_mana | clause_top_exile_play_those | optional_paid_library_continuation | dig_conditional_reveal_selection | reveal_until_stat_reorder | grouped_reveal_opponent_partition | reveal_until_filtered_hand_partition | grouped_look_put_more | clause_look_target_library_exile | look_target_library_optional_shuffle | look_split_cast_origin_instead | dig_block | dig_block_more | dig_block_untaken | dig_optional_reveal_joined | dig_look_keep_exile | reveal_until_exile_prefixed | shuffle_owned_reveal_partition | planar_look_split | dig_reveal_required_hand_miss | sacrifice_count_reveal_partition | target_player_look_graveyard | foreign_look_graveyard_partition | dig_reveal_hand_graveyard_if | look_defined_take_shuffle | reveal_selected_hand | reveal_alternating_partition | reveal_alternating_rest_partition | reveal_until_all_observed | instructions_player_reveal_test_move | instructions_may_reveal_shuffle | dig_hand_grave_max_life | observed_exile_face_piles_group | instructions_exile_until_count_entry | shared_optional_payment_if_done | shared_reveal_until_entry_graveyard | instructions_player_reveal_choose_rest | exile_until_cast_value_otherwise_hand | look_hand_library_population_more | look_hand_library_population | player_reveal_entry_value_remainder | look_put_more | reveal_partition_observed_damage | dig_conditional_reveal_battlefield | reveal_hand_value_partition | scaled_look_partition_followed | scaled_look_partition | exile_until_receipt_value_damage | reveal_land_damage_reorder | reveal_until_observed_pump_reorder | observed_until_value_damage_reorder | exile_until_cast_value_uncast_hand | mirrored_entry_pair_fight | mirrored_entry_pair | look_put_following | exile_until_filtered_cast_hand_remainder | look_three_partition_single | look_partition_remainder | exile_until_counter_suspend | exile_until_it_counter_suspend | dig_conditional_reveal_cast | reveal_until_hand_graveyard_partition | dig_target_look_exile_remainder | player_exile_until_cast_bottom | choose_name_exile_top_then_reveal_partition | reveal_matching_exile_shuffle_cast | reveal_matching_exile_shuffle_more | dig_player_look_partition | look_payment_observed_branches | dig_look_any_hand_loss | instructions_look_entry_reflexive_damage | hidden_target_top_access | dig_reveal_graveyard_named_tokens
+instructions_dig ::= exile_mana_threshold_free_cast | conjure_random_creature_event_mana | clause_top_exile_play_those | optional_paid_library_continuation | dig_conditional_reveal_selection | grouped_reveal_opponent_partition | reveal_until_filtered_hand_partition | grouped_look_put_more | clause_look_target_library_exile | look_target_library_optional_shuffle | look_split_cast_origin_instead | dig_block | dig_block_more | dig_block_untaken | dig_look_keep_exile | reveal_until_exile_prefixed | shuffle_owned_reveal_partition | planar_look_split | dig_reveal_required_hand_miss | sacrifice_count_reveal_partition | target_player_look_graveyard | foreign_look_graveyard_partition | dig_reveal_hand_graveyard_if | look_defined_take_shuffle | reveal_selected_hand | reveal_alternating_partition | reveal_alternating_rest_partition | reveal_until_all_observed | instructions_player_reveal_test_move | instructions_may_reveal_shuffle | dig_hand_grave_max_life | observed_exile_face_piles_group | instructions_exile_until_count_entry | shared_optional_payment_if_done | shared_reveal_until_entry_graveyard | instructions_player_reveal_choose_rest | exile_until_cast_value_otherwise_hand | look_hand_library_population_more | look_hand_library_population | player_reveal_entry_value_remainder | reveal_partition_observed_damage | dig_conditional_reveal_battlefield | reveal_hand_value_partition | scaled_look_partition_followed | scaled_look_partition | exile_until_receipt_value_damage | reveal_land_damage_reorder | reveal_until_observed_pump_reorder | observed_until_value_damage_reorder | exile_until_cast_value_uncast_hand | mirrored_entry_pair_fight | mirrored_entry_pair | look_put_following | exile_until_filtered_cast_hand_remainder | look_three_partition_single | look_partition_remainder | exile_until_counter_suspend | exile_until_it_counter_suspend | dig_conditional_reveal_cast | reveal_until_hand_graveyard_partition | dig_target_look_exile_remainder | player_exile_until_cast_bottom | choose_name_exile_top_then_reveal_partition | reveal_matching_exile_shuffle_cast | dig_player_look_partition | look_payment_observed_branches | dig_look_any_hand_loss | instructions_look_entry_reflexive_damage | hidden_target_top_access | dig_reveal_graveyard_named_tokens
 
 /* A graveyard split may precede an independent instruction. */
 /* @sem Instruction::[Effect{result:@mark, operation:$look_top}, ...$look_hand_graveyard_split, ...$instructions] */
@@ -360,7 +360,7 @@ dig_block_untaken ::= dig_look_split "." dig_untaken_if
 /* @sem Instruction::If{condition:Not(Compare{left:CountObjects(Union([Transition{result:@back(2), phase:Before}])), test:Compare{comparison:Greater, value:Constant(0)}}), then:Program{instructions:$conjoined}, otherwise:Program{}} */
 dig_untaken_if ::= "if" "you" "didn't" "put" "a" "card" "into" "your" "hand" "this" "way" "," conjoined
 
-dig_block ::= dig_look_entry_optional_transform | dig_reveal_random_battlefield | dig_look_reveal_filtered_disjunction_hand | dig_look_reveal_x_disjunction_hand | dig_look_hand_entry_graveyard | dig_look_choice_entry_graveyard | reveal_cast_types_partition | reveal_until_optional_entry_shuffle | dig_reveal_shared_split | reveal_until_optional_entry_remainder | dig_reveal_keyword_distribution | dig_look_battlefield_value | dig_look_convoke_shuffle | dig_look_split | dig_look_joined | dig_reveal_split | dig_reveal_joined | dig_look_exile_other | dig_reveal_opponent_other | dig_look_conditional_rest | dig_look_random_exile | dig_reveal_opponent_choice | dig_reveal_two_entries | dig_reveal_entry_remainder | dig_look_manifest_other | dig_look_manifest_rest | dig_reveal_matching_graveyard | dig_look_named_hand | dig_look_exile_counter | dig_look_cloak | dig_look_plot | dig_defined_reveal_cast | dig_reveal_all_hand | reveal_until_entry_or_hand_remainder | dig_reveal_selected_split | dig_look_payment_partition | dig_reveal_distinct_choice | dig_look_conditional_choice | dig_look_entry_duplicate | dig_look_hand_exile | dig_captured_reveal_entry | dig_look_optional_tapped_remainder | dig_reveal_two_choices | dig_reveal_two_destinations | dig_look_entry_attach | dig_three_partition | dig_variable_partition | dig_look_attacking_split | dig_look_any_tapped_shuffle | dig_look_exile_down_remainder | dig_look_any_hand_graveyard | dig_reveal_opponent_observed | dig_look_optional_entry_fallback | dig_look_reveal_conditional_gain | dig_reveal_defined_any_h3
+dig_block ::= dig_look_entry_optional_transform | dig_reveal_random_battlefield | dig_look_reveal_filtered_disjunction_hand | dig_look_reveal_x_disjunction_hand | dig_look_hand_entry_graveyard | dig_look_choice_entry_graveyard | reveal_cast_types_partition | reveal_until_optional_entry_shuffle | reveal_until_optional_entry_remainder | dig_reveal_keyword_distribution | dig_look_battlefield_value | dig_look_convoke_shuffle | dig_look_split | dig_look_joined | dig_reveal_split | dig_reveal_joined | dig_look_exile_other | dig_reveal_opponent_other | dig_look_conditional_rest | dig_look_random_exile | dig_reveal_opponent_choice | dig_reveal_two_entries | dig_reveal_entry_remainder | dig_look_manifest_other | dig_look_manifest_rest | dig_reveal_matching_graveyard | dig_look_named_hand | dig_look_exile_counter | dig_look_cloak | dig_look_plot | dig_defined_reveal_cast | dig_reveal_all_hand | reveal_until_entry_or_hand_remainder | dig_reveal_selected_split | dig_look_payment_partition | dig_reveal_distinct_choice | dig_look_conditional_choice | dig_look_entry_duplicate | dig_look_hand_exile | dig_captured_reveal_entry | dig_look_optional_tapped_remainder | dig_reveal_two_choices | dig_reveal_two_destinations | dig_look_entry_attach | dig_three_partition | dig_variable_partition | dig_look_any_tapped_shuffle | dig_look_exile_down_remainder | dig_look_any_hand_graveyard | dig_reveal_opponent_observed | dig_look_optional_entry_fallback | dig_look_reveal_conditional_gain | dig_reveal_defined_any_h3
 
 /* @sem %mark_and_continue($look_top, $dig_follow_split) */
 dig_look_split ::= look_top "." dig_follow_split
@@ -404,7 +404,7 @@ instructions_player_reveal_may_battlefield ::= player_ref "reveals" "the" "top" 
 /* @sem Instruction::[Effect{result:@next, operation:PayCost{player:AbilityController, cost:$payment, optional:true}}, If{condition:PaymentChosen(@last_result), then:Program{instructions:$top_reveal_test}, otherwise:Program{}}] */
 clause_if_you_do_reveal_test ::= "you" "may" payment "." "if" "you" "do" "," top_reveal_test
 top_reveal_test ::= instructions_top_reveal_if | instructions_top_reveal_if_otherwise | instructions_top_reveal_name_branch | top_reveal_nonland_land_split
-top_reveal_quality ::= top_reveal_chosen_creature_kind | top_reveal_chosen_creature_kind_vowel | top_reveal_union_double_faced | top_reveal_kind | a_card_with
+top_reveal_quality ::= top_reveal_chosen_creature_kind_vowel | top_reveal_union_double_faced | top_reveal_kind | a_card_with
 /* @sem $card_filter */
 top_reveal_kind ::= ("a" | "an") card_filter "card"
 
@@ -663,7 +663,7 @@ clause_hand_on_bottom_any_order ::= "put" count_plural "cards" "from" "your" "ha
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:$card_filter}, count:AnyNumber, constraints:[]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}] */
 clause_hand_any_number_battlefield ::= "put" "any" "number" "of" card_filter "cards" "from" "your" "hand" "onto" "the" "battlefield"
 
-a_card ::= a_card_chosen_kind | a_card_exact_colors | a_card_chosen_permanent | a_card_mana_equal_player_counters | a_card_maximum_mana | a_card_prevalent_type | a_card_any_with | a_card_any | top_reveal_kind | a_card_with | a_card_another | a_card_or | a_card_shared_or | a_card_basic_type | a_card_urzas | a_card_value_limit | a_card_mana_value_comparison | top_reveal_union_double_faced | a_card_ability | a_card_three_types | a_card_lesser_linked | a_card_maximum_mana_life
+a_card ::= a_card_chosen_kind | a_card_exact_colors | a_card_chosen_permanent | a_card_mana_equal_player_counters | a_card_maximum_mana | a_card_prevalent_type | a_card_any_with | a_card_any | top_reveal_kind | a_card_with | a_card_another | a_card_or | a_card_shared_or | a_card_basic_type | a_card_urzas | a_card_value_limit | top_reveal_union_double_faced | a_card_ability | a_card_three_types | a_card_lesser_linked | a_card_maximum_mana_life
 
 /* "A Mount creature card or a Plains card": either kind, each with its own noun. */
 /* @sem ObjectFilter::AnyOf(@unordered([$card_filter, $card_filter_2])) */
@@ -766,10 +766,6 @@ clause_shuffle_hands_graveyards ::= shuffle_plural_players "shuffles" bound_hand
 clause_shuffle_hands_graveyards_draw ::= shuffle_plural_players "shuffles" "their" "hand" "and" "graveyard" "into" "their" "library" "," "then" "draws" card_count
 shuffle_plural_players ::= players_each | players_each_opponent | players_each_other | players_each_other_opponent
 
-/* Names written after named denote a card name, independently of holder roles. */
-/* @sem SearchChoice::SearchChoice{filter:Name(@card_name), count:UpTo(Expr::Constant(1))} */
-search_named_one ::= "a" "card" "named" SELF_NAME
-
 /* @sem SearchChoice::SearchChoice{filter:Name(@card_name), count:$named_search_count} */
 search_named_many ::= named_search_count "cards" "named" SELF_NAME
 
@@ -778,7 +774,7 @@ named_search_count ::= named_search_upto | count_any_number
 named_search_upto ::= "up" "to" number
 
 /* Card targets keep their graveyard domain, quantity and owner restrictions. */
-graveyard_target_cards ::= graveyard_different_names_typed_many | graveyard_modified_any_many | graveyard_distinct_values_many | graveyard_typed_modified_many | graveyard_budget_one | graveyard_budget_many | graveyard_any_one | graveyard_any_many | graveyard_typed_one | graveyard_typed_many | graveyard_common_any_one | graveyard_common_any_many | graveyard_common_typed_one | graveyard_common_typed_many | graveyard_target_owner_one | graveyard_target_owner_typed_one | graveyard_typed_ability_many
+graveyard_target_cards ::= graveyard_different_names_typed_many | graveyard_modified_any_many | graveyard_distinct_values_many | graveyard_typed_modified_many | graveyard_budget_one | graveyard_budget_many | graveyard_any_one | graveyard_any_many | graveyard_typed_one | graveyard_typed_many | graveyard_common_any_many | graveyard_common_typed_many | graveyard_target_owner_one | graveyard_target_owner_typed_one | graveyard_typed_ability_many
 
 /* @sem ObjectSet::One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:Exactly(Constant(1)), filter:$graveyard_scope_target}), index:0}) */
 graveyard_target_owner_one ::= "target" "card" graveyard_scope_target
@@ -809,14 +805,8 @@ graveyard_typed_many ::= graveyard_plural_count "target" card_filter "cards" gra
 /* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:$graveyard_plural_count, filter:@and($card_filter, @and($modifiers, $graveyard_scope))})) */
 graveyard_typed_modified_many ::= graveyard_plural_count "target" card_filter "cards" modifiers graveyard_scope
 
-/* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:$graveyard_singular_count, filter:$graveyard_common_scope})) */
-graveyard_common_any_one ::= graveyard_singular_count "target" "card" graveyard_common_scope
-
 /* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:$graveyard_plural_count, filter:$graveyard_common_scope, constraints:[CommonProperty(Owners)]})) */
 graveyard_common_any_many ::= graveyard_plural_count "target" "cards" graveyard_common_scope
-
-/* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:$graveyard_singular_count, filter:@and($card_filter, $graveyard_common_scope)})) */
-graveyard_common_typed_one ::= graveyard_singular_count "target" card_filter "card" graveyard_common_scope
 
 /* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:$graveyard_plural_count, filter:@and($card_filter, $graveyard_common_scope), constraints:[CommonProperty(Owners)]})) */
 graveyard_common_typed_many ::= graveyard_plural_count "target" card_filter "cards" graveyard_common_scope
@@ -947,10 +937,7 @@ clause_each_exiles_graveyard ::= each_player_or_opponent "exiles" card_count "fr
 /* After a player exiles their top card, "it's a <type> card" counts the exiled
    card with that type, as in Audacious Swap, Dimensional Infiltrator and Mind's
    Dilation. */
-instructions_exiled_top_type ::= instructions_exiled_top_type_only | instructions_exiled_top_type_otherwise | instructions_exiled_top_object_otherwise
-
-/* @sem Vec<Instruction>::[Effect{result:@mark, operation:$exile_top_card_receipt}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$card_filter}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:$clause}, otherwise:Program{}}] */
-instructions_exiled_top_type_only ::= exile_top_card_receipt "." "if" "it's" ("a" | "an") card_filter "card" "," clause
+instructions_exiled_top_type ::= instructions_exiled_top_type_otherwise | instructions_exiled_top_object_otherwise
 
 /* @sem Vec<Instruction>::[Effect{result:@mark, operation:$exile_top_card_receipt}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$card_filter}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:$clause}, otherwise:Program{instructions:$clause_2}}] */
 instructions_exiled_top_type_otherwise ::= exile_top_card_receipt "." "if" "it's" ("a" | "an") card_filter "card" "," clause "." "otherwise" "," clause
@@ -961,13 +948,6 @@ exiled_card_put ::= "the" "player" "puts" exiled_card_ref "onto" "the" "battlefi
 
 /* @sem Operation::PlayCards{actor:One(@that_player), action:CastSpell, cards:One($exiled_card_ref), count:Exactly(Constant(1)), terms:PlayTerms{cost:Free}} */
 exiled_card_cast ::= "the" "player" "casts" exiled_card_ref "without" "paying" "its" "mana" "cost" "if" "able"
-
-/* One owning reveal/selection/remainder span. The Card filters independently
-   govern stopping and selection. The written X has one use at the reveal; its
-   definition supplies that count directly. Only the final remainder is
-   re-queried in Library after the Move. */
-/* @sem Instruction::[Group($reveal_until_selection_program)] */
-instructions_reveal_until_select_cards ::= reveal_until_selection_program
 
 /* @sem Program::Program{instructions:[Effect{result:@mark, operation:RevealUntil{library:AbilityController, filter:$card_filter, count:$value}}, Effect{result:@next, operation:WithSelections{steps:[_{binding:@selection_id(0), chooser:Players(One(AbilityController)), objects:Matching{objects:Observed(@marked), filter:$card_filter_2}, count:AnyNumber, constraints:[]}], action:Move{objects:Prepared(@selection_id(0)), destination:Battlefield{controller:Owner, arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}}, Effect{result:@next, operation:ReorderLibrary{chooser:AbilityController, library_owner:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, end:Bottom, order:Random}}]} */
 reveal_until_selection_program ::= "reveal" "cards" "from" "the" "top" "of" "your" "library" "until" "you" "reveal" "X" card_filter "cards" "," "where" "X" "is" value "." "put" "any" "number" "of" "those" card_filter "cards" "onto" "the" "battlefield" "," "then" "put" "the" "rest" "of" "the" "revealed" "cards" "on" "the" "bottom" "of" "your" "library" "in" "a" "random" "order"
@@ -1057,10 +1037,6 @@ activated_discard_self_shuffle ::= mana_symbols "," ("↑")? "discard" "this" "c
 /* Exiling cards from the top of your library. */
 /* @sem Operation::Move{objects:Take{objects:Zone(_{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}), count:$card_count, from:Top}, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]} */
 exile_top_cards_of_your_library ::= "exile" "the" "top" card_count "of" "your" "library"
-
-/* A following shuffle. */
-/* @sem Operation::Shuffle{players:$players_singular} */
-then_players_shuffle ::= "then" players_singular "shuffles"
 
 /* The where clause owns the observed program, including later X selections.
    Bind a repeated value before looking, while preserving the look mark and
@@ -1177,7 +1153,7 @@ search_hand_other ::= "put" "one" "into" "your" "hand" "and" "the" "other" "into
 /* Only a pair supplies the written singular other card. */
 /* @sem Operation::Search{searcher:AbilityController, library_owner:AbilityController, choices:[$search_two_choice]} */
 search_two ::= "search" "your" "library" "for" search_two_choice
-search_two_choice ::= search_two_any | search_two_filtered | search_two_union
+search_two_choice ::= search_two_any | search_two_filtered
 /* @sem SearchChoice::SearchChoice{filter:$search_filter_many, count:UpTo(Constant(2))} */
 search_two_filtered ::= "up" "to" "two" search_filter_many
 
@@ -1670,7 +1646,7 @@ dig_put_same_name ::= "you" "may" "put" "one" "of" "those" "cards" "onto" "the" 
 /* @sem Instruction::[Effect{result:@next, operation:Search{searcher:AbilityController, library_owner:$target_possessive, choices:[$search_cast_single_choice]}}, Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:Selected(@prior), count:AnyNumber, terms:_{cost:Free}}}] */
 clause_search_selected_free_cast ::= "search" target_possessive "library" "for" search_cast_single_choice "." "you" "may" "cast" "that" "card" "without" "paying" "its" "mana" "cost"
 
-search_cast_single_choice ::= search_choice_filtered | search_choice_any | search_choice_modified | search_named_one
+search_cast_single_choice ::= search_choice_filtered | search_choice_any | search_choice_modified
 
 /* Move the named private-zone populations together before shuffling. */
 /* @sem ObjectSet::Union([Zone{scope:Players{zone:$your_zone, players:One(AbilityController)}, kind:Card, filter:Any}, Zone{scope:Players{zone:$shuffle_own_zone, players:One(AbilityController)}, kind:Card, filter:Any}]) */
@@ -1716,7 +1692,7 @@ clause_search_single_depth ::= search_single_library search_shuffle_depth
 /* @sem Operation::Search{searcher:AbilityController, library_owner:AbilityController, choices:[$search_single_choice]} */
 search_single_library ::= "search" "your" "library" "for" search_single_choice
 
-search_single_choice ::= search_choice_counter_mana_value | search_choice_any | search_choice_filtered | search_choice_modified | search_choice_optional_one
+search_single_choice ::= search_choice_any | search_choice_filtered | search_choice_modified | search_choice_optional_one
 
 /* @sem Instruction::[Effect{result:@next, operation:Shuffle{players:One(AbilityController), excluding:Selected(@marked)}}, Effect{result:@next, operation:Move{objects:Selected(@marked), destination:Library{position:FromTop($library_depth), order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]}}] */
 search_shuffle_depth ::= "," "then" "shuffle" "and" "put" "that" "card" library_depth "from" "the" "top"
@@ -1847,10 +1823,6 @@ search_many_ability ::= "cards" card_ability_qualifier
 /* Search, exile and shuffle retain one selected receipt and its pile state. */
 /* @sem Instruction::[Effect{result:@mark, operation:Search{searcher:AbilityController, library_owner:AbilityController, choices:[$foreign_choice_count]}}, Effect{result:@next, operation:Move{objects:Selected(@marked), destination:Exile{visibility:FaceDown, arrival:ExileArrival{counters:[], states:[ExilePile{shuffled:true}]}}, qualifiers:[]}}, Effect{result:@next, operation:Shuffle{players:One(AbilityController)}}] */
 clause_search_exile_shuffled_pile ::= "search" "your" "library" "for" foreign_choice_count "," "exile" "them" "in" "a" "face-down" "pile" "," "and" "shuffle" "that" "pile" "." "then" "shuffle" "your" "library"
-
-/* The entire movement and shuffle share the same group. */
-/* @sem $shuffle_own_graveyard */
-clause_then_shuffle_own_graveyard ::= "then" shuffle_own_graveyard
 
 /* The moved selection determines the remainder of the observed library. */
 /* @sem Operation::ReorderLibrary{chooser:AbilityController, library_owner:AbilityController, objects:InZone{objects:Difference{objects:Observed(@marked), excluding:Union([Transition{result:@back(2), phase:Before}])}, zone:Library}, end:Bottom, order:$library_order} */
@@ -2131,11 +2103,6 @@ reveal_tops_optional_graveyard ::= each_player_or_opponent "reveals" "the" "top"
 /* @sem Instruction::[...$reveal_tops_optional_graveyard, If{condition:Not(PaymentChosen(@last_result)), then:$program, otherwise:Program{}}] */
 instructions_reveal_tops_declined ::= reveal_tops_optional_graveyard "." "if" "you" "don't" "," program
 
-/* The look, optional reveal and move refer to the same single top card. The
-   mana value is read from the moved card's before receipt. */
-/* @sem Instruction::[Effect{result:@next, operation:LookAt{player:AbilityController, objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}}}, Effect{result:@next, operation:PayCost{player:AbilityController, cost:_{parts:[PlayerAction{player:AbilityController, body:_{instructions:[Effect{result:@next, operation:Reveal{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}}}]}}]}, optional:true}}, If{condition:PaymentChosen(@prior), then:_{instructions:[Effect{result:@mark, operation:Move{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}, destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:LoseLife{players:One(AbilityController), amount:ObjectProperty{object:Query{objects:Transition{result:@marked, phase:Before}, index:0}, property:ManaValue, information:CurrentOrLastKnown}}}]}, otherwise:_{}}] */
-instructions_look_optional_reveal_hand_value ::= "look" "at" "the" "top" "card" "of" "your" "library" "." "you" "may" "reveal" "that" "card" "and" "put" "it" "into" "your" "hand" "." "if" "you" "do" "," "you" "lose" "life" "equal" "to" "its" "mana" "value"
-
 /* The optional look owns the observation used by both return instructions. */
 /* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@mark, operation:$look_top}, ...$look_reveal_return]}}] */
 clause_optional_look_reveal_return ::= "you" "may" look_top "." "if" "you" "do" "," look_reveal_return
@@ -2245,9 +2212,6 @@ clause_shuffle_one_from_hand ::= "shuffle" card_count_one "from" "your" "hand" "
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:Any}, count:AnyNumber}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Library{position:Bottom, order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]}}] */
 clause_hand_any_number_bottom ::= "put" "any" "number" "of" "cards" "from" "your" "hand" "on" "the" "bottom" "of" "your" "library"
 
-/* @sem Instruction::[...$clause_hand_any_number_bottom, Effect{result:@next, operation:Draw{players:One(AbilityController), amount:Add(CountObjects(Transition{result:@prior, phase:Before}), $value)}}] */
-clause_hand_bottom_draw_plus ::= clause_hand_any_number_bottom "," "then" "draw" "that" "many" "cards" "plus" value
-
 /* The inspected singleton remains the top of the controller's library until the
    immediately following optional move. Both operations share that object set. */
 /* @sem Instruction::[Effect{result:@next, operation:LookAt{player:AbilityController, objects:$own_library_top_card}}, Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:Move{objects:$own_library_top_card, destination:$own_looked_top_destination, qualifiers:[]}}]}}] */
@@ -2303,11 +2267,6 @@ instructions_optional_search_exile_base ::= "you" "may" "search" "your" "library
 /* The permanent target anchors both the reveal filter and the moved observation. */
 /* @sem Instruction::[Effect{result:@next, operation:Move{objects:One($target_permanent), destination:Library{position:Bottom, order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@mark, operation:RevealUntil{library:AbilityController, filter:Shares{property:CardTypes, with:$target_permanent}, count:Constant(1)}}, Effect{result:@next, operation:Move{objects:Matching{objects:Observed(@marked), filter:Shares{property:CardTypes, with:$target_permanent}}, destination:$until_destination, qualifiers:[]}}, Effect{result:@next, operation:$rest_bottom}] */
 instructions_target_reveal_shared_type ::= "put" target_permanent "on" "the" "bottom" "of" "your" "library" "." "reveal" "cards" "from" "the" "top" "of" "your" "library" "until" "you" "reveal" "a" "card" "that" "shares" "a" "card" "type" "with" "that" "permanent" "." "put" "that" "card" until_destination "and" rest_bottom
-
-/* The selection is bounded to the cards just revealed from this library. The
-   remainder is still in that library after the selected cards move. */
-/* @sem Instruction::[Group($revealed_type_program)] */
-instructions_reveal_type_selection ::= revealed_type_program
 
 /* @sem Program::Program{instructions:[Effect{result:@mark, operation:$reveal_top}, Effect{result:@next, operation:WithSelections{steps:[_{binding:@selection_id(0), chooser:Players(One(AbilityController)), objects:InZone{objects:Observed(@marked), zone:Library}, count:AnyNumber, constraints:[OneForEachCardType(All)]}], action:Move{objects:Prepared(@selection_id(0)), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}}, Effect{result:@next, operation:ReorderLibrary{chooser:AbilityController, library_owner:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, end:Bottom, order:$library_order}}]} */
 revealed_type_program ::= reveal_top "." "for" "each" "card" "type" "," "you" "may" "put" "a" "card" "of" "that" "type" "from" "among" "the" "revealed" "cards" "into" "your" "hand" "." "put" "the" "rest" "on" "the" "bottom" "of" "your" "library" library_order
@@ -2639,11 +2598,6 @@ reveal_matching_hand_rest ::= reveal_top "." "put" "all" noun "cards" "revealed"
 /* @sem Instruction::[Effect{result:@mark, operation:Move{objects:Take{objects:Zone{scope:Players{zone:Library, players:One($player_possessive)}, kind:Card, filter:Any}, count:Constant(1), from:$ordered_end}, destination:Exile{visibility:FaceDown, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(Visibility{objects:One(Result{result:@marked, phase:After, index:0}), audience:AffectedPlayer}), PlayerRule(PlayPermission{cards:One(Result{result:@marked, phase:After, index:0}), origins:CardPlayOrigins([Exile]), action:Either, filter:Any, terms:Some(_{cost:Normal, spend_as:AnyColor})})], duration:WhileExiled(Result{result:@marked, phase:After, index:0}), evaluation:LiveObjects}}] */
 instructions_exiled_hidden_one_play ::= "exile" "the" ordered_end "card" "of" player_possessive "library" "face" "down" "." "you" "may" "look" "at" "and" "play" "that" "card" "for" "as" "long" "as" "it" "remains" "exiled" "," "and" "you" "may" "spend" "mana" "as" "though" "it" "were" "mana" "of" "any" "color" "to" "cast" "that" "spell"
 
-/* Keep the singleton exile producer and its permission in the same print scope. */
-/* @prefer always */
-/* @sem Instruction::[Effect{result:@next, operation:$exile_top_card_named}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:One(Result{result:@prior, phase:After, index:0}), origins:CardPlayOrigins([Exile]), action:$cast_or_play_verb, filter:Any, terms:Some(_{cost:Normal, spend_as:$exiled_spending})})], duration:WhileExiled(Result{result:@prior, phase:After, index:0}), evaluation:LiveObjects}}] */
-clause_exile_top_while_exiled_spending ::= exile_top_card_named "." "you" "may" cast_or_play_verb "that" "card" "for" "as" "long" "as" "it" "remains" "exiled" "," "and" exiled_spending
-
 /* The chosen type qualifies the revealed card independently of its card filter. */
 /* @sem ObjectFilter::AllOf([$filter_phrase, Chosen(CreatureType)]) */
 reveal_card_of_chosen_creature_type ::= filter_phrase "card" "of" "that" "type"
@@ -2956,14 +2910,6 @@ casting_sacrifice_value_search_program ::= "search" "your" "library" "for" casti
 /* @sem Ability::[Casting(AdditionalCost{cost:Cost{parts:[Sacrifice{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:CardType(Creature)}, choose:Exactly(Constant(1))}]}, repetition:Once}), Spell{announcement:@announcement, body:$casting_sacrifice_value_program}] */
 line_casting_sacrifice_value_search ::= "as" "an" "additional" "cost" "to" "cast" "this" "spell" "," "sacrifice" "a" "creature" "." NEWLINE casting_sacrifice_value_program
 
-/* The observation test is scoped to the immediately preceding reveal. */
-/* @sem Instruction::[Effect{result:@mark, operation:Reveal{objects:LibraryTops(All)}}, If{condition:Compare{left:CountObjects(Matching{objects:Observed(@marked), filter:Not($filter_phrase)}), test:NumberTest::Compare{comparison:Equal, value:Constant(0)}}, then:Program{instructions:$reveal_each_top_branch}, otherwise:Program{}}] */
-instructions_each_top_reveal_all_if ::= "each" "player" "reveals" "the" "top" "card" "of" "their" "library" "." "if" "all" "cards" "revealed" "this" "way" "are" filter_phrase "cards" "," reveal_each_top_branch
-
-/* Each player moves their own top card; ownership determines its controller. */
-/* @sem Instruction::[ForEachPlayer{players:All, binding:0, body:Program{instructions:[Effect{result:@next, operation:Move{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(Bound(0))}, kind:Card, filter:Any}, count:Constant(1), from:Top}, destination:Battlefield{controller:Owner, arrival:BattlefieldArrival{}}, qualifiers:[]}}]}}] */
-reveal_each_top_branch ::= "put" "those" "cards" "onto" "the" "battlefield" "under" "their" "owners'" "control"
-
 /* A keyword-qualified seek exposes its random selection and hand arrival as
    one phrase. The following scoped continuation consumes that arrival. */
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:$card_ability_qualifier}, count:$seek_plural_count, constraints:[AtRandom]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
@@ -2999,14 +2945,6 @@ choose_revealed_hand_or_top ::= "you" "choose" "a" "card" "revealed" "this" "way
 
 /* @sem Ability::Spell{announcement:@announcement, body:Program{instructions:[...$reveal_hand_and_top, ...$choose_revealed_hand_or_top]}} */
 spell_reveal_hand_top_choose ::= reveal_hand_and_top "." choose_revealed_hand_or_top "."
-
-/* The selection and follow-up consume the immediately revealed whole hand.
-   The same player owns both the revealed population and the chosen card. */
-/* @sem Instruction::[Effect{result:@next, operation:Reveal{objects:Zone{scope:Players{zone:Hand, players:One($player_ref)}, kind:Card, filter:Any}}}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Matching{objects:InZone{objects:Observed(@prior), zone:Hand}, filter:@and(ObjectFilter::OwnedBy(One($player_ref)), $modifier_mana_value_numeric)}, count:AsManyAsCan(Constant(1)), constraints:[]}}, Effect{result:@next, operation:$observed_hand_selected_action}] */
-instructions_revealed_hand_mana_choice ::= player_ref "reveals" "their" "hand" "." "you" "choose" "a" "card" "from" "it" modifier_mana_value_numeric "and" observed_hand_selected_action
-
-/* @sem Operation::Move{objects:One(Result{result:@prior, phase:After, index:0}), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]} */
-observed_hand_selected_action ::= "exile" "that" "card"
 
 /* Both comparisons refer to the same controlled population. */
 /* @sem ObjectFilter::@agree($filter_plural, $filter_plural_2) */
@@ -3283,10 +3221,6 @@ clause_poisoned_opponents_exile_top ::= poisoned_opponents "exiles" "the" "top" 
 /* @sem Instruction::[...$clause_poisoned_opponents_exile_top, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(Visibility{objects:Transition{result:@prior, phase:After}, audience:AffectedPlayer}), PlayerRule(PlayPermission{cards:Transition{result:@prior, phase:After}, origins:CardPlayOrigins([Exile]), action:Either, filter:Any, terms:Some(_{cost:Normal, spend_as:AnyColor})})], duration:WhileAnyExiled(Transition{result:@prior, phase:After}), evaluation:LiveObjects}}] */
 instructions_poisoned_exile_play ::= clause_poisoned_opponents_exile_top "." "you" "may" "look" "at" "and" "play" "those" "cards" "for" "as" "long" "as" "they" "remain" "exiled" "," "and" "you" "may" "spend" "mana" "as" "though" "it" "were" "mana" "of" "any" "color" "to" "cast" "those" "spells"
 
-/* The option covers the entire reveal and its subsequent partition. */
-/* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:$dig_reveal_joined}}] */
-dig_optional_reveal_joined ::= "you" "may" dig_reveal_joined
-
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Matching{objects:InZone{objects:Observed(@marked), zone:Library}, filter:$a_card}, count:AsManyAsCan(Constant(1)), constraints:[CanMoveTo{destination:$dig_destination}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:$dig_destination, qualifiers:[]}}] */
 dig_put_revealed_one ::= "put" a_card "revealed" "this" "way" dig_destination
 
@@ -3533,7 +3467,7 @@ instructions_three_zones_free_cast ::= clause_player_exiles_three_zones "." "you
 /* @sem Instruction::[Effect{result:@mark, operation:Search{searcher:AbilityController, library_owner:AbilityController, choices:[$search_three_singular_choice], also:[Graveyard, Hand], either:true}}, Effect{result:@next, operation:Move{objects:Selected(@marked), destination:Battlefield{controller:Player(AbilityController), arrival:$search_option_entry}, qualifiers:[]}}, If{condition:Searched(@marked), then:Program{instructions:[Effect{result:@next, operation:Shuffle{players:One(AbilityController)}}]}, otherwise:Program{}}] */
 clause_search_three_zones_battlefield ::= "search" "your" "graveyard" "," "hand" "," "and" "/" "or" "library" "for" search_three_singular_choice "and" "put" "it" search_option_entry "." "if" "you" "search" "your" "library" "this" "way" "," "shuffle"
 
-search_three_singular_choice ::= search_choice_singular_same_name | search_choice_filtered | search_choice_modified | search_named_one
+search_three_singular_choice ::= search_choice_singular_same_name | search_choice_filtered | search_choice_modified
 
 /* Keep the reveal, exile, cast and remainder together: both later references
    use the arrival of this very exile operation. */
@@ -3785,18 +3719,6 @@ instructions_exile_top_grant_cast_condition ::= card_exile_value_producer "." "f
 /* @sem Instruction::[Effect{result:@next, operation:Move{objects:$ordered_cards, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Transition{result:@prior, phase:After}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:One(Result{result:@prior, phase:After, index:0}), origins:CardPlayOrigins([Exile]), action:Either, filter:Any, terms:Some(_{cost:Normal, spend_as:$exiled_spending})})], duration:$duration, evaluation:LiveObjects}}] */
 clause_exile_choose_one_play_spending ::= "exile" ordered_cards "." "choose" "one" "of" "them" "." duration "," "you" "may" "play" "that" "card" "," "and" exiled_spending
 
-/* A card's mana value is compared with the current expression. */
-/* @sem ObjectFilter::Property{property:ManaValue, test:$seek_mana_value_test} */
-a_card_mana_value_comparison ::= "a" "card" "with" "mana" "value" seek_mana_value_test
-
-seek_mana_value_test ::= seek_mana_value_less | seek_mana_value_greater
-
-/* @sem NumberTest::Compare{comparison:Less, value:$live_card_count_value} */
-seek_mana_value_less ::= "less" "than" live_card_count_value
-
-/* @sem NumberTest::Compare{comparison:Greater, value:$live_card_count_value} */
-seek_mana_value_greater ::= "greater" "than" live_card_count_value
-
 /* Count only an explicit live zone population; receipt counts need a producer proof. */
 /* @sem Expr::CountObjects($card_population_plain) */
 live_card_count_value ::= "the" "number" "of" card_population_plain
@@ -3806,7 +3728,7 @@ live_card_count_value ::= "the" "number" "of" card_population_plain
 instructions_optional_top_reveal_move ::= "you" "may" "reveal" "the" "top" "card" "of" "your" "library" "." "if" top_reveal_quality "is" "revealed" "this" "way" "," "put" "it" optional_reveal_destination
 
 /* One revealed card can satisfy any of the independently named alternatives. */
-reveal_until_card ::= reveal_until_instant_or_sorcery | reveal_until_single_card | reveal_until_companion_card_union | reveal_until_shared_creature_type | reveal_until_shared_creature_type_an
+reveal_until_card ::= reveal_until_single_card | reveal_until_companion_card_union | reveal_until_shared_creature_type | reveal_until_shared_creature_type_an
 
 /* @sem ObjectFilter::$card_filter */
 reveal_until_single_card ::= ("a" | "an") card_filter "card"
@@ -3923,10 +3845,7 @@ clause_search_private_either ::= search_private_either private_search_follow "."
 /* @sem Operation::Search{searcher:AbilityController, library_owner:AbilityController, choices:[$search_choice], also:[Graveyard, Hand], either:true} */
 search_private_either ::= "search" "your" "library" "," "hand" "," "and" "/" "or" "graveyard" "for" search_choice
 
-private_search_follow ::= search_either_follow | private_search_attached_follow
-
-/* @sem %effect($search_found_attached) */
-private_search_attached_follow ::= "and" search_found_attached
+private_search_follow ::= search_either_follow
 
 /* @sem Operation::Move{objects:Selected(@marked), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[AttachedTo($object_ref)]}}, qualifiers:[]} */
 search_found_attached ::= "put" "it" "onto" "the" "battlefield" "attached" "to" object_ref
@@ -4078,11 +3997,6 @@ choose_reveal_name ::= choose_a_card_name | choose_reveal_expansion_name
 
 /* @sem Operation::ChooseValue{choosers:One(AbilityController), kind:CardName, terms:_{count:Exactly(Constant(1)), options:[Term{family:CardsInOracle, form:FromTheLorwynEclipsedExpansion}]}} */
 choose_reveal_expansion_name ::= "choose" "a" "card" "name" "from" "the" "Lorwyn" "Eclipsed" "expansion"
-
-/* An epic spell resolves its search sentence before the epic action. The
-   reusable search clause retains its own search receipt and follow-ups. */
-/* @sem Ability::Spell{announcement:@announcement, body:Program{instructions:[...$clause_search_general, Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:KeywordAction::Epic}}]}} */
-spell_search_epic ::= clause_search_general "." NEWLINE "epic"
 
 /* The reveal and its consumers share a single observation and X binding. */
 reveal_definition ::= value_event_spell_mana | value
@@ -4517,10 +4431,6 @@ trigger_look_entry_optional_attach_remainder ::= event_clause "," program_look_e
 /* @sem ObjectSet::Take{objects:Zone(_{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:$filter_phrase}), count:Constant(1), from:Top} */
 topmost_library_card ::= "the" "topmost" filter_phrase "card" "in" "your" "library"
 
-/* @prefer always */
-/* @sem Instruction::[Effect{result:@mark, operation:$reveal_top}, ...$dig_put_shared_creature_type, $dig_rest_put] */
-dig_reveal_shared_split ::= reveal_top "." dig_put_shared_creature_type "." dig_rest_put
-
 /* The observed card shares a creature type with the named reference. */
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Matching{objects:InZone{objects:Observed(@marked), zone:Library}, filter:Shares{property:CreatureTypes, with:$object_ref}}, count:UpTo($card_count_one), constraints:[CanMoveTo{destination:$dig_destination}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:$dig_destination, qualifiers:[]}}] */
 dig_put_shared_creature_type ::= "you" "may" "put" card_count_one "that" "shares" "a" "creature" "type" "with" object_ref "from" "among" "them" dig_destination
@@ -4634,13 +4544,6 @@ dig_reveal_four_each ::= "you" "may" "reveal" counter_amount filter_phrase "card
 /* @sem $card_ability_qualifier */
 a_card_ability ::= "a" "card" card_ability_qualifier
 
-/* The immediately preceding look fixes the revealed card and its library. */
-/* @sem Instruction::[...$top_card_look, Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[RevealTop($card_filter)]}, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:$token_groups, entry:BattlefieldArrival{}}}]}, otherwise:Program{}}, Effect{result:@next, operation:Draw{players:One(AbilityController), amount:$card_count}}] */
-look_reveal_create_then_draw ::= top_card_look "you" "may" "reveal" "it" "if" "it's" "a" card_filter "card" "." "create" token_groups "if" "you" "revealed" "it" "this" "way" "." "then" "draw" card_count
-
-/* @sem %trigger_instructions($turn_event, $look_reveal_create_then_draw) */
-triggered_look_reveal_create_then_draw ::= "at" turn_event "," look_reveal_create_then_draw "."
-
 /* The selected cards and shuffling player belong to the enclosing player loop. */
 /* @sem Instruction::[Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Battlefield{controller:Player(Bound(0)), arrival:BattlefieldArrival{tapped:true, counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:Shuffle{players:One(Bound(0))}}] */
 bound_search_put_tapped_shuffle ::= "puts" "those" "cards" "onto" "the" "battlefield" "tapped" "," "then" "shuffles"
@@ -4648,11 +4551,6 @@ bound_search_put_tapped_shuffle ::= "puts" "those" "cards" "onto" "the" "battlef
 /* The maximum and each player's count remain distinct operands. */
 /* @sem Instruction::[Effect{result:@next, operation:BindValue{value:AmongPlayers{players:$players_singular, number:Permanents($filter_plural_2), aggregation:Maximum}}}, ForEachPlayer{players:Matching{binding:0, condition:Compare{left:CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plural, ControlledBy(One(Bound(0)))])}), test:NumberTest::Compare{comparison:Less, value:BoundValue(0)}}}, binding:0, body:Program{instructions:[Effect{result:@next, operation:Search{searcher:Bound(0), library_owner:Bound(0), choices:[_{filter:$filter_phrase, count:UpTo(Subtract(BoundValue(@prior), CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plural, ControlledBy(One(Bound(0)))])})))}]}}, ...$bound_search_put_tapped_shuffle]}}] */
 players_fewer_max_search_difference ::= players_singular "who" "controls" "fewer" filter_plural "than" "the" "player" "who" "controls" "the" "most" filter_plural "searches" "their" "library" "for" "a" "number" "of" filter_phrase "cards" "less" "than" "or" "equal" "to" "the" "difference" "," bound_search_put_tapped_shuffle
-
-/* A singular player searches their own library, moves the selection under their
-   control, and shuffles. The selection remains tied to this search. */
-/* @sem Instruction::[Effect{result:@mark, operation:Search{searcher:$search_player, library_owner:$search_player, choices:[$player_search_one_choice]}}, Effect{result:@next, operation:Move{objects:Selected(@marked), destination:Battlefield{controller:Player($search_player), arrival:$search_option_entry}, qualifiers:[]}}, Effect{result:@next, operation:Shuffle{players:One($search_player)}}] */
-clause_player_search_battlefield ::= search_player "searches" "their" "library" "for" player_search_one_choice "," "puts" "it" search_option_entry "," "then" "shuffles"
 
 /* A revealed match can enter or remain to be put into its owner's hand.
    The follow-up retains both movement receipts for the library remainder. */
@@ -4724,13 +4622,10 @@ instructions_reveal_opponent_graveyard_offer ::= "reveal" "the" "top" "card" "of
 
 /* Both choices are made from the controller's revealed library. The grouped
    producer proves that the selected cards' owners receive them in your hand. */
-dig_reveal_selected_split ::= dig_reveal_opponent_selected | dig_reveal_color_selected
+dig_reveal_selected_split ::= dig_reveal_opponent_selected
 
 /* @sem Instruction::[Effect{result:@mark, operation:$reveal_top}, ForEachPlayer{players:$players_singular, binding:0, starting_with:Seat{of:AbilityController, side:Next}, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:Bound(0), objects:Matching{objects:InZone{objects:Observed(@marked), zone:Library}, filter:$adjective_nontype}, count:AsManyAsCan($counter_amount), constraints:[Unpicked]}}]}}, Effect{result:@next, operation:$selected_library_hand}, $dig_rest_and] */
 dig_reveal_opponent_selected ::= reveal_top "." "starting" "with" "the" "next" "opponent" "in" "turn" "order" "," players_singular "chooses" counter_amount "different" adjective_nontype "card" "from" "among" "them" "." selected_library_hand dig_rest_and
-
-/* @sem Instruction::[Effect{result:@mark, operation:$reveal_top}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:AnyNumber, constraints:[NoCommonProperty(ColorPairs)]}}, Effect{result:@next, operation:$selected_library_hand}, $dig_rest_and] */
-dig_reveal_color_selected ::= reveal_top "." "for" "each" "color" "pair" "," "choose" "a" "card" "that's" "exactly" "those" "colors" "from" "among" "them" "." selected_library_hand dig_rest_and
 
 /* @sem Operation::Move{objects:Selected(@prior), destination:$partition_destination, qualifiers:[]} */
 selected_library_hand ::= "put" "the" "chosen" "cards" partition_destination
@@ -4757,10 +4652,6 @@ reveal_until_filtered_hand_partition ::= reveal_until_your_library count_plural 
 
 /* @sem Operation::ReorderLibrary{chooser:AbilityController, library_owner:AbilityController, objects:InZone{objects:Difference{objects:Observed(@marked), excluding:Union([Transition{result:@back(2), phase:Before}])}, zone:Library}, end:Bottom, order:$library_order} */
 revealed_partition_remainder ::= "the" "rest" "of" "the" "revealed" "cards" "on" "the" "bottom" "of" "your" "library" library_order
-
-/* Repeat a single-card reveal after moving that same observation. */
-/* @sem Instruction::[Repeatable{instructions:[Effect{result:@mark, operation:Reveal{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}}}, If{condition:Compare{left:CountObjects(Matching{objects:Observed(@marked), filter:$top_reveal_quality}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}, then:Program{instructions:[...$observed_top_reveal_put, Effect{result:@next, operation:RepeatProcess}]}, otherwise:Program{}}]}] */
-instructions_repeat_observed_top ::= "reveal" "the" "top" "card" "of" "your" "library" "." "if" "it's" top_reveal_quality "," observed_top_reveal_put "and" "repeat" "this" "process"
 
 /* A general follow-up can act on a separately referenced object. */
 /* @sem Instruction::[Repeatable{instructions:[Effect{result:@mark, operation:Reveal{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}}}, If{condition:Compare{left:CountObjects(Matching{objects:Observed(@marked), filter:$top_reveal_quality}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}, then:Program{instructions:[Effect{result:@next, operation:$operation}, Effect{result:@next, operation:RepeatProcess}]}, otherwise:Program{}}]}] */
@@ -4829,14 +4720,6 @@ search_five_choices ::= "search" "your" "library" "for" search_choice_filtered "
 /* @sem Instruction::[Effect{result:@mark, operation:$search_five_choices}, Effect{result:@next, operation:$found_those_reveal}, ...$search_plural_follow] */
 clause_search_five_choices ::= search_five_choices "." found_those_reveal search_plural_follow
 
-/* The selected card remains the referent across the intervening operation. */
-/* @sem Instruction::[Effect{result:@mark, operation:$search}, Effect{result:@next, operation:$found_that_card_reveal}, Effect{result:@next, operation:$found_it_hand}, Effect{result:@next, operation:$operation}, Effect{result:@next, operation:Shuffle{players:One(AbilityController)}}] */
-clause_search_then_operation ::= search "and" found_that_card_reveal "." found_it_hand "," "then" operation "." "then" "shuffle"
-
-/* A permanent card is one of the six permanent card types. */
-/* @sem ObjectFilter::AllOf([$filter_phrase, AnyOf([CardType(Artifact), CardType(Battle), CardType(Creature), CardType(Enchantment), CardType(Land), CardType(Planeswalker)])]) */
-search_filter_permanent_kind ::= filter_phrase "permanent" "card"
-
 /* @sem ObjectFilter::AllOf([$filter_phrase, AnyOf(@unordered([HasKeywordFamily(Eternalize), HasKeywordFamily(Embalm)]))]) */
 search_filter_embalm_or_eternalize ::= filter_phrase "card" "with" "eternalize" "or" "embalm"
 
@@ -4847,10 +4730,6 @@ clause_search_if_found ::= search "and" found_graveyard "." "if" "you" "do" "," 
 /* Copy the card selected by the enclosing search, for the stated duration. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One($self_explicit_ref)), changes:[CopyOf{object:Result{result:@marked, phase:After, index:0}, exceptions:[]}], duration:$duration, evaluation:Snapshot}}]} */
 search_found_copy_program ::= self_explicit_ref "becomes" "a" "copy" "of" "that" "card" duration
-
-/* Singular references keep their stated form through a split follow-up. */
-/* @sem Operation::Reveal{objects:Selected(@marked)} */
-found_that_card_reveal ::= "reveal" "that" "card"
 
 /* @sem Operation::Move{objects:Selected(@marked), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]} */
 found_it_hand ::= "put" "it" "into" "your" "hand"
@@ -4875,16 +4754,6 @@ mill_plural_ability ::= "cards" card_plural_ability
 
 /* @sem ObjectFilter::State(HasAdventure) */
 card_plural_ability ::= "that" "have" "an" "Adventure"
-
-/* Reveal and divide a controller's top cards; the opponent picks one pile. */
-/* @sem %mark_and_continue($reveal_top, $revealed_controller_piles) */
-dig_reveal_opponent_piles ::= reveal_top "and" revealed_controller_piles
-
-/* @sem Instruction::[Effect{result:@next, operation:SeparatePiles{separator:AbilityController, chooser:OneOf(OpponentsOf(AbilityController)), objects:InZone{objects:Observed(@marked), zone:Library}}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:Move{objects:InZone{objects:Difference{objects:Observed(@marked), excluding:Union([Transition{result:@prior, phase:Before}])}, zone:Library}, destination:OwnersGraveyard(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
-revealed_controller_piles ::= "separate" "them" "into" "two" "piles" "." "an" "opponent" "chooses" "one" "of" "those" "piles" "." "put" "that" "pile" "into" "your" "hand" "and" "the" "other" "into" "your" "graveyard"
-
-/* @sem %spell($dig_reveal_opponent_piles) */
-spell_reveal_opponent_piles ::= dig_reveal_opponent_piles "."
 
 /* The same singular player performs each verb. */
 /* @sem Operation::Move{objects:Take{objects:Zone(_{scope:Players{zone:Library, players:@subject}, kind:Card, filter:Any}), count:Constant(1), from:Top}, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]} */
@@ -5397,10 +5266,6 @@ search_choice_player_margin ::= "up" "to" "X" search_filter_many "," "where" "X"
 /* @sem Instruction::[Effect{result:@mark, operation:Search{searcher:AbilityController, library_owner:AbilityController, choices:[$search_choice_player_margin]}}, Effect{result:@next, operation:$found_those_action}, ...$search_follow] */
 clause_search_player_margin_split ::= "search" "your" "library" "for" search_choice_player_margin "." found_those_action search_follow
 
-/* The revealed singleton is tested against the previously chosen creature type. */
-/* @sem ObjectFilter::AllOf([$card_filter, Chosen(CreatureType)]) */
-top_reveal_chosen_creature_kind ::= "a" card_filter "card" "of" "the" "chosen" "type"
-
 /* Both branches consume this exact one-card observation. */
 /* @sem Instruction::[Effect{result:@mark, operation:Reveal{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(PlayerRef::AbilityController)}, kind:Card, filter:Any}, count:Expr::Constant(1), from:Top}}}, If{condition:Compare{left:CountObjects(Matching{objects:Observed(@marked), filter:$top_reveal_quality}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Expr::Constant(1)}}, then:Program{instructions:$observed_top_reveal_branch}, otherwise:Program{instructions:$observed_top_reveal_branch_2}}] */
 instructions_top_reveal_that_card_otherwise ::= "reveal" "the" "top" "card" "of" "your" "library" "." "if" "that" "card" "is" top_reveal_quality "," observed_top_reveal_branch "." "otherwise" "," observed_top_reveal_branch
@@ -5478,10 +5343,6 @@ instructions_reveal_pile_hand_other ::= reveal_top "and" "separate" "them" "into
 /* The plus operand remains part of the revealed library slice. */
 /* @sem Expr::Add([AnnouncedX, $number]) */
 top_x_plus ::= "X" "plus" number "cards"
-
-/* Both actions name the same target's owner. */
-/* @sem Instruction::[Effect{result:@next, operation:$owner_shuffles_target}, Effect{result:@next, operation:Draw{players:One(OwnerOf(Target{slot:@last_slot, index:0})), amount:$card_count}}] */
-instructions_owner_shuffle_draw ::= owner_shuffles_target "," "then" "draws" card_count
 
 /* The conditional tests the hand move from the immediately preceding pair. */
 /* @sem Instruction::[...$instructions_reveal_two_hand_other, If{condition:Compare{left:CountObjects(Matching{objects:Union([Transition{result:@back(2), phase:Before}]), filter:$card_filter}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:[Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:$number}}]}, otherwise:Program{}}] */
@@ -5603,14 +5464,6 @@ spell_chosen_hand_cards_to_library ::= chosen_hand_cards_to_library "."
    The selection can move a card away; InZone retains only the observed cards still there. */
 /* @sem Instruction::[Effect{result:@mark, operation:Reveal{objects:Take{objects:Zone{scope:Players{zone:Library, players:One($player_ref)}, kind:Card, filter:Any}, count:$top_many, from:Top}}}, Effect{result:@next, operation:WithSelections{steps:[_{binding:@selection_id(0), chooser:Players(One(AbilityController)), objects:Matching{objects:InZone{objects:Observed(@marked), zone:Library}, filter:AllOf([$filter_phrase, AnyOf([CardType(Artifact), CardType(Battle), CardType(Creature), CardType(Enchantment), CardType(Land), CardType(Planeswalker)]), Property{property:ManaValue, test:NumberTest::Compare{comparison:LessOrEqual, value:$number}}])}, count:UpTo(Constant(1)), constraints:[]}], action:Move{objects:Prepared(@selection_id(0)), destination:$observed_entry_destination, qualifiers:[]}}}, Effect{result:@next, operation:ReorderLibrary{chooser:$player_ref, library_owner:$player_ref, objects:InZone{objects:Observed(@marked), zone:Library}, end:Bottom, order:$library_order}}] */
 player_reveal_selection_bottom ::= player_ref "reveals" "the" "top" top_many "of" "their" "library" "." "you" "may" "put" "a" filter_phrase "card" "with" "mana" "value" number "or" "less" "from" "among" "them" observed_entry_destination "." "that" "player" "puts" "the" "rest" "on" "the" "bottom" "of" "their" "library" library_order
-
-/* The selected card, its hand destination, and shuffle belong to this search. */
-/* @sem Instruction::[Effect{result:@mark, operation:$search_single_library}, Effect{result:@next, operation:$found_it_hand}, ...$search_shuffle] */
-search_single_hand_shuffle ::= search_single_library "," found_it_hand search_shuffle
-
-/* Compose the search episode with a separate change of control. */
-/* @sem Program::Program{instructions:[...$search_single_hand_shuffle, Effect{result:@next, operation:$opponent_gains_control}]} */
-program_search_hand_then_opponent_control ::= search_single_hand_shuffle "." opponent_gains_control
 
 /* A single card choice with an exact mana value is shared by ordinary and
    repeated searches. */
@@ -5761,19 +5614,8 @@ revealed_distinct_choice_hand ::= revealed_color_pair_constraint "." "put" "the"
 /* @sem Instruction::[Effect{result:@mark, operation:$reveal_top}, ...$revealed_distinct_choice_hand, $dig_rest_and] */
 dig_reveal_distinct_choice ::= reveal_top "." revealed_distinct_choice_hand dig_rest_and
 
-/* A reveal-until observation supplies the following characteristic change and
-   the library reorder. The whole contract retains its producer for printing. */
-/* @sem Instruction::[Effect{result:@mark, operation:$reveal_until_stat_head}, Effect{result:@next, operation:$revealed_stat_effect}, Effect{result:@next, operation:ReorderLibrary{chooser:AbilityController, library_owner:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, end:Bottom, order:$library_order}}] */
-reveal_until_stat_reorder ::= reveal_until_stat_head "." revealed_stat_effect "." "put" "the" "revealed" "cards" "on" "the" "bottom" "of" "your" "library" library_order
-
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(One(Source)), changes:[SetBasePowerToughness{power:Some(Multiply([$revealed_stat_factor, Earlier{what:Revealed, measure:Of(Power)}])), toughness:None}, SetBasePowerToughness{power:None, toughness:Some(Multiply([$revealed_stat_factor_2, Earlier{what:Revealed, measure:Of(Toughness)}]))}], duration:$duration, evaluation:Snapshot} */
-revealed_stat_effect ::= duration "," "this" "creature's" "base" "power" "becomes" revealed_stat_factor "that" "card's" "power" "and" "its" "base" "toughness" "becomes" revealed_stat_factor "that" "card's" "toughness"
-
 /* @sem Expr::Constant(2) */
 revealed_stat_factor ::= "twice"
-
-/* @sem Operation::RevealUntil{library:AbilityController, filter:$filter_phrase, count:$counter_amount} */
-reveal_until_stat_head ::= reveal_until_your_library counter_amount filter_phrase "card"
 
 /* The consumer is only available inside this scoped mill-and-move sequence. */
 /* @sem Instruction::[...$mill_hand_origin, ...$mill_hand_choices, If{condition:$mill_hand_none, then:Program{instructions:$conjoined}, otherwise:Program{}}] */
@@ -5907,9 +5749,6 @@ shuffle_revealed_other_cards ::= "shuffle" "all" "other" "cards" "revealed" "thi
 /* @prefer always */
 instructions_may_reveal_shuffle ::= "you" "may" reveal_matching_move_shuffle
 
-/* @sem Instruction::[$target_opponent_mill_cards] */
-clause_target_opponent_mill ::= target_opponent_mill_cards
-
 /* The observed collection is the receipt of this immediately adjacent reveal. */
 /* @sem Instruction::[Effect{result:@mark, operation:$players_reveal_tops}, If{condition:Compare{left:CountObjects(Matching{objects:Observed(@marked), filter:Shares{property:CardTypes, with:$object_ref}}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}, then:Program{instructions:$conjoined}, otherwise:Program{instructions:$conjoined_2}}] */
 instructions_reveal_shared_type_otherwise ::= players_reveal_tops "." "if" "any" "of" "those" "cards" "shares" "a" "card" "type" "with" object_ref "," conjoined "." "otherwise" "," conjoined
@@ -5969,20 +5808,6 @@ search_hand_shuffle_random_discard ::= search_unrestricted_up_to "," "put" "them
 /* @sem Operation::Search{searcher:AbilityController, library_owner:AbilityController, choices:[_{filter:Any, count:AsManyAsCan($count)}]} */
 search_unrestricted_up_to ::= "search" "your" "library" "for" "up" "to" count "cards"
 
-/* The inspected top card stays in the same library until the optional entry
-   payment or its declined fallback. The subtype disjunction and card type
-   remain independent, printable operands. */
-/* @sem Instruction::[...$top_card_look, Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[PlayerAction{player:AbilityController, body:Program{instructions:[Effect{result:@next, operation:MoveTopCard{actor:One(AbilityController), cards:@and($look_entry_subtype_list, $noun), destination:Battlefield{controller:Owner, arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}}}]}}]}, optional:true}}, If{condition:Not(PaymentChosen(@marked)), then:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:Move{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}, destination:Library{position:Bottom, order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]}}]}}]}, otherwise:Program{}}] */
-instructions_look_filtered_entry_or_bottom ::= top_card_look "if" "it's" "a" look_entry_subtype_list noun "card" "," "you" "may" "put" "it" "onto" "the" "battlefield" "." "if" "you" "don't" "put" "the" "card" "onto" "the" "battlefield" "," "you" "may" "put" "it" "on" "the" "bottom" "of" "your" "library"
-
-look_entry_subtype_list ::= look_entry_subtype_more | look_entry_subtype_last
-
-/* @sem ObjectFilter::@or($subtype_spelled, $look_entry_subtype_list) */
-look_entry_subtype_more ::= subtype_spelled "," look_entry_subtype_list
-
-/* @sem ObjectFilter::@or($subtype_spelled, $subtype_spelled_2) */
-look_entry_subtype_last ::= subtype_spelled ","? "or" subtype_spelled
-
 /* The condition governs the complete random selection and move. */
 /* @prefer always */
 /* @sem Instruction::[If{condition:$condition, then:Program{instructions:$instead_seek_action}, otherwise:Program{}}] */
@@ -6023,7 +5848,7 @@ clause_each_life_total_literal ::= possessive_loop_players "life" "total" "becom
 /* @sem $player_ref */
 exile_until_player_prefix ::= player_ref "exiles" "cards" "from" "the" "top" "of" "their" "library" "until" "they" "exile"
 
-exile_until_player_filter ::= mill_test_card_filter | shuffle_reveal_card_an | exile_until_player_filter_an_pair
+exile_until_player_filter ::= mill_test_card_filter | shuffle_reveal_card_an
 
 /* @sem Operation::ExileLibraryUntil{actor:$exile_until_player_prefix, library:$exile_until_player_prefix, stop:Matching{filter:$exile_until_player_filter, count:Constant(1)}} */
 exile_until_player_stop ::= exile_until_player_prefix exile_until_player_filter
@@ -6053,23 +5878,12 @@ searched_opponent_partition_hand ::= "an" "opponent" "chooses" value "of" "those
 /* @sem Operation::Search{searcher:AbilityController, library_owner:AbilityController, choices:[$search_choice_filtered, ...$search_filtered_three]} */
 search_four_choices ::= "search" "your" "library" "for" search_choice_filtered "," search_filtered_three
 
-/* Follow-ups refer to the complete selection produced by the search. */
-/* @sem Instruction::[Effect{result:@mark, operation:$search_four_choices}, Effect{result:@next, operation:$found_those_reveal}, ...$search_plural_follow] */
-clause_search_four_choices ::= search_four_choices "." found_those_reveal search_plural_follow
-
 /* The snapshot and subsequent shuffle refer to the very slice just looked at. */
 /* @sem Instruction::[Effect{result:@next, operation:LookAt{player:AbilityController, objects:$face_down_pile_library_cards}}, Effect{result:@mark, operation:NoteObjects{objects:InZone{objects:$face_down_pile_library_cards, zone:Library}}}, ...$last_look_shuffle_top] */
 instructions_look_shuffle_last ::= "look" "at" face_down_pile_library_cards "." last_look_shuffle_top
 
-/* Bind both inspections to the same slice and retain it across the repeat and shuffle. */
-/* @sem Instruction::[Effect{result:@next, operation:LookAt{player:AbilityController, objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:@agree($count_plural, $count_plural_2), from:Top}}}, Repeatable{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[Life($number)]}, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:ReorderLibrary{chooser:AbilityController, library_owner:AbilityController, objects:InZone{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:@agree($count_plural, $count_plural_2), from:Top}, zone:Library}, end:Bottom, order:Chosen}}, Effect{result:@next, operation:LookAt{player:AbilityController, objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:@agree($count_plural, $count_plural_2), from:Top}}}, Effect{result:@next, operation:RepeatProcess}]}, otherwise:Program{}}]}, Effect{result:@mark, operation:NoteObjects{objects:InZone{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:@agree($count_plural, $count_plural_2), from:Top}, zone:Library}}}, ...$last_look_shuffle_top] */
-instructions_repeat_look_shuffle ::= "look" "at" "the" "top" count_plural "cards" "of" "your" "library" "." "as" "many" "times" "as" "you" "choose" "," "you" "may" "pay" number "life" "," "put" "those" "cards" "on" "the" "bottom" "of" "your" "library" "in" "any" "order" "," "then" "look" "at" "the" "top" count_plural "cards" "of" "your" "library" "." last_look_shuffle_top
-
 /* @sem Instruction::[Effect{result:@next, operation:Shuffle{players:One(AbilityController), excluding:Selected(@marked)}}, Effect{result:@next, operation:ReorderLibrary{chooser:AbilityController, library_owner:AbilityController, objects:Selected(@marked), end:Top, order:Chosen}}] */
 last_look_shuffle_top ::= "then" "shuffle" "and" "put" "the" "last" "cards" "you" "looked" "at" "this" "way" "on" "top" "in" "any" "order"
-
-/* @sem %spell($instructions_repeat_look_shuffle) */
-spell_repeat_look_shuffle ::= instructions_repeat_look_shuffle "."
 
 /* @sem %spell($instructions_look_shuffle_last) */
 spell_look_shuffle_last ::= instructions_look_shuffle_last "."
@@ -6086,17 +5900,6 @@ spell_search_reveal_followup_shuffle ::= search_single_reveal_it "." operation "
    movement excludes exactly the cards moved by the first. */
 /* @sem Instruction::[Effect{result:@mark, operation:$reveal_top}, Effect{result:@next, operation:Move{objects:Matching{objects:InZone{objects:Observed(@marked), zone:Library}, filter:Chosen(CardName)}, destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:Move{objects:InZone{objects:Difference{objects:Observed(@marked), excluding:Union([Transition{result:@prior, phase:Before}])}, zone:Library}, destination:OwnersGraveyard(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
 reveal_chosen_name_hand_graveyard ::= reveal_top "." "put" "all" "cards" "with" "the" "chosen" "name" "from" "among" "them" "into" "your" "hand" "and" "the" "rest" "into" "your" "graveyard"
-
-/* The revealed top card, optional entry, and fallback are one contract.
-   The entry's eligibility and both destinations remain current operands. */
-/* @sem Instruction::[Effect{result:@next, operation:Reveal{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}}}, Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[PlayerAction{player:AbilityController, body:Program{instructions:[Effect{result:@next, operation:MoveTopCard{actor:One(AbilityController), cards:$a_card_value_limit, reveal:false, destination:$top_card_battlefield}}]}}]}, optional:true}}, If{condition:Not(PaymentChosen(@marked)), then:Program{instructions:$revealed_top_fallback}, otherwise:Program{}}] */
-clause_reveal_top_optional_entry_fallback ::= "reveal" "the" "top" "card" "of" "your" "library" "." "you" "may" "put" "that" "card" top_card_battlefield "if" "it's" a_card_value_limit "." "otherwise" "," revealed_top_fallback
-
-revealed_top_fallback ::= revealed_top_fallback_that | revealed_top_fallback_it
-
-/* @prefer always */
-/* @sem Instruction::[Effect{result:@next, operation:Move{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}, destination:$top_reveal_destination, qualifiers:[]}}] */
-revealed_top_fallback_that ::= "put" "that" "card" top_reveal_destination
 
 /* @sem Instruction::[Effect{result:@next, operation:Move{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}, destination:$top_reveal_destination, qualifiers:[]}}] */
 revealed_top_fallback_it ::= "put" "it" top_reveal_destination
@@ -6229,11 +6032,6 @@ clause_shuffle_hand_owned_permanents_draw ::= players_singular "shuffles" "all" 
 /* Each player's choice and arrival controller refer to that same player. */
 /* @sem Instruction::[ForEachPlayer{players:$hand_entry_players, binding:0, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:Bound(0), objects:Zone{scope:Players{zone:Hand, players:One(Bound(0))}, kind:Card, filter:$card_filter}, count:AnyNumber}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Battlefield{controller:Player(Bound(0)), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}]}}] */
 clause_each_any_hand_entry ::= hand_entry_players "may" "put" "any" "number" "of" card_filter "cards" "from" "their" "hand" "onto" "the" "battlefield"
-
-/* Continue the two-phase shuffle with the next sentence. */
-/* @prefer always */
-/* @sem %sequence($clause_shuffle_hand_owned_permanents_draw, $instructions) */
-instructions_shuffle_hand_owned_permanents_draw ::= clause_shuffle_hand_owned_permanents_draw "." instructions
 
 /* Both conditional branches retain their own reveal, selection, and move receipts. */
 /* @sem %unlabelled($dig_conditional_reveal_selection_paragraph) */
@@ -6427,10 +6225,6 @@ conditional_hand_them ::= "put" number "of" "them" "into" "your" "hand"
 /* @sem Instruction::[If{condition:$condition_control_more_each_other, then:_{instructions:[Effect{result:@next, operation:$look_top_spelled_count}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@prior), zone:Library}, count:AsManyAsCan($conditional_hand_those), constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:ReorderLibrary{chooser:AbilityController, library_owner:AbilityController, objects:InZone{objects:Difference{objects:Observed(@back(4)), excluding:Union([Transition{result:@prior, phase:Before}])}, zone:Library}, end:Bottom, order:Chosen}}]}, otherwise:_{instructions:[Effect{result:@next, operation:$look_top_spelled_count}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@prior), zone:Library}, count:AsManyAsCan($conditional_hand_them), constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:ReorderLibrary{chooser:AbilityController, library_owner:AbilityController, objects:InZone{objects:Difference{objects:Observed(@back(4)), excluding:Union([Transition{result:@prior, phase:Before}])}, zone:Library}, end:Bottom, order:Chosen}}]}}] */
 dig_look_conditional_choice ::= look_top_spelled_count "." "if" condition_control_more_each_other "," conditional_hand_those "." "otherwise" "," conditional_hand_them "." "then" "put" "the" "rest" "on" "the" "bottom" "of" "your" "library" "in" "any" "order"
 
-/* Both alternatives describe cards selected from the immediately preceding mill. */
-/* @sem ObjectFilter::AnyOf([$filter_phrase, $filter_phrase_2]) */
-mill_take_either_card ::= ("a" | "an") filter_phrase "card" "or" filter_phrase "card"
-
 /* @sem () */
 mill_take_origin_cards_milled ::= "from" "among" "the" "cards" "milled" "this" "way"
 
@@ -6466,11 +6260,7 @@ revealed_top_cast_decline ::= top_reveal_put | independent_top_continuation
 revealed_name_in_graveyard ::= "it" "has" "the" "same" "name" "as" a_card "in" "your" "graveyard"
 
 /* Branches retain either the observation or their independently parsed operands. */
-reveal_name_branch ::= reveal_name_observed_branch | program
-
-/* @prefer always */
-/* @sem %program($observed_top_reveal_branch) */
-reveal_name_observed_branch ::= observed_top_reveal_branch
+reveal_name_branch ::= program
 
 /* @sem Instruction::[Effect{result:@mark, operation:Reveal{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}}}, If{condition:Compare{left:CountObjects(Matching{objects:Observed(@marked), filter:$revealed_name_in_graveyard}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}, then:$reveal_name_branch, otherwise:$reveal_name_branch_2}] */
 instructions_top_reveal_name_branch ::= "reveal" "the" "top" "card" "of" "your" "library" "." "if" revealed_name_in_graveyard "," reveal_name_branch "." "otherwise" "," reveal_name_branch
@@ -6646,11 +6436,6 @@ triggered_combat_exile_gain_cast ::= "whenever" event_combat_damage_player "," e
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Property{property:ManaValue, test:NumberTest::Compare{comparison:Equal, value:ObjectProperty{object:$object_ref, property:ManaValue, information:CurrentOrLastKnown}}}}, count:AsManyAsCan($card_count), constraints:[AtRandom]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
 clause_seek_same_mana ::= "seek" card_count "with" "the" "same" "mana" "value" "as" object_ref
 
-/* The permission and its immediately preceding top-library exile are one
-   receipt-scoped program; the inverse checks both actions together. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:$exile_top_cards_of_your_library}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:Transition{result:@prior, phase:After}, origins:CardPlayOrigins([Exile]), action:PlayLand, filter:Any}), PlayerRule(PlayPermission{cards:Transition{result:@prior, phase:After}, origins:CardPlayOrigins([Exile]), action:CastSpell, filter:Any})], duration:$this_duration, evaluation:LiveObjects}}]} */
-program_top_exile_play_those ::= exile_top_cards_of_your_library "." "you" "may" "play" "those" "cards" this_duration "."
-
 /* A paid look and partition share the same observation and move receipts. */
 /* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$pay_mana, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:$look_paid_other_partition}, otherwise:Program{}}] */
 clause_paid_look_hand_split ::= "you" "may" pay_mana "." "if" "you" "do" "," look_paid_other_partition
@@ -6670,13 +6455,10 @@ mill_receipt_payment ::= "mill" mill_receipt_amount
 
 mill_receipt_amount ::= mill_cast_event_amount | card_count
 
-/* @sem $milled_return_filter */
-mill_receipt_card_a ::= "a" milled_return_filter
-
 /* @sem ObjectFilter::CardType(Artifact) */
 mill_receipt_card_artifact ::= "an" "artifact"
 
-mill_receipt_card_filter ::= mill_receipt_card_a | mill_receipt_card_artifact
+mill_receipt_card_filter ::= mill_receipt_card_artifact
 
 /* Keep the observed library slice, its two piles, the exiled pile and the
    remaining selection together. The remaining observed cards stay in the
@@ -7017,11 +6799,6 @@ look_put_split_ordered ::= look_put_hand "and" rest_bottom
 
 /* @sem %mark_and_continue($look_top, $look_put_split_ordered) */
 look_put_ordered ::= look_top "." look_put_split_ordered
-
-/* A look-and-hand split can be followed by an independent life change. */
-/* @prefer always */
-/* @sem %sequence($look_put_ordered, $clause_you_life) */
-look_put_more ::= look_put_ordered "." clause_you_life
 
 /* Each alternative independently describes the same single card. */
 /* @sem ObjectFilter::AnyOf(@unordered([$card_filter, $card_filter_2, $card_filter_3])) */
@@ -7773,14 +7550,10 @@ search_singular_filtered_phrase ::= "search" "your" "library" "for" "a" filter_p
 /* @sem Instruction::[If{condition:$condition, then:Program{instructions:[Effect{result:@mark, operation:$search_singular_filtered_phrase_2}, Effect{result:@next, operation:Reveal{objects:Selected(@prior)}}, Effect{result:@next, operation:Move{objects:Selected(@marked), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:Shuffle{players:One(AbilityController)}}]}, otherwise:Program{instructions:[Effect{result:@mark, operation:$search_singular_filtered_phrase}, Effect{result:@next, operation:Reveal{objects:Selected(@prior)}}, Effect{result:@next, operation:Move{objects:Selected(@marked), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:Shuffle{players:One(AbilityController)}}]}}] */
 instructions_conditional_search_hand ::= search_singular_filtered_phrase "." "if" condition "," "instead" search_singular_filtered_phrase "." "reveal" "that" "card" "," "put" "it" "into" "your" "hand" "," "then" "shuffle"
 
-/* This anaphoric action is used only after an explicit source-creature condition. */
-/* @sem Operation::Move{objects:One(Source), destination:Library{position:Shuffled, order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]} */
-owner_shuffles_condition_source ::= "its" "owner" "shuffles" "it" "into" "their" "library"
-
 /* @sem Ability::Triggered{event:$turn_event, intervening_if:$condition_source_attacked_or_blocked_this_turn, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$source_owner_library_action}]}} */
 triggered_source_combat_owner_shuffle ::= "at" turn_event "," "if" condition_source_attacked_or_blocked_this_turn "," source_owner_library_action "."
 
-source_owner_library_action ::= owner_shuffles_condition_source | owner_puts_condition_source_on_top
+source_owner_library_action ::= owner_puts_condition_source_on_top
 
 /* @sem Operation::Move{objects:One(Source), destination:Library{position:Top, order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]} */
 owner_puts_condition_source_on_top ::= "its" "owner" "puts" "it" "on" "top" "of" "their" "library"
@@ -8012,16 +7785,6 @@ guess_otherwise_program ::= guess_you_and_clause | program
 /* @sem Program::Program{instructions:[...$clause_you, ...$clause]} */
 guess_you_and_clause ::= clause_you "and" clause
 
-/* A foreign search, selected-card exile, and shuffle share the library owner. */
-/* @sem SearchChoice::SearchChoice{filter:Any, count:AsManyAsCan($card_count)} */
-foreign_search_bounded_cards ::= card_count
-
-/* @sem Instruction::[Effect{result:@mark, operation:Search{searcher:AbilityController, library_owner:$target_possessive, choices:[$foreign_search_bounded_cards]}}, Effect{result:@next, operation:Move{objects:Selected(@marked), destination:Exile{visibility:FaceUp, arrival:ExileArrival{}}, qualifiers:[]}}, Effect{result:@next, operation:Shuffle{players:One($target_possessive)}}] */
-search_foreign_counted_exile_shuffle ::= "search" target_possessive "library" "for" foreign_search_bounded_cards "and" "exile" "them" "." "then" "that" "player" "shuffles"
-
-/* @sem Ability::Triggered{event:$event_clause, intervening_if:$trigger_condition, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:$search_foreign_counted_exile_shuffle}} */
-triggered_if_foreign_search_exile ::= event_clause "," "if" trigger_condition "," search_foreign_counted_exile_shuffle "."
-
 /* Partition an observation of at most three cards into a hand choice, a
    bottom choice, and an exile remainder. Both departures are retained. */
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:AsManyAsCan(Constant(1)), constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Difference{objects:Observed(@marked), excluding:Union([Transition{result:@prior, phase:Before}])}, zone:Library}, count:AsManyAsCan(Constant(1)), constraints:[]}}, Effect{result:@next, operation:ReorderLibrary{chooser:AbilityController, library_owner:AbilityController, objects:Selected(@prior), end:Bottom, order:Chosen}}, Effect{result:@next, operation:Move{objects:InZone{objects:Difference{objects:Observed(@marked), excluding:Union([Transition{result:@back(4), phase:Before}, Transition{result:@prior, phase:Before}])}, zone:Library}, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}] */
@@ -8065,11 +7828,6 @@ observed_entry_choice ::= "put" "any" "number" "of" filter_phrase "cards" "from"
 look_event_slice ::= "look" "at" "that" "many" "cards" "from" "the" "top" "of" "your" "library"
 
 look_partition_slice ::= look_event_slice | look_top_spelled_count
-
-/* The target's controller chooses whether to search even when a legal
-   target survives the destruction. The search, move, and shuffle share the decision. */
-/* @sem Instruction::[Effect{result:@next, operation:Destroy{objects:One($target_up_to_one), regeneration:true}}, Optional{decider:ControllerOf($target_up_to_one), body:Program{instructions:[Effect{result:@next, operation:Search{searcher:ControllerOf($target_up_to_one), library_owner:ControllerOf($target_up_to_one), choices:[_{filter:$filter_phrase, count:UpTo(Constant(1))}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Battlefield{controller:Player(ControllerOf($target_up_to_one)), arrival:$search_option_entry}, qualifiers:[]}}, Effect{result:@next, operation:Shuffle{players:One(ControllerOf($target_up_to_one))}}]}}] */
-instructions_destroy_optional_target_controller_search ::= "destroy" target_up_to_one "." "its" "controller" "may" "search" "their" "library" "for" "a" filter_phrase "card" "," "put" "it" search_option_entry "," "then" "shuffle"
 
 /* The three-card partition has two explicit selections and one remaining card.
    The producer is fixed here because the final singular wording needs that proof. */
@@ -8145,14 +7903,6 @@ split_other_search_many ::= "each" "other" "player" "searches" "their" "library"
 
 /* @sem Instruction::[Effect{result:@mark, operation:$search_library_for_cards}, Effect{result:@next, operation:Move{objects:Selected(@marked), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:Shuffle{players:One(AbilityController)}}] */
 split_controller_search ::= "you" search_library_for_cards "and" "put" "them" "into" "your" "hand"
-
-/* The observation and its optional bottom movement form one scoped producer. */
-/* @sem Instruction::[Effect{result:@mark, operation:$look_top}, Effect{result:@next, operation:Move{objects:InZone{objects:Observed(@marked), zone:Library}, destination:Library{position:Bottom, order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]}}, If{condition:Not(Outcome(CostPaid)), then:Program{}, otherwise:Program{}}] */
-look_optional_observed_bottom ::= look_top "." "you" "may" "put" "those" "cards" "on" "the" "bottom" "of" "your" "library" "in" "any" "order"
-
-/* The choice branches retain independent programs and the preceding group. */
-/* @sem Ability::Spell{announcement:@announcement, body:Program{instructions:[...$look_optional_observed_bottom, If{condition:Outcome(CostPaid), then:$program_plain, otherwise:$program_plain_2}]}} */
-spell_observed_bottom_choice ::= look_optional_observed_bottom "." "if" "you" "do" "," program_plain "." "otherwise" "," program_plain "."
 
 /* A three-card slice divided into three singleton destinations. The singleton
    bottom wording is scoped to this exact producer and the two singleton choices. */
@@ -8293,14 +8043,6 @@ clause_search_revealed_cast_origin ::= search_single_library "," "reveal" "it" "
 /* @sem ObjectFilter::AnyOf([AllOf([$filter_phrase, HasActivatedAbility(Mana)]), $filter_phrase_2]) */
 search_filter_mana_ability_or ::= filter_phrase "card" "with" "a" "mana" "ability" "or" "a" filter_phrase "card"
 
-/* Keep the separate-sentence spelling for this observed attacking entry. */
-/* @prefer always */
-/* @sem Instruction::[Effect{result:@mark, operation:$look_top}, ...$dig_put_may_attacking, $dig_rest_put] */
-dig_look_attacking_split ::= look_top "." dig_put_may_attacking "." dig_rest_put
-
-/* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Matching{objects:InZone{objects:Observed(@marked), zone:Library}, filter:$a_card}, count:UpTo(Constant(1)), constraints:[CanMoveTo{destination:$until_battlefield_tapped_attacking}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:$until_battlefield_tapped_attacking, qualifiers:[]}}] */
-dig_put_may_attacking ::= "you" "may" "put" a_card "from" "among" "them" until_battlefield_tapped_attacking
-
 /* The inspected library slice and its exile receipt stay within one phrase. */
 /* @sem Instruction::[Effect{result:@next, operation:LookAt{player:AbilityController, objects:Take{objects:Zone{scope:Players{zone:Library, players:One($player_possessive)}, kind:Card, filter:Any}, count:$top_many, from:Top}}}, Effect{result:@next, operation:Move{objects:InZone{objects:Observed(@prior), zone:Library}, destination:Exile{visibility:FaceDown, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:Transition{result:@prior, phase:After}, origins:CardPlayOrigins([Exile]), action:Either, filter:Any, terms:Some(_{cost:Normal, spend_as:AnyType})})], duration:WhileAnyExiled(Transition{result:@prior, phase:After}), evaluation:LiveObjects}}] */
 clause_look_exile_play_any_type ::= "look" "at" "the" "top" top_many "of" player_possessive "library" "and" "exile" "those" "cards" "face" "down" "." "you" "may" "play" "those" "cards" "for" "as" "long" "as" "they" "remain" "exiled" "," "and" "mana" "of" "any" "type" "can" "be" "spent" "to" "cast" "them"
@@ -8368,19 +8110,9 @@ instructions_destroy_target_player_basic_type ::= "destroy" target_object "." "t
 /* @sem Instruction::[Effect{result:@next, operation:Destroy{objects:One($target_object), regeneration:true}}, Optional{decider:ControllerOf(Target{slot:@last_slot, index:0}), body:Program{instructions:[Group(Program{instructions:[Effect{result:@next, operation:Search{searcher:ControllerOf(Target{slot:@last_slot, index:0}), library_owner:ControllerOf(Target{slot:@last_slot, index:0}), choices:[_{filter:$a_card_basic_type, count:UpTo(Constant(1))}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Battlefield{controller:Player(ControllerOf(Target{slot:@last_slot, index:0})), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:Shuffle{players:One(ControllerOf(Target{slot:@last_slot, index:0}))}}]})]}}] */
 instructions_destroy_target_player_basic_type_grouped ::= "destroy" target_object "." "that" "player" "may" "search" "their" "library" "for" a_card_basic_type "," "put" "it" "onto" "the" "battlefield" "," "then" "shuffle"
 
-/* A two-type stopping condition retains each current type operand. */
-/* exile_until_vowel_type is shared as spell_type_after_an. */
-exile_until_card_type ::= spell_instant | spell_sorcery | noun_artifact | noun_creature | noun_enchantment | noun_land | noun_planeswalker | noun_battle
-/* @sem ObjectFilter::AnyOf([$spell_type_after_an, $exile_until_card_type]) */
-exile_until_player_filter_an_pair ::= "an" spell_type_after_an "or" exile_until_card_type "card"
-
 /* Both consumers are scoped to this reveal-and-exile producer without altering shared clause_player_exile_until_observed. */
 /* @sem Instruction::[Effect{result:@mark, operation:$exile_until_player_stop}, Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:ExileUntilMatches(@marked), count:Exactly(Constant(1)), terms:PlayTerms{cost:Free}}}]}}, Effect{result:@next, operation:Move{objects:InZone{objects:Transition{result:@marked, phase:After}, zone:Exile}, destination:Library{position:BottomRandom, order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]}}] */
 player_exile_until_cast_bottom ::= exile_until_player_stop "." "you" "may" "cast" "that" "card" "without" "paying" "its" "mana" "cost" "." "then" "that" "player" "puts" "the" "exiled" "cards" "that" "weren't" "cast" "this" "way" "on" "the" "bottom" "of" "their" "library" "in" "a" "random" "order"
-
-/* The reveal, exile, shuffle, and free cast share the same activation-cost mana-value filter and library owner. */
-/* @sem Instruction::[Effect{result:@next, operation:RevealUntil{library:$reveal_until_named_player, filter:$reveal_until_mana_quality, count:$card_count}}, Effect{result:@mark, operation:Move{objects:Matching{objects:Observed(@prior), filter:$reveal_until_mana_quality}, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:Shuffle{players:One($reveal_until_named_player)}}, Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:One(Result{result:@marked, phase:After, index:0}), count:Exactly(Constant(1)), terms:PlayTerms{cost:Free}}}]}}] */
-instructions_reveal_until_exile_cast ::= reveal_until_named_player "reveals" "cards" "from" "the" "top" "of" "their" "library" "until" "they" "reveal" card_count reveal_until_mana_quality "." "exile" "that" "card" "," "then" "that" "player" "shuffles" "." "you" "may" "cast" "that" "exiled" "card" "without" "paying" "its" "mana" "cost"
 
 /* Prefer "this spell was bargained" over "it's bargained" in conditional deeper-look spells. */
 look_hand_bottom_condition ::= look_hand_bottom_bargained | condition
@@ -8458,18 +8190,6 @@ clause_seek_source_counters_exile_face_down ::= "seek" "a" "card" "with" "mana" 
 /* @prefer always */
 /* @sem Instruction::[If{condition:ObjectMatches{object:EventSubject, filter:InZone(Shared(Battlefield))}, then:Program{instructions:[Effect{result:@next, operation:Search{searcher:AbilityController, library_owner:AbilityController, choices:[_{filter:AllOf([@agree($subtype, @agree($subtype_2, $subtype_3)), CouldEnchant(One(EventSubject))]), count:UpTo(Constant(1))}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[AttachedTo(EventSubject)]}}, qualifiers:[]}}, Effect{result:@next, operation:Shuffle{players:One(AbilityController)}}]}, otherwise:Program{instructions:[Effect{result:@next, operation:Search{searcher:AbilityController, library_owner:AbilityController, choices:[_{filter:AllOf([@agree($subtype, @agree($subtype_2, $subtype_3)), CouldEnchant(One(EventSubject))]), count:UpTo(Constant(1))}]}}, Effect{result:@next, operation:Reveal{objects:Selected(@prior)}}, Effect{result:@next, operation:Move{objects:Selected(@back(3)), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:Shuffle{players:One(AbilityController)}}]}}] */
 clause_search_enchant_battlefield_or_hand ::= "search" "your" "library" "for" "an" subtype "card" "that" "could" "enchant" "it" "." "if" self_holder_text "is" "still" "on" "the" "battlefield" "," "put" "that" subtype "card" "onto" "the" "battlefield" "attached" "to" "it" "." "otherwise" "," "reveal" "the" subtype "card" "and" "put" "it" "into" "your" "hand" "." "then" "shuffle"
-
-/* Reveal and exile the matching card as one producer; its filter is shared,
-   and the named library owner performs the shuffle. */
-/* @sem Instruction::[Effect{result:@mark, operation:RevealUntil{library:$reveal_until_other_prefix, filter:$reveal_until_card_quality, count:Constant(1)}}, Effect{result:@next, operation:Move{objects:Matching{objects:Observed(@marked), filter:$reveal_until_card_quality}, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:Shuffle{players:One($reveal_until_other_prefix)}}] */
-reveal_matching_exile_shuffle ::= reveal_until_other_prefix "a" "card" reveal_until_card_quality "." "exile" "that" "card" "," "then" "that" "player" "shuffles"
-
-/* @sem Instruction::[...$reveal_matching_exile_shuffle, Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:$revealed_exile_free_cast}]}}] */
-reveal_matching_exile_shuffle_more ::= reveal_matching_exile_shuffle "." "you" "may" revealed_exile_free_cast
-
-/* The shuffle intervenes, so the card is the preceding matching exile's arrival. */
-/* @sem Operation::PlayCards{actor:One(AbilityController), action:CastSpell, cards:One(Result{result:@back(3), phase:After, index:0}), count:Exactly(Constant(1)), terms:PlayTerms{cost:Free}} */
-revealed_exile_free_cast ::= "cast" "that" "exiled" "card" "without" "paying" "its" "mana" "cost"
 
 /* The event player owns the searched library and performs its shuffle.
    The selection and shuffle remain part of the same search episode. */
@@ -8609,10 +8329,6 @@ spell_look_hidden_exile_cast_or_hand ::= look_top "." look_exile_one_among_face_
 /* @sem Instruction::[Effect{result:@mark, operation:$search_single_library}, Effect{result:@next, operation:Reveal{objects:Selected(@marked)}}, Effect{result:@next, operation:Move{objects:Selected(@marked), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, If{condition:Compare{left:CountObjects(Matching{objects:Selected(@marked), filter:$search_selected_trait}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:$program, otherwise:_{}}, Effect{result:@next, operation:Shuffle{players:One(AbilityController)}}] */
 clause_search_reveal_hand_if_card ::= search_single_library "," "reveal" "it" "," "and" "put" "it" "into" "your" "hand" "." "if" "that" "card" "is" search_selected_trait "," program "." "then" "shuffle"
 
-/* A searched card may be constrained by a counter-derived mana value. */
-/* @sem SearchChoice::SearchChoice{filter:AllOf([$filter_phrase, Property{property:ManaValue, test:NumberTest::Compare{comparison:Equal, value:CountCounters(_{recipients:Objects($affected), kind:$counter_kind, information:CurrentOrLastKnown})}}]), count:UpTo($counter_a)} */
-search_choice_counter_mana_value ::= counter_a filter_phrase "card" "with" "mana" "value" "equal" "to" "the" "number" "of" counter_kind "counters" "on" affected
-
 search_selected_trait ::= adjective_legendary | adjective_nonlegendary | adjective_snow
 
 /* A one-card reveal tests a creature before its battlefield move.  The later
@@ -8735,9 +8451,6 @@ look_permanent_value_entry_remainder ::= "you" "may" "put" counter_amount filter
 
 /* @sem %mark_and_continue($look_top_counter_quantity, $look_permanent_value_entry_remainder) */
 instructions_library_counter_look ::= look_top_counter_quantity "." look_permanent_value_entry_remainder
-
-/* @sem %then($clause_before_then, $instructions_library_counter_look) */
-instructions_then_library_observation ::= clause_before_then "." "then" instructions_library_counter_look
 
 /* The event's mana value qualifies the stopping card, and the exile receipt
    identifies that same card in following instructions. */
@@ -8889,13 +8602,6 @@ dig_look_any_hand_loss ::= dig_look_any_hand_graveyard "." observed_hand_move_li
 /* @sem @and($card_filter, ObjectFilter::SharesNameWithAny(Zone(_{scope:Players{zone:Graveyard, players:One($player_possessive)}, kind:Card, filter:Any}))) */
 search_filter_same_name_graveyard ::= card_filter "card" "with" "the" "same" "name" "as" "a" "card" "in" player_possessive "graveyard"
 
-/* A top-library exile and the permission that uses its actual arrival receipt. */
-/* @sem Instruction::[Effect{result:@mark, operation:$exile_top_cards_of_your_library}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:Transition{result:@marked, phase:After}, origins:CardPlayOrigins([Exile]), action:PlayLand, filter:Any}), PlayerRule(PlayPermission{cards:Transition{result:@marked, phase:After}, origins:CardPlayOrigins([Exile]), action:CastSpell, filter:Any})], duration:$this_duration, evaluation:LiveObjects}}] */
-exile_top_play_both_actions ::= exile_top_cards_of_your_library "." "you" "may" "play" "those" "cards" this_duration
-
-/* @sem %trigger_instructions($event_clause, $exile_top_play_both_actions) */
-triggered_exile_top_play_both_actions ::= event_clause "," exile_top_play_both_actions "."
-
 /* The look, singular exile and permission share one library query and one
    immediately produced exile arrival. */
 /* linked_look_event_owner is shared as look_exile_event_owner. */
@@ -8961,10 +8667,6 @@ program_hidden_own_library_card ::= "exile" "the" ordered_end "card" "of" "your"
 
 /* @sem %trigger($turn_event, $program_hidden_own_library_card) */
 triggered_hidden_own_library_card ::= "at" turn_event "," program_hidden_own_library_card
-
-/* Keep the observed slice, selected cards and movement receipt in one contract. */
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:$look_top_spelled_count}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Matching{objects:InZone{objects:Observed(@marked), zone:Library}, filter:$filter_phrase}, count:AnyNumber, constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Reveal{objects:Selected(@prior)}}, Effect{result:@next, operation:Move{objects:Selected(@back(3)), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:ReorderLibrary{chooser:AbilityController, library_owner:AbilityController, objects:InZone{objects:Difference{objects:Observed(@marked), excluding:Union([Transition{result:@prior, phase:Before}])}, zone:Library}, end:Bottom, order:$library_order}}]} */
-program_look_reveal_any_hand_bottom ::= look_top_spelled_count "." "you" "may" "reveal" "any" "number" "of" filter_phrase "cards" "from" "among" "them" "and" "put" "them" "into" "your" "hand" "." "put" "the" "rest" "on" "the" "bottom" "of" "your" "library" library_order
 
 /* The target is established before its controller makes the optional search. */
 /* @sem Instruction::[Effect{result:@next, operation:Destroy{objects:One($target_object), regeneration:true}}, $target_controller_optional_search] */
@@ -9042,11 +8744,6 @@ dig_any_existing_tail ::= search_filter_many "from" "among" "them" "and" "put" d
 /* @sem ObjectFilter::Chosen(CreatureType) */
 dig_any_chosen_type_tail ::= "cards" "of" "the" "chosen" "type" "from" "among" "them" "and" "put" "the" "revealed" "cards"
 
-/* A type choice can precede any supported look-and-partition. */
-/* @prefer always */
-/* @sem %effect_and_continue($choose_creature_type_plain, $dig_look_split) */
-chosen_creature_type_look_partition ::= choose_creature_type_plain "." dig_look_split
-
 /* The observation and its conditional payment remain in one instruction scope.
    The graveyard destination belongs to the observed card's owner. */
 /* @sem Operation::LookAt{player:AbilityController, objects:Take{objects:Zone{scope:Players{zone:Library, players:One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Player, count:Exactly(Constant(1)), filter:Any, players:All}), index:0})}, kind:Card, filter:Any}, count:Constant(1), from:Top}} */
@@ -9097,12 +8794,7 @@ dig_opponent_observed_one ::= "an" "opponent" "chooses" "one" "of" "them" "." "p
 
 observed_choice_destination ::= top_reveal_graveyard | until_hand
 
-/* Reveal a library slice and choose at most one card for each named filter.
-   The observation and the choice remain in the same instruction scope. */
-/* @sem Operation::Reveal{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Add($number, $card_count), from:Top}} */
-reveal_top_plus ::= "reveal" "the" "top" number "plus" card_count "of" "your" "library"
-
-reveal_choice_source ::= reveal_top | reveal_top_plus
+reveal_choice_source ::= reveal_top
 
 /* @sem SelectionConstraint::OneForEach([$filter_phrase, $filter_phrase_2]) */
 choose_two_types ::= "choose" "a" filter_phrase "card" "and" "/" "or" "a" filter_phrase "card" "from" "among" "them"
@@ -9244,10 +8936,6 @@ conditional_top_exile_play ::= conditional_top_exile_receipt "." "you" "may" cas
 
 /* @sem %spell($conditional_top_exile_play) */
 conditional_top_exile_play_spell ::= conditional_top_exile_play "."
-
-/* The singular remainder is scoped to a search for at most two cards. */
-/* @sem SearchChoice::SearchChoice{filter:AnyOf([$filter_phrase, $filter_phrase_2]), count:UpTo(Constant(2))} */
-search_two_union ::= "up" "to" "two" filter_phrase "cards" "and" "/" "or" filter_phrase "cards"
 
 /* Reuse the search and its original selected identities for both destinations. */
 /* @sem Instruction::[Effect{result:@mark, operation:$search_two}, Effect{result:@next, operation:$found_those_reveal}, ...$search_pair_battlefield_hand, ...$search_shuffle] */
@@ -9517,11 +9205,7 @@ exile_event_player_single_top ::= "exile" "the" "top" "card" "of" "that" "player
 /* @sem SearchChoice::SearchChoice{filter:AllOf([$owned_search_filter, OwnedBy(One(AbilityController))]), count:UpTo($counter_amount)} */
 owned_three_zone_choice ::= counter_amount owned_search_filter "card" "you" "own"
 
-owned_search_filter ::= owned_search_canonical | owned_search_union | filter_phrase
-
-/* @prefer always */
-/* @sem $filter_instant_or_sorcery */
-owned_search_canonical ::= filter_instant_or_sorcery
+owned_search_filter ::= owned_search_union | filter_phrase
 
 owned_search_atom ::= noun_atomic | spell_instant | spell_sorcery
 
@@ -9544,22 +9228,6 @@ search_distinct_reveal_hand ::= "search" "your" "library" "for" search_distinct_
 
 /* @sem Instruction::[Effect{result:@next, operation:$found_plural_reveal}, Effect{result:@next, operation:$found_plural_hand}, ...$search_shuffle] */
 search_selected_reveal_hand ::= "," found_plural_reveal "," found_plural_hand search_shuffle
-
-/* The name and controller come from the announced target's original object.
-   Use its last-known information if it left the battlefield. */
-/* @sem Instruction::[Effect{result:@next, operation:Move{objects:One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:@agree($exile_name_target, $exile_name_target_2)}), index:0}), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:Search{searcher:AbilityController, library_owner:$exile_name_controller_zones, choices:[_{filter:SharesNameWith(Target{slot:@last_slot, index:0}), count:$name_search_count}], also:[Graveyard, Hand]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:Shuffle{players:One($exile_name_controller_zones)}}] */
-exile_target_controller_name_search ::= "exile" "target" exile_name_target "." exile_name_controller_zones name_search_count "cards" "with" "the" "same" "name" "as" "that" exile_name_target exile_name_search_finish
-
-exile_name_target ::= noun_artifact | noun_creature | noun_land
-
-/* @sem PlayerRef::ControllerOf(Target{slot:@last_slot, index:0}) */
-exile_name_controller_zones ::= "search" "its" "controller's" "graveyard" "," "hand" "," "and" "library" "for"
-
-/* @sem () */
-exile_name_search_finish ::= "and" "exile" "them" "." "then" "that" "player" "shuffles"
-
-/* @sem %spell($exile_target_controller_name_search) */
-spell_exile_target_controller_name_search ::= exile_target_controller_name_search "."
 
 /* A player chooses cards from that same player's hand; the enclosing move
    determines their destination. */
@@ -9628,10 +9296,6 @@ dig_put_any_may_h3 ::= "you" "may" "put" "any" "number" "of" dig_many_filter "fr
 /* @prefer always */
 /* @sem Instruction::[Effect{result:@mark, operation:Reveal{objects:$your_top_defined_commander_h3}}, ...$dig_put_any_may_h3, $dig_rest_put] */
 dig_reveal_defined_any_h3 ::= "reveal" your_top_defined_commander_h3 "." dig_put_any_may_h3 "." dig_rest_put
-
-/* @prefer always */
-/* @sem Ability::Spell{announcement:@announcement, body:Program{instructions:[Group{instructions:$dig_reveal_defined_any_h3}]}} */
-spell_defined_reveal_partition_h3 ::= dig_reveal_defined_any_h3 "."
 
 /* Search for a card, put it onto the battlefield, attach that exact arrival to a chosen host, then shuffle. */
 /* @prefer always */
@@ -9763,9 +9427,6 @@ activated_reveal_untap_and_pump ::= cost ":" reveal_top "." "if" "it's" "a" card
 /* Both destinations consume the same reveal episode and preserve its order. */
 /* @sem Instruction::[Effect{result:@mark, operation:RevealUntil{library:AbilityController, filter:$reveal_until_card, count:Constant(1)}}, Effect{result:@next, operation:Move{objects:Matching{objects:Observed(@marked), filter:$reveal_until_card}, destination:OwnersHand(CardArrival{}), qualifiers:[]}}, Effect{result:@next, operation:$rest_bottom}] */
 reveal_until_single_partition_in_hand ::= reveal_until_your_library reveal_until_card "." "put" "that" "card" "into" "your" "hand" "and" rest_bottom
-
-/* @sem ObjectFilter::AnyOf([CardType(Instant), CardType(Sorcery)]) */
-reveal_until_instant_or_sorcery ::= "an" "instant" "or" "sorcery" "card"
 
 /* The choice is optional and may show one of either printed card filters. */
 /* @sem Instruction::[Effect{result:@mark, operation:$look_top}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Matching{objects:InZone{objects:Observed(@marked), zone:Library}, filter:AnyOf(@unordered([$a_card, $mill_take_has_x]))}, count:UpTo(Constant(1))}}, Effect{result:@next, operation:Reveal{objects:Selected(@prior)}}, Effect{result:@next, operation:Move{objects:Selected(@back(3)), destination:OwnersHand(CardArrival{}), qualifiers:[]}}, Effect{result:@next, operation:$rest_bottom}] */

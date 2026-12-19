@@ -8,7 +8,7 @@ verbs_base_one ::= verb_base
 /* @sem Instruction::[$verb_base, ...$verbs_base] */
 verbs_base_more ::= verb_base "and" verbs_base
 
-verbs_third ::= verbs_third_serial_chain | verbs_third_one | verbs_third_more | verbs_third_serial | verbs_third_serial_then | verbs_third_named_graveyard_life | verbs_third_serial_prefix_then
+verbs_third ::= verbs_third_one | verbs_third_more | verbs_third_serial | verbs_third_serial_then | verbs_third_named_graveyard_life | verbs_third_serial_prefix_then
 
 /* @sem Instruction::[$verb_third] */
 verbs_third_one ::= verb_third
@@ -38,8 +38,8 @@ verb_base ::= verb_operation_base
 /* @sem Instruction::Effect{result:@next, operation:$verb_operation_third} */
 verb_third ::= verb_operation_third
 
-verb_operation_base ::= lose_unspent_mana_base | shuffle_base | energy_get_base | create_base | create_tapped_base | create_attacking_base | mill_base | scry_base | scry_equal | surveil_base | draw_base | discard_random_base | discard_base | discard_hand_base | discard_all_base | gain_life_base | lose_life_base | lose_life_all_but_base | lose_game_base | win_game_base | surveil_defined_base | cast_one_graveyard_spell
-verb_operation_third ::= sacrifice_chosen_pile_third | discover_third | discard_event_damage_third | choose_number_third | sacrifice_keep_chosen_third | sacrifice_choose_keep_third | shuffle_third | energy_get_third | create_third | create_tapped_third | create_attacking_third | mill_third | scry_third | surveil_third | draw_third | discard_random_third | discard_third | gain_life_third | lose_life_third | sacrifice_choice_third | lose_game_third | win_game_third | discard_per_vote_third | turn_keyword_third | surveil_defined_third | choose_color_third | create_spell_mana_value_third | lose_unspent_mana_third | sacrifice_ordered_later
+verb_operation_base ::= lose_unspent_mana_base | shuffle_base | energy_get_base | create_base | create_tapped_base | create_attacking_base | mill_base | scry_base | scry_equal | surveil_base | draw_base | discard_random_base | discard_base | discard_hand_base | discard_all_base | gain_life_base | lose_life_base | lose_life_all_but_base | lose_game_base | win_game_base | surveil_defined_base
+verb_operation_third ::= sacrifice_chosen_pile_third | discover_third | discard_event_damage_third | choose_number_third | sacrifice_keep_chosen_third | sacrifice_choose_keep_third | shuffle_third | energy_get_third | create_third | create_tapped_third | create_attacking_third | mill_third | scry_third | surveil_third | draw_third | discard_random_third | discard_third | gain_life_third | lose_life_third | sacrifice_choice_third | lose_game_third | win_game_third | turn_keyword_third | surveil_defined_third | create_spell_mana_value_third | lose_unspent_mana_third | sacrifice_ordered_later
 
 /* Choice and following conjoined verbs share the clause's actual player set,
    including a player announced after an earlier target or an event's actor. */
@@ -57,7 +57,7 @@ sacrifice_that_many_third ::= "sacrifices" "that" "many" filter_plural "of" "the
 /* @sem @apply(PlayerSet::One(PlayerRef::AbilityController), $verb_operation_imperative) */
 operation_imperative ::= verb_operation_imperative
 
-verb_operation_imperative ::= create_copy_each_except | create_attacking_before_recipe | create_attacking_quantity | create_attacking_copy_with_characteristics | create_per_coin_won | create_copy_each_attached | create_copies_each_attached | create_copy_singular_attacking | create_attacking_copies_each | shuffle_base | create_copy_tapped_attacking | create_modified_copy_tapped_attacking | create_copy_each_leading | energy_get_base | create_base | create_each_defined_leading | create_each_named_leading | create_tapped_base | create_attacking_base | mill_base | scry_base | scry_equal | surveil_base | draw_base | discard_random_base | discard_base | discard_hand_base | discard_all_base | surveil_defined_base | create_copy_affected_permanent | create_each_named_tapped_mana | create_coin_wins_attacking | create_blocking_single | create_attacking_copy_each_token | create_attacking_copies_each_token | create_attacking_x_where | create_copy_extra_counter | create_copy_extra_counters | create_copy_each_graveyard_modified
+verb_operation_imperative ::= create_copy_each_except | create_attacking_before_recipe | create_attacking_quantity | create_attacking_copy_with_characteristics | create_per_coin_won | create_copy_each_attached | create_copies_each_attached | create_copy_singular_attacking | create_attacking_copies_each | shuffle_base | create_copy_tapped_attacking | create_modified_copy_tapped_attacking | create_copy_each_leading | energy_get_base | create_base | create_each_defined_leading | create_each_named_leading | create_tapped_base | create_attacking_base | mill_base | scry_base | scry_equal | surveil_base | draw_base | discard_random_base | discard_base | discard_hand_base | discard_all_base | surveil_defined_base | create_copy_affected_permanent | create_each_named_tapped_mana | create_coin_wins_attacking | create_blocking_single | create_attacking_copy_each_token | create_attacking_copies_each_token | create_copy_extra_counter | create_copy_extra_counters | create_copy_each_graveyard_modified
 
 /* "Each opponent attacking that player does the same": every opponent attacking the
    player an attack trigger names repeats the first sentence's action. */
@@ -134,7 +134,7 @@ fraction_discard_single ::= player_ref "discards" fraction_hand_amount
 /* @sem Expr::Divide{numerator:CountObjects(Zone{scope:Players{zone:Hand, players:One(@that_player)}, kind:Card, filter:Any}), denominator:Constant(2), rounding:$rounding_words} */
 fraction_hand_amount ::= "half" "the" "cards" "in" "their" "hand" "," rounding_words
 
-instructions_player_fraction ::= instructions_other_control_choice_more | instructions_other_control_choice | instructions_each_bound_graveyard_put | instructions_each_bound_return | shared_each_payment_tokens | shared_each_payment | instructions_each_keep_controlled | instructions_threshold_keep_controlled | fractional_each_sequence | fraction_mill_plural | fraction_discard_plural | fraction_sacrifice_plural | sacrifice_extreme_plural | instructions_personal_count | announced_each_fraction | instructions_bound_permanent_count | instructions_bound_shared_count_pair | controlled_extreme_exile | instructions_controlled_player_random_copy | instructions_each_choice_destroy_remainder | instructions_personal_library_action | clause_each_unless_filtered_discard | instructions_each_player_sequence | each_exile_creatures_receipt_tokens_followup | each_exile_creatures_receipt_tokens | instructions_each_choose_keep_you_tapped_tokens
+instructions_player_fraction ::= instructions_other_control_choice_more | instructions_other_control_choice | instructions_each_bound_graveyard_put | instructions_each_bound_return | shared_each_payment | instructions_each_keep_controlled | instructions_threshold_keep_controlled | fractional_each_sequence | fraction_mill_plural | fraction_discard_plural | sacrifice_extreme_plural | instructions_personal_count | announced_each_fraction | instructions_bound_shared_count_pair | controlled_extreme_exile | instructions_controlled_player_random_copy | instructions_each_choice_destroy_remainder | instructions_personal_library_action | clause_each_unless_filtered_discard | instructions_each_player_sequence | instructions_each_choose_keep_you_tapped_tokens
 /* @sem Instruction::[ForEachPlayer{players:$hand_plural_players, binding:0, body:Program{instructions:[Effect{result:@next, operation:Mill{players:One(Bound(0)), amount:Divide{numerator:CountObjects(Zone{scope:Players{zone:Library, players:One(Bound(0))}, kind:Card, filter:Any}), denominator:Constant(2), rounding:$rounding_words}}}]}}] */
 fraction_mill_plural ::= hand_plural_players "mills" "half" "their" "library" "," rounding_words
 /* @sem Instruction::[ForEachPlayer{players:$hand_plural_players, binding:0, body:Program{instructions:[Effect{result:@next, operation:Discard{players:One(Bound(0)), amount:Divide{numerator:CountObjects(Zone{scope:Players{zone:Hand, players:One(Bound(0))}, kind:Card, filter:Any}), denominator:Constant(2), rounding:$rounding_words}}}]}}] */
@@ -173,11 +173,8 @@ sacrifice_extreme_single ::= fraction_focused_player "sacrifices" ("a" | "an") f
 sacrifice_extreme_plural ::= hand_plural_players "sacrifices" ("a" | "an") filter_nonlist_head "with" "the" extreme_aggregation stat "among" plural_head each_player_controls
 /* @sem () */
 each_player_controls ::= "they" "control" | "that" "player" "controls"
-fraction_sacrifice_plural ::= fraction_sacrifice_plural_as_many | fraction_sacrifice_plural_exact
 /* @sem Instruction::[ForEachPlayer{players:$hand_plural_players, binding:0, body:Program{instructions:[Effect{result:@next, operation:@sacrificed_result(Operation::Sacrifice{players:One(Bound(0)), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_plural}, choose:AsManyAsCan(Divide{numerator:CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_plural, ObjectFilter::ControlledBy(One(Bound(0))))}), denominator:Constant(2), rounding:$rounding_words})})}]}}] */
 fraction_sacrifice_plural_as_many ::= hand_plural_players "sacrifices" "half" "the" filter_plural "they" "control" "of" "their" "choice" "," rounding_words
-/* @sem Instruction::[ForEachPlayer{players:$hand_plural_players, binding:0, body:Program{instructions:[Effect{result:@next, operation:@sacrificed_result(Operation::Sacrifice{players:One(Bound(0)), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_plural}, choose:Exactly(Divide{numerator:CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_plural, ObjectFilter::ControlledBy(One(Bound(0))))}), denominator:Constant(2), rounding:$rounding_words})})}]}}] */
-fraction_sacrifice_plural_exact ::= hand_plural_players "sacrifices" "half" "the" filter_plural "they" "control" "of" "their" "choice" "," rounding_words
 
 /* @sem () */
 hand_words ::= "their" "hand" | "all" "the" "cards" "in" "their" "hand"
@@ -221,7 +218,7 @@ play_free ::= "play" linked_exiled_card "without" "paying" "its" "mana" "cost"
 /* @sem Operation::DuplicateCounters{from:CounterSource::On(Objects(One(@event_subject))), to:Objects($affected), copies:All} */
 put_its_counters ::= "put" "its" "counters" "on" affected
 
-operation_plain ::= damage_entrant_to_each_other | damage_event_to_each_other_defender | create_random_creature_copy_attacking | draft_beleren_book | perpetual_source_and_event_pump | cast_free_own_three_zones | source_his_power_damage_other | cast_free_hand_plural | draft_source_noun_spellbook_card | distribute_two_stickers_owned | distribute_stickers_any_number_owned | duration_group_taps_only_attack | put_top_player_library_face_down | controller_random_reveal | deal_damage_divided_source_stat | source_damage_previously_damaged | temporary_top_graveyard_cast_redirect | cast_any_prior_capped | copy_prior_cards | cast_all_copies_free | change_spell_shared | have_creatures_fight | put_its_counters | cast_exiled_card_permission | exiled_card_while_exiled | exiled_card_while_exiled_spending | cast_target_graveyard_permission | cast_free_hand_spell | cast_card_free | continuous_retained_inline_indefinite | continuous_type_addition_indefinite | put_sticker_on_eligible | put_kind_sticker_on_eligible | put_name_sticker_on_object | choose_creature_type_excluding | choose_creature_type_plain | continuous_chosen_creature_type_explicit | single_player_skip_next_untap | return_all_private_cards_with_mana_value | create_role_attached | conjure_named_hand | conjure_named_hand_third | all_matching_blockers_attacker_view | put_all_revealed_private_cards | return_all_private_cards | return_all_private_cards_tapped | return_all_private_cards_hand | return_all_graveyard_cards_hand | add_alternative_mana_population | add_alternative_mana_each | operation_harness | gain_control_and_keyword | move_opponent_graveyard_their_control | next_damage_redirect | distribute_counters_targets | distribute_counters_ranged_targets | distribute_counters_up_to_targets | optional_other_static_snapshot | keyword_loss_gain_indefinite | next_filtered_spell_reduction | exile_top_card_receipt | effect_look_and_play_from_top | player_exiles_top_cards | player_reveals_top | players_reveal_tops | exiled_card_put | exiled_card_cast | fraction_mill_single | fraction_discard_single | fraction_sacrifice_single | sacrifice_extreme_single | gain_control_player | gain_control_you | combat_be_blocked_requirement | combat_block_any_requirement | conjure_source_spellbook_personal | conjure_source_spellbook_battlefield | draft_source_spellbook | draft_source_spellbook_third | put_owners_library_depth_base | continuous_base_indefinite | continuous_beyond_first | sacrifice_named_choice | combat_block_requirement | proliferate_action | copy_next_spell | copy_stack_spell | copy_ref_for_each | play_free | turn_linked_card_face_up | destroy | deal_damage | deal_damage_that_much | deal_damage_equal | deal_damage_equal_first | deal_damage_divided_any | deal_damage_divided_objects | deal_damage_divided_any_number | deal_damage_divided_any_objects | retained_animation | continuous_snapshot | continuous_for_each | continuous_live | continuous_defender | continuous_players | continuous_player_prohibition | add_mana | put_counters | action | operation_imperative | mined_operation | switch_source_power_toughness | switch_target_power_toughness | move_one_counter_onto | set_your_life_total | continuous_cant_be_regenerated | continuous_gains_banding | damage_cant_be_prevented_this_turn | choose_a_card_type | choose_odd_or_even | counter_target_activated_or_triggered | counter_target_spell_or_ability | counter_target_activated_ability | heist_target_opponent_library | become_the_monarch | take_extra_turn_after_this | continuous_loses_defender | continuous_becomes_artifact_too | continuous_attack_if_able | continuous_attack_despite_defender | owner_puts_top_or_bottom | untap_all_that_attacked | additional_land_this_turn | add_mana_combination | exile_with_counter | reveal_at_random_from_hand | have_player_shuffle | have_player_discard | remove_all_counters_any_kind | operation_third | operation_you | hand_observation_look | next_draw_replaced | conjure_duplicate_hand | conjure_named_choice_hand | conjure_chosen_book_hand | cast_any_linked_exile | cast_linked_exile_card | cast_free_exile_spell | cast_owned_linked_exile_spell | cast_free_from_population | cast_free_mana_value_from_population | cast_free_up_to_population | cast_free_any_population | retarget_operation | double_characteristics | damage_group_two_to_objects | damage_each_property | damage_each_self | damage_group_property | damage_they_property | random_library_perpetual | player_action_base | player_action_you | temporary_counter_add_each_kind | temporary_your_pt_counter_add | redirect_unblocked_combat | next_draw_each_player_return | counter_shared | player_hand_to_library | cast_up_to_free_exile_population | simultaneous_imperative | simultaneous_event_player | conjure_card_into_exile | copy_stack_spell_times | copy_stack_spell_except | play_affected_free | conjure_event_duplicate | conjure_event_duplicates | conjure_source_spellbook_many | cast_free_hand_qualified | perpetual_target_add_type | perpetual_target_add_type_an | perpetual_hand_casting_grants | random_keyword_choice | random_player_choice | random_green_token_choice | choose_exile_card | choose_exile_filtered_card | choose_exile_card_random | indefinite_named_animation | change_future_spell | spell_effect_each_cast | spell_effect_next_cast | operation_each_your_upkeep_rest | operation_next_cast_search | remove_counters_with_history | combat_block_cap_this_turn | damage_scaled_unrestricted | damage_scaled_opponent | damage_scaled_permanent_player | mana_tap_color_replacement | choose_pile_destination | pay_any_energy | discard_except_hand_choice | counter_optional_spell | reveal_filtered_hand | reveal_count_from_hand | player_exiles_all_library | only_pile_members_block | duplicate_chosen_counter | put_sticker_on_card_population | player_exiles_owned_cards | distribute_cast_x_among_ref_and_population | delayed_draw_life | delayed_upkeep_counter | each_creature_conjure_attached | cast_source_linked_exiled_card | animate_land_with_definition | temporary_graveyard_permission | temporary_graveyard_cost | damage_each_fixed | continuous_single_type_addition | turn_spell_cost_operation | loyalty_extra_activation_operation | cast_private_spell_alternate | set_referenced_life_total | conjure_chosen_graveyard_duplicate | have_player_discard_random | discard_third_also | discard_spent_pair | discard_target_players | shared_literal_fold_6c9948ecc47d | deal_damage_own_intensity | duration_combat_requirement | deal_damage_equal_divided_any | conjure_self_hand | shared_literal_fold_5018870ad3ea | shared_literal_fold_55d91395f4c5 | put_stickers_up_to | target_opponent_blight | at_least_target_creatures_become_color | continuous_colored_type_addition_indefinite | timed_next_damage_replacement | timed_mana_replacement | target_combat_temporary_trigger | target_counter_keyword_grant | continuous_mechanic_indefinite | gain_control_enchanted_creature | choose_battlefield_for_each | additional_lands_permission | temporary_combat_obligation | temporary_activation_reduction | operation_you_and_player_each | put_milled_card_battlefield | indefinite_singular_snapshot | repeated_target_power | counter_stack_collection | counter_stack_alternative_targets | temporary_single_cast_action | shared_literal_fold_ae71591b4156 | player_exiles_event_amount | shared_literal_fold_b601e435fc0b | turn_target_face_down_as_artifact | damage_unpreventable_object | shared_literal_fold_15fac4c0024e | draw_spent_pair | optional_shared_resolution_payment | return_with_conditional_arrival | future_spell_reduction_x | future_spell_flash_permission | future_alternate_life_cost | conjure_named_shuffled_library | conjure_named_each_library_depth | conjure_spellbook_library_depth | counter_own_named_spell | sacrifice_counted_named | have_block_requirement | reveal_until_operation | exchange_shared | returned_aura_conversion | continuous_it_goaded | have_base_power_equal | cast_suspend_alternate_cost | control_indefinite | each_permanent_damage_controller | controlled_target_power_damage | controlled_target_self_power_damage | opponent_may_perform_choice | reveal_hand_random_discard_one | reveal_hand_random_discard_many | distribute_counters_graveyard_count | cast_hand_mana_selection | return_target_conditional_counters | phase_out_until_permanent_leaves | redistribute_life | entry_temporary_copy | change_target_spell | mana_add_counted_words | cast_capped_private_spells_exile | other_graveyards_temporary_permission | additional_combat_phases | temporary_turn_event_trigger | event_counter_duplication | cast_any_linked_capped | draw_attached_to_event_player | put_observed_library_card | player_exiles_top_fraction | owner_shuffles_target_into_library | choose_three_numbers_random | conjure_choice_battlefield | counter_target_loyalty_of | graveyard_cast_redirect_permission | note_unchosen_creature_type | next_noted_creature_entry_counter | next_noted_creature_entry_counters | temporary_token_replacement | shared_plural_life_gain | conjure_three_named_shuffled_library | temporary_permanents_target_ban | exile_entry_prohibition | planar_blank_game_effect | game_draw_operation | kicked_target_damage | sacrifice_player_pair_an_a | phased_creature_with_return_effect | retained_animation_each_quoted | exile_other_targets_two_zones | return_cards_with_attachment_restriction | next_damage_destroy_target_creature | prevent_next_damage_target | perpetual_target_equipment_equip | continuous_attacker_defender_count | linked_self_owned_play | linked_self_single_play | linked_self_single_play_free | combat_another_target_blocks_prior | topmost_library_perpetual | timed_uncast_entry_replacement | next_draw_replaced_leading_instead | put_linked_pile_card | put_ticket_sticker_free | deal_damage_per_history | return_common_type_targets_hand | required_target_next_combat_attack | destroy_creature_no_regeneration | delayed_opponent_control | copy_stack_ref_except | untap_two_controlled_populations | self_creature_becomes_type | delayed_this_turn_end_combat | copy_ref_stack_except | create_for_less_life_player | turn_qualified_spell_cost_where | optional_copy_event_ability | counter_land_type_followup | owner_shuffles_referenced_permanent | plural_assign_unblocked_effect | remove_defined_population_counters | timed_entry_tapped | timed_entry_control_replacement | all_population_block_attacker | temporary_damage_to_creature_replacement | temporary_opponent_damage_multiplier | next_chosen_spell_effect | population_base_stats_indefinite | delayed_destroy_at_combat_end | temporary_damage_increase_player_or | named_unpreventable_player_walker_damage | deal_damage_divided_counter_total | deal_damage_divided_defined_objects | extra_turn_per_vote | continuous_retained_type_keyword | next_turn_target_player_attack_source | operation_you_and_player_each_tapped | next_player_event_trigger | next_cast_delayed_fractional | linked_exile_retained_entry | third_put_single_counter | damage_to_equal_counters | shared_chooses_own_graveyard_card_result | shared_chooses_own_graveyard_card | conditional_x_divided_damage | conjure_each_event_group | choose_ordered_card_types | player_exiles_bottom_card | have_player_draw | return_graveyard_card_added_type_abilityless | perpetual_filtered_cards_changes | put_current_card_under_control | free_target_graveyard_cast_redirect | timed_graveyard_player_restriction | control_population_compared_while_tapped | leading_deadline_spell_cost | spell_effect_filtered_cast | temporary_controlled_spells_counter_protection | attached_deals_own_property_other_target | temporary_target_graveyard_cast_exile | resolving_exile_counter | return_graveyard_distinct_battlefield | take_target_spell_with_retarget | take_target_spell | cast_any_owned_outside_spells | self_base_power_equal_indefinite | event_player_turn_spell_cost | remove_any_number_counters | target_players_each_create | owner_shuffles_referenced_object | temporary_qualified_spell_cost | put_owner_library_relative | player_exiles_top_defined_total | self_indefinite_keyword_change | all_damage_redirect_you | deal_damage_named_plural | choose_revealed_card_cast_free | switch_affected_characteristics | exile_explicit_self_face_down | choose_blockers_for_duration | continuous_explicit_self_vowel_type | timed_cast_loyalty_prohibition | return_with_fewer_counters | return_with_fewer_counters_plural | indefinite_referenced_keyword_loss | deal_damage_divided_union | continuous_loses_current_ability | event_player_get_counters | play_graveyard_target_enters_tapped | choose_secret_land_or_nonland | conjure_duplicate_top_library | have_player_lose_counted_life | destroy_creatures_except_no_regeneration | her_controller_operation | gain_life_each_snow_spent | continuous_quoted_faceup_grants | fight_excess_callback | delayed_leaves_or_untaps_program | reduce_opponent_speed_floor | temporary_one_spell_spending | delayed_upkeep_program | deal_damage_defined_creature_types | set_your_life_total_counted | destroy_shared_color_no_regeneration | destroy_combat_population_no_regeneration | next_target_spell_cost_increase | attach_controlled_subtype_pair_to_event | optional_other_target_blocks_prior | continuous_any_targets_base_stats | source_timed_keyword_animation | set_target_life_total | return_total_value_target_permanents | next_turn_controlled_combat | planar_reveal_top_operation | temporary_free_cast_from_own_zone | random_blocker_piles_game_effect | temporary_controlled_spells_uncounterable | operation_event_subject_the_player | deal_damage_that_spell_mv_noncommander_pref | put_counter_for_each_flip_won_pref | move_any_one_counter_onto | source_deals_counter_damage_previously_damaged_opponent | delayed_end_combat_tap_freeze_blocked_by_targets | have_player_mill_count | shared_equal_damage_two_recipients | deal_damage_players_without_state | switch_battlefield_population | explicit_controller_action | you_gain_control_explicit | return_target_graveyard_with_counter | damage_player_private_card_count | source_counters_to_affected | attach_previously_attached_to_named | return_different_controller_selection | return_arrived_graveyard_cards_battlefield | prior_group_attacks_owner | prevent_filtered_damage_callback | prevent_all_combat_damage_interval | boon_entry_change | perpetual_possessive_base_power | attach_controlled_subtype_to_target | deal_damage_self_stat_divided_objects | player_reveals_top_one | temporary_once_turn_play | next_destruction_remove_damage | next_scheme_replacement | next_typed_spell_announced_reduction | tap_all_that_attacked | cast_linked_redirect_singular | cast_target_graveyard_exile_replacement | perpetual_hand_population_pump | spent_pair_pump_keywords | referenced_controller_keyword | cast_created_card_copies | delayed_combat_history_destroy | choose_attackers_for_duration | each_player_other_than_creates_h3 | each_player_except_creates_h3 | player_sacrifices_plain_h3 | indefinite_self_creature_defining_grant | return_each_opponent_target_union | spell_controller_copies_target | next_spell_has_mechanic | opponent_target_defined_counters | hand_choice_typed_name
+operation_plain ::= damage_entrant_to_each_other | damage_event_to_each_other_defender | create_random_creature_copy_attacking | draft_beleren_book | cast_free_own_three_zones | source_his_power_damage_other | cast_free_hand_plural | draft_source_noun_spellbook_card | distribute_two_stickers_owned | distribute_stickers_any_number_owned | duration_group_taps_only_attack | put_top_player_library_face_down | controller_random_reveal | deal_damage_divided_source_stat | source_damage_previously_damaged | temporary_top_graveyard_cast_redirect | cast_any_prior_capped | copy_prior_cards | cast_all_copies_free | change_spell_shared | have_creatures_fight | put_its_counters | cast_exiled_card_permission | exiled_card_while_exiled | exiled_card_while_exiled_spending | cast_target_graveyard_permission | cast_free_hand_spell | cast_card_free | continuous_retained_inline_indefinite | continuous_type_addition_indefinite | put_sticker_on_eligible | put_kind_sticker_on_eligible | put_name_sticker_on_object | choose_creature_type_excluding | choose_creature_type_plain | continuous_chosen_creature_type_explicit | single_player_skip_next_untap | return_all_private_cards_with_mana_value | create_role_attached | conjure_named_hand | conjure_named_hand_third | all_matching_blockers_attacker_view | return_all_private_cards | return_all_private_cards_tapped | return_all_private_cards_hand | return_all_graveyard_cards_hand | add_alternative_mana_each | operation_harness | gain_control_and_keyword | move_opponent_graveyard_their_control | next_damage_redirect | distribute_counters_targets | distribute_counters_ranged_targets | distribute_counters_up_to_targets | keyword_loss_gain_indefinite | next_filtered_spell_reduction | exile_top_card_receipt | effect_look_and_play_from_top | player_exiles_top_cards | player_reveals_top | players_reveal_tops | exiled_card_put | exiled_card_cast | fraction_mill_single | fraction_discard_single | fraction_sacrifice_single | sacrifice_extreme_single | gain_control_player | gain_control_you | combat_be_blocked_requirement | combat_block_any_requirement | conjure_source_spellbook_personal | conjure_source_spellbook_battlefield | draft_source_spellbook | draft_source_spellbook_third | put_owners_library_depth_base | continuous_base_indefinite | continuous_beyond_first | sacrifice_named_choice | combat_block_requirement | proliferate_action | copy_next_spell | copy_stack_spell | copy_ref_for_each | play_free | turn_linked_card_face_up | destroy | deal_damage | deal_damage_that_much | deal_damage_equal | deal_damage_equal_first | deal_damage_divided_any | deal_damage_divided_objects | deal_damage_divided_any_number | deal_damage_divided_any_objects | retained_animation | continuous_snapshot | continuous_for_each | continuous_live | continuous_defender | continuous_players | continuous_player_prohibition | add_mana | put_counters | action | operation_imperative | mined_operation | switch_source_power_toughness | switch_target_power_toughness | move_one_counter_onto | set_your_life_total | continuous_cant_be_regenerated | continuous_gains_banding | damage_cant_be_prevented_this_turn | choose_a_card_type | choose_odd_or_even | counter_target_activated_or_triggered | counter_target_spell_or_ability | counter_target_activated_ability | heist_target_opponent_library | become_the_monarch | take_extra_turn_after_this | continuous_becomes_artifact_too | continuous_attack_if_able | continuous_attack_despite_defender | owner_puts_top_or_bottom | untap_all_that_attacked | additional_land_this_turn | add_mana_combination | exile_with_counter | reveal_at_random_from_hand | have_player_shuffle | have_player_discard | remove_all_counters_any_kind | operation_third | operation_you | hand_observation_look | next_draw_replaced | conjure_duplicate_hand | conjure_named_choice_hand | conjure_chosen_book_hand | cast_any_linked_exile | cast_linked_exile_card | cast_free_exile_spell | cast_owned_linked_exile_spell | cast_free_from_population | cast_free_mana_value_from_population | cast_free_up_to_population | cast_free_any_population | retarget_operation | double_characteristics | damage_each_property | damage_each_self | damage_group_property | random_library_perpetual | player_action_base | player_action_you | temporary_counter_add_each_kind | temporary_your_pt_counter_add | redirect_unblocked_combat | next_draw_each_player_return | counter_shared | player_hand_to_library | cast_up_to_free_exile_population | simultaneous_imperative | simultaneous_event_player | conjure_card_into_exile | copy_stack_spell_times | copy_stack_spell_except | play_affected_free | conjure_event_duplicate | conjure_event_duplicates | conjure_source_spellbook_many | cast_free_hand_qualified | perpetual_target_add_type | perpetual_target_add_type_an | perpetual_hand_casting_grants | random_keyword_choice | random_player_choice | random_green_token_choice | choose_exile_card | choose_exile_filtered_card | choose_exile_card_random | indefinite_named_animation | change_future_spell | spell_effect_each_cast | spell_effect_next_cast | operation_each_your_upkeep_rest | operation_next_cast_search | remove_counters_with_history | combat_block_cap_this_turn | damage_scaled_unrestricted | damage_scaled_opponent | damage_scaled_permanent_player | mana_tap_color_replacement | choose_pile_destination | pay_any_energy | discard_except_hand_choice | counter_optional_spell | reveal_filtered_hand | reveal_count_from_hand | player_exiles_all_library | only_pile_members_block | duplicate_chosen_counter | put_sticker_on_card_population | player_exiles_owned_cards | distribute_cast_x_among_ref_and_population | delayed_draw_life | delayed_upkeep_counter | each_creature_conjure_attached | cast_source_linked_exiled_card | animate_land_with_definition | temporary_graveyard_permission | temporary_graveyard_cost | damage_each_fixed | continuous_single_type_addition | turn_spell_cost_operation | loyalty_extra_activation_operation | cast_private_spell_alternate | set_referenced_life_total | conjure_chosen_graveyard_duplicate | have_player_discard_random | discard_third_also | discard_spent_pair | discard_target_players | shared_literal_fold_6c9948ecc47d | deal_damage_own_intensity | duration_combat_requirement | deal_damage_equal_divided_any | conjure_self_hand | shared_literal_fold_5018870ad3ea | shared_literal_fold_55d91395f4c5 | put_stickers_up_to | target_opponent_blight | at_least_target_creatures_become_color | continuous_colored_type_addition_indefinite | timed_next_damage_replacement | timed_mana_replacement | target_combat_temporary_trigger | target_counter_keyword_grant | continuous_mechanic_indefinite | gain_control_enchanted_creature | choose_battlefield_for_each | additional_lands_permission | temporary_combat_obligation | temporary_activation_reduction | operation_you_and_player_each | put_milled_card_battlefield | indefinite_singular_snapshot | repeated_target_power | counter_stack_alternative_targets | temporary_single_cast_action | player_exiles_event_amount | shared_literal_fold_b601e435fc0b | turn_target_face_down_as_artifact | damage_unpreventable_object | shared_literal_fold_15fac4c0024e | draw_spent_pair | optional_shared_resolution_payment | return_with_conditional_arrival | future_spell_reduction_x | future_spell_flash_permission | future_alternate_life_cost | conjure_named_shuffled_library | conjure_named_each_library_depth | conjure_spellbook_library_depth | counter_own_named_spell | sacrifice_counted_named | have_block_requirement | reveal_until_operation | exchange_shared | returned_aura_conversion | continuous_it_goaded | have_base_power_equal | cast_suspend_alternate_cost | control_indefinite | each_permanent_damage_controller | controlled_target_power_damage | controlled_target_self_power_damage | opponent_may_perform_choice | reveal_hand_random_discard_one | reveal_hand_random_discard_many | distribute_counters_graveyard_count | cast_hand_mana_selection | return_target_conditional_counters | phase_out_until_permanent_leaves | redistribute_life | entry_temporary_copy | change_target_spell | mana_add_counted_words | cast_capped_private_spells_exile | other_graveyards_temporary_permission | additional_combat_phases | temporary_turn_event_trigger | event_counter_duplication | cast_any_linked_capped | draw_attached_to_event_player | put_observed_library_card | player_exiles_top_fraction | owner_shuffles_target_into_library | choose_three_numbers_random | conjure_choice_battlefield | counter_target_loyalty_of | graveyard_cast_redirect_permission | note_unchosen_creature_type | next_noted_creature_entry_counter | next_noted_creature_entry_counters | temporary_token_replacement | shared_plural_life_gain | conjure_three_named_shuffled_library | temporary_permanents_target_ban | exile_entry_prohibition | planar_blank_game_effect | kicked_target_damage | sacrifice_player_pair_an_a | phased_creature_with_return_effect | retained_animation_each_quoted | exile_other_targets_two_zones | return_cards_with_attachment_restriction | next_damage_destroy_target_creature | prevent_next_damage_target | continuous_attacker_defender_count | linked_self_owned_play | linked_self_single_play | linked_self_single_play_free | combat_another_target_blocks_prior | topmost_library_perpetual | timed_uncast_entry_replacement | next_draw_replaced_leading_instead | put_linked_pile_card | put_ticket_sticker_free | deal_damage_per_history | return_common_type_targets_hand | required_target_next_combat_attack | destroy_creature_no_regeneration | delayed_opponent_control | copy_stack_ref_except | untap_two_controlled_populations | self_creature_becomes_type | delayed_this_turn_end_combat | copy_ref_stack_except | create_for_less_life_player | turn_qualified_spell_cost_where | optional_copy_event_ability | counter_land_type_followup | owner_shuffles_referenced_permanent | plural_assign_unblocked_effect | remove_defined_population_counters | timed_entry_tapped | timed_entry_control_replacement | all_population_block_attacker | temporary_damage_to_creature_replacement | temporary_opponent_damage_multiplier | next_chosen_spell_effect | population_base_stats_indefinite | delayed_destroy_at_combat_end | temporary_damage_increase_player_or | named_unpreventable_player_walker_damage | deal_damage_divided_counter_total | deal_damage_divided_defined_objects | extra_turn_per_vote | continuous_retained_type_keyword | next_turn_target_player_attack_source | operation_you_and_player_each_tapped | next_player_event_trigger | next_cast_delayed_fractional | linked_exile_retained_entry | third_put_single_counter | shared_chooses_own_graveyard_card_result | shared_chooses_own_graveyard_card | conditional_x_divided_damage | conjure_each_event_group | choose_ordered_card_types | player_exiles_bottom_card | have_player_draw | return_graveyard_card_added_type_abilityless | perpetual_filtered_cards_changes | put_current_card_under_control | free_target_graveyard_cast_redirect | timed_graveyard_player_restriction | control_population_compared_while_tapped | leading_deadline_spell_cost | spell_effect_filtered_cast | temporary_controlled_spells_counter_protection | attached_deals_own_property_other_target | resolving_exile_counter | return_graveyard_distinct_battlefield | take_target_spell_with_retarget | take_target_spell | cast_any_owned_outside_spells | self_base_power_equal_indefinite | event_player_turn_spell_cost | remove_any_number_counters | target_players_each_create | owner_shuffles_referenced_object | temporary_qualified_spell_cost | put_owner_library_relative | player_exiles_top_defined_total | self_indefinite_keyword_change | all_damage_redirect_you | deal_damage_named_plural | choose_revealed_card_cast_free | switch_affected_characteristics | exile_explicit_self_face_down | choose_blockers_for_duration | continuous_explicit_self_vowel_type | timed_cast_loyalty_prohibition | return_with_fewer_counters | return_with_fewer_counters_plural | indefinite_referenced_keyword_loss | continuous_loses_current_ability | event_player_get_counters | play_graveyard_target_enters_tapped | choose_secret_land_or_nonland | conjure_duplicate_top_library | have_player_lose_counted_life | destroy_creatures_except_no_regeneration | her_controller_operation | gain_life_each_snow_spent | continuous_quoted_faceup_grants | delayed_leaves_or_untaps_program | reduce_opponent_speed_floor | temporary_one_spell_spending | delayed_upkeep_program | set_your_life_total_counted | destroy_shared_color_no_regeneration | destroy_combat_population_no_regeneration | next_target_spell_cost_increase | attach_controlled_subtype_pair_to_event | optional_other_target_blocks_prior | continuous_any_targets_base_stats | source_timed_keyword_animation | set_target_life_total | return_total_value_target_permanents | next_turn_controlled_combat | planar_reveal_top_operation | temporary_free_cast_from_own_zone | random_blocker_piles_game_effect | temporary_controlled_spells_uncounterable | operation_event_subject_the_player | deal_damage_that_spell_mv_noncommander_pref | put_counter_for_each_flip_won_pref | move_any_one_counter_onto | source_deals_counter_damage_previously_damaged_opponent | delayed_end_combat_tap_freeze_blocked_by_targets | have_player_mill_count | shared_equal_damage_two_recipients | deal_damage_players_without_state | switch_battlefield_population | explicit_controller_action | you_gain_control_explicit | damage_player_private_card_count | source_counters_to_affected | attach_previously_attached_to_named | return_different_controller_selection | return_arrived_graveyard_cards_battlefield | prior_group_attacks_owner | prevent_filtered_damage_callback | prevent_all_combat_damage_interval | boon_entry_change | perpetual_possessive_base_power | attach_controlled_subtype_to_target | deal_damage_self_stat_divided_objects | player_reveals_top_one | temporary_once_turn_play | next_destruction_remove_damage | next_scheme_replacement | next_typed_spell_announced_reduction | tap_all_that_attacked | cast_linked_redirect_singular | cast_target_graveyard_exile_replacement | perpetual_hand_population_pump | spent_pair_pump_keywords | referenced_controller_keyword | cast_created_card_copies | delayed_combat_history_destroy | choose_attackers_for_duration | each_player_other_than_creates_h3 | each_player_except_creates_h3 | indefinite_self_creature_defining_grant | return_each_opponent_target_union | spell_controller_copies_target | next_spell_has_mechanic | opponent_target_defined_counters | hand_choice_typed_name
 
 /* @sem Operation::Destroy{objects:$destroy_object_set, regeneration:true} */
 destroy ::= "destroy" destroy_object_set
@@ -459,7 +456,7 @@ instead_gain_instruction ::= gain_life_base
 instead_tokens_action ::= "you"? instead_create_instruction
 /* @sem %effect($instead_create_operation) */
 instead_create_instruction ::= instead_create_operation
-instead_create_operation ::= create_base | create_tapped_base | instead_legacy_copy
+instead_create_operation ::= create_base | create_tapped_base
 /* @sem @apply(PlayerSet::One(AbilityController), $instead_scry_instruction) */
 instead_scry_action ::= "you"? instead_scry_instruction
 /* @sem %effect($scry_base) */
@@ -475,11 +472,6 @@ instead_sacrifice_instruction ::= instead_sacrifice_choice_instruction | instead
 
 /* @sem %effect($draw_base) */
 instead_draw_instruction ::= draw_base
-
-/* Preserve the explicit historical no-adjustment copy term as its own native
-   shape. This is not an equality alias for an empty adjustment list. */
-/* @sem Operation::@created_result(Operation::CreateTokens{players:One(AbilityController), tokens:[_{amount:Constant(1), words:CreatingEffect, recipe:Copy{object:$object_ref, exceptions:[]}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}) */
-instead_legacy_copy ::= "create" "a" "token" "that's" "a" "copy" "of" object_ref
 
 /* Graveyard selection uses card-context filters, not battlefield permanent
    filters. Its move consumes the actual resolution choice receipt. */
@@ -539,11 +531,6 @@ returned_condition_target_owned ::= "target" "creature" "card" "from" "your" "gr
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:Exactly(Constant(1)), filter:CardType(Creature)}), index:0} */
 returned_condition_target_any ::= "target" "creature" "card" "from" "a" "graveyard"
 
-/* One explicitly named player makes the unless payment. This direct program
-   is independent of the older singleton-player loop reading, which stays live.
-   Payment is optional; sacrifice is a resolving instruction, not its cost. */
-/* @sem Instruction::[Effect{result:@next, operation:PayCost{player:$player_ref, cost:$resolving_cost, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:Program{instructions:[Effect{result:@next, operation:@apply(PlayerSet::One($player_ref), $sacrifice_choice_third)}]}, otherwise:Program{}}] */
-clause_singular_unless_pay ::= player_ref sacrifice_choice_third "unless" "they" "pay" resolving_cost
 /* Any other action the player takes unless they pay, such as losing life. */
 /* @sem Instruction::[Effect{result:@next, operation:PayCost{player:$player_ref, cost:$resolving_cost, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:Program{instructions:@apply(PlayerSet::One($player_ref), $verbs_third)}, otherwise:Program{}}] */
 clause_singular_unless_pay_verbs ::= player_ref verbs_third "unless" "they" "pay" resolving_cost
@@ -593,11 +580,6 @@ conjure_named_hand_third ::= named_conjure_actor "conjures" card_count "named" r
    their own provenance proof and are not widened by this new operation. */
 /* @sem PlayerSet::One($target_player_or_opponent) */
 named_conjure_actor ::= target_player_or_opponent
-
-/* The returning object's owner remains the actor after the move. Repeated
-   lexical target markers share one announced slot in both directions. */
-/* @sem Instruction::[Effect{result:@next, operation:Move{objects:One($object_ref), destination:OwnersHand(CardArrival{}), qualifiers:[]}}, Effect{result:@next, operation:ChooseObjects{player:OwnerOf($object_ref), objects:Zone{scope:Players{zone:Hand, players:One(OwnerOf($object_ref))}, kind:Card, filter:Any}, count:AsManyAsCan($card_count)}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Exile{visibility:FaceUp, arrival:ExileArrival{}}, qualifiers:[]}}] */
-clause_return_owner_exiles ::= "return" object_ref "to" "its" "owner's" "hand" "," "then" "that" "player" "exiles" card_count "from" "their" "hand"
 
 /* @sem Instruction::[Effect{result:@next, operation:Move{objects:One($object_ref), destination:OwnersHand(CardArrival{}), qualifiers:[]}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(OwnerOf($object_ref))), changes:[PlayerRule(Prohibit(CastSpell{filter:SharesNameWith($object_ref)}))], duration:$duration, evaluation:LiveObjects}}] */
 clause_return_owner_cast_restriction ::= "return" object_ref "to" "its" "owner's" "hand" "." return_owner_possessive "owner" "can't" "cast" "spells" "with" "the" "same" "name" "as" that_noun_word duration
@@ -689,9 +671,7 @@ operation_third ::= players_singular verb_operation_third
 operation_you ::= "you" verb_operation_base
 
 /* One explicit also qualifies an immediate operation without changing its operands. */
-operation ::= operation_plain | operation_also
-/* @sem $operation_imperative */
-operation_also ::= "also" operation_imperative
+operation ::= operation_plain
 
 /* The card just put onto the battlefield, named again as the subject of the
    changes it gains; the effect's source stays the ability's own. */
@@ -746,9 +726,6 @@ become_the_monarch ::= players_singular "becomes" "the" "monarch"
 /* @sem Operation::Keyword{actor:$players_singular, action:KeywordAction::TakeExtraTurn{}} */
 take_extra_turn_after_this ::= players_singular "takes" "an" "extra" "turn" "after" "this" "one"
 
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected)), changes:[LosesAbility(Term{family:CheckHasable, form:Defender})], duration:$duration, evaluation:Snapshot} */
-continuous_loses_defender ::= affected "loses" "defender" duration
-
 /* @prefer always */
 /* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected)), changes:[AddCardType(Artifact)], duration:$duration, evaluation:Snapshot} */
 continuous_becomes_artifact_too ::= affected "becomes" "an" "artifact" "in" "addition" "to" "its" "other" "types" duration
@@ -797,7 +774,7 @@ have_player_shuffle ::= "have" players_singular shuffle_base
 /* @sem Operation::Conjure{actor:One(AbilityController), card:Duplicate($conjure_duplicate_population), count:$counter_amount, destination:Hand(CardArrival{counters:[], states:[]})} */
 conjure_duplicate_hand ::= "conjure" counter_amount "duplicate" "of" conjure_duplicate_population "into" "your" "hand"
 
-conjure_duplicate_population ::= affected | conjure_sought_population | conjure_linked_target_card
+conjure_duplicate_population ::= affected | conjure_sought_population
 
 /* @sem ObjectSet::Earlier{what:Sought} */
 conjure_sought_population ::= "each" "of" "those" "cards"
@@ -837,10 +814,6 @@ instead_target_player_life ::= target_player gain_life_third "." NEWLINE? "if" c
 /* Playing one announced card for free retains the affected set and actor. */
 /* @sem Operation::PlayCards{actor:One(AbilityController), action:Either, cards:One($target_card), count:Exactly(Constant(1)), terms:PlayTerms{cost:Free}} */
 play_affected_free ::= "play" target_card "without" "paying" "its" "mana" "cost"
-
-/* A vote count remains an operand of the subject's discard. */
-/* @sem Operation::Discard{players:@subject, amount:$count_each_vote, random:false} */
-discard_per_vote_third ::= "discards" "a" "card" "for" "each" count_each_vote
 
 /* Bind the draw receipt inside its producer-consumer sequence. */
 /* @sem Instruction::[Effect{result:@next, operation:Draw{players:One(AbilityController), amount:$card_count}}, Effect{result:@next, operation:Discard{players:One(AbilityController), amount:Performed(@prior), random:false}}] */
@@ -943,7 +916,7 @@ destroy_object_set ::= destroy_target_without_counters | objects_other_sharing_c
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_plural, $destroy_qualification)} */
 destroy_all_qualified ::= "all" filter_plural destroy_qualification
 
-destroy_qualification ::= destroy_attached_to_you | destroy_no_counters_on_them | destroy_not_chosen_type | destroy_chosen_number_comparison
+destroy_qualification ::= destroy_attached_to_you | destroy_no_counters_on_them | destroy_chosen_number_comparison
 
 /* @sem ObjectFilter::Property{property:$stat, test:NumberTest::Compare{comparison:$stat_comparison, value:Expr::ChosenNumber}} */
 destroy_chosen_number_comparison ::= "with" stat stat_comparison "the" "chosen" "number"
@@ -959,9 +932,6 @@ destroy_attached_to_you ::= "attached" "to" "you"
 
 /* @sem ObjectFilter::Counters{comparison:Equal, value:Expr::Constant(0)} */
 destroy_no_counters_on_them ::= "with" "no" "counters" "on" "them"
-
-/* @sem ObjectFilter::Not(Chosen(CreatureType)) */
-destroy_not_chosen_type ::= "that" "aren't" "of" "the" "chosen" "type"
 
 /* @sem ObjectFilter::History{event:TappedToPayFor(EventSubject), window:ThisTurn} */
 destroy_tapped_to_pay_abilities ::= "tapped" "this" "turn" "to" "pay" "for" "its" "abilities"
@@ -1196,10 +1166,6 @@ replace_chosen_mana ::= "mana" "of" "the" "chosen" "color" "instead" "of" "any" 
 /* @sem EventChange::ReplaceMana{units:All, replacement:Production(Amount{color:Colorless, amount:Constant(1)})} */
 replace_colorless_mana ::= "colorless" "mana" "instead" "of" "any" "other" "type"
 
-/* The subject of the clause makes the choice, including event-subject players. */
-/* @sem Operation::ChooseValue{choosers:@subject, kind:Color, terms:_{count:Exactly(Constant(1)), options:[Term{family:ChoosableColor, form:AnyColor}]}} */
-choose_color_third ::= "chooses" "a" "color"
-
 /* A resolving action can be avoided when a named player makes a sacrifice.
    The payer is explicit and remains independent of the action's operands. */
 /* @sem Instruction::[Effect{result:@next, operation:PayCost{player:$player_ref, cost:$third_sacrifice_choice_cost, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:Program{instructions:[Effect{result:@next, operation:$operation}]}, otherwise:Program{}}] */
@@ -1284,18 +1250,6 @@ counter_stack_ability ::= counter_stack_activated | counter_stack_triggered
 /* @sem ObjectFilter::AllOf([OnStack(Spell), $spell_adjective]) */
 counter_stack_typed_spell ::= spell_adjective "spell"
 
-/* @sem Operation::Counter{objects:$counter_stack_set, destination:OwnersGraveyard(CardArrival{counters:[], states:[]}), destination_when:None} */
-counter_stack_collection ::= "counter" counter_stack_set
-
-/* @sem ObjectSet::Zone{scope:Shared(Stack), kind:Spell, filter:$counter_spell_population} */
-counter_stack_set ::= "all" counter_spell_population "spells"
-
-/* @sem ObjectFilter::Not(SameObject(Source)) */
-counter_spell_population ::= "other"
-
-/* @sem Operation::ReorderLibrary{chooser:AbilityController, library_owner:AbilityController, objects:InZone{objects:Difference{objects:Observed(0), excluding:Union([Transition{result:@prior, phase:Before}])}, zone:Library}, end:Bottom, order:$library_order} */
-shared_literal_fold_ae71591b4156 ::= "the" "rest" "on" "the" "bottom" "of" "your" "library" library_order
-
 /* @sem Operation::Move{objects:Take{objects:Zone(_{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}), count:Constant(1), from:Top}, destination:$shared_observed_literal_5485a4934780, qualifiers:[]} */
 shared_literal_fold_b601e435fc0b ::= "put" "it" shared_observed_literal_5485a4934780
 
@@ -1364,18 +1318,6 @@ random_named_spellbook ::= "a" "random" "card" "from" "the" "Slivers" "Spellbook
 /* @sem Instruction::[If{condition:$condition, then:Program{instructions:[...$instead_scry_action, ...$instead_draw_action_2]}, otherwise:Program{instructions:$instead_draw_action}}] */
 instead_draw_scry_then_draw ::= instead_draw_action "." NEWLINE? "if" condition "," "instead" instead_scry_action "," "then" instead_draw_action
 
-/* The spell filter is independent of the card population and the duration. */
-/* @sem Change::PlayerRule(PlayPermission{cards:Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:Any}, origins:CardPlayOrigins([Graveyard]), action:CastSpell, filter:$filter_phrase, terms:Some(_{limit:Total(1), cost:Normal})}) */
-graveyard_one_spell_permission ::= "may" "cast" "a" filter_phrase "spell" "from" "your" "graveyard"
-
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[$graveyard_one_spell_phrase], duration:$this_duration, evaluation:LiveObjects} */
-cast_one_graveyard_spell ::= graveyard_one_spell_phrase this_duration
-
-graveyard_one_spell_phrase ::= graveyard_one_spell_permission | graveyard_one_vowel_spell_permission
-
-/* @sem Change::PlayerRule(PlayPermission{cards:Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:Any}, origins:CardPlayOrigins([Graveyard]), action:CastSpell, filter:$filter_phrase, terms:Some(_{limit:Total(1), cost:Normal})}) */
-graveyard_one_vowel_spell_permission ::= "may" "cast" "an" filter_phrase "spell" "from" "your" "graveyard"
-
 /* The spell's own name refers to the spell carrying this instruction. */
 /* @sem Operation::Counter{objects:One(Source), destination:OwnersGraveyard(CardArrival{counters:[], states:[]}), destination_when:None} */
 counter_own_named_spell ::= "counter" self_named
@@ -1429,13 +1371,6 @@ counted_battlefield_search ::= search_up_to_many "," found_plural_battlefield_ta
 
 /* @sem Operation::@drafted_result(Operation::DraftFromSpellbook{actor:One(AbilityController), spellbook:@card_name, times:Constant(1)}) */
 draft_one_source ::= "draft" "a" "card" "from" self_named "'s" "spellbook"
-
-/* A bound player chooses the complete personal discard-and-draw program. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:Discard{players:One(Bound(0)), amount:CountObjects(Zone{scope:Players{zone:Hand, players:One(Bound(0))}, kind:Card, filter:Any})}}, Effect{result:@next, operation:Draw{players:One(Bound(0)), amount:$card_count}}]} */
-bound_hand_draw ::= "discard" "their" "hand" "and" "draw" card_count
-
-/* @sem Instruction::[ForEachPlayer{players:$hand_plural_players, binding:0, body:Program{instructions:[Optional{decider:Bound(0), body:$bound_hand_draw}]}}] */
-clause_plural_may_hand_draw ::= hand_plural_players "may" bound_hand_draw
 
 /* Both arms retain their own named player, draw and discard operands. */
 /* @sem Instruction::[If{condition:$condition, then:Program{instructions:$player_draw_discard_pair_2}, otherwise:Program{instructions:$player_draw_discard_pair}}] */
@@ -1651,10 +1586,6 @@ instead_sacrifice_either_both ::= instead_sacrifice_either_both_paragraph
 /* @sem Ability::@optional_ability_label(Spell{announcement:@announcement, body:Program{instructions:[If{condition:$condition, then:Program{instructions:[Effect{result:@next, operation:Together([Sacrifice{players:One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Player, count:Exactly(Constant(1)), filter:Any, players:All}), index:0}), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@agree($filter_nonlist_head, $filter_nonlist_head_3)}, choose:Exactly(Constant(1))}, Sacrifice{players:One(Target{slot:0, index:0}), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@agree($filter_nonlist_head_2, $filter_nonlist_head_4)}, choose:Exactly(Constant(1))}])}]}, otherwise:Program{instructions:[Effect{result:@next, operation:@sacrificed_result(Operation::Sacrifice{players:One(Target{slot:0, index:0}), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AnyOf([@agree($filter_nonlist_head, $filter_nonlist_head_3), @agree($filter_nonlist_head_2, $filter_nonlist_head_4)])}, choose:AsManyAsCan(Constant(1))})}]}}]}}, $spell_paragraph_break) */
 instead_sacrifice_either_both_paragraph ::= "target" "player" "sacrifices" "a" filter_nonlist_head "or" filter_nonlist_head "of" "their" "choice" "." spell_paragraph_break "if" condition "," "instead" "that" "player" "sacrifices" "a" filter_nonlist_head "and" "a" filter_nonlist_head "of" "their" "choice"
 
-/* The linked exile target stays a card and keeps the source identity. */
-/* @sem ObjectSet::One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Exile]}), count:Exactly(Constant(1)), filter:AllOf([$noun, ExiledWith(Source)])}), index:0}) */
-conjure_linked_target_card ::= "target" noun "card" "exiled" "with" "this" "creature"
-
 /* Both sentences describe one continuous rule on the announced creature. */
 /* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:CardType(Creature)}), index:0})), changes:[Rule(Prohibit(Regenerate)), Rule(Unique(DamageToItUnpreventable))], duration:EndOfTurn, evaluation:LiveObjects} */
 target_creature_regeneration_damage_rule ::= "target" "creature" "can't" "be" "regenerated" "this" "turn" "." "damage" "that" "would" "be" "dealt" "to" "that" "creature" "this" "turn" "can't" "be" "prevented" "or" "dealt" "instead" "to" "another" "permanent" "or" "player"
@@ -1699,16 +1630,6 @@ graveyard_cast_redirect_permission ::= duration "," "you" "may" "cast" cast_spel
 /* @sem Operation::GainLife{players:$shared_life_recipients, amount:$life_phrase} */
 shared_plural_life_gain ::= shared_life_recipients "each" "gain" life_phrase
 
-/* A counted permanent belongs to the player bound by the enclosing loop. */
-/* @sem Expr::CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_phrase, ControlledBy(One(Bound(0)))])}) */
-bound_permanent_each_count ::= filter_phrase "they" "control"
-
-/* @sem Operation::LoseLife{players:One(Bound(0)), amount:$bound_permanent_each_count} */
-bound_loses_life_each ::= "loses" "1" "life" "for" "each" bound_permanent_each_count
-
-/* @sem %each_player($players_singular, $bound_loses_life_each) */
-instructions_bound_permanent_count ::= players_singular bound_loses_life_each
-
 /* Control and ownership both refer to the enclosing player binding. */
 /* @sem Expr::CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plural, ControlledBy(One(Bound(0))), OwnedBy(OthersThan(Bound(0)))])}) */
 bound_controlled_unowned_count ::= "the" "number" "of" filter_plural "they" "control" "but" "don't" "own"
@@ -1721,10 +1642,6 @@ instructions_bound_shared_count_pair ::= hand_plural_players "loses" "life" "and
    the final shuffle is shared in the surface but belongs to either branch. */
 /* @sem Instruction::[If{condition:$condition, then:Program{instructions:$search_hand_episode_2}, otherwise:Program{instructions:$search_hand_episode}}] */
 instead_shared_search_hand ::= search_hand_episode "." "if" condition "," "instead" search_hand_episode "." "then" "shuffle"
-
-/* Compose an event-card move with its event controller's optional life payment. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:ControllerOf(EventSubject), cost:Cost{parts:[Life($number)]}, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:Program{instructions:[Effect{result:@next, operation:$event_graveyard_battlefield_move}]}, otherwise:Program{}}]} */
-event_controller_unless_life_program ::= event_graveyard_battlefield_move "unless" "that" "opponent" "pays" number "life"
 
 /* @sem Operation::Conjure{actor:One(AbilityController), card:Each([$referenced_card_name, $referenced_card_name_2, $referenced_card_name_3]), count:Constant(1), destination:Library{position:Shuffled, arrival:CardArrival{counters:[], states:[]}}} */
 conjure_three_named_shuffled_library ::= "conjure" "cards" "named" referenced_card_name "," referenced_card_name "," "and" referenced_card_name "into" "your" "library" "," "then" "shuffle"
@@ -1752,9 +1669,6 @@ planar_away_deadline ::= "until" planar_away_event
 
 /* @sem Duration::UntilEvent($event_planar_roll) */
 planar_roll_deadline ::= "until" event_planar_roll
-
-/* @sem Operation::Keyword{actor:One(AbilityController), action:DrawGame} */
-game_draw_operation ::= "the" "game" "is" "a" "draw"
 
 /* The announcement creates one target plus one more for every kick of this spell.
    The following damage refers to exactly that announced group. */
@@ -1884,10 +1798,7 @@ ticket_ability_kind ::= "an" "ability"
 /* @sem StickerKind::PowerToughness */
 ticket_pt_kind ::= "a" "power" "and" "toughness"
 
-ticket_sticker_ceiling ::= ticket_cast_x | number_digits
-
-/* @sem Expr::CastX(ObjectRef::EventSubject) */
-ticket_cast_x ::= "X"
+ticket_sticker_ceiling ::= number_digits
 
 /* This inverse is used only by the self-entry wrapper, where the subject is the source. */
 /* @sem Operation::PutStickers(_{actor:One(AbilityController), kind:$ticket_sticker_kind, objects:$affected, ticket_cost:[LessOrEqual, CastX(Source)]}) */
@@ -2273,10 +2184,6 @@ next_cast_fractional_body ::= operation_you "and" fraction_x_action "," "rounded
 /* @sem Operation::CreateTrigger{event:$event_next_cast_spell_x, duration:$this_duration, announcement:@announcement, body:Program{instructions:$next_cast_fractional_body}, once:true} */
 next_cast_delayed_fractional ::= event_next_cast_spell_x this_duration "," next_cast_fractional_body
 
-/* The receipt is scoped to this complete per-player sacrifice sequence. */
-/* @sem Instruction::[ForEachPlayer{players:$hand_plural_players, binding:0, body:Program{instructions:[Effect{result:@next, operation:@sacrificed_result(Operation::Sacrifice{players:One(Bound(0)), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([CardType(Creature), Property{property:Power, test:NumberTest::Compare{comparison:Equal, value:Aggregate{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([CardType(Creature), ControlledBy(One(Bound(0)))])}, property:Power, aggregation:Maximum}}}])}, choose:AsManyAsCan(Constant(1))})}]}}, Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:Aggregate{objects:Transition{result:@prior, phase:Before}, property:Power, aggregation:Maximum}}}] */
-instructions_each_sacrifice_maximum_power_life ::= hand_plural_players "sacrifices" "a" "creature" "with" "the" "greatest" "power" "among" "creatures" "they" "control" "." "you" "gain" "life" "equal" "to" "the" "greatest" "power" "among" "creatures" "sacrificed" "this" "way"
-
 /* The payment operation is shared by player loops and their scoped consumers. */
 /* @sem Operation::PayAnyAmount{actor:One(Bound(0)), resource:Mana} */
 bound_any_mana_payment ::= "may" "pay" "any" "amount" "of" "mana"
@@ -2288,10 +2195,6 @@ bound_any_payment ::= bound_any_mana_payment | bound_any_life_payment
 
 /* @sem %each_player($players_singular, $bound_any_payment) */
 shared_each_payment ::= players_singular bound_any_payment
-
-/* This pair proves the exact resource, producer and recipient for the receipt. */
-/* @sem Instruction::[ForEachPlayer{players:All, binding:0, body:Program{instructions:[Effect{result:@next, operation:$bound_any_mana_payment}]}}, Effect{result:@next, operation:CreateTokens{players:All, tokens:[TokenSpec{amount:Performed(@prior), words:CreatingEffect, recipe:$token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}] */
-shared_each_payment_tokens ::= "each" "player" bound_any_mana_payment "." "then" "each" "player" "creates" "a" "number" "of" token_recipe "equal" "to" "the" "amount" "of" "mana" "they" "paid" "this" "way"
 
 /* A threshold sentence modifies the total distributed by the preceding X damage. */
 /* @sem Expr::Conditional{condition:Compare{left:ObjectProperty{object:Source, property:SpellX, information:CurrentOrLastKnown}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$number_digits}}, then:Multiply([Constant(2), AnnouncedX]), otherwise:AnnouncedX} */
@@ -2477,10 +2380,6 @@ optional_player_have_damage ::= player_ref "may" "have" object_ref "deal" value 
 /* @sem Instruction::[...$optional_player_have_damage, If{condition:Not(PaymentChosen(@prior)), then:$program, otherwise:Program{}}] */
 clause_declined_player_damage ::= optional_player_have_damage "." "if" "that" "player" "doesn't" "," program
 
-/* The target's controller may choose the source dealing damage to that same player. */
-/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:ControllerOf($target_permanent), cost:Cost{parts:[PlayerAction{player:ControllerOf($target_permanent), body:Program{instructions:[Effect{result:@next, operation:DealDamage{source:Source, recipients:Players(One(ControllerOf($target_permanent))), amount:$number, preventable:true, additional:[]}}]}}]}, optional:true}}, If{condition:Not(PaymentChosen(@marked)), then:Program{instructions:[Effect{result:@next, operation:Destroy{objects:One($target_permanent), regeneration:true}}]}, otherwise:Program{}}] */
-clause_destroy_controller_damage_choice ::= "destroy" target_permanent "unless" "its" "controller" "has" "this" "creature" "deal" number "damage" "to" "them"
-
 next_damage_event ::= next_self_damage_event | next_damage_by_object
 
 /* The second quantity replaces the first shield for the same damage recipient,
@@ -2534,12 +2433,6 @@ excess_source_stat ::= "its" creature_stat
 /* @sem Ability::Scoped{zones:[Stack], ability:@scope(Ability::Triggered{event:Spell{event:Cast, players:One(AbilityController), spells:SameObject(Source)}, limits:TriggerLimits{}, announcement:@announcement, body:$cast_event_reveal_take_shuffle})} */
 trigger_own_spell_cast_program ::= "when" "you" "cast" "this" "spell" "," cast_event_reveal_take_shuffle
 
-/* Longer serial lists retain each action and the shared subject. */
-/* @sem Instruction::[$verb_third, ...$verbs_third_serial_tail] */
-verbs_third_serial_chain ::= verb_third "," verbs_third_serial_tail
-
-verbs_third_serial_tail ::= verbs_third_serial_then | verbs_third_serial_chain
-
 /* @sem ObjectFilter::@agree($noun, $noun_2) */
 each_same_kind_destroy ::= "for" "each" noun "," "destroy" "that" noun
 
@@ -2561,9 +2454,6 @@ sacrifice_chosen_pile_third ::= "sacrifices" "the" "creatures" "in" "their" "cho
 
 /* @sem Operation::DealDamage{source:$self_explicit_ref, recipients:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:DamageRecipient, count:Exactly(Constant(1)), filter:Not(SameObject($self_explicit_ref))})), amount:$number, preventable:true, additional:[]} */
 deal_damage_source_other ::= self_explicit_ref "deals" number "damage" "to" "any" "other" "target"
-
-/* @sem Operation::CreatePerpetualEffect{objects:Zone(_{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$filter_phrase}), changes:$static_changes} */
-graveyard_cards_perpetual ::= filter_phrase "cards" "in" "your" "graveyard" "perpetually" static_changes
 
 /* Keep the damage producer and its receipt in one instruction sequence. */
 /* @sem Instruction::[Effect{result:@next, operation:$population_damage}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects($damage_receipt_plural), changes:[Rule(Prohibit(Regenerate))], duration:$this_duration, evaluation:LiveObjects}}] */
@@ -2634,12 +2524,6 @@ reveal_random_hand_count ::= "reveals" card_count "at" "random" "from" "their" "
 /* @sem Instruction::[Effect{result:@next, operation:@apply($players_singular, $verb_operation_third)}, Effect{result:@next, operation:RevealFromHand{actor:$players_singular, cards:Any, count:$reveal_random_hand_count, at_random:true}}] */
 clause_player_action_then_random_reveal ::= players_singular verb_operation_third "," "then" reveal_random_hand_count
 
-/* The fractional loss is evaluated separately for each named player.
-   Restrict this reading to a conditional consequence to avoid changing
-   standalone third-person loss clauses. */
-/* @sem Instruction::[ForEachPlayer{players:$hand_plural_players, binding:0, body:Program{instructions:[Effect{result:@next, operation:LoseLife{players:One(Bound(0)), amount:Divide{numerator:PlayerNumber{player:Bound(0), number:Life}, denominator:Constant(2), rounding:$rounding_words}}}]}}] */
-conditional_each_half_life ::= hand_plural_players "loses" "half" "their" "life" "," rounding_words
-
 damage_equal_value ::= value | damage_twice_devoured_count
 
 /* @prefer always */
@@ -2659,10 +2543,6 @@ damage_receipt_filter ::= colorless_damage_filter | noncolor_damage_filter
 
 /* @sem ObjectFilter::@and($adjective_noncolor, $noun) */
 noncolor_damage_filter ::= adjective_noncolor noun
-
-/* The distributed amount also caps the number of targets in a union. */
-/* @sem Operation::DealDamage{source:$damage_source_ref, recipients:Objects(Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:UpTo($number), filter:$plural_and_or, distribute:$number}))), amount:Expr::DistributedShare(@share), preventable:true, additional:[]} */
-deal_damage_divided_union ::= damage_source_ref "deals" number "damage" "divided" "as" "you" "choose" "among" "any" "number" "of" "target" plural_and_or
 
 /* @sem Operation::@sacrificed_result(Operation::Sacrifice{players:@subject, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_plural}, choose:AsManyAsCan($number_words)}) */
 sacrifice_choice_plural_base ::= "sacrifice" number_words filter_plural "of" "their" "choice"
@@ -2763,11 +2643,7 @@ spell_then_quoted_faceup_grants ::= clause "." "then" continuous_quoted_faceup_g
 /* @sem Instruction::[If{condition:$instead_move_condition, then:Program{instructions:$instead_moves_plain}, otherwise:Program{instructions:$instead_destroy_action}}] */
 instead_destroy_move ::= instead_destroy_action "." NEWLINE? "if" instead_move_condition "," instead_moves_plain "instead"
 
-instead_move_condition ::= instead_named_object_kind | condition
-
-/* @prefer always */
-/* @sem %object_matches($that_noun, $filter_phrase) */
-instead_named_object_kind ::= that_noun "is" "a" filter_phrase
+instead_move_condition ::= condition
 
 /* Each actor's private library stays bound to that actor through the action. */
 /* @sem %each_player($players_singular, $personal_ante_ordered_cards) */
@@ -2845,10 +2721,6 @@ delayed_upkeep_program ::= "at" delayed_your_upkeep "," program
    bound player performs the fallback verb if the payment is declined. */
 /* @sem Instruction::[ForEachPlayer{players:$hand_plural_players, binding:0, body:Program{instructions:[Effect{result:@next, operation:PayCost{player:Bound(0), cost:Cost{parts:[$cost_discard_filtered]}, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:Program{instructions:@apply(PlayerSet::One(Bound(0)), $verbs_third)}, otherwise:Program{}}]}}] */
 clause_each_unless_filtered_discard ::= hand_plural_players verbs_third "unless" "they" cost_discard_filtered
-
-/* The amount and recipient are independent operands. */
-/* @sem Operation::DealDamage{source:$damage_source_ref, recipients:$recipients, amount:$value_distinct_creature_types, preventable:true, additional:[]} */
-deal_damage_defined_creature_types ::= damage_source_ref "deals" "X" "damage" "to" recipients "," "where" "X" "is" value_distinct_creature_types
 
 /* Count a live object population before using its value. */
 countable_object_value ::= value_number_of | value_number_cards | value_number_on_battlefield
@@ -2949,16 +2821,6 @@ clause_player_actions_around_counter ::= players_singular verb_operation_third "
 
 /* @sem %activate_instructions($cost, $clause_player_actions_around_counter) */
 activated_player_actions_around_counter ::= cost ":" clause_player_actions_around_counter "."
-
-/* The announced target is also the prior player in this library fraction. */
-/* @sem Operation::Mill{players:One($target_player), amount:$target_personal_library_fraction} */
-target_personal_library_mill ::= target_player "mills" target_personal_library_fraction
-
-/* @sem Expr::Divide{numerator:CountObjects(Zone{scope:Players{zone:Library, players:One(Prior(That))}, kind:Card, filter:Any}), denominator:Constant(2), rounding:$rounding_words} */
-target_personal_library_fraction ::= "half" "their" "library" "," rounding_words
-
-/* @sem %trigger_effect($event_clause, $target_personal_library_mill) */
-triggered_target_personal_library_mill ::= event_clause "," target_personal_library_mill "."
 
 /* Both branches retain their own players, filters, and choice quantities. */
 /* @sem Instruction::[If{condition:$condition, then:Program{instructions:$fraction_sacrifice_plural_as_many}, otherwise:Program{instructions:$plural_sacrifice_choice}}] */
@@ -3321,10 +3183,6 @@ each_unless_discard_part ::= cost_discard | cost_discard_many
 /* @sem Instruction::[ForEachPlayer{players:$hand_plural_players, binding:0, body:Program{instructions:[Effect{result:@next, operation:PayCost{player:Bound(0), cost:Cost{parts:[$each_unless_discard_part]}, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:Program{instructions:@apply(PlayerSet::One(Bound(0)), $verbs_third)}, otherwise:Program{}}]}}] */
 clause_each_unless_discard ::= hand_plural_players verbs_third "unless" "they" each_unless_discard_part
 
-/* Plain third-person sacrifice without "of their choice". */
-/* @sem Operation::@sacrificed_result(Operation::Sacrifice{players:$players_singular, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_phrase}, choose:AsManyAsCan($counter_amount)}) */
-player_sacrifices_plain_h3 ::= players_singular "sacrifices" counter_amount filter_phrase
-
 /* @sem $instructions_damage_instead_group_paragraph */
 instructions_damage_instead_group_spell ::= instructions_damage_instead_group_paragraph "."
 
@@ -3412,11 +3270,6 @@ opponent_target_defined_counters ::= "for" "each" "opponent" "," "put" "X" count
 /* Each selected permanent supplies its own copy; the exception applies to each copy. */
 /* @sem Operation::@created_result(Operation::CreateTokens{players:@subject, tokens:[TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:CopyEach{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_phrase}, exceptions:$copy_exceptions_plain}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}) */
 create_copy_each_except ::= "for" "each" filter_phrase "," "create" "a" "token" "that's" "a" "copy" "of" "that" "creature" "," "except" copy_exceptions_plain
-
-/* The source and the described other object receive the same perpetual change. */
-/* @sem Operation::CreatePerpetualEffect{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AnyOf(@unordered([SameObject($self_explicit_ref), SameObject($that_noun)]))}, changes:[Pump{power:$signed, toughness:$signed_2}]} */
-/* @prefer always */
-perpetual_source_and_event_pump ::= self_explicit_ref "and" that_noun "perpetually" "get" signed "/" signed
 
 /* The explicit book key is independent of the source card. */
 /* @sem Operation::DraftFromSpellbook{actor:One(AbilityController), spellbook:Beleren, times:Constant(1)} */

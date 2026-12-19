@@ -54,9 +54,6 @@
  "clause_continuous_pump_grant_quoted": [
   "agreement gain|gains"
  ],
- "clause_counter_target_keyword": [
-  "agreement counter|counters"
- ],
  "clause_fellowship_transfer": [
   "agreement counter|counters"
  ],
@@ -79,9 +76,6 @@
   "agreement counter|counters"
  ],
  "clause_tap_group_counters": [
-  "agreement counter|counters"
- ],
- "clause_target_counters_untap": [
   "agreement counter|counters"
  ],
  "combat_block_any_requirement": [
@@ -116,9 +110,6 @@
  ],
  "cost_remove_counters": [
   "agreement counter|counters"
- ],
- "create_powerstones_tapped": [
-  "agreement token|tokens"
  ],
  "discard_receipt_bonus_counters": [
   "agreement counter|counters"
@@ -168,9 +159,6 @@
  "library_depth_owner": [
   "pronoun her|his|its|their"
  ],
- "line_own_exclusion_payment": [
-  "agreement card|cards"
- ],
  "mixed_counter_put_completion": [
   "agreement counter|counters"
  ],
@@ -205,9 +193,6 @@
   "agreement token|tokens"
  ],
  "optional_player_counter_action": [
-  "agreement counter|counters"
- ],
- "own_source_hydra": [
   "agreement counter|counters"
  ],
  "own_source_reejerey": [
@@ -283,12 +268,6 @@
  "self_target_named_tokens": [
   "agreement token|tokens"
  ],
- "shared_rule_base_stats": [
-  "agreement has|have"
- ],
- "static_additional_changes": [
-  "agreement get|gets"
- ],
  "static_animation": [
   "agreement is|are"
  ],
@@ -319,10 +298,6 @@
  ],
  "static_toughness_x": [
   "agreement get|gets"
- ],
- "station_row_animation_effect": [
-  "agreement become|becomes",
-  "agreement gain|gains"
  ],
  "suppression_deathtouch": [
   "agreement lose|loses"

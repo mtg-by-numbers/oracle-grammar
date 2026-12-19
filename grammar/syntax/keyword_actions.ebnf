@@ -1,6 +1,6 @@
 /* Keyword actions the ability's controller performs. A single application
    keeps the native absent amount; counted applications retain theirs. */
-keyword_action ::= take_extra_turns | forage_action | roll_composed_action | investigate_action | populate_action | open_attraction_action | time_travel_action | roll_die_action | additional_combat_phase | additional_combat_and_main_phase | become_monarch | take_initiative | ring_tempts_you | venture_into_dungeon | take_extra_turn | learn_action | end_the_turn | planeswalk_action | reverse_turn_order | amount_keyword_action | you_amount_keyword_action | object_keyword_action | group_keyword_action | skip_next_untap_step | roll_planar_die_action | additional_beginning_phase | additional_phase_after | skip_next_your_part | you_skip_next_your_part | game_outcome | become_day_action | become_night_action | controller_incubates_defined | double_unspent_mana | reorder_own_graveyard | visit_attractions_action | reroll_stored_action | recruit_spelling | paradigm_action
+keyword_action ::= take_extra_turns | forage_action | roll_composed_action | investigate_action | populate_action | open_attraction_action | time_travel_action | roll_die_action | additional_combat_phase | additional_combat_and_main_phase | become_monarch | take_initiative | ring_tempts_you | venture_into_dungeon | take_extra_turn | learn_action | end_the_turn | planeswalk_action | reverse_turn_order | amount_keyword_action | you_amount_keyword_action | object_keyword_action | group_keyword_action | skip_next_untap_step | roll_planar_die_action | additional_phase_after | skip_next_your_part | you_skip_next_your_part | game_outcome | become_day_action | become_night_action | controller_incubates_defined | double_unspent_mana | reorder_own_graveyard | visit_attractions_action | reroll_stored_action | recruit_spelling | paradigm_action
 
 investigate_action ::= target_player_investigates | investigate_for_each_controlled | investigate_for_population | investigate_for_life_loss | investigate_for_player_count | investigate_once | investigate_twice | investigate_number_times | investigate_that_many_times | investigate_for_population_plain | investigate_chosen_players_count
 /* @sem Operation::Keyword{actor:One(AbilityController), action:KeywordAction::Investigate{}} */
@@ -190,7 +190,7 @@ object_endures ::= object_ref "endures" value
 /* @sem Operation::Keyword{actor:One(AbilityController), action:KeywordAction::Saddle{object:$object_ref}} */
 object_becomes_saddled ::= object_ref "becomes" "saddled" "until" "end" "of" "turn"
 
-group_keyword_action ::= turn_target_group_face_down | suspected_population_keyword | prior_group_phases_until | selected_any_keyword_action | selected_single_keyword_action | selected_group_keyword_action | goad_group_reference | goad_created_indefinitely | goad_affected | affected_phase_out | affected_connive | affected_become_blocked | transform_all | each_explores | turn_all_face_down | detain_each | phase_in_filtered | phase_out_with_phasing | simultaneous_phase_actions | shared_keyword_imperative | shared_keyword_target_group | shared_opponent_keyword | shared_singular_keyword | detain_target_group | phase_out_chosen_population | each_phases_out | goad_named_for_object | phase_out_composed_population | goad_each_event_player | goad_each
+group_keyword_action ::= turn_target_group_face_down | suspected_population_keyword | prior_group_phases_until | selected_any_keyword_action | selected_single_keyword_action | selected_group_keyword_action | goad_group_reference | goad_created_indefinitely | goad_affected | affected_phase_out | affected_connive | affected_become_blocked | transform_all | each_explores | turn_all_face_down | detain_each | phase_in_filtered | phase_out_with_phasing | simultaneous_phase_actions | shared_keyword_imperative | shared_keyword_target_group | shared_opponent_keyword | shared_singular_keyword | detain_target_group | each_phases_out | goad_named_for_object | phase_out_composed_population | goad_each
 /* @sem %phase_out($affected) */
 affected_phase_out ::= affected "phase" "out"
 /* @sem Operation::KeywordEach{actor:One(AbilityController), action:ObjectKeywordAction::Connive, objects:$affected} */
@@ -284,9 +284,6 @@ goad_created_indefinitely ::= created_named_reference "is" "goaded" "for" "the" 
 /* @sem Operation::$investigate_once */
 investigate_additional_time ::= investigate_once "an" "additional" "time"
 
-/* @sem Operation::Keyword{actor:One(AbilityController), action:KeywordAction::AdditionalPhase{phases:Beginning}} */
-additional_beginning_phase ::= "there" "is" "an" "additional" "beginning" "phase" "after" "this" "phase"
-
 monstrosity_amount ::= number | named_die_result_amount
 
 /* @sem Expr::@written_x(Expr::Dice(Result)) */
@@ -354,9 +351,6 @@ detain_target_group ::= "detain" objects_targets_plain
 /* @sem Operation::KeywordEach{actor:One(AbilityController), action:ObjectKeywordAction::PhaseOut{until:WhileOnBattlefield($object_ref_2)}, objects:One($object_ref)} */
 phase_out_until_permanent_leaves ::= object_ref "phases" "out" "until" object_ref "leaves" "the" "battlefield"
 
-/* @sem %phase_out($all_of_that_type) */
-phase_out_chosen_population ::= all_of_that_type "phase" "out"
-
 /* @sem %phase_out($objects_each) */
 each_phases_out ::= objects_each "phases" "out"
 
@@ -368,13 +362,10 @@ goad_named_for_object ::= "goad" "all" filter_plural "with" "a" "name" "chosen" 
 /* @sem Operation::Keyword{actor:One(AbilityController), action:KeywordAction::AdditionalPhase{phases:$postposed_phases}} */
 additional_phase_after ::= "there" "is" "an" "additional" postposed_phases
 
-postposed_phases ::= postposed_combat | postposed_combat_main
+postposed_phases ::= postposed_combat
 
 /* @sem AddedPhases::Combat */
 postposed_combat ::= "combat" "phase" "after" "this" "phase"
-
-/* @sem AddedPhases::CombatAndMain */
-postposed_combat_main ::= "combat" "phase" "after" "this" "phase" "followed" "by" "an" "additional" "main" "phase"
 
 /* Imperative and explicit-subject forms share the same turn-part operand. */
 /* @sem Operation::Keyword{actor:One(AbilityController), action:KeywordAction::Skip{part:$your_skip_timing_part}} */
@@ -500,11 +491,6 @@ selected_any_keyword_action ::= selected_keyword_verb "any" "number" "of" affect
 /* Apply a keyword action to each member of a written population. */
 /* @sem Operation::KeywordEach{actor:One(AbilityController), action:ObjectKeywordAction::Goad{}, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_phrase}} */
 goad_each ::= "goad" "each" filter_phrase
-
-/* The player named by a preceding event controls the affected population. */
-/* @prefer always */
-/* @sem Operation::KeywordEach{actor:One(AbilityController), action:ObjectKeywordAction::Goad{}, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_phrase, ObjectFilter::ControlledBy(One(EventSubject)))}} */
-goad_each_event_player ::= "goad" "each" filter_phrase "that" "player" "controls"
 
 /* A constrained pair introduces a single target group; both exchange operands
    refer to members of that same group. */

@@ -627,7 +627,7 @@ rules_context_explanations ::= blocked_intimidate_it_context_explanation | block
     | defender_it_context_explanation | defender_this_context_explanation | manifest_it_context_explanation
     | proliferate_choice_context_explanation | goad_without_duration_context_explanation
     | poison_threshold_context_explanation | forage_definition_context_explanation | decayed_definition_context_explanation
-    | suspect_it_context_explanation | hexproof_definition_context_explanation | first_strike_it_context_explanation
+    | suspect_it_context_explanation | hexproof_definition_context_explanation
     | double_strike_it_context_explanation | phaseout_it_context_explanation | modified_definition_context_explanation
     | indefinite_explanation | token_copy_spell_rule_context_explanation | token_copy_permanent_context_explanation
     | phenomenon_leave_context_explanation | plainswalk_it_context_explanation | islandwalk_it_context_explanation
@@ -710,9 +710,6 @@ hexproof_definition_context_explanation ::= "a" "creature" "with" "hexproof" "ca
 
 /* @sem String::'Shroud' */
 shroud_definition_context_explanation ::= "a" "creature" "with" "shroud" "can't" "be" "the" "target" "of" "spells" "or" "abilities" "."
-
-/* @sem String::'FirstStrike' */
-first_strike_it_context_explanation ::= "it" "deals" "combat" "damage" "before" "creatures" "without" "first" "strike" "."
 
 /* @sem String::'DoubleStrike' */
 double_strike_it_context_explanation ::= "it" "deals" "both" "first" "-" "strike" "and" "regular" "combat" "damage" "."
