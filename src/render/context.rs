@@ -2,6 +2,7 @@
 //! child hole. Carry that recipe's spelling context to the hole as well.
 use crate::model::value::Value;
 use crate::pattern::{Bindings, Item, Pattern};
+use smallvec::SmallVec;
 
 const HOLDER_HINT: &str = "GrantHolder:";
 
@@ -27,14 +28,40 @@ pub(super) fn holes<'p>(
     bindings: &Bindings<'_, '_>,
     current: &[String],
 ) -> Vec<(&'p str, Vec<String>)> {
-    let mut found = Vec::new();
+    let mut found = Found {
+        current,
+        holes: Vec::new(),
+        kept: SmallVec::new(),
+    };
     let pending: Vec<_> = current
         .iter()
         .filter_map(|name| name.strip_prefix(HOLDER_HINT).map(str::to_string))
         .collect();
     let holder = (!pending.is_empty()).then_some(pending.as_slice());
     walk(pattern, value, bindings, Some(current), holder, &mut found);
-    found
+    found.holes
+}
+
+/// The holes whose context differs from the one the value is printed in. A hole that
+/// keeps that context is left out, and prints in it. A hole is printed in the context of
+/// its first place, so a later place of a hole left out is left out too.
+struct Found<'p, 'c> {
+    current: &'c [String],
+    holes: Vec<(&'p str, Vec<String>)>,
+    kept: SmallVec<[&'p str; 4]>,
+}
+
+impl<'p> Found<'p, '_> {
+    fn push(&mut self, name: &'p str, context: &[String], holder: Option<&[String]>) {
+        if self.kept.contains(&name) {
+            return;
+        }
+        if holder.is_none() && std::ptr::eq(context, self.current) {
+            self.kept.push(name);
+            return;
+        }
+        self.holes.push((name, hole_context(context, holder)));
+    }
 }
 
 fn hole_context(context: &[String], holder: Option<&[String]>) -> Vec<String> {
@@ -128,7 +155,7 @@ fn walk<'p>(
     bindings: &Bindings<'_, '_>,
     inherited: Option<&[String]>,
     holder: Option<&[String]>,
-    found: &mut Vec<(&'p str, Vec<String>)>,
+    found: &mut Found<'p, '_>,
 ) {
     let own = own(value);
     let context = own.as_deref().or(inherited);
@@ -145,7 +172,7 @@ fn walk<'p>(
     match pattern {
         Pattern::Hole(name, _) => {
             if let Some(context) = context {
-                found.push((name, hole_context(context, holder)));
+                found.push(name, context, holder);
             }
         }
         Pattern::Object(fields) => {
@@ -170,7 +197,7 @@ fn walk<'p>(
                     }
                     Item::Splice(name, _) => {
                         if let Some(context) = context {
-                            found.push((name, hole_context(context, holder)));
+                            found.push(name, context, holder);
                         }
                         at += bindings.splice_len(name);
                     }
@@ -233,14 +260,16 @@ mod tests {
         } else {
             child
         };
+        let current: Vec<String> = current.iter().map(|s| (*s).to_string()).collect();
+        // A hole left out prints in the context the value is printed in.
         holes(
             &pattern,
             &node!({"kind":"Triggered","args":{}}),
             &Bindings::default(),
-            &current.iter().map(|s| (*s).to_string()).collect::<Vec<_>>(),
-        )[0]
-        .1
-        .clone()
+            &current,
+        )
+        .first()
+        .map_or(current.clone(), |(_, context)| context.clone())
     }
 
     #[test]

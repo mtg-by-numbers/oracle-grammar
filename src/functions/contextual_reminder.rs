@@ -1,8 +1,11 @@
 //! A closed explanatory sentence needs a matching operand in its own ability.
-use crate::model::value::{Value, node};
+use crate::model::value::{Map, Value, node};
 use crate::pattern::{Bindings, Pattern};
 use crate::semantic_values::{OwnedValues, SemanticValues};
+use rustc_hash::FxHashMap as HashMap;
 use smallvec::SmallVec;
+use std::cell::RefCell;
+use std::rc::Rc;
 use std::sync::LazyLock;
 
 mod cascade_notes;
@@ -966,8 +969,8 @@ pub(crate) fn unify<'p, 'v>(
     };
     let source = replace_last(value, source.clone());
     let mut solutions = Vec::new();
-    for claim in claims(name, value, inner) {
-        for matched in explanation.unify_made(&claim, &bindings) {
+    for claim in claims(name, value, inner).iter() {
+        for matched in explanation.unify_made(claim, &bindings) {
             solutions.extend(ability.unify_made(&source, &matched));
             solutions.extend(ability.unify(value, matched));
         }
@@ -975,12 +978,55 @@ pub(crate) fn unify<'p, 'v>(
     solutions
 }
 
-fn claims(name: &str, line: &Value, ability: &Value) -> Vec<Value> {
+/// The most abilities whose claims are kept at once.
+const MOST_CLAIMED: usize = 4096;
+
+/// What one walk of an ability can claim, by how it is read and where its fields are shared.
+type ClaimKey = (bool, bool, usize);
+
+/// An ability's claims, with its fields held so that their place names them alone.
+type Claimed = (Rc<[Value]>, Map<String, Value>);
+
+thread_local! {
+    /// The claims of each ability. Every reminder rule asks about the same abilities, so
+    /// each is walked once. An entry holds the ability's fields, so no other ability can be
+    /// put where they are while it stands, and fields that are shared are never changed.
+    static CLAIMED: RefCell<HashMap<ClaimKey, Claimed>> =
+        RefCell::new(HashMap::default());
+}
+
+fn claims(name: &str, line: &Value, ability: &Value) -> Rc<[Value]> {
     if let Some(claims) = typed_claims(name, line, ability) {
-        return claims;
+        return claims.into();
     }
+    let measured = name == "measured_reminder";
+    let contextual = name == "contextual_reminder";
+    let Some(fields) = ability.as_object().filter(|fields| !fields.is_empty()) else {
+        return walked_claims(ability, measured, contextual).into();
+    };
+    let place = fields
+        .iter()
+        .next()
+        .map_or(0, |(name, _)| std::ptr::from_ref(name).addr());
+    let key = (measured, contextual, place);
+    if let Some(known) = CLAIMED.with(|claimed| claimed.borrow().get(&key).map(|(c, _)| c.clone()))
+    {
+        return known;
+    }
+    let found: Rc<[Value]> = walked_claims(ability, measured, contextual).into();
+    CLAIMED.with(|claimed| {
+        let mut claimed = claimed.borrow_mut();
+        if claimed.len() >= MOST_CLAIMED {
+            claimed.clear();
+        }
+        claimed.insert(key, (Rc::clone(&found), fields.clone()));
+    });
+    found
+}
+
+fn walked_claims(ability: &Value, measured: bool, contextual: bool) -> Vec<Value> {
     let mut found = Vec::new();
-    visit_mentions(ability, name == "measured_reminder", |kind, amount| {
+    visit_mentions(ability, measured, |kind, amount| {
         if !found.contains(&(kind, amount)) {
             found.push((kind, amount));
         }
@@ -994,7 +1040,7 @@ fn claims(name: &str, line: &Value, ability: &Value) -> Vec<Value> {
     });
     // Inverse matching sees the ability before the printer supplies its face
     // types. Reparse checks the source type before this wording can verify.
-    if name == "contextual_reminder"
+    if contextual
         && evidence::copies_source_spell(ability)
         && !found.contains(&("PermanentSpellCopy", None))
     {
