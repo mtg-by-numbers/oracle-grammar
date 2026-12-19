@@ -8,6 +8,8 @@ use std::path::Path;
 mod display;
 #[path = "native_export/quality.rs"]
 mod quality;
+#[path = "native_export/rule_knockout.rs"]
+mod rule_knockout;
 #[path = "native_export/rule_usage.rs"]
 mod rule_usage;
 #[path = "native_export/sidecar.rs"]
@@ -31,9 +33,9 @@ fn load(options: &[OsString]) -> Result<Engine, String> {
 
 fn usage() -> &'static str {
     if cfg!(feature = "compiled-grammar") {
-        "usage: native-export <scryfall-oracle.json> <outcomes.jsonl> [--compiled-table <file> | --custom-vocabulary <file>]\n       native-export <print-quality|display-templates|rule-usage> <outcomes.jsonl> <sidecar.jsonl> [--compiled-table <file> | --custom-vocabulary <file>]"
+        "usage: native-export <scryfall-oracle.json> <outcomes.jsonl> [--compiled-table <file> | --custom-vocabulary <file>]\n       native-export <print-quality|display-templates|rule-usage> <outcomes.jsonl> <sidecar.jsonl> [--compiled-table <file> | --custom-vocabulary <file>]\n       native-export rule-knockout <outcomes.jsonl> <rules.json> <report.json> [--compiled-table <file> | --custom-vocabulary <file>]"
     } else {
-        "usage: native-export <scryfall-oracle.json> <outcomes.jsonl> [--custom-vocabulary <file>]\n       native-export <print-quality|display-templates|rule-usage> <outcomes.jsonl> <sidecar.jsonl> [--custom-vocabulary <file>]"
+        "usage: native-export <scryfall-oracle.json> <outcomes.jsonl> [--custom-vocabulary <file>]\n       native-export <print-quality|display-templates|rule-usage> <outcomes.jsonl> <sidecar.jsonl> [--custom-vocabulary <file>]\n       native-export rule-knockout <outcomes.jsonl> <rules.json> <report.json> [--custom-vocabulary <file>]"
     }
 }
 
@@ -51,6 +53,19 @@ fn run() -> Result<(), String> {
         } else {
             display::write(&engine, Path::new(input), &mut output)?;
         }
+        return output.flush().map_err(|e| e.to_string());
+    }
+    if let [command, input, candidates, output, options @ ..] = args.as_slice()
+        && command == "rule-knockout"
+    {
+        let engine = load(options)?;
+        let mut output = output_file(output)?;
+        rule_knockout::write(
+            &engine,
+            Path::new(input),
+            Path::new(candidates),
+            &mut output,
+        )?;
         return output.flush().map_err(|e| e.to_string());
     }
     let [input, output, options @ ..] = args.as_slice() else {
