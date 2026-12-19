@@ -238,7 +238,12 @@ python3 tools/oracle_scope.py oracle.jsonl.gz .cache/oracle-scope/upstream-ignor
 Both hashes are verified before selection. Use the output's `population`
 object for an explicitly scoped export or to filter coverage counts. The
 default release pins the same reviewed scope by listing the excluded
-`oracle_id` values from `ignored` in `excluded_oracle_ids`. The source
+`oracle_id` values from `ignored` in `excluded_oracle_ids`, with two reviewed
+differences: both Hela, Mistress of Darkness // Dark Tutor faces stay in, and
+holiday (`hho`) and Heroes of the Realm (`ph23`) cards newer than the pinned
+MTGish list are left out like the others in their sets. When adopting a new
+snapshot, compare the tool's output with the current pin and review every
+added or removed ID. The source
 checksum still covers the full original snapshot. A release with
 `require_unique` enabled fails if any included face lacks a unique parse.
 
