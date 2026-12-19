@@ -50,7 +50,7 @@ abilities_keyword ::= abilities_comma | keyword_then | keyword_item
 /* @sem Ability::[...$keyword_item, ...$abilities] */
 keyword_then ::= keyword_item NEWLINE abilities
 
-keyword_item ::= keyword_single | keyword_protection_pair | keyword_listed_mechanic
+keyword_item ::= keyword_single | keyword_protection_pair | keyword_protection_capital | keyword_listed_mechanic
 
 /* @sem Ability::[$keyword_ability] */
 keyword_single ::= keyword_ability
@@ -4124,10 +4124,10 @@ line_saga_with_created_commander ::= "(" saga_lore_reminder saga_sacrifice_remin
 /* @sem Ability::Triggered{event:$event_clause, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:CopyNamed{name:$referenced_card_name, exceptions:[$copy_not_legendary]}}], entry:BattlefieldArrival{}}}]}} */
 triggered_catalog_copy_nonlegendary ::= event_clause "," "create" "a" referenced_card_name "token" "," "except" copy_not_legendary "."
 
-/* @sem Cost::Cost{parts:[Mana([Generic(5), Color(Green), Color(Blue)])]} */
-kinnan_written_cost ::= "5GU"
-/* @sem Ability::Activated{origin:Ordinary, cost:$cost, limits:ActivationLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:ActivateMatchingAbilitiesInResolution{actor:AbilityController, holders:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf(@unordered([CardType(Creature), Name($referenced_card_name), ControlledBy(One(AbilityController))]))}, written_cost:$kinnan_written_cost, policy:InstructedActivationPolicy{ordering:UnspecifiedBySource, multiple_matches:UnspecifiedBySource, unpayable:AsMuchAsPossibleSelectionUnspecified}}}]}} */
-kinnan_instructed_activation ::= cost ":" "activate" "the" kinnan_written_cost "ability" "of" "each" "creature" "named" referenced_card_name "you" "control" "."
+/* @sem Cost::Cost{parts:[Mana($mana_symbols)]} */
+written_mana_cost ::= mana_symbols
+/* @sem Ability::Activated{origin:Ordinary, cost:$cost, limits:ActivationLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:ActivateMatchingAbilitiesInResolution{actor:AbilityController, holders:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf(@unordered([CardType(Creature), Name($referenced_card_name), ControlledBy(One(AbilityController))]))}, written_cost:$written_mana_cost, policy:InstructedActivationPolicy{ordering:UnspecifiedBySource, multiple_matches:UnspecifiedBySource, unpayable:AsMuchAsPossibleSelectionUnspecified}}}]}} */
+kinnan_instructed_activation ::= cost ":" "activate" "the" written_mana_cost "ability" "of" "each" "creature" "named" referenced_card_name "you" "control" "."
 
 /* @sem Ability::[Static{kind:Ordinary, affected:Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([CardType(Creature), ControlledBy(One(AbilityController)), MatchesAnyCreatureType{allowed:$aquarium_types}])}), changes:[Pump{power:$signed, toughness:$signed_2}]}, Triggered{event:Turn{point:UpkeepBegins, players:One(AbilityController)}, intervening_if:AllOf([Compare{left:CountCreatureTypeMatching{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([CardType(Creature), ControlledBy(One(AbilityController))])}, allowed:$aquarium_types}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$number_words}}, Not(Compare{left:CountObjects(Zone{scope:Players{zone:Battlefield, players:One(AbilityController)}, kind:Permanent, filter:Subtype(Brushwagg)}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}})]), limits:TriggerLimits{}, announcement:Announcement{}, body:Program{instructions:[Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:WinGame}}]}}] */
 line_creature_type_matching_victory ::= "each" "creature" "you" "control" "that's" aquarium_types "gets" signed "/" signed "." NEWLINE "at" "the" "beginning" "of" "your" "upkeep" "," "if" "you" "control" number_words "different" "creatures" "from" "the" "above" "list" "and" "don't" "control" "a" "Brushwagg" "," "you" "win" "the" "game" "."

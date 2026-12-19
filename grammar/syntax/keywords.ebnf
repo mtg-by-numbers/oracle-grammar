@@ -65,6 +65,10 @@ kn_skulk ::= ("skulk" | "↑" "skulk")
 /* @sem Keyword::Protection($protection_source_quality) */
 keyword_protection ::= "protection" "from" protection_source_quality
 
+/* A list can capitalize each keyword: `Vigilance, Haste, Protection from instants`. */
+/* @sem Ability::[Keyword(Protection($protection_source_quality))] */
+keyword_protection_capital ::= "↑" "protection" "from" protection_source_quality
+
 protection_source_quality ::= protection_noted_creature_types | protection_most_votes | protection_chosen_player | protection_ring_bearers | protection_object_quality | protection_permanent_quality | protection_all_spells | protection_colored_spells | protection_color_spells | protection_cast_permanents | hexproof_instant_quality | hexproof_sorcery_quality
 /* @sem Protection::Objects{kind:Any, filter:$protection_quality} */
 protection_object_quality ::= protection_quality

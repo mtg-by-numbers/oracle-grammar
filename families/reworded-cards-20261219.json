@@ -1,0 +1,1292 @@
+{
+ "family": "Cards reworded in the 2026-12-19 Oracle export",
+ "cases": [
+  {
+   "name": "Banescale Serpent",
+   "text": "Vigilance, Haste, Protection from instants\nAs this creature enters, for each opponent, note the most prevalent creature type in their library.\nThis creature has protection from each of the noted creature types.",
+   "context": {
+    "supertypes": [],
+    "card_types": [
+     "Creature"
+    ],
+    "subtypes": [
+     "Serpent"
+    ],
+    "mana_cost": [
+     {
+      "Generic": 3
+     },
+     {
+      "Color": "Blue"
+     },
+     {
+      "Color": "Red"
+     }
+    ],
+    "color_indicator": [],
+    "power_toughness": [
+     5,
+     5
+    ],
+    "loyalty": null,
+    "defense": null
+   },
+   "expected": [
+    {
+     "kind": "Keyword",
+     "args": {
+      "kind": "Vigilance"
+     }
+    },
+    {
+     "kind": "Keyword",
+     "args": {
+      "kind": "Haste"
+     }
+    },
+    {
+     "kind": "Keyword",
+     "args": {
+      "kind": "Protection",
+      "args": {
+       "Objects": {
+        "kind": "Any",
+        "filter": {
+         "kind": "CardType",
+         "args": "Instant"
+        }
+       }
+      }
+     }
+    },
+    {
+     "kind": "Replacement",
+     "args": {
+      "active": "SourceEntering",
+      "event": {
+       "Enter": {
+        "objects": {
+         "kind": "SameObject",
+         "args": {
+          "kind": "Source"
+         }
+        }
+       }
+      },
+      "body": {
+       "instructions": [
+        {
+         "kind": "ForEachPlayer",
+         "args": {
+          "players": {
+           "kind": "OpponentsOf",
+           "args": {
+            "kind": "AbilityController"
+           }
+          },
+          "binding": 0,
+          "starting_with": null,
+          "in_chosen_direction": false,
+          "body": {
+           "instructions": [
+            {
+             "kind": "Effect",
+             "args": {
+              "result": 4294967295,
+              "operation": {
+               "kind": "Note",
+               "args": {
+                "MostCommonCreatureType": {
+                 "kind": "One",
+                 "args": {
+                  "kind": "Bound",
+                  "args": 0
+                 }
+                }
+               }
+              }
+             }
+            }
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "kind": "Static",
+     "args": {
+      "kind": "Ordinary",
+      "affected": {
+       "Objects": {
+        "kind": "One",
+        "args": {
+         "kind": "Source"
+        }
+       }
+      },
+      "changes": [
+       {
+        "kind": "GrantKeyword",
+        "args": {
+         "kind": "Protection",
+         "args": "EachNotedCreatureType"
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "readings": 1,
+   "exact": true,
+   "default": false
+  },
+  {
+   "name": "Housemeld",
+   "text": "Exile target creature. The exiled card perpetually becomes an enchantment. At the beginning of the next end step, put it onto the battlefield under your control. (It loses all other card types.)",
+   "context": {
+    "supertypes": [],
+    "card_types": [
+     "Sorcery"
+    ],
+    "subtypes": [],
+    "mana_cost": [
+     {
+      "Generic": 2
+     },
+     {
+      "Color": "Blue"
+     },
+     {
+      "Color": "Blue"
+     }
+    ],
+    "color_indicator": [],
+    "power_toughness": null,
+    "loyalty": null,
+    "defense": null
+   },
+   "expected": [
+    {
+     "kind": "WithPresentation",
+     "args": {
+      "label": null,
+      "reminder": true,
+      "ability": {
+       "kind": "Spell",
+       "args": {
+        "announcement": {
+         "targets": [
+          {
+           "slot": 0,
+           "kind": {
+            "Object": {
+             "kind": "Permanent",
+             "zones": [
+              "Battlefield"
+             ]
+            }
+           },
+           "count": {
+            "Exactly": {
+             "kind": "Constant",
+             "args": 1
+            }
+           },
+           "filter": {
+            "kind": "CardType",
+            "args": "Creature"
+           },
+           "players": null,
+           "distribute": null,
+           "constraints": [],
+           "chooser": null
+          }
+         ],
+         "modes": null
+        },
+        "body": {
+         "instructions": [
+          {
+           "kind": "Effect",
+           "args": {
+            "result": 0,
+            "operation": {
+             "kind": "Move",
+             "args": {
+              "objects": {
+               "kind": "One",
+               "args": {
+                "kind": "Target",
+                "args": {
+                 "slot": 0,
+                 "index": 0
+                }
+               }
+              },
+              "destination": {
+               "Exile": {
+                "visibility": "FaceUp",
+                "arrival": {
+                 "counters": [],
+                 "states": []
+                }
+               }
+              },
+              "qualifiers": []
+             }
+            }
+           }
+          },
+          {
+           "kind": "Effect",
+           "args": {
+            "result": 4294967295,
+            "operation": {
+             "kind": "CreatePerpetualEffect",
+             "args": {
+              "objects": {
+               "kind": "InZone",
+               "args": {
+                "objects": {
+                 "kind": "Transition",
+                 "args": {
+                  "result": 0,
+                  "phase": "After"
+                 }
+                },
+                "zone": "Exile"
+               }
+              },
+              "changes": [
+               {
+                "kind": "SetCardTypes",
+                "args": [
+                 "Enchantment"
+                ]
+               }
+              ]
+             }
+            }
+           }
+          },
+          {
+           "kind": "Effect",
+           "args": {
+            "result": 4294967293,
+            "operation": {
+             "kind": "CreateDelayedTrigger",
+             "args": {
+              "event": {
+               "Turn": {
+                "point": "EndStepBegins",
+                "players": {
+                 "kind": "All"
+                }
+               }
+              },
+              "start": "Immediately",
+              "expires": null,
+              "intervening_if": null,
+              "body": {
+               "instructions": [
+                {
+                 "kind": "Effect",
+                 "args": {
+                  "result": 4294967294,
+                  "operation": {
+                   "kind": "Move",
+                   "args": {
+                    "objects": {
+                     "kind": "InZone",
+                     "args": {
+                      "objects": {
+                       "kind": "Transition",
+                       "args": {
+                        "result": 0,
+                        "phase": "After"
+                       }
+                      },
+                      "zone": "Exile"
+                     }
+                    },
+                    "destination": {
+                     "Battlefield": {
+                      "controller": {
+                       "Player": {
+                        "kind": "AbilityController"
+                       }
+                      },
+                      "arrival": {
+                       "controller": null,
+                       "tapped": false,
+                       "counters": [],
+                       "states": []
+                      }
+                     }
+                    },
+                    "qualifiers": []
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   ],
+   "readings": 1,
+   "exact": true,
+   "default": false
+  },
+  {
+   "name": "Proud Parent",
+   "text": "Commander creature spells you cast gain offspring {2} as you cast them. Tokens created this way aren't legendary. (You may pay an additional {2} generic mana as you cast a commander creature spell. If you do, when that creature enters, create a 1/1 token copy of it.)",
+   "context": {
+    "supertypes": [
+     "Legendary"
+    ],
+    "card_types": [
+     "Enchantment"
+    ],
+    "subtypes": [
+     "Background"
+    ],
+    "mana_cost": [
+     {
+      "Generic": 1
+     },
+     {
+      "Color": "White"
+     }
+    ],
+    "color_indicator": [],
+    "power_toughness": null,
+    "loyalty": null,
+    "defense": null
+   },
+   "expected": [
+    {
+     "kind": "WithPresentation",
+     "args": {
+      "label": null,
+      "reminder": true,
+      "ability": {
+       "kind": "Static",
+       "args": {
+        "kind": "Ordinary",
+        "affected": {
+         "Players": {
+          "kind": "One",
+          "args": {
+           "kind": "AbilityController"
+          }
+         }
+        },
+        "changes": [
+         {
+          "kind": "PlayerRule",
+          "args": {
+           "SpellsHaveAbilities": {
+            "spells": {
+             "kind": "AllOf",
+             "args": [
+              {
+               "kind": "State",
+               "args": "Commander"
+              },
+              {
+               "kind": "CardType",
+               "args": "Creature"
+              }
+             ]
+            },
+            "from": null,
+            "nth_each_turn": null,
+            "abilities": {
+             "kind": "List",
+             "args": [
+              {
+               "kind": "Term",
+               "args": {
+                "family": "SpellEffect",
+                "form": "Offspring",
+                "operands": [
+                 {
+                  "kind": "Cost",
+                  "args": {
+                   "parts": [
+                    {
+                     "Mana": [
+                      {
+                       "Generic": 2
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 },
+                 {
+                  "kind": "CopyExceptions",
+                  "args": [
+                   {
+                    "kind": "RemoveSupertypes",
+                    "args": [
+                     "Legendary"
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              }
+             ]
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "readings": 1,
+   "exact": true,
+   "default": true
+  },
+  {
+   "name": "The Kinnan Hirer",
+   "text": "Flying, vigilance\nWhenever The Kinnan Hirer enters or deals combat damage to a player, create a Kinnan, Bonder Prodigy token, except it's not legendary.\n{T}: Add one mana of any color.\n{5}{G}{U}: Activate the {5}{G}{U} ability of each creature named Kinnan, Bonder Prodigy you control.",
+   "context": {
+    "supertypes": [
+     "Legendary"
+    ],
+    "card_types": [
+     "Creature"
+    ],
+    "subtypes": [
+     "Bird",
+     "Druid"
+    ],
+    "mana_cost": [
+     {
+      "Generic": 3
+     },
+     {
+      "Color": "Green"
+     },
+     {
+      "Color": "Blue"
+     }
+    ],
+    "color_indicator": [],
+    "power_toughness": [
+     2,
+     2
+    ],
+    "loyalty": null,
+    "defense": null
+   },
+   "expected": [
+    {
+     "kind": "Keyword",
+     "args": {
+      "kind": "Flying"
+     }
+    },
+    {
+     "kind": "Keyword",
+     "args": {
+      "kind": "Vigilance"
+     }
+    },
+    {
+     "kind": "Triggered",
+     "args": {
+      "event": {
+       "AnyOf": [
+        {
+         "Damage": {
+          "source_kind": "Permanent",
+          "sources": {
+           "kind": "SameObject",
+           "args": {
+            "kind": "Source"
+           }
+          },
+          "recipients": {
+           "Players": {
+            "kind": "All"
+           }
+          },
+          "kind": "Combat",
+          "grouping": "SourceRecipient",
+          "subject": "Source"
+         }
+        },
+        {
+         "ZoneChange": {
+          "objects": {
+           "kind": "SameObject",
+           "args": {
+            "kind": "Source"
+           }
+          },
+          "from": null,
+          "to": "Battlefield"
+         }
+        }
+       ]
+      },
+      "intervening_if": null,
+      "limits": {
+       "per_turn": null,
+       "total": null
+      },
+      "announcement": {
+       "targets": [],
+       "modes": null
+      },
+      "body": {
+       "instructions": [
+        {
+         "kind": "Effect",
+         "args": {
+          "result": 4294967295,
+          "operation": {
+           "kind": "CreateTokens",
+           "args": {
+            "players": {
+             "kind": "One",
+             "args": {
+              "kind": "AbilityController"
+             }
+            },
+            "tokens": [
+             {
+              "amount": {
+               "kind": "Constant",
+               "args": 1
+              },
+              "words": "CreatingEffect",
+              "recipe": {
+               "CopyNamed": {
+                "name": "Kinnan, Bonder Prodigy",
+                "exceptions": [
+                 {
+                  "kind": "RemoveSupertypes",
+                  "args": [
+                   "Legendary"
+                  ]
+                 }
+                ]
+               }
+              }
+             }
+            ],
+            "entry": {
+             "controller": null,
+             "tapped": false,
+             "counters": [],
+             "states": []
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "kind": "Activated",
+     "args": {
+      "origin": "Ordinary",
+      "cost": {
+       "parts": [
+        "TapSymbol"
+       ]
+      },
+      "limits": {
+       "once": false,
+       "once_each_turn": false,
+       "sorcery": false,
+       "condition": null,
+       "activators": null,
+       "keyword": null,
+       "modifiers": []
+      },
+      "announcement": {
+       "targets": [],
+       "modes": null
+      },
+      "body": {
+       "instructions": [
+        {
+         "kind": "Effect",
+         "args": {
+          "result": 4294967295,
+          "operation": {
+           "kind": "AddMana",
+           "args": {
+            "players": {
+             "kind": "One",
+             "args": {
+              "kind": "AbilityController"
+             }
+            },
+            "mana": {
+             "ChooseOne": [
+              {
+               "Amount": {
+                "color": "White",
+                "amount": {
+                 "kind": "Constant",
+                 "args": 1
+                }
+               }
+              },
+              {
+               "Amount": {
+                "color": "Blue",
+                "amount": {
+                 "kind": "Constant",
+                 "args": 1
+                }
+               }
+              },
+              {
+               "Amount": {
+                "color": "Black",
+                "amount": {
+                 "kind": "Constant",
+                 "args": 1
+                }
+               }
+              },
+              {
+               "Amount": {
+                "color": "Red",
+                "amount": {
+                 "kind": "Constant",
+                 "args": 1
+                }
+               }
+              },
+              {
+               "Amount": {
+                "color": "Green",
+                "amount": {
+                 "kind": "Constant",
+                 "args": 1
+                }
+               }
+              }
+             ]
+            },
+            "restriction": null
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "kind": "Activated",
+     "args": {
+      "origin": "Ordinary",
+      "cost": {
+       "parts": [
+        {
+         "Mana": [
+          {
+           "Generic": 5
+          },
+          {
+           "Color": "Green"
+          },
+          {
+           "Color": "Blue"
+          }
+         ]
+        }
+       ]
+      },
+      "limits": {
+       "once": false,
+       "once_each_turn": false,
+       "sorcery": false,
+       "condition": null,
+       "activators": null,
+       "keyword": null,
+       "modifiers": []
+      },
+      "announcement": {
+       "targets": [],
+       "modes": null
+      },
+      "body": {
+       "instructions": [
+        {
+         "kind": "Effect",
+         "args": {
+          "result": 4294967295,
+          "operation": {
+           "kind": "ActivateMatchingAbilitiesInResolution",
+           "args": {
+            "actor": {
+             "kind": "AbilityController"
+            },
+            "holders": {
+             "kind": "Zone",
+             "args": {
+              "scope": {
+               "Shared": "Battlefield"
+              },
+              "kind": "Permanent",
+              "filter": {
+               "kind": "AllOf",
+               "args": [
+                {
+                 "kind": "CardType",
+                 "args": "Creature"
+                },
+                {
+                 "kind": "Name",
+                 "args": "Kinnan, Bonder Prodigy"
+                },
+                {
+                 "kind": "ControlledBy",
+                 "args": {
+                  "kind": "One",
+                  "args": {
+                   "kind": "AbilityController"
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            },
+            "written_cost": {
+             "parts": [
+              {
+               "Mana": [
+                {
+                 "Generic": 5
+                },
+                {
+                 "Color": "Green"
+                },
+                {
+                 "Color": "Blue"
+                }
+               ]
+              }
+             ]
+            },
+            "policy": {
+             "ordering": "UnspecifiedBySource",
+             "multiple_matches": "UnspecifiedBySource",
+             "unpayable": "AsMuchAsPossibleSelectionUnspecified"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "readings": 1,
+   "exact": true,
+   "default": true
+  },
+  {
+   "name": "The Queen of Wolves",
+   "text": "Other Wolves and Werewolves you control get +1/+1.\nWhenever The Queen of Wolves attacks, create a tapped and attacking token that's a copy of a random Wolf creature card. (Many Magic search engines have random card features. Some even have \"random card from search\" buttons.)\nPartner—King and Queen (You can have two commanders if they both have this ability.)",
+   "context": {
+    "supertypes": [
+     "Legendary"
+    ],
+    "card_types": [
+     "Creature"
+    ],
+    "subtypes": [
+     "Wolf",
+     "Noble"
+    ],
+    "mana_cost": [
+     {
+      "Generic": 3
+     },
+     {
+      "Color": "Red"
+     },
+     {
+      "Color": "Green"
+     }
+    ],
+    "color_indicator": [],
+    "power_toughness": [
+     5,
+     5
+    ],
+    "loyalty": null,
+    "defense": null
+   },
+   "expected": [
+    {
+     "kind": "Static",
+     "args": {
+      "kind": "Ordinary",
+      "affected": {
+       "Objects": {
+        "kind": "Zone",
+        "args": {
+         "scope": {
+          "Shared": "Battlefield"
+         },
+         "kind": "Permanent",
+         "filter": {
+          "kind": "AllOf",
+          "args": [
+           {
+            "kind": "AnyOf",
+            "args": [
+             {
+              "kind": "Subtype",
+              "args": "Werewolf"
+             },
+             {
+              "kind": "Subtype",
+              "args": "Wolf"
+             }
+            ]
+           },
+           {
+            "kind": "ControlledBy",
+            "args": {
+             "kind": "One",
+             "args": {
+              "kind": "AbilityController"
+             }
+            }
+           },
+           {
+            "kind": "Not",
+            "args": {
+             "kind": "SameObject",
+             "args": {
+              "kind": "Source"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      },
+      "changes": [
+       {
+        "kind": "Pump",
+        "args": {
+         "power": {
+          "kind": "Constant",
+          "args": 1
+         },
+         "toughness": {
+          "kind": "Constant",
+          "args": 1
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "kind": "WithPresentation",
+     "args": {
+      "label": null,
+      "reminder": true,
+      "ability": {
+       "kind": "Triggered",
+       "args": {
+        "event": {
+         "Object": {
+          "event": "Attacks",
+          "objects": {
+           "kind": "SameObject",
+           "args": {
+            "kind": "Source"
+           }
+          }
+         }
+        },
+        "intervening_if": null,
+        "limits": {
+         "per_turn": null,
+         "total": null
+        },
+        "announcement": {
+         "targets": [],
+         "modes": null
+        },
+        "body": {
+         "instructions": [
+          {
+           "kind": "Effect",
+           "args": {
+            "result": 4294967295,
+            "operation": {
+             "kind": "CreateTokens",
+             "args": {
+              "players": {
+               "kind": "One",
+               "args": {
+                "kind": "AbilityController"
+               }
+              },
+              "tokens": [
+               {
+                "amount": {
+                 "kind": "Constant",
+                 "args": 1
+                },
+                "words": "CreatingEffect",
+                "recipe": {
+                 "CopyAtRandom": {
+                  "cards": {
+                   "kind": "Term",
+                   "args": {
+                    "family": "CardsInOracle",
+                    "form": "And",
+                    "operands": [
+                     {
+                      "kind": "Term",
+                      "args": {
+                       "family": "CardsInOracle",
+                       "form": "IsCreatureType",
+                       "operands": [
+                        {
+                         "kind": "Vocabulary",
+                         "args": {
+                          "family": "CreatureType",
+                          "form": "Wolf"
+                         }
+                        }
+                       ]
+                      }
+                     },
+                     {
+                      "kind": "Term",
+                      "args": {
+                       "family": "CardsInOracle",
+                       "form": "IsCardtype",
+                       "operands": [
+                        {
+                         "kind": "Vocabulary",
+                         "args": {
+                          "family": "CardType",
+                          "form": "Creature"
+                         }
+                        }
+                       ]
+                      }
+                     }
+                    ]
+                   }
+                  }
+                 }
+                }
+               }
+              ],
+              "entry": {
+               "controller": null,
+               "tapped": true,
+               "counters": [],
+               "states": [
+                {
+                 "Attacking": {
+                  "player": null,
+                  "or_planeswalker": false
+                 }
+                }
+               ]
+              }
+             }
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    {
+     "kind": "WithPresentation",
+     "args": {
+      "label": null,
+      "reminder": true,
+      "ability": {
+       "kind": "DeckRule",
+       "args": {
+        "Partner": {
+         "NamedGroup": "King and Queen"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "readings": 1,
+   "exact": true,
+   "default": false
+  },
+  {
+   "name": "Xeketh, Revenist Faithful",
+   "text": "Each sea monster spell you cast has emerge. The emerge cost is equal to its mana cost. (You may cast a Kraken, Leviathan, Octopus, Serpent, or Whale spell by sacrificing a creature and paying the emerge cost reduced by that creature's mana value.)\nWhenever a creature you control enters, if it emerged, draw two cards, then discard a card.",
+   "context": {
+    "supertypes": [
+     "Legendary"
+    ],
+    "card_types": [
+     "Creature"
+    ],
+    "subtypes": [
+     "Squid",
+     "Warlock"
+    ],
+    "mana_cost": [
+     {
+      "Generic": 1
+     },
+     {
+      "Color": "Black"
+     },
+     {
+      "Color": "Green"
+     },
+     {
+      "Color": "Blue"
+     }
+    ],
+    "color_indicator": [],
+    "power_toughness": [
+     3,
+     3
+    ],
+    "loyalty": null,
+    "defense": null
+   },
+   "expected": [
+    {
+     "kind": "WithPresentation",
+     "args": {
+      "label": null,
+      "reminder": true,
+      "ability": {
+       "kind": "Static",
+       "args": {
+        "kind": "Ordinary",
+        "affected": {
+         "Objects": {
+          "kind": "Zone",
+          "args": {
+           "scope": {
+            "Shared": "Stack"
+           },
+           "kind": "Spell",
+           "filter": {
+            "kind": "AllOf",
+            "args": [
+             {
+              "kind": "AnyOf",
+              "args": [
+               {
+                "kind": "Subtype",
+                "args": "Kraken"
+               },
+               {
+                "kind": "Subtype",
+                "args": "Leviathan"
+               },
+               {
+                "kind": "Subtype",
+                "args": "Octopus"
+               },
+               {
+                "kind": "Subtype",
+                "args": "Serpent"
+               },
+               {
+                "kind": "Subtype",
+                "args": "Whale"
+               }
+              ]
+             },
+             {
+              "kind": "Cast",
+              "args": {
+               "by": {
+                "kind": "One",
+                "args": {
+                 "kind": "AbilityController"
+                }
+               },
+               "from": null
+              }
+             }
+            ]
+           }
+          }
+         }
+        },
+        "changes": [
+         {
+          "kind": "GrantAbility",
+          "args": {
+           "kind": "Mechanic",
+           "args": {
+            "mechanic": "Emerge",
+            "cost": {
+             "parts": [
+              {
+               "ManaCostOf": {
+                "kind": "Source"
+               }
+              }
+             ]
+            },
+            "amount": null,
+            "filter": null
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "kind": "Triggered",
+     "args": {
+      "event": {
+       "Player": {
+        "event": "EntersUnderControl",
+        "players": {
+         "kind": "All"
+        },
+        "objects": {
+         "kind": "AllOf",
+         "args": [
+          {
+           "kind": "CardType",
+           "args": "Creature"
+          },
+          {
+           "kind": "ControlledBy",
+           "args": {
+            "kind": "One",
+            "args": {
+             "kind": "AbilityController"
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "intervening_if": {
+       "kind": "ObjectMatches",
+       "args": {
+        "object": {
+         "kind": "EventSubject"
+        },
+        "filter": {
+         "kind": "State",
+         "args": {
+          "CostPaid": "Emerge"
+         }
+        }
+       }
+      },
+      "limits": {
+       "per_turn": null,
+       "total": null
+      },
+      "announcement": {
+       "targets": [],
+       "modes": null
+      },
+      "body": {
+       "instructions": [
+        {
+         "kind": "Effect",
+         "args": {
+          "result": 4294967295,
+          "operation": {
+           "kind": "Draw",
+           "args": {
+            "players": {
+             "kind": "One",
+             "args": {
+              "kind": "AbilityController"
+             }
+            },
+            "amount": {
+             "kind": "Constant",
+             "args": 2
+            }
+           }
+          }
+         }
+        },
+        {
+         "kind": "Effect",
+         "args": {
+          "result": 4294967294,
+          "operation": {
+           "kind": "Discard",
+           "args": {
+            "players": {
+             "kind": "One",
+             "args": {
+              "kind": "AbilityController"
+             }
+            },
+            "amount": {
+             "kind": "Constant",
+             "args": 1
+            },
+            "random": false
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "readings": 1,
+   "exact": true,
+   "default": false
+  }
+ ]
+}

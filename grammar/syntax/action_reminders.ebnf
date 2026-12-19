@@ -2908,8 +2908,8 @@ word_replacement_reminded_mode ::= "•" word_replacement_choice "." "(" "this" 
 line_aggregate_discover_reminded ::= "in" "You" "," "↑" "all" "Things" "Are" "Possible" "—" event_clause "," "discover" "X" "," "where" "X" "is" value_greatest "." "(" "exile" "cards" "from" "the" "top" "of" "your" "library" "until" "you" "exile" "a" "nonland" "card" "with" "that" "mana" "value" "or" "less" "." "cast" "it" "without" "paying" "its" "mana" "cost" "or" "put" "it" "into" "your" "hand" "." "put" "the" "rest" "on" "the" "bottom" "in" "a" "random" "order" "." ")"
 
 /* The type replacement and delayed return both use the actual exiled card. */
-/* @sem Ability::[WithPresentation{reminder:true, ability:Spell{announcement:@announcement, body:Program{instructions:[...$instructions_exile_perpetual_type, Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:EndStepBegins, players:One(AbilityController)}, start:Immediately, body:Program{instructions:@captured_targets($instructions)}}}]}}}] */
-line_perpetual_enchantment_reminded ::= instructions_exile_perpetual_type "." "at" "the" "beginning" "of" "your" "next" "end" "step" "," instructions "." "(" "it" "loses" "all" "other" "card" "types" "." ")"
+/* @sem Ability::[WithPresentation{reminder:true, ability:Spell{announcement:@announcement, body:Program{instructions:[...$instructions_exile_perpetual_type, ...$clause_delayed_end_step]}}}] */
+line_perpetual_enchantment_reminded ::= instructions_exile_perpetual_type "." clause_delayed_end_step "." "(" "it" "loses" "all" "other" "card" "types" "." ")"
 
 /* Only the departed holder or its attached creature acquires the grant. */
 /* @sem Ability::[Triggered{event:$named_holder_or_equipped_death, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:$named_perpetual_death_granted_trigger}}] */
@@ -3345,7 +3345,7 @@ target_opponent_creature_source_threshold ::= "target" "creature" "an" "opponent
 
 /* @prefer always */
 /* @sem $sea_monster_cast_emerge */
-sea_monster_emerge_reminded ::= sea_monster_cast_emerge "(" "you" "may" "cast" "those" "spells" "by" "sacrificing" "a" "creature" "and" "paying" "the" "emerge" "cost" "reduced" "by" "the" "sacrificed" "creature's" "mana" "value" "." "Krakens" "," "Leviathans" "," "Octopuses" "," "Serpents" "," "and" "Whales" "are" "sea" "monsters" "." ")"
+sea_monster_emerge_reminded ::= sea_monster_cast_emerge "(" "you" "may" "cast" "a" "Kraken" "," "↑" "leviathan" "," "Octopus" "," "Serpent" "," "or" "Whale" "spell" "by" "sacrificing" "a" "creature" "and" "paying" "the" "emerge" "cost" "reduced" "by" "that" "creature's" "mana" "value" "." ")"
 
 /* The reminder defines precisely the types of the card this ability targets. */
 /* @sem Ability::[WithPresentation{reminder:true, ability:Triggered{event:$turn_event, limits:_{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:Move{objects:One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:Exactly(Constant(1)), filter:@and($sea_monster_creature_filter, ObjectFilter::InZone(Players{zone:Graveyard, players:One(AbilityController)}))}), index:0}), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{}}, qualifiers:[]}}]}}}] */
@@ -3372,21 +3372,21 @@ count_other_creatures ::= "the" "number" "of" "other" "creatures" "you" "control
 shard_recipe_words ::= "they're" "enchantments" "with" '"' "{" "2" "}" "," "↑" "sacrifice" "this" "token" ":" "scry" "1" "," "then" "draw" "a" "card" '"'
 
 /* The playtest guidance explains how to sample the existing Oracle query. */
-/* @sem Vec<Ability>::@contextual_reminder([$trigger_random_oracle_without_period], $random_oracle_search_advice) */
-line_random_oracle_search_advice ::= trigger_random_oracle_without_period "(" random_oracle_search_advice ")"
-trigger_random_oracle_without_period ::= trigger_random_token_without_period | trigger_random_urza_definition_without_period
+/* @sem Vec<Ability>::@contextual_reminder([$trigger_random_oracle], $random_oracle_search_advice) */
+line_random_oracle_search_advice ::= trigger_random_oracle "(" random_oracle_search_advice ")"
+trigger_random_oracle ::= trigger_random_token | trigger_random_urza_definition
 /* @sem %trigger_effect($event_clause, $create_random_creature_copy_attacking) */
-trigger_random_token_without_period ::= event_clause "," create_random_creature_copy_attacking
+trigger_random_token ::= event_clause "," create_random_creature_copy_attacking "."
 /* @sem String::'RandomOracleSearch' */
 random_oracle_search_advice ::= "many" "Magic" "search" "engines" "have" "random" "card" "features" "." "some" "even" "have" '"' "↓" "random" "card" "from" "search" '"' "buttons" "."
 
 /* The source's optional cast is scoped around creation of its selected copy. */
 /* @sem Ability::Triggered{event:$event_clause, limits:TriggerLimits{}, announcement:Announcement{}, body:Program{instructions:[Effect{result:0, operation:ChooseOracleDefinitionAtRandom{chooser:AbilityController, cards:Term{family:CardsInOracle, form:And, operands:[Term{family:CardsInOracle, form:EternalLegal, operands:[]}, Filter(AllOf([NameMatches(Word{word:'Urza', possessive:true}), Not(CardType(Land))]))]}}}, Optional{decider:AbilityController, body:Program{instructions:[Effect{result:1, operation:CopyOracleDefinition{actor:AbilityController, selection:0}}, Effect{result:4294967295, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:OracleCopies(1), count:Exactly(Constant(1)), terms:PlayTerms{cost:Free}}}]}}]}} */
-trigger_random_urza_definition_without_period ::= event_clause "," "choose" "a" "random" "Eternal-legal" "nonland" "card" "with" "the" "word" '"' "Urza" '"' "in" "its" "name" "." "you" "may" "cast" "a" "copy" "of" "it" "without" "paying" "its" "mana" "cost" "."
+trigger_random_urza_definition ::= event_clause "," "choose" "a" "random" "Eternal-legal" "nonland" "card" "with" "the" "word" '"' "Urza" '"' "in" "its" "name" "." "you" "may" "cast" "a" "copy" "of" "it" "without" "paying" "its" "mana" "cost" "."
 
 /* The copy exceptions modify the granted offspring instance only. */
 /* @sem Ability::[WithPresentation{reminder:true, ability:Static{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(SpellsHaveAbilities{spells:AllOf([State(Commander), CardType(Creature)]), abilities:List([Term{family:SpellEffect, form:Offspring, operands:[Cost(Cost{parts:[Mana([@agree($generic_mana_amount, $generic_mana_amount_2)])]}), CopyExceptions([RemoveSupertypes([Legendary])])] }])})]}}] */
-line_granted_offspring_copy_exceptions ::= "commander" "creature" "spells" "you" "cast" "gain" "offspring" generic_mana_amount "as" "you" "cast" "them" "." "tokens" "created" "this" "way" "aren't" "legendary" "." "(" "you" "may" "pay" "an" "additional" generic_mana_amount "generic" "mana" "as" "you" "cast" "a" "commander" "creature" "spell" "." "if" "you" "do" "," "when" "that" "creature" "enters" "," "create" "a" "1" "/" "1" "token" "copy" "of" "it" "." ")"
+line_granted_offspring_copy_exceptions ::= "commander" "creature" "spells" "you" "cast" "gain" "offspring" "{" generic_mana_amount "}" "as" "you" "cast" "them" "." "tokens" "created" "this" "way" "aren't" "legendary" "." "(" "you" "may" "pay" "an" "additional" "{" generic_mana_amount "}" "generic" "mana" "as" "you" "cast" "a" "commander" "creature" "spell" "." "if" "you" "do" "," "when" "that" "creature" "enters" "," "create" "a" "1" "/" "1" "token" "copy" "of" "it" "." ")"
 
 /* @sem Ability::[WithPresentation{reminder:true, ability:Triggered{event:Spell{event:Cast, players:One(AbilityController), spells:AllOf([CardType(Creature), HasUnsharedCreatureTypeFrom{allowed:[Elemental, Elf, Faerie, Giant, Goblin, Kithkin, Merfolk, Treefolk], others:Zone{scope:Shared(Battlefield), kind:Permanent, filter:ControlledBy(One(AbilityController))}}])}, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:Draw{players:One(AbilityController), amount:$card_count}}]}}}] */
 lorwyn_new_type_reminded ::= "whenever" "you" "cast" "a" "creature" "spell" "with" "a" "Lorwyn" "creature" "type" "you" "don't" "already" "control" "," "draw" card_count "." "(" "the" "Lorwyn" "creature" "types" "are" "Elemental" "," "Elf" "," "Faerie" "," "Giant" "," "Goblin" "," "Kithkin" "," "↑" "merfolk" "," "and" "Treefolk" "." ")"
