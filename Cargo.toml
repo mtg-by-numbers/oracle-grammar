@@ -1,6 +1,6 @@
 [package]
 name = "oracle-ir-grammar"
-version = "0.22.4"
+version = "0.23.0"
 edition = "2024"
 rust-version = "1.98"
 license = "Apache-2.0"
@@ -147,8 +147,8 @@ path = "src/bin/compile-grammar-slice.rs"
 required-features = ["cli", "compiled-grammar"]
 
 [dependencies]
-oracle-ir = { path = "crates/oracle-ir", version = "0.17.1" }
-oracle-ir-contract = { path = "crates/oracle-ir-contract", version = "0.18.1" }
+oracle-ir = { path = "crates/oracle-ir", version = "0.17.2" }
+oracle-ir-contract = { path = "crates/oracle-ir-contract", version = "0.19.0" }
 tabnas-ebnf = "=0.1.19"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

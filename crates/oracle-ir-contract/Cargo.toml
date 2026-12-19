@@ -1,6 +1,6 @@
 [package]
 name = "oracle-ir-contract"
-version = "0.18.1"
+version = "0.19.0"
 edition = "2024"
 rust-version = "1.98"
 repository = "https://github.com/vishvananda/oracle-grammar"
@@ -14,7 +14,7 @@ description = "Validation, canonicalization and binding contracts for Oracle IR"
 compiled-schema = []
 
 [dependencies]
-oracle-ir = { path = "../oracle-ir", version = "0.17.1" }
+oracle-ir = { path = "../oracle-ir", version = "0.17.2" }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["unbounded_depth"] }
 itoa = "1.0"
