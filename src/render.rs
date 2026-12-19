@@ -1,7 +1,7 @@
 //! The inverse direction: every derivation of a value, read from the same
 //! declarations the parser instantiates. Recursion is bounded by the value and
 //! each node has finitely many productions, so enumeration always terminates.
-use crate::derivation::{Derivation, Node, Rope};
+use crate::derivation::{Derivation, Node};
 use crate::grammar::{Alternative, Class, Grammar, RuleId, Sym};
 use crate::heads::{Reach, Values};
 use crate::model::value::Value;
@@ -10,6 +10,7 @@ use crate::rtoken::{CompiledStep, RToken};
 use crate::style::{Model, PrintRanking};
 use crate::tokens::Token;
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
+use smallvec::SmallVec;
 use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 
@@ -686,7 +687,7 @@ impl<'a, const BOUNDED: bool> Renderer<'a, BOUNDED> {
         let grammar = self.grammar;
         let definition = &grammar.rules[rule as usize];
         let mut all = Vec::new();
-        let mut opens = Vec::new();
+        let mut opens = SmallVec::<[usize; 16]>::new();
         match &definition.sem {
             Some(pattern) => {
                 self.sub_native_dep |= grammar.has_native_inverse(rule);
@@ -700,7 +701,7 @@ impl<'a, const BOUNDED: bool> Renderer<'a, BOUNDED> {
                 self.work.unified += 1;
                 self.work.matched += u64::from(!solutions.is_empty());
                 if !solutions.is_empty() {
-                    let contexts: Vec<_> = solutions
+                    let contexts: SmallVec<[_; 1]> = solutions
                         .iter()
                         .map(|bindings| {
                             context::holes(pattern, value, bindings, &self.contexts[self.context])
@@ -711,13 +712,24 @@ impl<'a, const BOUNDED: bool> Renderer<'a, BOUNDED> {
                             break;
                         }
                         if self.allowed(rule, index) {
-                            let found = solutions
-                                .iter()
-                                .zip(&contexts)
-                                .flat_map(|(bindings, contexts)| {
+                            let found = match (&solutions[..], &contexts[..]) {
+                                ([bindings], [contexts]) => {
                                     self.alternative(rule, index, alternative, bindings, contexts)
-                                })
-                                .collect();
+                                }
+                                _ => solutions
+                                    .iter()
+                                    .zip(&contexts)
+                                    .flat_map(|(bindings, contexts)| {
+                                        self.alternative(
+                                            rule,
+                                            index,
+                                            alternative,
+                                            bindings,
+                                            contexts,
+                                        )
+                                    })
+                                    .collect(),
+                            };
                             opens.push(all.len());
                             self.take((rule, index), alternative, value, found, &mut all);
                         }
@@ -876,10 +888,9 @@ impl<'a, const BOUNDED: bool> Renderer<'a, BOUNDED> {
         let closes = self.grammar.rules[step.0 as usize].sem.is_some();
         let pronoun = self.grammar.words.by_pronoun(step);
         let best = (closes && (words::is_the_card(value) || pronoun)).then_some(best);
-        let leaf = Rope::leaf(step);
         let key_bit = self.key_index.get(&step).copied();
         for mut derivation in found {
-            derivation.productions = derivation.productions.join(&leaf);
+            derivation.productions = derivation.productions.push(step);
             if let Some(bit) = key_bit {
                 derivation.key_bits[(bit >> 6) as usize] |= 1u64 << (bit & 63);
             }
@@ -1025,10 +1036,8 @@ impl<'a, const BOUNDED: bool> Renderer<'a, BOUNDED> {
             for step in steps {
                 match step {
                     CompiledStep::Literal { tokens, flags } => {
-                        let rope = Rope::chunk(std::sync::Arc::clone(tokens));
-                        let len = tokens.len();
                         for d in &mut partial {
-                            d.append_literal(&rope, len, *flags);
+                            d.append_literal(tokens, *flags);
                         }
                         self.work.joined += partial.len() as u64;
                     }
@@ -1082,24 +1091,21 @@ impl<'a, const BOUNDED: bool> Renderer<'a, BOUNDED> {
                     let (tok, flags) = RToken::number_literal(word)
                         .map(|number| (number, 0))
                         .unwrap_or_else(|| self.intern_word(word));
-                    let rope = Rope::leaf(tok);
                     for d in &mut partial {
-                        d.append_literal(&rope, 1, flags);
+                        d.append_literal_token(tok, flags);
                     }
                     self.work.joined += partial.len() as u64;
                 }
                 Sym::Mark(mark) => {
-                    let rope = Rope::leaf(RToken::Mark(*mark));
                     let flags = crate::style::mark_flags(*mark);
                     for d in &mut partial {
-                        d.append_literal(&rope, 1, flags);
+                        d.append_literal_token(RToken::Mark(*mark), flags);
                     }
                     self.work.joined += partial.len() as u64;
                 }
                 Sym::Class(Class::Newline) => {
-                    let rope = Rope::leaf(RToken::Newline);
                     for d in &mut partial {
-                        d.append_literal(&rope, 1, 0);
+                        d.append_literal_token(RToken::Newline, 0);
                     }
                     self.work.joined += partial.len() as u64;
                 }

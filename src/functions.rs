@@ -540,22 +540,80 @@ pub(crate) fn unify_conjuncts<'p, 'v>(
     let [first, rest @ ..] = args else {
         return Vec::new();
     };
+    let shapes = crate::pattern::root_shapes::of_pattern(first);
+    let fits = |mask: usize| {
+        shapes.as_ref().is_none_or(|shapes| {
+            subset_shape(items, mask).is_none_or(|shape| shapes.contains(&shape))
+        })
+    };
+    // A split ruled out by its shape matches nothing: debug builds try it anyway.
+    let ruled_out = |mask: usize| {
+        let out = !fits(mask);
+        debug_assert!(
+            !out || first
+                .unify_made(&subset(items, mask, true), &bindings)
+                .is_empty()
+        );
+        out
+    };
     if rest.is_empty() {
+        if ruled_out(usize::MAX) {
+            return Vec::new();
+        }
         return first.unify_made(&subset(items, usize::MAX, true), &bindings);
     }
     let mut solutions = Vec::new();
     for mask in 0..(1usize << items.len()) {
+        if ruled_out(mask) {
+            continue;
+        }
+        let found = first.unify_made(&subset(items, mask, true), &bindings);
+        if found.is_empty() {
+            continue;
+        }
         let remaining: Vec<Value> = items
             .iter()
             .enumerate()
             .filter(|(index, _)| mask >> index & 1 == 0)
             .map(|(_, item)| item.clone())
             .collect();
-        for found in first.unify_made(&subset(items, mask, true), &bindings) {
+        for found in found {
             solutions.extend(unify_conjuncts(rest, &remaining, found));
         }
     }
     solutions
+}
+
+/// The root shape of [`subset`] of these flat conjuncts, before it is built. A part
+/// that is a symbol or a word keeps every conjunction a list, even of one.
+pub(crate) fn subset_shape(
+    items: &[Value],
+    mask: usize,
+) -> Option<crate::pattern::root_shapes::Shape> {
+    use crate::pattern::root_shapes::{self, of_value};
+    let mut chosen = items
+        .iter()
+        .enumerate()
+        .filter(|(index, _)| mask >> index & 1 == 1)
+        .map(|(_, item)| item);
+    if chosen
+        .clone()
+        .any(|item| item.get("$sym").is_some() || item.is_string())
+    {
+        return Some(root_shapes::kind("AllOf"));
+    }
+    // Nested conjunctions are flattened, so what one becomes is not known from its root.
+    if chosen
+        .clone()
+        .any(|item| matches!(item["kind"].as_str(), Some("Any" | "AllOf")))
+    {
+        return None;
+    }
+    match (chosen.next(), chosen.next()) {
+        (None, _) => Some(root_shapes::kind("Any")),
+        (Some(only), None) => of_value(only),
+        _ => Some(root_shapes::kind("AllOf")),
+    }
 }
 
 /// Symbols whose inverse is [`unify_continuous`].

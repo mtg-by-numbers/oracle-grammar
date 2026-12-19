@@ -241,17 +241,20 @@ fn is_target_spec(node: &Value) -> bool {
         .all(|key| node.get(key).is_some())
 }
 
+/// The test a count above zero spells.
+static ABOVE_ZERO: std::sync::LazyLock<Value> = std::sync::LazyLock::new(
+    || node!({"kind":"Compare","args":{"comparison":"Greater","value":{"kind":"Constant","args":0}}}),
+);
+
 /// The one-card spelling of a proven singleton test or measure, or the counted
 /// spelling it came from.
 fn rewritten(node: &Value, scope: &Frame, lower: bool) -> Option<Value> {
     let args = &node["args"];
     let receipt = |object: &Value| node!({"kind":"Result","args":{"result":object["result"],"phase":object["phase"],"index":0}});
     let moved = |object: &Value| node!({"kind":"Transition","args":{"result":object["result"],"phase":object["phase"]}});
-    let above_zero = node!({"kind":"Compare","args":{"comparison":"Greater",
-        "value":{"kind":"Constant","args":0}}});
     match kind(node) {
         "CreateContinuousEffect" => play_while_controlled(node, scope, lower),
-        "Compare" if lower && args["test"] == above_zero => {
+        "Compare" if lower && args["test"] == *ABOVE_ZERO => {
             let counted = &args["left"]["args"];
             let any = node!({"kind":"Any"});
             let (set, filter) = if kind(counted) == "Matching" {
@@ -299,7 +302,7 @@ fn rewritten(node: &Value, scope: &Frame, lower: bool) -> Option<Value> {
                 } else {
                     node!({"kind":"Matching","args":{"objects":objects,"filter":args["filter"]}})
                 };
-                node!({"kind":"Compare","args":{"left":{"kind":"CountObjects","args":counted},"test":above_zero}})
+                node!({"kind":"Compare","args":{"left":{"kind":"CountObjects","args":counted},"test":*ABOVE_ZERO}})
             } else if args["information"] == "CurrentOrLastKnown" {
                 node!({"kind":"Aggregate","args":{"objects":moved(&object["args"]),
                     "property":args["property"],"aggregation":"Sum"}})

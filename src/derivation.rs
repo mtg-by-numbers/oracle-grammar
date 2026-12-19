@@ -18,6 +18,17 @@ enum Knot<T> {
     Leaf(T),
     Chunk(Arc<[T]>),
     Join(Rope<T>, Rope<T>),
+    /// A rope and one item after it: one allocation where a leaf and a join take two.
+    Push(Rope<T>, T),
+    /// A rope and a shared run after it.
+    Extend(Rope<T>, Arc<[T]>),
+}
+
+/// What is left to read of a rope, in order.
+enum Pending<'a, T> {
+    Rope(&'a Rope<T>),
+    Item(&'a T),
+    Items(&'a [T]),
 }
 
 impl<T> Default for Rope<T> {
@@ -47,19 +58,55 @@ impl<T: Clone> Rope<T> {
         }
     }
 
+    /// This rope with `item` after it.
+    pub fn push(&self, item: T) -> Self {
+        match &self.0 {
+            None => Self::leaf(item),
+            Some(_) => Self(Some(Rc::new(Knot::Push(self.clone(), item)))),
+        }
+    }
+
+    /// This rope with the shared run `items` after it.
+    pub(crate) fn extend(&self, items: &Arc<[T]>) -> Self {
+        match &self.0 {
+            _ if items.is_empty() => self.clone(),
+            None => Self::chunk(Arc::clone(items)),
+            Some(_) => Self(Some(Rc::new(Knot::Extend(self.clone(), Arc::clone(items))))),
+        }
+    }
+
     /// Append the items in order into `out` without allocating a new output vector.
     pub fn items_into(&self, out: &mut Vec<T>) {
         out.clear();
-        let mut stack = smallvec::SmallVec::<[&Self; 32]>::new();
-        stack.push(self);
-        while let Some(Self(knot)) = stack.pop() {
-            match knot.as_deref() {
+        let mut stack = smallvec::SmallVec::<[Pending<'_, T>; 32]>::new();
+        stack.push(Pending::Rope(self));
+        while let Some(pending) = stack.pop() {
+            let knot = match pending {
+                Pending::Item(item) => {
+                    out.push(item.clone());
+                    continue;
+                }
+                Pending::Items(items) => {
+                    out.extend_from_slice(items);
+                    continue;
+                }
+                Pending::Rope(Self(knot)) => knot.as_deref(),
+            };
+            match knot {
                 None => {}
                 Some(Knot::Leaf(item)) => out.push(item.clone()),
                 Some(Knot::Chunk(items)) => out.extend_from_slice(items),
                 Some(Knot::Join(left, right)) => {
-                    stack.push(right);
-                    stack.push(left);
+                    stack.push(Pending::Rope(right));
+                    stack.push(Pending::Rope(left));
+                }
+                Some(Knot::Push(left, item)) => {
+                    stack.push(Pending::Item(item));
+                    stack.push(Pending::Rope(left));
+                }
+                Some(Knot::Extend(left, items)) => {
+                    stack.push(Pending::Items(items));
+                    stack.push(Pending::Rope(left));
                 }
             }
         }
@@ -166,9 +213,19 @@ impl Derivation {
 
     /// Append a static literal token run in place (never carries a semantic `Node`).
     #[inline]
-    pub(crate) fn append_literal(&mut self, rope: &Rope<RToken>, len: usize, flags: u64) {
-        self.tokens = self.tokens.join(rope);
+    pub(crate) fn append_literal(&mut self, run: &Arc<[RToken]>, flags: u64) {
+        let len = run.len();
+        self.tokens = self.tokens.extend(run);
         self.length += len;
+        self.style_flags |= flags;
+        self.node = None;
+    }
+
+    /// Append one literal token in place.
+    #[inline]
+    pub(crate) fn append_literal_token(&mut self, token: RToken, flags: u64) {
+        self.tokens = self.tokens.push(token);
+        self.length += 1;
         self.style_flags |= flags;
         self.node = None;
     }
@@ -183,13 +240,13 @@ impl Derivation {
         node: Option<Rc<Node>>,
     ) {
         if let Some(node) = node {
-            self.kids = self.kids.join(&Rope::leaf(Kid {
+            self.kids = self.kids.push(Kid {
                 sym,
                 offset: self.length,
                 node,
-            }));
+            });
         }
-        self.tokens = self.tokens.join(&Rope::leaf(token));
+        self.tokens = self.tokens.push(token);
         self.length += 1;
         self.style_flags |= flags;
         self.node = None;
@@ -198,11 +255,11 @@ impl Derivation {
     /// Add `piece`, as the symbol at index `sym`, to this production so far.
     pub fn then(&self, piece: &Self, sym: usize) -> Self {
         let kids = match &piece.node {
-            Some(node) => self.kids.join(&Rope::leaf(Kid {
+            Some(node) => self.kids.push(Kid {
                 sym,
                 offset: self.length,
                 node: Rc::clone(node),
-            })),
+            }),
             None => self.kids.clone(),
         };
         Self {

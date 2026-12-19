@@ -65,15 +65,31 @@ fn recipient(slot: u64) -> Value {
     node!({"kind": "Target", "args": {"slot": slot, "index": 0}})
 }
 
+/// How a direction spells one member: what makes it, and whether it is a bare target.
+#[derive(Clone, Copy)]
+struct Scalar {
+    make: fn(u64) -> Value,
+    target: bool,
+}
+
+const SET: Scalar = Scalar {
+    make: set,
+    target: false,
+};
+const RECIPIENT: Scalar = Scalar {
+    make: recipient,
+    target: true,
+};
+
 /// One population node in the given direction; `scalar` spells its single member.
-fn population(value: &mut Value, slots: &Slots, lower: bool, scalar: fn(u64) -> Value) -> bool {
+fn population(value: &mut Value, slots: &Slots, lower: bool, scalar: Scalar) -> bool {
     let slot = if !lower {
         (value["kind"] == "Targets")
             .then(|| value["args"].as_u64())
             .flatten()
     } else if value["kind"] == "One" {
         first_target(&value["args"])
-    } else if scalar(0)["kind"] == "Target" {
+    } else if scalar.target {
         first_target(value)
     } else {
         None
@@ -84,7 +100,7 @@ fn population(value: &mut Value, slots: &Slots, lower: bool, scalar: fn(u64) -> 
     *value = if lower {
         node!({"kind": "Targets", "args": slot})
     } else {
-        scalar(slot)
+        (scalar.make)(slot)
     };
     true
 }
@@ -100,7 +116,7 @@ fn recipients(value: &mut Value, slots: &Slots, lower: bool) -> bool {
         }
         return changed;
     }
-    population(value, slots, lower, recipient)
+    population(value, slots, lower, RECIPIENT)
 }
 
 /// A cost's selections of an optional target: the population, chosen exactly once.
@@ -130,7 +146,7 @@ fn cost_selection(selection: &mut Value, slots: &Slots, lower: bool) -> bool {
     if !lower && selection["choose"] != exactly_one() {
         return false;
     }
-    if !population(&mut selection["objects"], slots, lower, set) {
+    if !population(&mut selection["objects"], slots, lower, SET) {
         return false;
     }
     if !lower {
@@ -146,7 +162,7 @@ fn cost_selection(selection: &mut Value, slots: &Slots, lower: bool) -> bool {
 fn rewrite(value: &mut Value, slots: &Slots, lower: bool, root: bool) -> bool {
     let own = scope(value, slots, root);
     let slots = own.as_ref().unwrap_or(slots);
-    if population(value, slots, lower, set) {
+    if population(value, slots, lower, SET) {
         return true;
     }
     let mut changed = false;

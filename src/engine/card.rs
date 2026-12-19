@@ -205,6 +205,10 @@ impl CardReading {
 /// Check spelling claims carried by the type-changing ability before the
 /// binder resolves its self operand and discards the surface annotation.
 fn check_source_types(abilities: &mut Value, types: &[CardType]) -> Result<(), String> {
+    // Walking with a mutable visitor copies every shared record on the way.
+    if !crate::traverse::any(abilities, &mut |value| value["$sym"] == "source_type") {
+        return Ok(());
+    }
     let mut failure = None;
     crate::traverse::rewrite(abilities, &mut |value| {
         use crate::traverse::{Boundary, Visit, boundary};

@@ -71,13 +71,51 @@ pub(crate) fn rewrite(value: &mut Value, visit: &mut impl FnMut(&mut Value) -> V
 
 /// Full structural replacement, deliberately including nested scopes. Captured
 /// expressions need this; lexical substitutions must choose their own boundaries.
+/// Replacement values are not searched again. Only records and lists on a path to a
+/// replaced part are copied: shared parts that hold no `from` stay shared.
 pub(crate) fn replace(value: &mut Value, from: &Value, to: &Value) {
-    rewrite(value, &mut |node| {
-        if node == from {
-            *node = to.clone();
-            Visit::Skip
-        } else {
-            Visit::Children
+    if let Some(replaced) = replaced(value, from, to) {
+        *value = replaced;
+    }
+}
+
+/// `value` with each outermost `from` in it made `to`, or `None` when it holds none.
+fn replaced(value: &Value, from: &Value, to: &Value) -> Option<Value> {
+    if value == from {
+        return Some(to.clone());
+    }
+    match value {
+        Value::Object(fields) => {
+            let mut out: Option<crate::model::value::Map<String, Value>> = None;
+            for (key, field) in fields {
+                if let Some(field) = replaced(field, from, to) {
+                    let copy = out.get_or_insert_with(|| fields.clone());
+                    if let Some(slot) = copy.get_mut(key) {
+                        *slot = field;
+                    }
+                }
+            }
+            out.map(Value::Object)
         }
-    });
+        Value::Array(items) => {
+            let mut out: Option<Vec<Value>> = None;
+            for (at, item) in items.iter().enumerate() {
+                if let Some(item) = replaced(item, from, to) {
+                    out.get_or_insert_with(|| items.clone())[at] = item;
+                }
+            }
+            out.map(Value::Array)
+        }
+        _ => None,
+    }
+}
+
+/// Whether `value` or any part of it is one `found` picks.
+pub(crate) fn any(value: &Value, found: &mut impl FnMut(&Value) -> bool) -> bool {
+    found(value)
+        || match value {
+            Value::Object(fields) => fields.values().any(|field| any(field, found)),
+            Value::Array(items) => items.iter().any(|item| any(item, found)),
+            _ => false,
+        }
 }

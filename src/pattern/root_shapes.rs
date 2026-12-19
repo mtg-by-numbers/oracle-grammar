@@ -23,7 +23,7 @@ pub(crate) enum Shape {
     Scalar,
 }
 
-fn kind(tag: &str) -> Shape {
+pub(crate) fn kind(tag: &str) -> Shape {
     let mut state = FxHasher::default();
     tag.hash(&mut state);
     Shape::Kind(state.finish())

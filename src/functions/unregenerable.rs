@@ -4,22 +4,35 @@
 use crate::model::value::Value;
 use crate::pattern::{Bindings, Pattern};
 
-/// Destroy operations in a sentence, bounded like any branch payload.
-fn destroys(value: &Value, depth: usize, found: &mut Vec<Vec<String>>, path: &mut Vec<String>) {
+/// One step from a value to a part of it, borrowed from the value.
+#[derive(Clone, Copy)]
+enum Step<'v> {
+    Key(&'v str),
+    Index(usize),
+}
+
+/// The pointers of destroy operations in a sentence, bounded like any branch payload.
+/// A pointer is written only where one is found.
+fn destroys<'v>(
+    value: &'v Value,
+    depth: usize,
+    found: &mut Vec<String>,
+    path: &mut smallvec::SmallVec<[Step<'v>; 16]>,
+) {
     if depth > 128 || found.len() > 8 {
         return;
     }
     if value["kind"] == "Destroy" && value["args"]["regeneration"].is_boolean() {
-        found.push(path.clone());
+        found.push(pointer(path));
     }
     match value {
         Value::Object(fields) => fields.iter().for_each(|(key, field)| {
-            path.push(key.clone());
+            path.push(Step::Key(key));
             destroys(field, depth + 1, found, path);
             path.pop();
         }),
         Value::Array(items) => items.iter().enumerate().for_each(|(index, item)| {
-            path.push(index.to_string());
+            path.push(Step::Index(index));
             destroys(item, depth + 1, found, path);
             path.pop();
         }),
@@ -27,8 +40,16 @@ fn destroys(value: &Value, depth: usize, found: &mut Vec<Vec<String>>, path: &mu
     }
 }
 
-fn pointer(path: &[String]) -> String {
-    path.iter().map(|key| format!("/{key}")).collect()
+fn pointer(path: &[Step<'_>]) -> String {
+    use std::fmt::Write;
+    let mut out = String::new();
+    for step in path {
+        let _ = match step {
+            Step::Key(key) => write!(out, "/{key}"),
+            Step::Index(index) => write!(out, "/{index}"),
+        };
+    }
+    out
 }
 
 /// Equal apart from source positions.
@@ -72,14 +93,12 @@ fn agrees(objects: &Value, one: bool) -> bool {
 pub(crate) fn capture(mut value: Value, noun: &Value, one: bool) -> Result<Value, String> {
     super::branch_bounds(&value)?;
     let mut found = Vec::new();
-    destroys(&value, 0, &mut found, &mut Vec::new());
+    destroys(&value, 0, &mut found, &mut smallvec::SmallVec::new());
     if found.is_empty() || found.len() > 8 {
         return Err("\"destroyed this way\" names what its sentence destroys".into());
     }
     for path in found {
-        let destroy = value
-            .pointer_mut(&pointer(&path))
-            .ok_or("destroyed this way path")?;
+        let destroy = value.pointer_mut(&path).ok_or("destroyed this way path")?;
         let objects = &destroy["args"]["objects"];
         if destroy["args"]["regeneration"] != true
             || !agrees(objects, one)
@@ -133,14 +152,14 @@ pub(crate) fn unify<'p, 'v>(
         return Vec::new();
     }
     let mut found = Vec::new();
-    destroys(value, 0, &mut found, &mut Vec::new());
+    destroys(value, 0, &mut found, &mut smallvec::SmallVec::new());
     if found.is_empty() || found.len() > 8 {
         return Vec::new();
     }
     let mut projected = value.clone();
     let mut kinds: Option<Vec<Value>> = None;
     for path in &found {
-        let Some(destroy) = projected.pointer_mut(&pointer(path)) else {
+        let Some(destroy) = projected.pointer_mut(path) else {
             return Vec::new();
         };
         let objects = &destroy["args"]["objects"];

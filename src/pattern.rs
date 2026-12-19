@@ -14,6 +14,7 @@ use crate::model::ir_schema::{Fields, Schema, Ty, TypeDef};
 use crate::model::value::{Map, Value, node};
 use std::borrow::Cow;
 
+mod carried;
 mod constraints;
 mod damage_actor;
 mod filtered_sets;
@@ -716,25 +717,16 @@ impl Pattern {
                 if object.len() != fields.len() {
                     return Vec::new();
                 }
-                let mut solutions = vec![bindings];
+                let mut carried = carried::Carried::new(bindings);
                 for (name, pattern) in fields {
                     let Some(field) = object.get(name) else {
                         return Vec::new();
                     };
-                    if solutions.len() == 1 {
-                        let only = solutions.pop().unwrap();
-                        solutions = pattern.unify_with(field, only, ctx);
-                    } else {
-                        solutions = solutions
-                            .into_iter()
-                            .flat_map(|b| pattern.unify_with(field, b, ctx))
-                            .collect();
-                    }
-                    if solutions.is_empty() {
+                    if !carried.step(pattern, field, ctx) {
                         return Vec::new();
                     }
                 }
-                solutions
+                carried.finish()
             }
             Self::List(pieces) => match (value.as_array(), pieces.as_slice()) {
                 (Some(items), [Item::Splice(name, _)]) => {
@@ -760,6 +752,9 @@ impl Pattern {
             Self::Symbol(name, args) => {
                 if let Some(shared) = crate::functions::shared_statics::SharedStatic::named(name) {
                     return shared.unify(args, value, bindings);
+                }
+                if !moves_source(name) {
+                    return self.unify_symbol(name, args, value, bindings, ctx);
                 }
                 let mut found = self.moved_source(name, value, &bindings);
                 found.extend(self.unify_symbol(name, args, value, bindings, ctx));
@@ -1215,25 +1210,16 @@ fn unify_exact_items<'p, 'v>(
     bindings: Bindings<'p, 'v>,
     ctx: Option<UnifyCtx<'p>>,
 ) -> Vec<Bindings<'p, 'v>> {
-    let mut solutions = vec![bindings];
+    let mut carried = carried::Carried::new(bindings);
     for (piece, item) in pieces.iter().zip(items) {
         let Item::One(pattern) = piece else {
             return Vec::new();
         };
-        if solutions.len() == 1 {
-            let only = solutions.pop().unwrap();
-            solutions = pattern.unify_with(item, only, ctx);
-        } else {
-            solutions = solutions
-                .into_iter()
-                .flat_map(|b| pattern.unify_with(item, b, ctx))
-                .collect();
-        }
-        if solutions.is_empty() {
+        if !carried.step(pattern, item, ctx) {
             return Vec::new();
         }
     }
-    solutions
+    carried.finish()
 }
 
 fn unify_items_guided<'p, 'v>(
