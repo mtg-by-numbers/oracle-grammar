@@ -2,13 +2,13 @@
 use super::SourceFace;
 use crate::engine::{PrintedPowerToughness, PrintedStat};
 use crate::model::mtg_types::{CardType, CustomSubtype, SubType, SubtypeDomain, SuperType};
+use crate::model::tree::FromTree;
 use crate::model::value::{Input, Value, node};
 use crate::model::{
     ir,
     ir_schema::{Fields, Schema, TypeDef},
 };
 use crate::vocabulary::{CustomVocabulary, key as word_key};
-use serde::de::DeserializeOwned;
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
@@ -42,7 +42,7 @@ fn source_vocabulary() -> Result<&'static Vocabulary, String> {
         .map_err(Clone::clone)
 }
 
-fn vocabulary<T: DeserializeOwned>(family: &str, word: &str) -> Result<T, String> {
+fn vocabulary<T: FromTree>(family: &str, word: &str) -> Result<T, String> {
     let name = source_vocabulary()?[family]
         .get(&word_key(word))
         .and_then(Option::as_ref)
@@ -50,9 +50,8 @@ fn vocabulary<T: DeserializeOwned>(family: &str, word: &str) -> Result<T, String
     typed_name(name)
 }
 
-fn typed_name<T: DeserializeOwned>(name: &str) -> Result<T, String> {
-    T::deserialize(serde::de::value::StrDeserializer::<serde::de::value::Error>::new(name))
-        .map_err(|error| error.to_string())
+fn typed_name<T: FromTree>(name: &str) -> Result<T, String> {
+    crate::model::value::from_value(Value::String(name.into())).map_err(|error| error.to_string())
 }
 
 #[derive(Clone, Copy)]

@@ -148,6 +148,19 @@ serialization, and `Value::to_json()` adapts them for a caller that needs an
 owned `serde_json::Value`. The main print and canonicalization entry points
 also accept JSON values and lower them once at the input boundary.
 
+Typed IR converts to and from semantic values through `oracle_ir::tree`.
+`oracle-ir`'s build script generates the conversions from the same
+declarations as the Serde derives, and refuses any Serde attribute whose
+representation it does not reproduce. They read and write the derives'
+canonical forms: records with fields in declaration order, `kind`/`args`
+tagged enums, and absent optional fields as `None`. They refuse positional
+records and numeric variant tags, which Serde also accepts. `tree_codec!`
+declares the same conversions for a record outside the declarations that
+holds IR, such as a compatibility arrival or a card surface. `value::to_value`
+and `value::from_value` take these types; `to_value_serde` and
+`from_value_serde` convert other records through Serde. The Serde derives stay
+for consumers that serialize typed IR directly.
+
 `Engine::load()` uses the standard vocabulary. Custom catalogs can declare
 subtypes and named counters in `CustomVocabulary` and pass it to
 `Engine::load_custom()` and `export::scryfall_with_vocabulary`. A custom subtype

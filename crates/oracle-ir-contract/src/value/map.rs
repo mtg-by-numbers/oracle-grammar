@@ -62,6 +62,14 @@ impl<K, V> Map<K, V> {
             Self(Some(Arc::new(Vec::with_capacity(capacity))))
         }
     }
+    /// A record from fields with distinct names, in this order.
+    pub(super) fn from_unique(fields: Vec<(K, V)>) -> Self {
+        if fields.is_empty() {
+            Self::new()
+        } else {
+            Self(Some(Arc::new(fields)))
+        }
+    }
     pub fn len(&self) -> usize {
         self.fields().len()
     }

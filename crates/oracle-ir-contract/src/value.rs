@@ -10,8 +10,11 @@ mod map;
 mod number;
 mod order;
 mod syntax;
+mod tree;
 pub use crate::semantic_value as node;
-pub use convert::{Error, LowerOperand, Operand, from_value, to_value};
+pub use convert::{
+    Error, LowerOperand, Operand, from_value, from_value_serde, to_value, to_value_serde,
+};
 pub use map::Map;
 pub use number::Number;
 

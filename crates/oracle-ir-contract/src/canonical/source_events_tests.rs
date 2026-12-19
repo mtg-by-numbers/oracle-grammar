@@ -232,8 +232,8 @@ fn mapped_event_source_proofs_preserve_all_target_and_result_origins() {
         crate::value::to_value(direct.card).unwrap()
     );
     assert_eq!(
-        crate::value::to_value(mapped.map).unwrap(),
-        crate::value::to_value(direct.map).unwrap()
+        crate::value::to_value_serde(mapped.map).unwrap(),
+        crate::value::to_value_serde(direct.map).unwrap()
     );
 }
 

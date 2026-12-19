@@ -192,7 +192,7 @@ pub(super) fn mana_cost(operands: &[Operand]) -> Option<Cost> {
     })
 }
 
-pub(super) fn vocabulary_value<T: serde::de::DeserializeOwned>(operand: &Operand) -> Option<T> {
+pub(super) fn vocabulary_value<T: oracle_ir::tree::FromTree>(operand: &Operand) -> Option<T> {
     crate::value::from_value(crate::value::Value::String(
         vocabulary_form(operand)?.into(),
     ))

@@ -97,6 +97,23 @@ macro_rules! mechanics {
         }
         pub const MECHANICS: &[(&str, Mechanic)] =
             &[$((concat!("Rule::", stringify!($name)), Mechanic::$name)),*];
+
+        impl $crate::tree::ToTree for Mechanic {
+            fn to_tree<T: $crate::tree::Tree>(&self) -> T {
+                T::string(match self { $(Self::$name => stringify!($name)),* })
+            }
+        }
+
+        impl $crate::tree::FromTree for Mechanic {
+            fn from_tree<T: $crate::tree::Tree>(
+                tree: &T,
+            ) -> Result<Self, $crate::tree::TreeError> {
+                match $crate::tree::unit_variant(tree, "Mechanic")? {
+                    $(stringify!($name) => Ok(Self::$name),)*
+                    _ => Err($crate::tree::TreeError::new("Mechanic", "unknown variant")),
+                }
+            }
+        }
     };
 }
 

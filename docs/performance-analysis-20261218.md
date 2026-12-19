@@ -282,16 +282,34 @@ are identical too.
    Decoding rules is now the largest load phase, about 150–190 ms, mostly
    allocating strings and values.
 
+6. **Generated `Value` conversions.** `oracle-ir`'s build script generates
+   tree conversions for every declared type from the declarations the serde
+   derives read, and refuses serde attributes it does not reproduce. Typed
+   conversion in the contract and the frontend goes through them; serde
+   remains only for records without IR, such as reports and schema
+   descriptors. Card surfaces hold typed abilities, so they declare the same
+   conversions with `tree_codec!`: one serde decode of a surface had kept
+   6.4 MB of serde code in the module. A test compares both codecs on every
+   fixture record and more than 20,000 mutations, and all 34,885 corpus cards
+   that both accept read alike and write byte-identical JSON. The full
+   corpus is identical, work counters included.
+
+   | Measure | Derived serde | Generated |
+   | --- | ---: | ---: |
+   | Wasm code section | 10.41 MB | 4.43 MB |
+   | Wasm module, raw | 14.28 MB | 8.18 MB |
+   | Wasm module, Brotli | 3.42 MB | 2.53 MB |
+   | Wasm compile | 60 ms | 30 ms |
+   | Wasm warm parse / print | 9.5 / 14.2 ms | 9.1 / 13.8 ms |
+   | Native `native-export` binary | 117.5 MB | 84.5 MB |
+   | Native parse / print instructions | 39.37 / 161.67 G | 39.54 / 161.62 G |
+
+   Wasm rows are medians of five interleaved runs; Wasm initialization is
+   unchanged at about 1.48 s. Native work is unchanged: the conversions are
+   not where native time goes.
+
 Optimization level matters as much as most code changes. The repository's
 release profile builds the frontend and model crates at opt-level 1 for
 cycle time. At opt-level 3, parse is 10% faster and print 14% faster. This
 affects only this repository's own binaries, such as the release face
 export. Crate consumers and the Wasm build choose their own profiles.
-
-Step 3 cannot be done one call site at a time. Building the Wasm module with
-the validator's typed round trip removed saves only 1.7 KB: the derived serde
-codec stays reachable from about 130 other typed conversions. Replacing it
-means generating `Value` conversions for every IR type from the declarations.
-Those declarations use a small serde surface: 20 adjacently tagged enums, 17
-structs that deny unknown fields and 4 defaulted fields, with no flattening,
-untagged enums or custom codecs.

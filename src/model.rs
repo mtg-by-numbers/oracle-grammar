@@ -2,7 +2,7 @@
 //!
 //! Oracle Grammar owns these workspace crates. MTGish reference snapshots are
 //! independently pinned data; they are not a compiled model dependency.
-pub use oracle_ir::{ir, ir_schema, mtg_types, visit};
+pub use oracle_ir::{ir, ir_schema, mtg_types, tree, tree_codec, visit};
 pub use oracle_ir_contract::{
     canonical, cost_history, human, migrate, semantics, subtype, validate, value,
 };

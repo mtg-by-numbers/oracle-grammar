@@ -1,4 +1,4 @@
-use super::{Value, from_value, node, to_value};
+use super::{Value, from_value_serde, node, to_value_serde};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -49,9 +49,12 @@ fn in_memory_conversion_preserves_wire_shapes() {
         (4, Some(Operand::Target { slot: 3 })),
         (7, Some(Operand::Text("same text".into()))),
     ]);
-    let semantic = to_value(&typed).unwrap();
+    let semantic = to_value_serde(&typed).unwrap();
     assert_eq!(semantic.to_json(), serde_json::to_value(&typed).unwrap());
-    assert_eq!(from_value::<BTreeMap<_, _>>(&semantic).unwrap(), typed);
+    assert_eq!(
+        from_value_serde::<BTreeMap<_, _>>(&semantic).unwrap(),
+        typed
+    );
 }
 
 #[test]
@@ -85,4 +88,16 @@ fn reordered_records_compare_each_nested_operand_once() {
     };
     assert!(record(["args", "kind", "tag"]) == record(["args", "tag", "kind"]));
     assert_eq!(comparisons.get(), 3);
+}
+
+#[test]
+fn tree_records_with_repeated_names_keep_one_field() {
+    use oracle_ir::tree::Tree;
+    let value = Value::object(vec![("a", node!(1)), ("b", node!(2)), ("a", node!(3))]);
+    assert_eq!(serde_json::to_string(&value).unwrap(), r#"{"a":3,"b":2}"#);
+    let many: Vec<_> = (0..40).map(|_| ("same", node!(true))).collect();
+    assert_eq!(
+        serde_json::to_string(&Value::object(many)).unwrap(),
+        r#"{"same":true}"#
+    );
 }

@@ -149,8 +149,8 @@ impl Document {
         if matches!(value["card"]["schema_version"].as_u64(), Some(180..=187)) {
             migration::upgrade_schema(&mut value)?;
         }
-        let mut doc: Self = crate::value::from_value(&value).map_err(|e| e.to_string())?;
-        if crate::value::to_value(&doc).map_err(|e| e.to_string())? != value {
+        let mut doc: Self = crate::value::from_value_serde(&value).map_err(|e| e.to_string())?;
+        if crate::value::to_value_serde(&doc).map_err(|e| e.to_string())? != value {
             return Err("unknown or missing authoring document fields".into());
         }
         if doc.version == 1 {

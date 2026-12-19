@@ -24,7 +24,7 @@ fn exported(
     let row = outcome(engine, &faces[0]);
     assert_eq!(row["status"], "unique", "{name}: {row}");
     let context: crate::engine::CardInputContext =
-        crate::model::value::from_value(&row["context"]).unwrap();
+        crate::model::value::from_value_serde(&row["context"]).unwrap();
     let reading = CardReading {
         abilities: row["readings"][0]["card"]["abilities"].clone(),
         notes: Vec::new(),

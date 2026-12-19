@@ -168,7 +168,7 @@ pub(super) fn created(
     push(scope, entry)
 }
 
-fn contains<T: serde::Serialize>(items: &[T], item: &T) -> bool {
+fn contains<T: crate::model::tree::ToTree>(items: &[T], item: &T) -> bool {
     let Ok(wanted) = crate::model::value::to_value(item) else {
         return false;
     };

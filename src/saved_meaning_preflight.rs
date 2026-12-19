@@ -63,7 +63,8 @@ fn request(path: &std::path::Path) -> Result<Request, String> {
             return Err("outside explicit allowed names or duplicate occurrence".into());
         }
     }
-    let request: Request = crate::model::value::from_value(value).map_err(|e| e.to_string())?;
+    let request: Request =
+        crate::model::value::from_value_serde(value).map_err(|e| e.to_string())?;
     if request.schema != 1 || request.mode != "rules_text_parse_only" {
         return Err("only schema 1 rules_text_parse_only is supported".into());
     }

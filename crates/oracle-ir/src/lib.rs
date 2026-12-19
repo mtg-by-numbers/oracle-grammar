@@ -13,3 +13,4 @@ pub mod ir_schema;
 pub mod visit;
 
 pub mod targets;
+pub mod tree;

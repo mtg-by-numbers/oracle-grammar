@@ -62,6 +62,6 @@ macro_rules! semantic_value {
     }};
     ($value:expr) => {{
         use $crate::value::LowerOperand as _;
-        (&&$crate::value::Operand(&$value)).lower()
+        (&&&$crate::value::Operand(&$value)).lower()
     }};
 }

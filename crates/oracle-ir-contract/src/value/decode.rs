@@ -147,7 +147,7 @@ impl<'de> IntoDeserializer<'de, Error> for Field<'de> {
 macro_rules! numbers {
     ($($method:ident => $visitor:ident),+) => {$(
         fn $method<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, Error> {
-            visitor.$visitor(self.0.parse().map_err(de::Error::custom)?)
+            visitor.$visitor(self.0.parse().map_err(<Error as de::Error>::custom)?)
         }
     )+};
 }

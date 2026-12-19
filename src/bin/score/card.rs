@@ -21,10 +21,10 @@ pub(super) fn render(
     let source = face
         .get("_source_context")
         .map(|value| {
-            oracle_ir_grammar::model::value::from_value::<
-                    oracle_ir_grammar::engine::CardInputContext,
-                >(&value)
-                .map_err(|e| e.to_string())
+            oracle_ir_grammar::model::value::from_value_serde::<
+                oracle_ir_grammar::engine::CardInputContext,
+            >(&value)
+            .map_err(|e| e.to_string())
         })
         .transpose()?;
     let printed = match &source {
@@ -104,10 +104,10 @@ pub(super) fn round_trip(
     let source = face
         .get("_source_context")
         .map(|value| {
-            oracle_ir_grammar::model::value::from_value::<
-                    oracle_ir_grammar::engine::CardInputContext,
-                >(&value)
-                .map_err(|e| e.to_string())
+            oracle_ir_grammar::model::value::from_value_serde::<
+                oracle_ir_grammar::engine::CardInputContext,
+            >(&value)
+            .map_err(|e| e.to_string())
         })
         .transpose()?;
     let texts = match &source {

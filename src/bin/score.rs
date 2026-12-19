@@ -307,7 +307,7 @@ fn judge(
     let contextual_face = if source_context.station_present {
         let mut contextual_face = face.clone();
         contextual_face["_source_context"] =
-            oracle_ir_grammar::model::value::to_value(&source_context)
+            oracle_ir_grammar::model::value::to_value_serde(&source_context)
                 .map_err(|e| e.to_string())?;
         Some(contextual_face)
     } else {

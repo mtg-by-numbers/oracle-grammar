@@ -101,8 +101,8 @@ fn frozen_schema() -> Result<Schema, String> {
 #[test]
 fn frozen_runtime_schema_matches_the_source_contract() {
     assert_eq!(
-        crate::value::to_value(frozen_schema().unwrap()).unwrap(),
-        crate::value::to_value(Schema::of_ir().unwrap()).unwrap()
+        crate::value::to_value_serde(frozen_schema().unwrap()).unwrap(),
+        crate::value::to_value_serde(Schema::of_ir().unwrap()).unwrap()
     );
 }
 

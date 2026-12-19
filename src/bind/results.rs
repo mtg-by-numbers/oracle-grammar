@@ -6,6 +6,12 @@ use serde::Serialize;
 #[serde(transparent)]
 pub(super) struct ResultId(u32);
 
+impl crate::model::tree::ToTree for ResultId {
+    fn to_tree<T: crate::model::tree::Tree>(&self) -> T {
+        self.0.to_tree()
+    }
+}
+
 #[derive(Debug, Default, Clone)]
 pub(super) struct Results {
     // One wider than the native address so allocating u32::MAX does not wrap.

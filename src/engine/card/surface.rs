@@ -38,6 +38,55 @@ pub(super) struct MonocoloredHybridNote {
     pub mana_value: u32,
 }
 
+// Surfaces hold typed abilities, so they convert with the generated IR codec.
+crate::model::tree_codec!(exact struct CardSurface {
+    notes,
+    assist_limit,
+    no_mana_cost = false,
+    monocolored_hybrid,
+    transmute_mana_value,
+    deck_identity_color,
+    counted_power_example,
+    compleated_symbol,
+    prowl_types,
+    amplify_types,
+    copy_token_types,
+    station,
+    station_explicit,
+    station_declaration,
+    land_mana,
+    retains_artifact_type = false,
+    layout_reminder,
+    transforms_from,
+    meld_with,
+    abilities,
+});
+crate::model::tree_codec!(exact struct MonocoloredHybridNote { symbol, mana_value });
+crate::model::tree_codec!(
+    enum LayoutReminder {
+        Adventure(kind),
+        Omen,
+        Room,
+        Siege,
+        OngoingScheme,
+        FaceUpConspiracy,
+        LegendarySorcery,
+        LegendaryInstant,
+        Vengeance,
+    }
+);
+crate::model::tree_codec!(
+    enum AdventureReturnType {
+        Creature,
+        Artifact,
+        Enchantment,
+        Land,
+    }
+);
+crate::model::tree_codec!(exact struct LandMana { colors, creature_rules = false });
+crate::model::tree_codec!(exact struct StationSource { minimum });
+crate::model::tree_codec!(exact struct CountedPowerExample { count, toughness });
+
 pub(super) fn printed_mana_value(cost: &[ManaSymbol]) -> Result<u32, String> {
     cost.iter().try_fold(0u32, |sum, symbol| {
         let value = match symbol {
@@ -134,7 +183,9 @@ pub(super) fn creature_note_types(
             continue;
         }
         let value = crate::model::value::to_value(subtype).map_err(|error| error.to_string())?;
-        if CreatureType::deserialize(&value).is_ok() && !kinds.contains(&value) {
+        if crate::model::value::from_value::<CreatureType>(&value).is_ok()
+            && !kinds.contains(&value)
+        {
             kinds.push(value);
         }
     }

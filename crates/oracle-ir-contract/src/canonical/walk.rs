@@ -1,7 +1,7 @@
 //! A bounded schema walk for capture-use proofs and origin-preserving edits.
 use crate::ir_schema::{Fields, Schema, Ty, TypeDef};
 use crate::value::Value;
-use serde::{Serialize, de::DeserializeOwned};
+use oracle_ir::tree::{FromTree, ToTree};
 use std::collections::HashMap;
 
 pub(super) trait Visit {
@@ -221,7 +221,7 @@ impl Visit for Uses {
 
 /// Refuse to drop undeclared fields or trust forged origin metadata. Bound the
 /// raw candidate as well as its schema walk: unknown fields can contain data.
-pub(super) fn lossless<T: DeserializeOwned + Serialize>(value: &Value, tracing: bool) -> Option<T> {
+pub(super) fn lossless<T: FromTree + ToTree>(value: &Value, tracing: bool) -> Option<T> {
     let mut remaining = 32_768;
     let mut bytes: usize = 1024 * 1024;
     let mut pending = vec![(value, 0)];

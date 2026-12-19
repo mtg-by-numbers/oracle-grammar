@@ -15,6 +15,14 @@ authoring and source-vocabulary tables (`Schema::of_ir`, `Schema::authoring`,
 `Schema::source_vocabulary`). Run time only decodes them. `Schema::from_sources`
 still reads other Rust declarations for tools.
 
+### Tree conversions
+
+`tree::ToTree` and `tree::FromTree` convert every declared type to and from any
+`tree::Tree`, such as the contract's semantic value. The build script generates
+them from the declarations, in the representation the Serde derives use, and
+rejects Serde attributes it does not reproduce. `tree_codec!` declares the same
+conversions for another crate's record that holds IR.
+
 ### Freezing a new schema
 
 The type changes for each epoch are stored in `schema/history/`. The build

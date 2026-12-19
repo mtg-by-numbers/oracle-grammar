@@ -91,8 +91,8 @@ pub struct MappedCard {
 impl MappedCard {
     pub fn from_json(input: &str) -> Result<Self, String> {
         let value = crate::json_input::wrapped_value(input)?;
-        let mapped: Self = crate::value::from_value(&value).map_err(|e| e.to_string())?;
-        if crate::value::to_value(&mapped).map_err(|e| e.to_string())? != value {
+        let mapped: Self = crate::value::from_value_serde(&value).map_err(|e| e.to_string())?;
+        if crate::value::to_value_serde(&mapped).map_err(|e| e.to_string())? != value {
             return Err("unknown or missing mapped-card fields".into());
         }
         crate::validate::unified(&mapped.card)?;

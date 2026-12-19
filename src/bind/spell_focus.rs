@@ -4,7 +4,6 @@ use crate::model::ir::{
     ObjectFilter, ObjectKind, Operand, PlayerSet, SpellEvent, TargetingKind,
 };
 use crate::model::value::Value;
-use serde::de::DeserializeOwned;
 
 #[derive(Clone, Copy, Default)]
 pub(super) struct Facts {
@@ -13,7 +12,7 @@ pub(super) struct Facts {
     pub(super) damage_source: bool,
 }
 
-fn discriminant<T: DeserializeOwned>(value: &Value) -> Option<T> {
+fn discriminant<T: crate::model::tree::FromTree>(value: &Value) -> Option<T> {
     let text = value.as_str()?;
     if text.len() > 64 {
         return None;

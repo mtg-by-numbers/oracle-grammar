@@ -38,7 +38,7 @@ impl Serializer for Encoder {
         }
     }
     fn serialize_u128(self, value: u128) -> Result<Value, Error> {
-        self.serialize_u64(u64::try_from(value).map_err(ser::Error::custom)?)
+        self.serialize_u64(u64::try_from(value).map_err(<Error as ser::Error>::custom)?)
     }
     fn serialize_f32(self, value: f32) -> Result<Value, Error> {
         self.serialize_f64(f64::from(value))

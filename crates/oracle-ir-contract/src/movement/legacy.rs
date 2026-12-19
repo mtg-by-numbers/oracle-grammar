@@ -14,6 +14,8 @@ pub struct EntrySpec {
     pub states: Vec<EntryState>,
 }
 
+oracle_ir::tree_codec!(struct EntrySpec { controller, tapped, counters, states });
+
 impl EntrySpec {
     /// The common arrival supported by a plain tapped/untapped engine call.
     pub fn simple_tapped(&self) -> Option<bool> {
@@ -115,6 +117,37 @@ pub enum EntryState {
     /// This arrival history is not copiable TokenRecipe/CopyException data.
     LinkExiledCards(ObjectSet),
 }
+
+oracle_ir::tree_codec!(enum EntryState {
+    Transformed,
+    Prepared,
+    CopyOf { objects, exceptions, until },
+    Attacking { player, or_planeswalker },
+    Blocking(object),
+    AttachedTo(object),
+    AttachedToChosen(filter),
+    AttachedToPlayer(player),
+    Changes(changes),
+    ChangesUntil { changes, duration },
+    When { filter, entry },
+    FaceDown,
+    Flipped,
+    ExilePile { shuffled },
+    ChooseChanges(choices),
+    Draft { name, operands },
+    CountersOfChoice { kinds, amount, distinct },
+    CountersOf { object, one_of_each },
+    FaceDownAs(face_down),
+    FaceDownWith { face_down, abilities, noted },
+    FaceDownLand(land),
+    NotAnAura,
+    NotedCounters,
+    Perpetual(changes),
+    Optional { decider, entry },
+    ExiledFor(duration),
+    ExiledForWith { until, objects, body },
+    LinkExiledCards(objects),
+});
 
 /// Upgrade an already decoded historical movement fragment after its nested
 /// payloads have been upgraded. Saved cards normally use `migrate::read_json`;

@@ -186,7 +186,7 @@ fn mapped_source_proof_preserves_every_target_and_result_origin() {
         crate::value::to_value(direct.card).unwrap()
     );
     assert_eq!(
-        crate::value::to_value(mapped.map).unwrap(),
-        crate::value::to_value(direct.map).unwrap()
+        crate::value::to_value_serde(mapped.map).unwrap(),
+        crate::value::to_value_serde(direct.map).unwrap()
     );
 }

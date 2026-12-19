@@ -55,7 +55,7 @@ pub(crate) fn display(
 impl crate::value::Input for serde_json::Value {
     fn semantic(&self) -> std::borrow::Cow<'_, Value> {
         std::borrow::Cow::Owned(
-            crate::value::to_value(self).expect("JSON value has a semantic representation"),
+            crate::value::to_value_serde(self).expect("JSON value has a semantic representation"),
         )
     }
 

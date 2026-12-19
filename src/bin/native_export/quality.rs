@@ -1,7 +1,7 @@
 //! Fixed-profile print measurements on immutable native outcomes.
 use oracle_ir_grammar::{
     engine::{CardReading, Engine},
-    model::value::{Value, from_value, node},
+    model::value::{Value, from_value, from_value_serde, node},
 };
 use sha2::{Digest, Sha256};
 use std::io::Write;
@@ -34,7 +34,7 @@ fn quality(engine: &Engine, row: &Value) -> Result<Value, String> {
     }
     let name = row["name"].as_str().ok_or("missing outcome name")?;
     let context = (!stickers)
-        .then(|| from_value(&row["context"]))
+        .then(|| from_value_serde(&row["context"]))
         .transpose()
         .map_err(|e| e.to_string())?;
     let readings = row["readings"]
@@ -45,7 +45,7 @@ fn quality(engine: &Engine, row: &Value) -> Result<Value, String> {
         let output = if let Some(context) = &context {
             let selected = CardReading {
                 abilities: reading["card"]["abilities"].clone(),
-                notes: from_value(&reading["notes"]).map_err(|e| e.to_string())?,
+                notes: from_value_serde(&reading["notes"]).map_err(|e| e.to_string())?,
             };
             engine.print_card_keyed_with_source(name, &selected, context, &[])
         } else {

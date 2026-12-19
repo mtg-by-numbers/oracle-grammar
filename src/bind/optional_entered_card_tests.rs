@@ -285,7 +285,7 @@ fn source_aware_station_control_preserves_the_112th_complete_meaning() {
         .unwrap();
     assert!(source.station_present && source.characteristics.power_toughness.is_none());
     assert_eq!(
-        crate::model::value::to_value(&source.station_animation).unwrap(),
+        crate::model::value::to_value_serde(&source.station_animation).unwrap(),
         case["station_animation"]
     );
     let expected = CardReading {

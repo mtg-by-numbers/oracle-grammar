@@ -654,7 +654,7 @@ pub fn validate_abilities(value: &impl crate::model::value::Input) -> Result<(),
     let semantic = value.semantic();
     let value = semantic.as_ref();
     let abilities: Vec<Ability> =
-        serde::Deserialize::deserialize(value).map_err(|e| format!("typed abilities: {e}"))?;
+        crate::model::value::from_value(value).map_err(|e| format!("typed abilities: {e}"))?;
     if crate::model::value::to_value(&abilities).map_err(|e| e.to_string())? != *value {
         return Err("typed abilities contain unknown or missing fields".into());
     }

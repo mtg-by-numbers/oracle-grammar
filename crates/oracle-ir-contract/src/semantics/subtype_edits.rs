@@ -2,7 +2,7 @@
 use crate::ir::{Change, Operand, SubtypeEdit, SubtypeReplacement};
 use crate::mtg_types::{EnchantmentType, LandType};
 
-fn literal<T: serde::de::DeserializeOwned>(value: &Operand, domain: &str) -> Option<T> {
+fn literal<T: oracle_ir::tree::FromTree>(value: &Operand, domain: &str) -> Option<T> {
     let Operand::Vocabulary { family, form } = value else {
         return None;
     };

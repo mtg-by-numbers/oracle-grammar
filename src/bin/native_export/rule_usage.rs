@@ -1,7 +1,7 @@
 //! Record complete source-parse incidence for an explicit outcome population.
 use oracle_ir_grammar::{
     engine::{CardReading, Engine},
-    model::value::{Value, from_value, node},
+    model::value::{Value, from_value_serde, node},
 };
 use std::io::Write;
 use std::path::Path;
@@ -40,11 +40,11 @@ fn usage(engine: &Engine, row: &Value) -> Result<Value, String> {
             .map(|reading| {
                 Ok(CardReading {
                     abilities: reading["card"]["abilities"].clone(),
-                    notes: from_value(&reading["notes"]).map_err(|why| why.to_string())?,
+                    notes: from_value_serde(&reading["notes"]).map_err(|why| why.to_string())?,
                 })
             })
             .collect::<Result<Vec<_>, String>>()?;
-        let context = from_value(&row["context"]).map_err(|why| why.to_string())?;
+        let context = from_value_serde(&row["context"]).map_err(|why| why.to_string())?;
         engine.face_rule_usage(name, source, &context, &expected)
     };
     match result {

@@ -79,7 +79,7 @@ pub fn power_toughness(value: &Operand, source: &str, target: &str) -> Result<Si
         moves,
     })
 }
-pub fn word<T: serde::de::DeserializeOwned>(value: &Operand, family: &str) -> Result<T> {
+pub fn word<T: oracle_ir::tree::FromTree>(value: &Operand, family: &str) -> Result<T> {
     let Operand::Vocabulary {
         family: actual,
         form,

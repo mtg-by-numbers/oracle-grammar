@@ -989,6 +989,7 @@ mod recursive_lists;
 mod compiled_full;
 
 mod semantic_values;
+mod tree_codec;
 
 mod vizier_surface;
 

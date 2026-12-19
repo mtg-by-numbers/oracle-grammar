@@ -47,7 +47,7 @@ pub(super) fn input(version: u32) -> Result<&'static Schema, String> {
             )
             .expect("frozen schema-190 descriptors");
             assert_eq!(value["schema_version"], 190);
-            crate::value::from_value(&value["schema"]).expect("typed schema-190 descriptors")
+            crate::value::from_value_serde(&value["schema"]).expect("typed schema-190 descriptors")
         })),
         191 => Ok(LINKED_HISTORY.get_or_init(|| {
             let value: crate::value::Value = serde_json::from_str(
@@ -55,21 +55,21 @@ pub(super) fn input(version: u32) -> Result<&'static Schema, String> {
             )
             .expect("frozen schema-191 descriptors");
             assert_eq!(value["schema_version"], 191);
-            crate::value::from_value(&value["schema"]).expect("typed schema-191 descriptors")
+            crate::value::from_value_serde(&value["schema"]).expect("typed schema-191 descriptors")
         })),
         192 => Ok(RECEIPTS_192.get_or_init(|| {
             let value: crate::value::Value = serde_json::from_str(
                 crate::ir_schema::frozen_json(192).expect("frozen descriptor exists"),
             )
             .expect("frozen schema-192 descriptors");
-            crate::value::from_value(&value["schema"]).expect("typed schema-192 descriptors")
+            crate::value::from_value_serde(&value["schema"]).expect("typed schema-192 descriptors")
         })),
         193 => Ok(MANA_REPLACEMENTS_193.get_or_init(|| {
             let value: crate::value::Value = serde_json::from_str(
                 crate::ir_schema::frozen_json(193).expect("frozen descriptor exists"),
             )
             .expect("frozen schema-193 descriptors");
-            crate::value::from_value(&value["schema"]).expect("typed schema-193 descriptors")
+            crate::value::from_value_serde(&value["schema"]).expect("typed schema-193 descriptors")
         })),
         FIRST_FROZEN_EPOCH.. if version < crate::ir::SCHEMA_VERSION => Ok(frozen_input(version)),
         version if version == crate::ir::SCHEMA_VERSION => crate::canonical::schema(),

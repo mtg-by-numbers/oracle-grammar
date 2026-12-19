@@ -13,11 +13,11 @@ pub(super) fn upgrade_schema(value: &mut Value) -> Result<(), String> {
     let mapped = crate::migrate::mapped_read_value(source.clone())?;
     let sites = crate::migrate::input_sites(mapped.source_version, source)?;
     let bindings: Vec<BindingName> =
-        crate::value::from_value(&value["bindings"]).map_err(|e| e.to_string())?;
+        crate::value::from_value_serde(&value["bindings"]).map_err(|e| e.to_string())?;
     let uses: Vec<BindingUse> =
-        crate::value::from_value(&value["uses"]).map_err(|e| e.to_string())?;
-    if crate::value::to_value(&bindings).map_err(|e| e.to_string())? != value["bindings"]
-        || crate::value::to_value(&uses).map_err(|e| e.to_string())? != value["uses"]
+        crate::value::from_value_serde(&value["uses"]).map_err(|e| e.to_string())?;
+    if crate::value::to_value_serde(&bindings).map_err(|e| e.to_string())? != value["bindings"]
+        || crate::value::to_value_serde(&uses).map_err(|e| e.to_string())? != value["uses"]
     {
         return Err("unknown or missing legacy authoring annotation fields".into());
     }
@@ -50,7 +50,7 @@ pub(super) fn upgrade_schema(value: &mut Value) -> Result<(), String> {
         }
     }
     value["card"] = crate::value::to_value(mapped.card).map_err(|e| e.to_string())?;
-    value["uses"] = crate::value::to_value(output).map_err(|e| e.to_string())?;
+    value["uses"] = crate::value::to_value_serde(output).map_err(|e| e.to_string())?;
     Ok(())
 }
 

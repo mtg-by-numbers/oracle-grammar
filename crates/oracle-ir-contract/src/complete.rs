@@ -1,6 +1,6 @@
 //! Completeness checks shared by validation and optional legacy lowering.
 use crate::value::Value;
-use serde::Serialize;
+use oracle_ir::tree::ToTree;
 use std::collections::BTreeMap;
 
 /// A fieldless form that names something in scope, not a word from a vocabulary.
@@ -20,7 +20,7 @@ pub struct Forms {
     pub primitives: BTreeMap<String, usize>,
 }
 
-pub fn forms(value: &impl Serialize) -> Forms {
+pub fn forms(value: &impl ToTree) -> Forms {
     fn walk(value: &Value, forms: &mut Forms) {
         match value {
             Value::Object(fields) => {
@@ -54,6 +54,6 @@ pub fn forms(value: &impl Serialize) -> Forms {
     forms
 }
 
-pub fn named_forms(value: &impl Serialize) -> BTreeMap<String, usize> {
+pub fn named_forms(value: &impl ToTree) -> BTreeMap<String, usize> {
     forms(value).named
 }

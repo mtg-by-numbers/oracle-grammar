@@ -28,7 +28,7 @@ fn meld_source_names_bind_the_exact_partner_and_result() {
     let exported = outcome(engine, &faces[0]);
     assert_eq!(exported["status"], "unique", "{exported}");
     let context: crate::engine::CardInputContext =
-        crate::model::value::from_value(&exported["context"]).unwrap();
+        crate::model::value::from_value_serde(&exported["context"]).unwrap();
     let reading = CardReading {
         abilities: exported["readings"][0]["card"]["abilities"].clone(),
         notes: Vec::new(),
@@ -194,7 +194,7 @@ fn source_printer_can_split_coalesced_triggers() {
     .unwrap();
     let row = outcome(engine, &faces[0]);
     assert_eq!(row["status"], "unique", "{}", row);
-    let context = crate::model::value::from_value(&row["context"]).unwrap();
+    let context = crate::model::value::from_value_serde(&row["context"]).unwrap();
     let reading = CardReading {
         abilities: row["readings"][0]["card"]["abilities"].clone(),
         notes: Vec::new(),
@@ -447,7 +447,7 @@ fn variable_stats_require_a_matching_source_definition() {
         node!([1, 3])
     );
     let context: crate::engine::CardInputContext =
-        crate::model::value::from_value(&row["context"]).unwrap();
+        crate::model::value::from_value_serde(&row["context"]).unwrap();
     assert_eq!(context.printed_power_toughness.values(), None);
     let reading = CardReading {
         abilities: row["readings"][0]["card"]["abilities"].clone(),
@@ -487,7 +487,7 @@ fn source_print_keys_preserve_legendary_short_names() {
     let row = outcome(engine, face);
     assert_eq!(row["status"], "unique", "{row}");
     let context: crate::engine::CardInputContext =
-        crate::model::value::from_value(&row["context"]).unwrap();
+        crate::model::value::from_value_serde(&row["context"]).unwrap();
     let reading = CardReading {
         abilities: row["readings"][0]["card"]["abilities"].clone(),
         notes: vec![],
@@ -1117,7 +1117,7 @@ fn vengeance_faces_preserve_the_life_loss_amount_and_casting_reminder() {
         assert_eq!(row["status"], "unique", "{row}");
         let reading = CardReading {
             abilities: row["readings"][0]["card"]["abilities"].clone(),
-            notes: crate::model::value::from_value(&row["readings"][0]["notes"]).unwrap(),
+            notes: crate::model::value::from_value_serde(&row["readings"][0]["notes"]).unwrap(),
         };
         let context = &face.context.as_ref().unwrap().0;
         let trail = engine
@@ -1320,7 +1320,7 @@ fn standard_dungeons_preserve_all_rooms_links_and_entry_rules() {
             assert_eq!(card.abilities.len(), room_count);
         }
         let context: crate::engine::CardInputContext =
-            crate::model::value::from_value(&row["context"]).unwrap();
+            crate::model::value::from_value_serde(&row["context"]).unwrap();
         let reading = CardReading {
             abilities: row["readings"][0]["card"]["abilities"].clone(),
             notes: Vec::new(),
@@ -1403,7 +1403,7 @@ fn territorial_aetherkite_exports_and_reprints_the_same_positive_payment() {
     let row = outcome(engine, &faces[0]);
     assert_eq!(row["status"], "unique");
     let context: crate::engine::CardInputContext =
-        crate::model::value::from_value(&row["context"]).unwrap();
+        crate::model::value::from_value_serde(&row["context"]).unwrap();
     let reading = CardReading {
         abilities: row["readings"][0]["card"]["abilities"].clone(),
         notes: Vec::new(),

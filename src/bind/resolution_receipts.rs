@@ -2,12 +2,11 @@
 use super::{Scope, Step, sacrificed::Information};
 use crate::model::ir::{Condition, CostPart, Count, Expr, ResultId};
 use crate::model::value::Value;
-use serde::Deserialize;
 
-#[derive(Deserialize)]
 enum SacrificeProbe {
     Sacrifice { choose: Option<Count> },
 }
+crate::model::tree_codec!(enum SacrificeProbe { Sacrifice { choose } });
 
 fn get<'a>(mut value: &'a Value, path: &[Step]) -> Option<&'a Value> {
     for step in path {

@@ -5,6 +5,8 @@ use crate::{
 };
 use std::collections::{BTreeMap, BTreeSet};
 pub mod legacy;
+#[cfg(test)]
+mod legacy_tests;
 pub use legacy::{EntrySpec, EntryState};
 mod destination;
 pub use destination::{

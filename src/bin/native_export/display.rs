@@ -2,7 +2,7 @@
 use oracle_ir_grammar::{
     display::DisplayError,
     engine::{CardReading, Engine},
-    model::value::{Value, from_value, node},
+    model::value::{Value, from_value_serde, node},
 };
 use std::{io::Write, path::Path};
 
@@ -20,7 +20,7 @@ fn attributed(engine: &Engine, row: &Value) -> Result<Value, String> {
         return Ok(out);
     }
     let name = row["name"].as_str().ok_or("missing outcome name")?;
-    let context = from_value(&row["context"]).map_err(|e| e.to_string())?;
+    let context = from_value_serde(&row["context"]).map_err(|e| e.to_string())?;
     let text = row["source"]["oracle_text"].as_str().unwrap_or_default();
     let readings = row["readings"]
         .as_array()
@@ -29,7 +29,7 @@ fn attributed(engine: &Engine, row: &Value) -> Result<Value, String> {
     for (index, reading) in readings.iter().enumerate() {
         let selected = CardReading {
             abilities: reading["card"]["abilities"].clone(),
-            notes: from_value(&reading["notes"]).map_err(|e| e.to_string())?,
+            notes: from_value_serde(&reading["notes"]).map_err(|e| e.to_string())?,
         };
         records.push(
             match engine.display_source(name, text, &context, &selected) {

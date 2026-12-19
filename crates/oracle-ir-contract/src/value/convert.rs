@@ -1,4 +1,5 @@
 use super::{Value, encode::Encoder};
+use oracle_ir::tree::{FromTree, ToTree, TreeError};
 use serde::{Serialize, de::DeserializeOwned};
 use std::fmt;
 
@@ -22,13 +23,30 @@ impl serde::ser::Error for Error {
     }
 }
 
+impl From<TreeError> for Error {
+    fn from(error: TreeError) -> Self {
+        Self(error.to_string())
+    }
+}
+
 /// Project a typed node into the in-memory semantic representation.
-pub fn to_value<T: Serialize>(value: T) -> Result<Value, Error> {
-    value.serialize(Encoder)
+pub fn to_value<T: ToTree>(value: T) -> Result<Value, Error> {
+    Ok(value.to_tree())
 }
 
 /// Read a typed node directly from its in-memory semantic representation.
-pub fn from_value<T: DeserializeOwned>(value: impl AsRef<Value>) -> Result<T, Error> {
+pub fn from_value<T: FromTree>(value: impl AsRef<Value>) -> Result<T, Error> {
+    Ok(T::from_tree(value.as_ref())?)
+}
+
+/// Project any Serde-serializable node, such as a type outside the IR
+/// declarations, through the Serde encoder.
+pub fn to_value_serde<T: Serialize>(value: T) -> Result<Value, Error> {
+    value.serialize(Encoder)
+}
+
+/// Read any Serde-deserializable node through the Serde decoder.
+pub fn from_value_serde<T: DeserializeOwned>(value: impl AsRef<Value>) -> Result<T, Error> {
     T::deserialize(value.as_ref())
 }
 
@@ -41,26 +59,46 @@ pub trait LowerOperand {
     fn lower(self) -> Value;
 }
 
-impl<T: ?Sized + Serialize> LowerOperand for &Operand<'_, T> {
+/// Typed IR and other tree-convertible operands.
+impl<T: ?Sized + ToTree> LowerOperand for &&Operand<'_, T> {
     fn lower(self) -> Value {
-        to_value(self.0).expect("semantic operand serializes")
+        self.0.to_tree()
     }
 }
 
-impl LowerOperand for &&Operand<'_, Value> {
+/// Any other serializable record, such as a report, goes through Serde.
+impl<T: ?Sized + Serialize> LowerOperand for &Operand<'_, T> {
+    fn lower(self) -> Value {
+        to_value_serde(self.0).expect("semantic operand serializes")
+    }
+}
+
+impl LowerOperand for &&&Operand<'_, Value> {
     fn lower(self) -> Value {
         self.0.clone()
     }
 }
 
-impl LowerOperand for &&Operand<'_, &Value> {
+impl LowerOperand for &&&Operand<'_, &Value> {
     fn lower(self) -> Value {
         (*self.0).clone()
     }
 }
 
-impl LowerOperand for &&Operand<'_, Vec<Value>> {
+impl LowerOperand for &&&Operand<'_, Vec<Value>> {
     fn lower(self) -> Value {
         Value::Array(self.0.clone())
+    }
+}
+
+impl<const N: usize> LowerOperand for &&&Operand<'_, [Value; N]> {
+    fn lower(self) -> Value {
+        Value::Array(self.0.to_vec())
+    }
+}
+
+impl LowerOperand for &&&Operand<'_, super::Map<String, Value>> {
+    fn lower(self) -> Value {
+        Value::Object(self.0.clone())
     }
 }

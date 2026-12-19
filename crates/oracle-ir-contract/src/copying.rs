@@ -2,7 +2,7 @@
 //! directly; source family/form strings never escape into its typed payloads.
 use crate::ir::*;
 use crate::value::node;
-use serde::de::DeserializeOwned;
+use oracle_ir::tree::FromTree;
 
 type Result<T> = std::result::Result<T, String>;
 
@@ -38,7 +38,7 @@ fn term(operand: &Operand) -> Result<(&str, &str, &[Operand])> {
         _ => Err("copy exception requires a reviewed descriptive source form".into()),
     }
 }
-fn word<T: DeserializeOwned>(operand: &Operand, family: &str) -> Result<T> {
+fn word<T: FromTree>(operand: &Operand, family: &str) -> Result<T> {
     let Operand::Vocabulary {
         family: given,
         form,
@@ -51,7 +51,7 @@ fn word<T: DeserializeOwned>(operand: &Operand, family: &str) -> Result<T> {
     }
     crate::value::from_value(node!(form)).map_err(|e| e.to_string())
 }
-fn words<T: DeserializeOwned>(operands: &[Operand], family: &str) -> Result<Vec<T>> {
+fn words<T: FromTree>(operands: &[Operand], family: &str) -> Result<Vec<T>> {
     operands.iter().map(|o| word(o, family)).collect()
 }
 fn child(path: &str, i: usize) -> String {
