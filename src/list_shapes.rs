@@ -452,6 +452,16 @@ impl ListShapes {
         let mut elem_tags = vec![TagMask::EMPTY; n];
         let mut op_tags = vec![TagMask::EMPTY; n];
         let mut shapes = vec![ListShape::Empty; n];
+        // Each sweep keeps grammar order, but a rule none of whose inputs changed since it
+        // was last evaluated would give the same bounds again, so it is skipped.
+        let reads: Vec<SmallVec<[RuleId; 4]>> = rules
+            .iter()
+            .zip(&hole_map)
+            .map(|(rule, holes)| rule_reads(rule, holes))
+            .collect();
+        let mut changed_at = vec![0u64; n];
+        let mut seen_at: Vec<Option<u64>> = vec![None; n];
+        let mut clock = 0u64;
 
         for _ in 0..32 {
             let mut changed = false;
@@ -459,6 +469,14 @@ impl ListShapes {
                 if rule.alternatives.is_empty() {
                     continue;
                 }
+                if seen_at[idx].is_some_and(|seen| {
+                    reads[idx]
+                        .iter()
+                        .all(|&child| changed_at[child as usize] <= seen)
+                }) {
+                    continue;
+                }
+                seen_at[idx] = Some(clock);
                 let id = idx as RuleId;
                 let (new_elem, new_op, new_shape) = eval_rule(
                     rule,
@@ -469,16 +487,22 @@ impl ListShapes {
                     &op_tags,
                     &shapes,
                 );
+                let mut moved = false;
                 if new_elem != elem_tags[idx] {
                     elem_tags[idx] = new_elem;
-                    changed = true;
+                    moved = true;
                 }
                 if new_op != op_tags[idx] {
                     op_tags[idx] = new_op;
-                    changed = true;
+                    moved = true;
                 }
                 if new_shape != shapes[idx] {
                     shapes[idx] = new_shape;
+                    moved = true;
+                }
+                if moved {
+                    clock += 1;
+                    changed_at[idx] = clock;
                     changed = true;
                 }
             }
@@ -607,6 +631,28 @@ fn rule_hole_targets(rule: &Rule) -> HashMap<&str, Option<SmallVec<[RuleId; 2]>>
         map.insert(name, bounded.then_some(targets));
     }
     map
+}
+
+/// Every rule whose bounds `eval_rule` can read for this rule: the targets of its holes,
+/// and the leading rules of a rule without a meaning.
+fn rule_reads(
+    rule: &Rule,
+    holes: &HashMap<&str, Option<SmallVec<[RuleId; 2]>>>,
+) -> SmallVec<[RuleId; 4]> {
+    let mut reads: SmallVec<[RuleId; 4]> = holes.values().flatten().flatten().copied().collect();
+    if rule.sem.is_none() {
+        reads.extend(
+            rule.alternatives
+                .iter()
+                .filter_map(|alt| match alt.syms.first() {
+                    Some(Sym::Rule(child)) => Some(*child),
+                    _ => None,
+                }),
+        );
+    }
+    reads.sort_unstable();
+    reads.dedup();
+    reads
 }
 
 fn collect_tags(pattern: &Pattern, as_elem: bool, as_op: bool, tags: &mut TagTable) {

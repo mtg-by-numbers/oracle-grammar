@@ -18,9 +18,8 @@ fn mask(value: impl Hash) -> Mask {
     (1 << (bits & 63)) | (1 << (64 + ((bits >> 32) & 63)))
 }
 
-fn symbol(sym: &Sym, rules: &[Mask]) -> Mask {
+fn terminal(sym: &Sym) -> Mask {
     match sym {
-        Sym::Rule(rule) => rules[*rule as usize],
         // Numerals accept either their literal word or a numeric token.
         Sym::Word(word) if literal_number(word).is_none() => mask((0u8, word)),
         Sym::Mark(mark) => mask((1u8, mark)),
@@ -28,10 +27,32 @@ fn symbol(sym: &Sym, rules: &[Mask]) -> Mask {
     }
 }
 
-fn alternative(alt: &Alternative, rules: &[Mask]) -> Mask {
-    alt.syms
-        .iter()
-        .fold(0, |mask, sym| mask | symbol(sym, rules))
+/// An alternative's own terminals, hashed once, and the rules it refers to.
+struct Parts {
+    terminals: Mask,
+    rules: Vec<RuleId>,
+}
+
+impl Parts {
+    fn of(alt: &Alternative) -> Self {
+        let mut parts = Self {
+            terminals: 0,
+            rules: Vec::new(),
+        };
+        for sym in &alt.syms {
+            match sym {
+                Sym::Rule(rule) => parts.rules.push(*rule),
+                other => parts.terminals |= terminal(other),
+            }
+        }
+        parts
+    }
+
+    fn mask(&self, required: &[Mask]) -> Mask {
+        self.rules
+            .iter()
+            .fold(self.terminals, |mask, rule| mask | required[*rule as usize])
+    }
 }
 
 impl ReadRequirements {
@@ -43,14 +64,17 @@ impl ReadRequirements {
                 return Self::default();
             }
         }
+        let parts: Vec<Vec<Parts>> = rules
+            .iter()
+            .map(|rule| rule.alternatives.iter().map(Parts::of).collect())
+            .collect();
         let mut required = vec![0; rules.len()];
         for _ in 0..TRANSITIVE_PASSES {
             let mut changed = false;
-            for (index, rule) in rules.iter().enumerate() {
-                let next = rule
-                    .alternatives
+            for (index, alternatives) in parts.iter().enumerate() {
+                let next = alternatives
                     .iter()
-                    .map(|alt| alternative(alt, &required))
+                    .map(|alt| alt.mask(&required))
                     .reduce(|left, right| left & right)
                     .unwrap_or(0);
                 changed |= next != required[index];
@@ -61,14 +85,9 @@ impl ReadRequirements {
             }
         }
         Self(
-            rules
+            parts
                 .iter()
-                .map(|rule| {
-                    rule.alternatives
-                        .iter()
-                        .map(|alt| alternative(alt, &required))
-                        .collect()
-                })
+                .map(|alternatives| alternatives.iter().map(|alt| alt.mask(&required)).collect())
                 .collect(),
         )
     }

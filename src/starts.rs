@@ -5,7 +5,7 @@
 use crate::grammar::{Class, Rule, RuleId, Sym};
 use crate::tokens::Token;
 use rustc_hash::FxHashMap as HashMap;
-use std::rc::Rc;
+use std::sync::Arc;
 
 const LOWER: usize = 0;
 const UPPER: usize = 1;
@@ -22,6 +22,11 @@ const EVERY_CLASS: u8 = u8::MAX;
 /// Thresholds for choosing per-rule lookup structure.
 const SMALL_LIMIT: usize = 8;
 const DENSE_THRESHOLD: usize = 64;
+/// A FIRST set with more keys answers membership from a bitset.
+const SCAN_LIMIT: usize = 16;
+/// The candidate lists of a rule with one alternative.
+const ONLY: &[u32] = &[0];
+const NONE: &[u32] = &[];
 
 /// The token at a position, as a table reads it.
 #[derive(Debug, Clone, Copy)]
@@ -53,6 +58,39 @@ impl PlainTerminal {
 struct Set {
     keys: Vec<u32>,
     open: u8,
+    /// Membership by key when the set is too large to scan.
+    bits: Option<Box<[u64]>>,
+}
+
+impl Set {
+    fn seal(mut self) -> Self {
+        self.keys.sort_unstable();
+        self.keys.dedup();
+        if self.keys.len() > SCAN_LIMIT {
+            let last = self.keys.last().map_or(0, |&key| key as usize);
+            let mut bits = vec![0u64; last / 64 + 1];
+            for &key in &self.keys {
+                bits[key as usize / 64] |= 1 << (key % 64);
+            }
+            self.bits = Some(bits.into_boxed_slice());
+        }
+        self
+    }
+
+    fn admits(&self, look: Look) -> bool {
+        if self.open & (1 << look.class) != 0 {
+            return true;
+        }
+        let Some(key) = look.key else {
+            return false;
+        };
+        match &self.bits {
+            Some(bits) => bits
+                .get(key as usize / 64)
+                .is_some_and(|word| word >> (key % 64) & 1 != 0),
+            None => self.keys.contains(&key),
+        }
+    }
 }
 
 #[derive(Debug, Default)]
@@ -67,9 +105,21 @@ enum Lookup {
     Dense(Box<[u32]>),
 }
 
-/// One rule's alternatives by the token they can start at, each list in grammar order.
+/// One rule's alternatives by the token they can start at.
+#[derive(Debug)]
+enum Table {
+    /// The only alternative starts wherever its rule does, or anywhere if it can derive
+    /// nothing. A wrapper shares its child's set.
+    Single {
+        set: Arc<Set>,
+        every: bool,
+    },
+    Many(Many),
+}
+
+/// Alternatives by the token they can start at, each list in grammar order.
 #[derive(Debug, Default)]
-struct Table {
+struct Many {
     named: Lookup,
     /// For each class, the list for a token no alternative names.
     open: [u32; CLASSES],
@@ -153,7 +203,7 @@ impl Starts {
         &mut self,
         syms: &[Sym],
         nullable: &[bool],
-        sets: &[Option<Rc<Set>>],
+        sets: &[Option<Arc<Set>>],
     ) -> (Vec<u32>, u8, bool) {
         let (mut keys, mut open) = (Vec::new(), 0);
         for sym in syms {
@@ -188,9 +238,17 @@ impl Starts {
         rule: RuleId,
         rules: &[Rule],
         nullable: &[bool],
-        sets: &mut [Option<Rc<Set>>],
+        sets: &mut [Option<Arc<Set>>],
     ) {
         if sets[rule as usize].is_some() {
+            return;
+        }
+        if let [only] = rules[rule as usize].alternatives.as_slice()
+            && let Some(&Sym::Rule(child)) = only.syms.first()
+            && !nullable[child as usize]
+        {
+            self.solve(child, rules, nullable, sets);
+            sets[rule as usize] = sets[child as usize].clone();
             return;
         }
         let mut set = Set::default();
@@ -206,12 +264,28 @@ impl Starts {
             set.keys.extend(keys);
             set.open |= open;
         }
-        set.keys.sort_unstable();
-        set.keys.dedup();
-        sets[rule as usize] = Some(Rc::new(set));
+        sets[rule as usize] = Some(Arc::new(set.seal()));
     }
 
-    fn table(&mut self, rule: &Rule, nullable: &[bool], sets: &[Option<Rc<Set>>]) -> Table {
+    fn table(
+        &mut self,
+        id: usize,
+        rule: &Rule,
+        nullable: &[bool],
+        sets: &[Option<Arc<Set>>],
+    ) -> Table {
+        if rule.alternatives.len() == 1
+            && let Some(set) = &sets[id]
+        {
+            return Table::Single {
+                set: Arc::clone(set),
+                every: nullable[id],
+            };
+        }
+        Table::Many(self.many(rule, nullable, sets))
+    }
+
+    fn many(&mut self, rule: &Rule, nullable: &[bool], sets: &[Option<Arc<Set>>]) -> Many {
         let mut by_key: HashMap<u32, Vec<u32>> = HashMap::default();
         let mut open: [Vec<u32>; CLASSES] = Default::default();
         for (index, alternative) in (0u32..).zip(&rule.alternatives) {
@@ -228,7 +302,7 @@ impl Starts {
                 }
             }
         }
-        let mut table = Table::default();
+        let mut table = Many::default();
         let mut held: HashMap<Vec<u32>, u32> = HashMap::default();
         let mut intern = |list: Vec<u32>, lists: &mut Vec<Box<[u32]>>| -> u32 {
             *held.entry(list).or_insert_with_key(|list| {
@@ -283,7 +357,8 @@ impl Starts {
         // Build tables only after all keys exist in `starts.classes`.
         starts.tables = rules
             .iter()
-            .map(|rule| starts.table(rule, nullable, &sets))
+            .enumerate()
+            .map(|(id, rule)| starts.table(id, rule, nullable, &sets))
             .collect();
         starts
     }
@@ -325,7 +400,16 @@ impl Starts {
     /// The alternatives of `rule` that can start at this token, in grammar order.
     #[inline]
     pub fn candidates(&self, rule: RuleId, look: Look) -> &[u32] {
-        let table = &self.tables[rule as usize];
+        let table = match &self.tables[rule as usize] {
+            Table::Single { set, every } => {
+                return if *every || set.admits(look) {
+                    ONLY
+                } else {
+                    NONE
+                };
+            }
+            Table::Many(table) => table,
+        };
         let list = match (look.key, &table.named) {
             (Some(key), Lookup::Dense(dense)) => dense
                 .get(key as usize)
