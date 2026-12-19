@@ -308,6 +308,52 @@ are identical too.
    unchanged at about 1.48 s. Native work is unchanged: the conversions are
    not where native time goes.
 
+7. **Printer caches for large faces.** Print time per reading is skewed: in
+   1,158 readings the median is 22 ms, the slowest 58 take 35% of the time,
+   and Triumph of Gerrard alone took 2.5 s. All but 10 of 1,170 card
+   enumerations succeed at the first beam width, 8, so a wider beam is not the
+   cost. Slow faces are slow for one of two reasons.
+
+   - *Search.* A slow face visits 40,000–72,000 rule and value pairs (median
+     3,900), and about 60% of them fail to unify. The 853 rules whose `@sem`
+     starts with a function, such as `@entering_controller(...)`, index as a
+     root hole, so the discrimination net offers them for every value. A few
+     constructions multiply: Gerrard's saga reminder line takes keyword
+     explanations from chapter III. `line_two_contextual_claims` finds 1,824
+     ordered claim pairs over 65 nodes, and their 56,064 full-line derivations
+     are two-thirds of everything the face ranks.
+   - *Verification.* Rare: 1,060 of 1,170 enumerations read their first text
+     back. Magus of the Unseen reads its 120th. The printer does not track
+     antecedents, so higher-scored texts say `it` before anything is
+     introduced, `that creature` for an artifact, or introduce the target
+     twice. Binding the readings of the 119 rejected texts takes half its time.
+
+   Four exact caches cut the search's constant factors.
+
+   - Value digests are built from field digests and kept per shared record.
+   - Style scores are kept per text and context within a render.
+   - Reminder claims are walked once per ability.
+   - Holes that keep their value's context no longer copy it.
+
+   The full corpus is identical.
+
+   | Measure, 1,158 readings, one thread | Before | After |
+   | --- | ---: | ---: |
+   | Print time, total | 46.8 s | 32.1 s |
+   | Median / 90th percentile reading | 22.5 / 81 ms | 15.9 / 53 ms |
+   | Slowest reading | 2,451 ms | 1,246 ms |
+   | Instructions / cycles | 161.7 / 129.2 G | 125.1 / 99.3 G |
+   | Wasm print verified (Beza) | 13.84 (18.09) ms | 13.25 (17.38) ms |
+
+   The Wasm sample faces are small, so they gain less. Next steps for slow
+   faces:
+
+   - Give root functions an index path where the function keeps its
+     argument's shape.
+   - Limit paired reminder claims to distinct claims in mention order.
+   - Let the printer track antecedents, so that unreadable references are
+     never generated.
+
 Optimization level matters as much as most code changes. The repository's
 release profile builds the frontend and model crates at opt-level 1 for
 cycle time. At opt-level 3, parse is 10% faster and print 14% faster. This
