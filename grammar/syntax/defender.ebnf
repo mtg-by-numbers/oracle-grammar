@@ -15,12 +15,12 @@ rule_attack_defender_sg ::= "can" "attack" "as" "though" "it" "didn't" "have" "d
 /* @sem Change::[Change::Rule(CombatDamage(UseToughness))] */
 defender_damage_sg ::= "assigns" "combat" "damage" "equal" "to" "its" "toughness" "rather" "than" "its" "power"
 
-defender_common_change_sg ::= change | rule_change
+defender_common_change ::= change | rule_change
 
-defender_common_changes_sg ::= defender_common_change_sg | defender_common_changes_more_sg
+defender_common_changes_sg ::= defender_common_change | defender_common_changes_more_sg
 
-/* @sem Change::[...$defender_common_change_sg, ...$defender_common_changes_sg] */
-defender_common_changes_more_sg ::= defender_common_change_sg defender_join defender_common_changes_sg
+/* @sem Change::[...$defender_common_change, ...$defender_common_changes_sg] */
+defender_common_changes_more_sg ::= defender_common_change defender_join defender_common_changes_sg
 
 defender_other_rules_sg ::= rule_change | defender_other_rules_more_sg
 
@@ -29,8 +29,8 @@ defender_other_rules_more_sg ::= rule_change defender_join defender_other_rules_
 
 defender_changes_sg ::= defender_attack_exception_sg | defender_changes_before_sg | defender_changes_after_sg | defender_changes_after_anaphoric_sg
 
-/* @sem Change::[...$defender_common_change_sg, ...$defender_changes_sg] */
-defender_changes_before_sg ::= defender_common_change_sg defender_join defender_changes_sg
+/* @sem Change::[...$defender_common_change, ...$defender_changes_sg] */
+defender_changes_before_sg ::= defender_common_change defender_join defender_changes_sg
 
 /* @sem Change::[...$defender_attack_exception_sg, ...$defender_common_changes_sg] */
 defender_changes_after_sg ::= defender_attack_exception_sg defender_join defender_common_changes_sg /* @prefer always */
@@ -84,12 +84,10 @@ rule_attack_defender_pl ::= "can" "attack" "as" "though" "they" "didn't" "have" 
 /* @sem Change::[Change::Rule(CombatDamage(UseToughness))] */
 defender_damage_pl ::= "assign" "combat" "damage" "equal" "to" "their" "toughness" "rather" "than" "their" "power"
 
-defender_common_change_pl ::= change | rule_change
+defender_common_changes_pl ::= defender_common_change | defender_common_changes_more_pl
 
-defender_common_changes_pl ::= defender_common_change_pl | defender_common_changes_more_pl
-
-/* @sem Change::[...$defender_common_change_pl, ...$defender_common_changes_pl] */
-defender_common_changes_more_pl ::= defender_common_change_pl defender_join defender_common_changes_pl
+/* @sem Change::[...$defender_common_change, ...$defender_common_changes_pl] */
+defender_common_changes_more_pl ::= defender_common_change defender_join defender_common_changes_pl
 
 defender_other_rules_pl ::= rule_change | defender_other_rules_more_pl
 
@@ -98,8 +96,8 @@ defender_other_rules_more_pl ::= rule_change defender_join defender_other_rules_
 
 defender_changes_pl ::= defender_attack_exception_pl | defender_changes_before_pl | defender_changes_after_pl
 
-/* @sem Change::[...$defender_common_change_pl, ...$defender_changes_pl] */
-defender_changes_before_pl ::= defender_common_change_pl defender_join defender_changes_pl
+/* @sem Change::[...$defender_common_change, ...$defender_changes_pl] */
+defender_changes_before_pl ::= defender_common_change defender_join defender_changes_pl
 
 /* @sem Change::[...$defender_attack_exception_pl, ...$defender_common_changes_pl] */
 defender_changes_after_pl ::= defender_attack_exception_pl defender_join defender_common_changes_pl
@@ -158,10 +156,10 @@ continuous_defender_mixed ::= continuous_defender_mixed_sg | continuous_defender
 /* A resolving requirement for a named defender does not itself declare an
    attack. Restrictions, attack costs and ability-holder identity remain intact. */
 required_defender_attack ::= required_defender_sg | required_defender_pl
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects($defender_subject_sg), changes:[Rule(RequireCombat{action:Attack(Players(One($target_opponent_or_player))), amount:AtLeast(Constant(1))})], duration:$this_duration, evaluation:LiveObjects} */
-required_defender_sg ::= defender_subject_sg "attacks" target_opponent_or_player this_duration "if" "able"
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects($defender_subject_pl), changes:[Rule(RequireCombat{action:Attack(Players(One($target_opponent_or_player))), amount:AtLeast(Constant(1))})], duration:$this_duration, evaluation:LiveObjects} */
-required_defender_pl ::= defender_subject_pl "attack" target_opponent_or_player this_duration "if" "able"
+/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects($defender_subject_sg), changes:[Rule(RequireCombat{action:Attack(Players(One($target_player_or_opponent))), amount:AtLeast(Constant(1))})], duration:$this_duration, evaluation:LiveObjects} */
+required_defender_sg ::= defender_subject_sg "attacks" target_player_or_opponent this_duration "if" "able"
+/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects($defender_subject_pl), changes:[Rule(RequireCombat{action:Attack(Players(One($target_player_or_opponent))), amount:AtLeast(Constant(1))})], duration:$this_duration, evaluation:LiveObjects} */
+required_defender_pl ::= defender_subject_pl "attack" target_player_or_opponent this_duration "if" "able"
 
 /* The defender has an independent announced player slot. It is never inferred
    from the creature's owner/controller or chosen by a first-opponent fallback. */

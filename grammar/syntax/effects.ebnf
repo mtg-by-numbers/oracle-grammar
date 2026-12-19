@@ -454,9 +454,8 @@ instead_life_action ::= "you"? instead_gain_instruction
 instead_gain_instruction ::= gain_life_base
 /* @sem @apply(PlayerSet::One(AbilityController), $instead_create_instruction) */
 instead_tokens_action ::= "you"? instead_create_instruction
-/* @sem %effect($instead_create_operation) */
-instead_create_instruction ::= instead_create_operation
-instead_create_operation ::= create_base | create_tapped_base
+/* @sem %effect($create_base_or_tapped) */
+instead_create_instruction ::= create_base_or_tapped
 /* @sem @apply(PlayerSet::One(AbilityController), $instead_scry_instruction) */
 instead_scry_action ::= "you"? instead_scry_instruction
 /* @sem %effect($scry_base) */
@@ -487,9 +486,9 @@ graveyard_return_optional ::= "you" "may" "return" graveyard_return_one card_fil
 distribute_counters_targets ::= "distribute" counter_amount counter_kind "counters" "among" "any" "number" "of" distribute_counter_filter
 
 /* The limit and both recipients remain operands of the same replacement. */
-/* @sem Operation::CreateReplacement{event:Damage(_{source_kind:Any, sources:Any, recipients:Objects(SameObject($object_ref)), kind:Any, grouping:SourceRecipient, subject:Recipient}), limit:$redirect_damage_limit, duration:$this_duration, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:RedirectDamage{recipients:$redirect_destination, amount:All}}}]}} */
-next_damage_redirect ::= redirect_damage_limit "damage" "that" "would" "be" "dealt" "to" object_ref this_duration "is" "dealt" "to" redirect_destination "instead"
-redirect_destination ::= redirect_objects | recipients
+/* @sem Operation::CreateReplacement{event:Damage(_{source_kind:Any, sources:Any, recipients:Objects(SameObject($object_ref)), kind:Any, grouping:SourceRecipient, subject:Recipient}), limit:$redirect_damage_limit, duration:$this_duration, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:RedirectDamage{recipients:$damage_objects_or_recipients, amount:All}}}]}} */
+next_damage_redirect ::= redirect_damage_limit "damage" "that" "would" "be" "dealt" "to" object_ref this_duration "is" "dealt" "to" damage_objects_or_recipients "instead"
+damage_objects_or_recipients ::= redirect_objects | recipients
 /* @sem Recipients::Objects($affected) */
 redirect_objects ::= affected
 
@@ -588,8 +587,8 @@ return_owner_possessive ::= "its" | "that" ("creature's" | "permanent's" | "arti
 
 /* Each optional reanimation addresses only the announced target owned by the
    player currently iterated. The controller makes every optional decision. */
-/* @sem Instruction::[ForEachPlayer{players:$each_opponent_or_player, binding:0, body:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:Move{objects:One(Query{objects:Matching{objects:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:AnyNumber, filter:AllOf([$card_filter, OwnedBy($each_opponent_or_player)]), constraints:[DifferentOwners]})), filter:OwnedBy(One(Bound(0)))}, index:0}), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}]}}]}}] */
-clause_loop_graveyard_optional ::= "for" each_opponent_or_player "," "you" "may" "put" "up" "to" "one" "target" card_filter "card" "from" "that" "player's" "graveyard" "onto" "the" "battlefield" "under" "your" "control"
+/* @sem Instruction::[ForEachPlayer{players:$each_player_or_opponent, binding:0, body:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:Move{objects:One(Query{objects:Matching{objects:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:AnyNumber, filter:AllOf([$card_filter, OwnedBy($each_player_or_opponent)]), constraints:[DifferentOwners]})), filter:OwnedBy(One(Bound(0)))}, index:0}), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}]}}]}}] */
+clause_loop_graveyard_optional ::= "for" each_player_or_opponent "," "you" "may" "put" "up" "to" "one" "target" card_filter "card" "from" "that" "player's" "graveyard" "onto" "the" "battlefield" "under" "your" "control"
 
 /* The eligible permanent population is supplied by the printed filter. The
    sticker action owns its choice; this phrase declares no target or receipt. */
@@ -945,8 +944,8 @@ put_sticker_on_card_population ::= "put" "a" "sticker" "on" sticker_card_populat
 lose_life_attacking_recipient ::= "loses" "life" "equal" "to" value_attacking_recipient
 
 /* The subject owns the hand; the filter remains an independent operand. */
-/* @sem Operation::Move{objects:Zone(_{scope:Players{zone:$hand_or_graveyard_zone, players:$players_singular}, kind:Card, filter:$filtered_or_plain_cards}), destination:Exile{visibility:$hand_exile_visibility, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]} */
-player_exiles_owned_cards ::= players_singular "exiles" "all" filtered_or_plain_cards "from" "their" hand_or_graveyard_zone hand_exile_visibility
+/* @sem Operation::Move{objects:Zone(_{scope:Players{zone:$hand_or_graveyard_zone, players:$players_singular}, kind:Card, filter:$filtered_or_plain_cards}), destination:Exile{visibility:$exile_visibility, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]} */
+player_exiles_owned_cards ::= players_singular "exiles" "all" filtered_or_plain_cards "from" "their" hand_or_graveyard_zone exile_visibility
 
 /* The loop binds the attachment to the creature currently being processed. */
 /* @sem Operation::EachObject{objects:$conjure_creature_population, action:$conjure_named_attached_creature} */
@@ -1081,8 +1080,8 @@ deal_damage_own_intensity ::= damage_source_ref "deals" "damage" "equal" "to" "i
 clause_each_hand_exile_until ::= hand_plural_players "exiles" card_count "from" "their" "hand" "until" object_ref "leaves" "the" "battlefield"
 
 /* The permission observes the arrival of the same singular face-down hand move. */
-/* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone(_{scope:Players{zone:$hand_or_graveyard_zone, players:One(AbilityController)}, kind:Card, filter:$hand_exile_single_filter}), count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Exile{visibility:$hand_exile_visibility, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(Visibility{objects:One(Result{result:@prior, phase:After, index:0}), audience:AffectedPlayer})], duration:WhileExiled(Result{result:@prior, phase:After, index:0}), evaluation:LiveObjects}}] */
-instructions_hand_exile_look_it ::= "exile" hand_exile_single_filter "from" "your" hand_or_graveyard_zone hand_exile_visibility "." "you" "may" "look" "at" "it" "for" "as" "long" "as" "it" "remains" "exiled"
+/* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone(_{scope:Players{zone:$hand_or_graveyard_zone, players:One(AbilityController)}, kind:Card, filter:$hand_exile_single_filter}), count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Exile{visibility:$exile_visibility, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(Visibility{objects:One(Result{result:@prior, phase:After, index:0}), audience:AffectedPlayer})], duration:WhileExiled(Result{result:@prior, phase:After, index:0}), evaluation:LiveObjects}}] */
+instructions_hand_exile_look_it ::= "exile" hand_exile_single_filter "from" "your" hand_or_graveyard_zone exile_visibility "." "you" "may" "look" "at" "it" "for" "as" "long" "as" "it" "remains" "exiled"
 
 /* A variable total is both the allocation and the upper bound on targets. */
 /* @sem Operation::DealDamage{source:$damage_source_ref, recipients:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:DamageRecipient, count:UpTo($value), filter:Any, distribute:$value})), amount:Expr::DistributedShare(@share), preventable:true, additional:[]} */
@@ -1205,8 +1204,8 @@ additional_lands_amount ::= additional_lands_number | additional_lands_up_to
 /* @sem Expr::$number */
 additional_lands_number ::= number
 
-/* @sem Expr::$value_constant */
-additional_lands_up_to ::= "up" "to" value_constant
+/* @sem Expr::$count */
+additional_lands_up_to ::= "up" "to" count
 
 /* The same token creation applies to both independently identified players. */
 /* @sem @apply($you_and_player_set, $create_base) */
@@ -1250,10 +1249,8 @@ counter_stack_ability ::= counter_stack_activated | counter_stack_triggered
 /* @sem ObjectFilter::AllOf([OnStack(Spell), $spell_adjective]) */
 counter_stack_typed_spell ::= spell_adjective "spell"
 
-/* @sem Operation::Move{objects:Take{objects:Zone(_{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}), count:Constant(1), from:Top}, destination:$shared_observed_literal_5485a4934780, qualifiers:[]} */
-shared_literal_fold_b601e435fc0b ::= "put" "it" shared_observed_literal_5485a4934780
-
-shared_observed_literal_5485a4934780 ::= top_reveal_bottom | top_reveal_graveyard
+/* @sem Operation::Move{objects:Take{objects:Zone(_{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}), count:Constant(1), from:Top}, destination:$own_looked_top_destination, qualifiers:[]} */
+shared_literal_fold_b601e435fc0b ::= "put" "it" own_looked_top_destination
 
 /* The final sentence qualifies this damage action. */
 /* @sem Operation::DealDamage{source:$damage_source_ref, recipients:Objects($affected), amount:$value, preventable:false, additional:[]} */
@@ -1787,8 +1784,8 @@ sacrifice_choice_per_count_third ::= "sacrifices" "a" filter_phrase "of" "their"
 sacrifice_per_count ::= count_each_card_hand | count_each_card_graveyard | count_each_object_counter | count_each_put_into_your_graveyard | count_each_permanent | count_each_controlled
 
 /* A free ticket sticker retains its independent kind, ceiling and recipient. */
-/* @sem Operation::PutStickers(_{actor:One(AbilityController), kind:$ticket_sticker_kind, objects:$affected, ticket_cost:[LessOrEqual, $ticket_sticker_ceiling]}) */
-put_ticket_sticker_free ::= "put" ticket_sticker_kind "sticker" "with" "ticket" "cost" ticket_sticker_ceiling "or" "less" "on" affected "without" "paying" "that" "sticker's" "ticket" "cost"
+/* @sem Operation::PutStickers(_{actor:One(AbilityController), kind:$ticket_sticker_kind, objects:$affected, ticket_cost:[LessOrEqual, $number_digits]}) */
+put_ticket_sticker_free ::= "put" ticket_sticker_kind "sticker" "with" "ticket" "cost" number_digits "or" "less" "on" affected "without" "paying" "that" "sticker's" "ticket" "cost"
 
 ticket_sticker_kind ::= ticket_ability_kind | ticket_pt_kind
 
@@ -1797,8 +1794,6 @@ ticket_ability_kind ::= "an" "ability"
 
 /* @sem StickerKind::PowerToughness */
 ticket_pt_kind ::= "a" "power" "and" "toughness"
-
-ticket_sticker_ceiling ::= number_digits
 
 /* This inverse is used only by the self-entry wrapper, where the subject is the source. */
 /* @sem Operation::PutStickers(_{actor:One(AbilityController), kind:$ticket_sticker_kind, objects:$affected, ticket_cost:[LessOrEqual, CastX(Source)]}) */
@@ -2244,14 +2239,14 @@ instead_announced_group_action ::= announced_many_players "each" uniform_player_
 
 uniform_group_third ::= uniform_group_mills | uniform_group_draws | uniform_group_discards | uniform_group_gains | uniform_group_loses
 
-/* @sem Instruction::[Effect{result:@next, operation:Mill{players:@subject, amount:$uniform_card_count}}] */
-uniform_group_mills ::= "mills" uniform_card_count
+/* @sem Instruction::[Effect{result:@next, operation:Mill{players:@subject, amount:$one_or_many_cards}}] */
+uniform_group_mills ::= "mills" one_or_many_cards
 
-/* @sem Instruction::[Effect{result:@next, operation:Draw{players:@subject, amount:$uniform_card_count}}] */
-uniform_group_draws ::= "draws" uniform_card_count
+/* @sem Instruction::[Effect{result:@next, operation:Draw{players:@subject, amount:$one_or_many_cards}}] */
+uniform_group_draws ::= "draws" one_or_many_cards
 
-/* @sem Instruction::[Effect{result:@next, operation:Discard{players:@subject, amount:$uniform_card_count, random:false}}] */
-uniform_group_discards ::= "discards" uniform_card_count
+/* @sem Instruction::[Effect{result:@next, operation:Discard{players:@subject, amount:$one_or_many_cards, random:false}}] */
+uniform_group_discards ::= "discards" one_or_many_cards
 
 /* @sem Instruction::[Effect{result:@next, operation:GainLife{players:@subject, amount:$uniform_number}}] */
 uniform_group_gains ::= "gains" uniform_number "life"
@@ -2504,8 +2499,8 @@ instead_leading_payment ::= instead_payment_episode "." NEWLINE? "if" condition 
 instead_payment_episode ::= player_loses_life_unless_cost | player_optional_cost_or_lose_life
 
 /* A time-bounded damage replacement retains its damage kind and redirect recipient. */
-/* @sem Operation::CreateReplacement{event:Damage(_{source_kind:Any, sources:Any, recipients:Players(One(AbilityController)), kind:$shared_damage_kind, grouping:SourceRecipient, subject:Recipient}), limit:UntilExpired, duration:$this_duration, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:RedirectDamage{recipients:$redirect_destination, amount:All}}}]}} */
-all_damage_redirect_you ::= "all" shared_damage_kind "that" "would" "be" "dealt" "to" "you" this_duration "is" "dealt" "to" redirect_destination "instead"
+/* @sem Operation::CreateReplacement{event:Damage(_{source_kind:Any, sources:Any, recipients:Players(One(AbilityController)), kind:$shared_damage_kind, grouping:SourceRecipient, subject:Recipient}), limit:UntilExpired, duration:$this_duration, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:RedirectDamage{recipients:$damage_objects_or_recipients, amount:All}}}]}} */
+all_damage_redirect_you ::= "all" shared_damage_kind "that" "would" "be" "dealt" "to" "you" this_duration "is" "dealt" "to" damage_objects_or_recipients "instead"
 
 damage_amount_first ::= preferred_sticker_letter_amount | value
 
@@ -2640,10 +2635,8 @@ continuous_quoted_faceup_grants ::= affected "gains" quoted_faceup_cost_reductio
 spell_then_quoted_faceup_grants ::= clause "." "then" continuous_quoted_faceup_grants
 
 /* An alternative move can replace a destroy instruction under the stated condition. */
-/* @sem Instruction::[If{condition:$instead_move_condition, then:Program{instructions:$instead_moves_plain}, otherwise:Program{instructions:$instead_destroy_action}}] */
-instead_destroy_move ::= instead_destroy_action "." NEWLINE? "if" instead_move_condition "," instead_moves_plain "instead"
-
-instead_move_condition ::= condition
+/* @sem Instruction::[If{condition:$condition, then:Program{instructions:$instead_moves_plain}, otherwise:Program{instructions:$instead_destroy_action}}] */
+instead_destroy_move ::= instead_destroy_action "." NEWLINE? "if" condition "," instead_moves_plain "instead"
 
 /* Each actor's private library stays bound to that actor through the action. */
 /* @sem %each_player($players_singular, $personal_ante_ordered_cards) */
@@ -2893,11 +2886,6 @@ comma_hand_pick_then_loss ::= comma_hand_choice "," "then" hand_loss_selected
 /* Definite (non-X) mill counts for 'have [player] mill' so where-X triggers do not duplicate through program_where/program_where_snapshot. */
 /* @sem Operation::Mill{players:$players_singular, amount:$one_or_many_cards} */
 have_player_mill_count ::= "have" players_singular "mill" one_or_many_cards
-
-one_or_many_cards ::= card_count_one | definite_mill_many
-/* @sem $number_words_or_digits */
-definite_mill_many ::= number_words_or_digits "cards"
-number_words_or_digits ::= number_words | number_digits
 
 /* Direct where-X optional mill without BindValue snapshot duplication. */
 /* @sem Program::Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:Mill{players:$players_singular, amount:$value}}]}}]} */

@@ -92,8 +92,8 @@ counted_recipient ::= counted_object | counted_reference | counted_created
 counted_object ::= object_ref
 /* @sem Recipients::Objects($counter_choice_singular_reference) */
 counted_reference ::= counter_choice_singular_reference
-/* @sem Recipients::Objects($created_singular_reference) */
-counted_created ::= created_singular_reference
+/* @sem Recipients::Objects($created_ordinary_singular) */
+counted_created ::= created_ordinary_singular
 /* @sem Operation::PutCounters{placements:[_{recipients:Objects($affected), kind:$counter_kind, amount:$counter_amount_equal_to}]} */
 put_counters_equal_first ::= "put" "a" "number" "of" counter_kind "counters" counter_amount_equal_to "on" affected
 
@@ -109,11 +109,9 @@ counter_single_required ::= counter_choice_one
 counter_single_optional ::= "up" "to" counter_choice_one
 /* @sem () */
 counter_choice_one ::= "a" | "an" | "one" | "1"
-counter_many_choice ::= counter_many_required | counter_many_optional | count_any_number
-/* @sem Count::AsManyAsCan($value_constant) */
-counter_many_required ::= value_constant
-/* @sem Count::UpTo($value_constant) */
-counter_many_optional ::= "up" "to" value_constant
+counter_many_choice ::= counter_many_required | target_up_to | count_any_number
+/* @sem Count::AsManyAsCan($count) */
+counter_many_required ::= count
 
 /* @sem %effect($put_counters) */
 clause_you_counters ::= "you" put_counters
@@ -220,8 +218,8 @@ attach_each_host ::= attach_each_optional | attach_each_up_to | attach_each_requ
 /* @sem Operation::AttachEach{actor:$attach_loop_actor, attachments:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_phrase}, count:UpTo(Constant(1)), hosts:Objects($attach_loop_hosts), each_host:true} */
 attach_each_optional ::= attach_loop_hosts "," attach_loop_actor "may" "attach" ("a" | "an" | "one") filter_phrase "to" "it"
 
-/* @sem Operation::AttachEach{actor:$attach_loop_actor, attachments:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_plural}, count:UpTo($value_constant), hosts:Objects($attach_loop_hosts), each_host:true} */
-attach_each_up_to ::= attach_loop_hosts "," attach_loop_actor "may" "attach" "up" "to" value_constant filter_plural "to" "it"
+/* @sem Operation::AttachEach{actor:$attach_loop_actor, attachments:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_plural}, count:UpTo($count), hosts:Objects($attach_loop_hosts), each_host:true} */
+attach_each_up_to ::= attach_loop_hosts "," attach_loop_actor "may" "attach" "up" "to" count filter_plural "to" "it"
 
 /* @sem Operation::AttachEach{actor:One(AbilityController), attachments:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_phrase}, count:AsManyAsCan(Constant(1)), hosts:Objects($attach_loop_hosts), each_host:true} */
 attach_each_required ::= attach_loop_hosts "," "you"? "attach" ("a" | "an" | "one") filter_phrase "to" "it"
@@ -265,8 +263,8 @@ sacrifice_another ::= "sacrifice" "another" filter_phrase
 /* "Another" qualifies the first alternative only. */
 /* @sem Operation::@sacrificed_result(Operation::Sacrifice{players:One(AbilityController), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AnyOf([@and(ObjectFilter::Not(ObjectFilter::SameObject(ObjectRef::Source)), $filter_phrase), $filter_phrase_2])}, choose:AsManyAsCan(Constant(1))}) */
 sacrifice_another_or ::= "sacrifice" "another" filter_phrase "or" ("a" | "an") filter_phrase
-/* @sem Operation::@sacrificed_result(Operation::Sacrifice{players:One(AbilityController), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_plural}, choose:AsManyAsCan($value_constant)}) */
-sacrifice_many ::= "sacrifice" value_constant filter_plural
+/* @sem Operation::@sacrificed_result(Operation::Sacrifice{players:One(AbilityController), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_plural}, choose:AsManyAsCan($count)}) */
+sacrifice_many ::= "sacrifice" count filter_plural
 
 /* Where an object goes. Whose hand or library it is follows from whose card it is. */
 /* @sem () */
@@ -1131,8 +1129,8 @@ player_discard_receipt_create_counters ::= player_discard_receipt_create "." "th
 /* @prefer always */
 player_discard_receipt_counters_create ::= player_discard_receipt_counters "." "then"? player_discard_receipt_create
 
-/* @sem Instruction::If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:Before}, filter:$card_filter}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[$discard_receipt_bonus_token], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}, otherwise:Program{}} */
-player_discard_receipt_create ::= "if" ("a" | "an") card_filter "card" "was" "discarded" "this" "way" "," "you" "create" discard_receipt_bonus_token
+/* @sem Instruction::If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:Before}, filter:$card_filter}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[$opponent_offer_token_phrase], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}, otherwise:Program{}} */
+player_discard_receipt_create ::= "if" ("a" | "an") card_filter "card" "was" "discarded" "this" "way" "," "you" "create" opponent_offer_token_phrase
 
 /* @sem Instruction::If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:Before}, filter:$card_filter}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:[Effect{result:@next, operation:$discard_receipt_bonus_counters}]}, otherwise:Program{}} */
 player_discard_receipt_counters ::= "if" ("a" | "an") card_filter "card" "was" "discarded" "this" "way" "," discard_receipt_bonus_counters
@@ -1140,7 +1138,7 @@ player_discard_receipt_counters ::= "if" ("a" | "an") card_filter "card" "was" "
 /* These bonus leaves exclude generic "that many" / "for each ... this way"
    amount shortcuts, whose older @prior address would name the intervening draw.
    The declared discard receipt remains the only source for the outer guards. */
-discard_receipt_bonus_token ::= opponent_offer_defined | opponent_offer_token
+opponent_offer_token_phrase ::= opponent_offer_defined | opponent_offer_token
 
 /* @sem Operation::PutCounters{placements:[_{recipients:Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_head, ObjectFilter::ControlledBy(One(AbilityController)))}), kind:$counter_kind, amount:$counter_amount}]} */
 discard_receipt_bonus_counters ::= "put" counter_amount counter_kind ("counter" | "counters") "on" "each" filter_head "you" "control"
@@ -1181,7 +1179,7 @@ callback_discard_operation ::= "discard" card_count
 /* @sem Operation::Sacrifice{players:One(AbilityController), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_phrase}, choose:AsManyAsCan(Constant(1))} */
 callback_sacrifice_operation ::= "sacrifice" ("a" | "an") filter_phrase
 
-reflexive_callback_program ::= callback_opponent_top_free_cast | callback_counter_keyword_program | program | callback_flashback_program | callback_comma_and_program | callback_counter_damage_unless | callback_search_and_program | callback_created_token_count | callback_active_controlled_goad | callback_return_counted_graveyard_cards | callback_graveyard_perpetual_pump_move | callback_graveyard_return_grant_threshold | callback_counted_pump_rule
+reflexive_callback_program ::= callback_opponent_top_free_cast | callback_counter_plural_program | program | callback_flashback_program | callback_comma_and_program | callback_counter_damage_unless | callback_search_and_program | callback_created_token_count | callback_active_controlled_goad | callback_return_counted_graveyard_cards | callback_graveyard_perpetual_pump_move | callback_graveyard_return_grant_threshold | callback_counted_pump_rule
 
 /* @sem Instruction::Effect{result:@next, operation:ChooseValue{choosers:One(AbilityController), kind:CardName, terms:_{count:Exactly(Constant(1)), options:[$card_name_option]}}} */
 callback_choose_name ::= "choose" card_name_option
@@ -1445,10 +1443,6 @@ return_all_private_cards_hand ::= "return" "all" private_card_transfer_filter "c
 /* @sem Operation::Move{objects:Zone(_{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:Any}), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]} */
 return_all_graveyard_cards_hand ::= "return" "all" "cards" "from" "your" "graveyard" "to" "your" "hand"
 
-/* Explicit program wrappers retain the callback's own announcement/receipt
-   boundary. The plural declaration already snapshots the ORIGINAL population
-   with NoteObjects, independently of counter replacement/prevention. */
-callback_counter_keyword_program ::= callback_counter_plural_program
 /* @sem %program($clause_original_counter_group) */
 callback_counter_plural_program ::= clause_original_counter_group
 
@@ -1652,8 +1646,8 @@ unattach_action ::= "unattach" object_ref
 clause_have_continuous ::= "have" have_continuous_snapshot
 
 /* The target player is the payer and the owner of the offered graveyard card. */
-/* @sem Instruction::[Effect{result:@next, operation:PayCost{player:$target_opponent_or_player, cost:Cost::Cost{parts:[Move{selections:[_{objects:Zone{scope:Players{zone:Graveyard, players:One($target_opponent_or_player)}, kind:Card, filter:Any}, choose:Exactly(Constant(1))}], destination:Exile{visibility:FaceUp, arrival:ExileArrival{}}}]}, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:Program{instructions:$conjoined}, otherwise:Program{}}] */
-clause_target_graveyard_decline ::= target_opponent_or_player "may" "exile" "a" "card" "from" "their" "graveyard" "." "if" ("they" "don't" | "that" "player" "doesn't" | "that" "opponent" "doesn't") "," conjoined
+/* @sem Instruction::[Effect{result:@next, operation:PayCost{player:$target_player_or_opponent, cost:Cost::Cost{parts:[Move{selections:[_{objects:Zone{scope:Players{zone:Graveyard, players:One($target_player_or_opponent)}, kind:Card, filter:Any}, choose:Exactly(Constant(1))}], destination:Exile{visibility:FaceUp, arrival:ExileArrival{}}}]}, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:Program{instructions:$conjoined}, otherwise:Program{}}] */
+clause_target_graveyard_decline ::= target_player_or_opponent "may" "exile" "a" "card" "from" "their" "graveyard" "." "if" ("they" "don't" | "that" "player" "doesn't" | "that" "opponent" "doesn't") "," conjoined
 
 /* @sem Cost::Cost{parts:[Move{selections:[_{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_phrase, ObjectFilter::ControlledBy(One(AbilityController)))}, choose:Exactly(Constant(1))}], destination:OwnersHand(CardArrival{})}]} */
 payment_return_controlled_permanent ::= "return" ("a" | "an") filter_phrase "you" "control" "to" "its" "owner's" "hand"
@@ -1670,8 +1664,8 @@ instructions_remove_then_if_none ::= "remove" counter_amount counter_kind "count
 /* Removing every counter of a kind. */
 /* remove_all_counters_from_affected is shared as remove_all_kind_counters. */
 
-/* @sem Operation::PutCounters{placements:[_{recipients:Objects($counter_event_object_recipient), kind:$counter_kind, amount:EventAmount}]} */
-put_that_many_counters ::= "put" "that" "many" counter_kind "counters" "on" counter_event_object_recipient
+/* @sem Operation::PutCounters{placements:[_{recipients:Objects($affected), kind:$counter_kind, amount:EventAmount}]} */
+put_that_many_counters ::= "put" "that" "many" counter_kind "counters" "on" affected
 
 /* Doubling the counters of a kind. */
 /* @sem Operation::DoubleCounters(_{objects:$affected, kind:$counter_kind}) */
@@ -1851,8 +1845,8 @@ return_chosen_to_owners_hand ::= "return" return_battlefield_choice "to" "its" "
 return_up_to_graveyard_hand ::= "you"? "return" "up" "to" count search_filter_many "from" "your" "graveyard" "to" "your" "hand"
 
 /* Protection from a color chosen as it resolves. */
-/* @sem Instruction::[Effect{result:@next, operation:$protection_grant_choice}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected)), changes:[GrantKeyword(Protection(Objects(_{kind:Any, filter:Chosen(Color)})))], duration:$duration, evaluation:Snapshot}}] */
-protection_from_chosen_color ::= affected "gains" "protection" "from" protection_grant_choice duration
+/* @sem Instruction::[Effect{result:@next, operation:$protection_color_choice}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected)), changes:[GrantKeyword(Protection(Objects(_{kind:Any, filter:Chosen(Color)})))], duration:$duration, evaluation:Snapshot}}] */
+protection_from_chosen_color ::= affected "gains" "protection" "from" protection_color_choice duration
 
 /* Clashing, with instructions if you win. */
 /* @sem Instruction::[Effect{result:@next, operation:Clash{actor:One(AbilityController), opponents:OpponentsOf(AbilityController), won:[$clash_win_program], lost:[_{}]}}] */
@@ -2058,16 +2052,14 @@ card_history_qualifier ::= "that" "you" "cycled" "or" "discarded" "this" "turn"
 return_arrived_graveyard_cards_hand ::= "return" "to" "your" "hand" graveyard_cards_arrived_this_turn
 
 /* Distributive damage keeps the source population and the recipient independent. */
-/* @sem Operation::DealDamageFromEach{sources:$damage_property_population, recipients:$damage_each_recipient, amount:ObjectProperty{object:Affected, property:$stat, information:CurrentOrLastKnown}} */
-damage_each_property ::= damage_property_population "deals" "damage" "equal" "to" "its" stat "to" damage_each_recipient
+/* @sem Operation::DealDamageFromEach{sources:$damage_property_population, recipients:$damage_objects_or_recipients, amount:ObjectProperty{object:Affected, property:$stat, information:CurrentOrLastKnown}} */
+damage_each_property ::= damage_property_population "deals" "damage" "equal" "to" "its" stat "to" damage_objects_or_recipients
 
 /* @sem Operation::DealDamageFromEach{sources:$damage_each_population, recipients:Objects(One(Affected)), amount:ObjectProperty{object:Affected, property:$stat, information:CurrentOrLastKnown}} */
 damage_each_self ::= damage_each_population "deals" "damage" "to" "itself" "equal" "to" "its" stat
 
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_phrase} */
 damage_each_population ::= "each" filter_phrase
-
-damage_each_recipient ::= redirect_objects | recipients
 
 /* A group of announced sources can deal to another target that excludes it. */
 /* @sem Operation::DealDamageFromEach{sources:$damage_group_subject, recipients:$damage_group_recipient, amount:ObjectProperty{object:Affected, property:$stat, information:CurrentOrLastKnown}} */
@@ -3056,8 +3048,8 @@ choose_exile_card_random ::= "choose" card_count "at" "random" exile_random_popu
 /* @sem Operation::Move{objects:$put_exiled_singular_objects, destination:$put_exiled_singular_destination, qualifiers:[]} */
 put_exiled_singular ::= "put" put_exiled_singular_objects "into" put_exiled_singular_destination
 
-/* @sem Operation::Move{objects:$put_exiled_plural_objects, destination:$put_exiled_plural_destination, qualifiers:[]} */
-put_exiled_plural ::= "put" put_exiled_plural_objects "into" put_exiled_plural_destination
+/* @sem Operation::Move{objects:$put_exiled_plural_objects, destination:$linked_return_destination, qualifiers:[]} */
+put_exiled_plural ::= "put" put_exiled_plural_objects "into" linked_return_destination
 
 /* @sem MovementDestination::OwnersHand(CardArrival{counters:[], states:[]}) */
 put_exiled_singular_hand ::= "its" "owner's" "hand"
@@ -3069,8 +3061,6 @@ put_exiled_singular_destination ::= put_exiled_singular_hand | put_exiled_singul
 
 /* @sem MovementDestination::OwnersHand(CardArrival{counters:[], states:[]}) */
 put_exiled_plural_hand ::= "their" "owner's" "hand"
-
-put_exiled_plural_destination ::= put_exiled_plural_hand | linked_return_graveyard
 
 /* @sem Operation::Move{objects:$return_personal_graveyard_population, destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]} */
 return_graveyard_personal_hand ::= "return" return_personal_graveyard_population "to" "your" "hand"
@@ -3429,10 +3419,10 @@ mana_last_noted_type ::= "one" "mana" "of" "this" "artifact's" "last" "noted" "t
 instructions_draw_reveal_discard_unless ::= "draw" "a" "card" "and" "reveal" "it" "." "if" "it" "isn't" "a" card_word "card" "," "discard" "it"
 
 /* The player chooses how much energy to pay; the operation records the payment. */
-/* @sem Operation::PayAnyAmount{actor:$pay_any_energy_subject, resource:Energy} */
-pay_any_energy ::= pay_any_energy_subject "may" "pay" "any" "amount" "of" "{" "E" "}"
+/* @sem Operation::PayAnyAmount{actor:$you_or_each_player, resource:Energy} */
+pay_any_energy ::= you_or_each_player "may" "pay" "any" "amount" "of" "{" "E" "}"
 
-pay_any_energy_subject ::= player_rule_you | players_singular
+you_or_each_player ::= player_rule_you | players_singular
 
 /* The cast and remainder both consume the preceding top-library exile receipt. */
 /* @sem Instruction::[Effect{result:@mark, operation:$exile_top_cards_of_your_library}, Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:Matching{objects:Transition{result:@marked, phase:After}, filter:AllOf([$card_filter, Property{property:ManaValue, test:NumberTest::Compare{comparison:LessOrEqual, value:$value}}])}, count:AnyNumber, terms:PlayTerms{cost:Free}}}, Effect{result:@next, operation:Move{objects:InZone{objects:Transition{result:@marked, phase:After}, zone:Exile}, destination:OwnersGraveyard(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
@@ -3677,8 +3667,8 @@ each_creature_property ::= "that" "creature's" creature_stat
 
 exchange_owned_zones ::= exchange_owned_graveyard_first | exchange_owned_hand_library
 
-/* @sem Operation::Exchange{kind:Zones([Graveyard, $graveyard_recent_origin]), first:Players(One($zone_your)), second:Players(One($zone_your))} */
-exchange_owned_graveyard_first ::= "exchange" zone_your "graveyard" "and" graveyard_recent_origin
+/* @sem Operation::Exchange{kind:Zones([Graveyard, $library_or_hand]), first:Players(One($zone_your)), second:Players(One($zone_your))} */
+exchange_owned_graveyard_first ::= "exchange" zone_your "graveyard" "and" library_or_hand
 
 /* @sem Operation::Exchange{kind:Zones([Hand, Library]), first:Players(One($zone_your)), second:Players(One($zone_your))} */
 exchange_owned_hand_library ::= "exchange" zone_your "hand" "and" "library"
@@ -4001,8 +3991,6 @@ cost_coin_series_many ::= "flip" number "coins"
 /* @sem Expr::CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plural, ControlledBy(One(Bound(0)))])}) */
 bound_player_controlled_count ::= "the" "number" "of" filter_plural "they" "control"
 
-possessive_loop_players ::= pilot_library_all | hand_size_opponents
-
 /* @sem Instruction::[ForEachPlayer{players:$possessive_loop_players, binding:0, body:Program{instructions:[Effect{result:@next, operation:SetLifeTotal{players:One(Bound(0)), amount:$shared_life_total_amount}}]}}] */
 clause_each_life_total_controlled_count ::= possessive_loop_players "life" "total" "becomes" shared_life_total_amount
 
@@ -4129,8 +4117,8 @@ aura_upkeep_creature_body ::= aura_upkeep_sacrifice_mana | aura_upkeep_pay_untap
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:EventSubject, cost:_{parts:[Mana($mana_symbols)]}, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:_{instructions:[Effect{result:@next, operation:@sacrificed_result(Operation::Sacrifice{players:One(EventSubject), objects:One(EventSubject)})}]}, otherwise:_{}}]} */
 aura_upkeep_sacrifice_mana ::= "that" "player" "sacrifices" "that" "creature" "unless" "they" "pay" mana_symbols
 
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:EventSubject, cost:_{parts:[Mana($mana_symbols)]}, optional:true}}, If{condition:PaymentChosen(@last_result), then:_{instructions:[Effect{result:@next, operation:SetTapped{objects:One($aura_upkeep_creature_ref)}}]}, otherwise:_{}}]} */
-aura_upkeep_pay_untap ::= "that" "player" "may" "pay" mana_symbols "." "if" "the" "player" "does" "," "untap" aura_upkeep_creature_ref
+/* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:EventSubject, cost:_{parts:[Mana($mana_symbols)]}, optional:true}}, If{condition:PaymentChosen(@last_result), then:_{instructions:[Effect{result:@next, operation:SetTapped{objects:One($aura_upkeep_the_creature)}}]}, otherwise:_{}}]} */
+aura_upkeep_pay_untap ::= "that" "player" "may" "pay" mana_symbols "." "if" "the" "player" "does" "," "untap" aura_upkeep_the_creature
 
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:PayAnyAmount{actor:One(EventSubject), resource:Mana}}, Effect{result:@next, operation:DealDamage{source:Source, recipients:Players(One(EventSubject)), amount:$number, rider:Some(Prevented(Performed(@prior))), additional:[], preventable:true}}]} */
 aura_upkeep_prevent_damage ::= "that" "player" "may" "pay" "any" "amount" "of" "mana" "." "this" "Aura" "deals" number "damage" "to" "that" "player" "." "prevent" "X" "of" "that" "damage" "," "where" "X" "is" "the" "amount" "of" "mana" "that" "player" "paid" "this" "way"
@@ -4361,12 +4349,8 @@ count_each_target_private_cards ::= "card" "in" target_possessive greatest_card_
 retarget_that_spell_another ::= "change" "that" "spell's" "target" "to" "another" filter_phrase
 
 /* A private-zone exchange followed by an independently specified exile. */
-/* @sem Instruction::[Effect{result:@next, operation:Exchange{kind:Zones([$exchange_private_first, $exchange_private_second]), first:Players(One($zone_your)), second:Players(One($zone_your))}}, Effect{result:@next, operation:$exile_objects}] */
-instructions_exchange_private_then_exile ::= "exchange" zone_your exchange_private_first "and" exchange_private_second "." NEWLINE exile_objects
-
-exchange_private_first ::= exchange_private_hand | exchange_private_library
-
-exchange_private_second ::= hand_exile_graveyard | exchange_private_library | exchange_private_hand
+/* @sem Instruction::[Effect{result:@next, operation:Exchange{kind:Zones([$library_or_hand, $hand_graveyard_or_library]), first:Players(One($zone_your)), second:Players(One($zone_your))}}, Effect{result:@next, operation:$exile_objects}] */
+instructions_exchange_private_then_exile ::= "exchange" zone_your library_or_hand "and" hand_graveyard_or_library "." NEWLINE exile_objects
 
 /* @sem Zone::Hand */
 exchange_private_hand ::= "hand"
@@ -4429,10 +4413,8 @@ transfer_counter_kind_second ::= "move" "a" counter_kind "counter" "from" target
 /* @sem Operation::MoveCounters{actor:One(AbilityController), from:One($target_permanent), to:One($transfer_second_target), amount:AnyNumber} */
 transfer_counters_any_second ::= "move" "any" "number" "of" "counters" "from" target_permanent "onto" transfer_second_target
 
-/* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:@and(ObjectFilter::Not(ObjectFilter::SameObject(Target{slot:@last_slot, index:0})), $transfer_unmodified_target_type)}), index:0} */
-transfer_second_unmodified_target ::= "a" "second" "target" transfer_unmodified_target_type
-
-transfer_unmodified_target_type ::= noun_creature | noun_permanent
+/* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:@and(ObjectFilter::Not(ObjectFilter::SameObject(Target{slot:@last_slot, index:0})), $permanent_or_creature)}), index:0} */
+transfer_second_unmodified_target ::= "a" "second" "target" permanent_or_creature
 
 /* The event player chooses an attacker; the following pump uses that choice. */
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:EventSubject, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([Attacking, $noun])}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One(Result{result:@prior, phase:After, index:0})), changes:[Pump{power:$signed, toughness:$signed_2}], duration:$duration, evaluation:Snapshot}}] */
@@ -4666,8 +4648,6 @@ prior_creature_attack_program ::= prior_creature_attack_you_draw | program
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:Draw{players:One(AbilityController), amount:$card_count}}]} */
 prior_creature_attack_you_draw ::= "you" "draw" card_count
 
-bound_player_loses_counted_life ::= bound_player_loses_cards_life
-
 bound_player_card_count ::= bound_player_graveyard_card_count | bound_player_hand_card_count
 
 /* @sem Expr::CountObjects(Zone{scope:Players{zone:Graveyard, players:One(Bound(0))}, kind:Card, filter:Any}) */
@@ -4676,11 +4656,8 @@ bound_player_graveyard_card_count ::= "cards" "in" "their" "graveyard"
 /* @sem Expr::CountObjects(Zone{scope:Players{zone:Hand, players:One(Bound(0))}, kind:Card, filter:Any}) */
 bound_player_hand_card_count ::= "cards" "in" "their" "hand"
 
-/* The loss reads one hand or graveyard for each member of the population. */
-each_player_group ::= players_each_opponent | players_each | players_each_other | players_each_other_opponent
-
-/* @sem %each_player($each_player_group, $bound_player_loses_counted_life) */
-clause_each_player_loses_counted_life ::= each_player_group bound_player_loses_counted_life
+/* @sem %each_player($each_player_group, $bound_player_loses_cards_life) */
+clause_each_player_loses_counted_life ::= each_player_group bound_player_loses_cards_life
 
 /* The population and both printed modifiers are independent current operands. */
 /* @sem Operation::EffectOn{subject:Objects(AnyZone(AllOf([$filter_phrase, InZone(Players{zone:Graveyard, players:One(AbilityController)})]))), effects:[Term{family:PerpetualEffect, form:AdjustPT, operands:[Integer($number), Integer($number_2)]}]} */
@@ -4694,7 +4671,7 @@ clause_removed_counters_damage ::= remove_all_kind_counters "," "and" object_ref
 /* @sem Operation::PlayCards{actor:One(AbilityController), action:CastSpell, cards:$private_spell_population, count:Exactly($ordered_choice_one), terms:_{cost:$cast_alternative_terms}} */
 cast_private_spell_alternate ::= "cast" ordered_choice_one private_spell_population cast_alternative_terms
 
-damage_group_recipient ::= damage_other_target | damage_each_recipient
+damage_group_recipient ::= damage_other_target | damage_objects_or_recipients
 
 /* @sem %trigger_instructions($event_you_lose_life, $life_loss_sacrifice_unless) */
 triggered_life_loss_sacrifice_unless ::= "whenever" event_you_lose_life "," life_loss_sacrifice_unless "."
@@ -4740,8 +4717,8 @@ manifest_library_counter_count ::= "a" "number" "of" "cards" "from" "the" "top" 
 /* @sem %sequence($reveal_own_hand_opponent_choice, $reveal_target_hand_controller_choice) */
 instructions_revealed_hand_exchange ::= reveal_own_hand_opponent_choice "." "then" reveal_target_hand_controller_choice
 
-/* @sem Instruction::[Effect{result:@next, operation:Reveal{objects:Zone(_{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:Any})}}, Effect{result:@next, operation:ChooseObjects{player:$target_owner_player, objects:Matching{objects:InZone{objects:Observed(@back(2)), zone:Hand}, filter:@and(ObjectFilter::Any, ObjectFilter::OwnedBy(One(AbilityController)))}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:DiscardObjects{objects:One(Result{result:@prior, phase:After, index:0})}}] */
-reveal_own_hand_opponent_choice ::= "reveal" "your" "hand" "and" "discard" "a" "card" "of" target_owner_player "choice"
+/* @sem Instruction::[Effect{result:@next, operation:Reveal{objects:Zone(_{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:Any})}}, Effect{result:@next, operation:ChooseObjects{player:$target_possessive, objects:Matching{objects:InZone{objects:Observed(@back(2)), zone:Hand}, filter:@and(ObjectFilter::Any, ObjectFilter::OwnedBy(One(AbilityController)))}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:DiscardObjects{objects:One(Result{result:@prior, phase:After, index:0})}}] */
+reveal_own_hand_opponent_choice ::= "reveal" "your" "hand" "and" "discard" "a" "card" "of" target_possessive "choice"
 
 /* @sem Instruction::[Effect{result:@next, operation:Reveal{objects:Zone(_{scope:Players{zone:Hand, players:One(Target{slot:0, index:0})}, kind:Card, filter:Any})}}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Matching{objects:InZone{objects:Observed(@back(2)), zone:Hand}, filter:@and(ObjectFilter::Any, ObjectFilter::OwnedBy(One(Target{slot:0, index:0})))}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:DiscardObjects{objects:One(Result{result:@prior, phase:After, index:0})}}] */
 reveal_target_hand_controller_choice ::= "that" "player" "reveals" "their" "hand" "and" "discards" "a" "card" "of" "your" "choice"
@@ -5347,16 +5324,14 @@ graveyard_entry_move_optional ::= "put" graveyard_event_optional_targets graveya
 /* @sem Operation::Move{objects:$graveyard_range_targets, destination:$graveyard_entry_extra_counter, qualifiers:[]} */
 graveyard_entry_move_range ::= "put" graveyard_range_targets graveyard_entry_extra_counter
 
-/* @sem Operation::Move{objects:One($target_card), destination:$graveyard_counter_destination, qualifiers:[]} */
-graveyard_entry_return ::= "return" target_card graveyard_counter_destination
+/* @sem Operation::Move{objects:One($target_card), destination:$graveyard_single_counter_destination, qualifiers:[]} */
+graveyard_entry_return ::= "return" target_card graveyard_single_counter_destination
 
 /* @sem MovementDestination::Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:true, counters:[], states:[Attacking{player:$player_ref}]}} */
 graveyard_entry_attacking ::= "onto" "the" "battlefield" "under" "your" "control" "." "it" "enters" "tapped" "and" "attacking" player_ref
 
 /* @sem MovementDestination::Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[[$counter_kind, Constant(1)]], states:[]}} */
 graveyard_entry_extra_counter ::= "onto" "the" "battlefield" "under" "your" "control" "." "each" "of" "them" "enters" "with" "an" "additional" counter_kind "counter" "on" "it"
-
-graveyard_counter_destination ::= graveyard_single_counter_destination
 
 /* @sem Change::[SetBasePowerToughness{power:Some($value), toughness:Some($value_2)}, Subtypes(Add($becomes_types)), AddCardType(Creature), GrantKeyword($keyword_value)] */
 entry_stats_type_keyword ::= "it's" "a" value "/" value becomes_types "creature" "with" keyword_value "in" "addition" "to" "its" "other" "types"
@@ -5752,10 +5727,8 @@ chosen_damage_recipient_body ::= exile_single_top_damage_play | chosen_recipient
 chosen_recipient_fixed_damage ::= SELF_NAME "deals" number "damage" "to" "that" "permanent" "or" "player"
 
 /* A single target retains its identity across the face-down description. */
-/* @sem Operation::TurnFaceDownAs{objects:One($target_object), as_creature:_{power:$face_down_power, toughness:$number_digits, creature_type:@subtype_name($subtype), artifact:true}} */
-turn_target_face_down_as_artifact ::= "turn" target_object "face" "down" "." face_down_power "/" number_digits subtype "artifact" "creature"
-
-face_down_power ::= face_down_it_becomes
+/* @sem Operation::TurnFaceDownAs{objects:One($target_object), as_creature:_{power:$face_down_it_becomes, toughness:$number_digits, creature_type:@subtype_name($subtype), artifact:true}} */
+turn_target_face_down_as_artifact ::= "turn" target_object "face" "down" "." face_down_it_becomes "/" number_digits subtype "artifact" "creature"
 
 /* @sem Expr::$number_digits */
 face_down_it_becomes ::= "it" "becomes" "a" number_digits
@@ -5819,8 +5792,8 @@ instructions_random_opponent_recipient_damage ::= "choose" "an" "opponent" "at" 
 
 ante_top_count ::= top_one | mill_cast_fixed_amount
 
-/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:$target_opponent_or_player, cost:Cost{parts:[PlayerAction{player:$target_opponent_or_player, body:Program{instructions:[Effect{result:@next, operation:Move{objects:Take{objects:Zone(_{scope:Players{zone:Library, players:One($target_opponent_or_player)}, kind:Card, filter:Any}), count:$ante_top_count, from:Top}, destination:Ante(CardArrival{counters:[], states:[]}), qualifiers:[]}}]}}]}, optional:true}}, If{condition:Not(PaymentChosen(@marked)), then:$ante_declined_program, otherwise:Program{}}] */
-instructions_ante_declined ::= target_opponent_or_player "may" "ante" "the" "top" ante_top_count "of" "their" "library" "." "if" "they" "don't" "," ante_declined_program
+/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:$target_player_or_opponent, cost:Cost{parts:[PlayerAction{player:$target_player_or_opponent, body:Program{instructions:[Effect{result:@next, operation:Move{objects:Take{objects:Zone(_{scope:Players{zone:Library, players:One($target_player_or_opponent)}, kind:Card, filter:Any}), count:$ante_top_count, from:Top}, destination:Ante(CardArrival{counters:[], states:[]}), qualifiers:[]}}]}}]}, optional:true}}, If{condition:Not(PaymentChosen(@marked)), then:$ante_declined_program, otherwise:Program{}}] */
+instructions_ante_declined ::= target_player_or_opponent "may" "ante" "the" "top" ante_top_count "of" "their" "library" "." "if" "they" "don't" "," ante_declined_program
 
 /* Bind both branches to this flip even when it is nested in a payment branch. */
 /* @prefer always */
@@ -5846,8 +5819,8 @@ owner_moves_target_library_choice ::= target_possessive_union "owner" "puts" "it
 put_population_owners_shuffle ::= "put" owners_shuffle_population owners_shuffle_followup
 
 /* This form binds a target allowance to each opponent. */
-/* @sem Operation::Move{objects:$opponent_permanent_targets, destination:Library{position:FromTop($library_depth), order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]} */
-put_each_opponents_targets_library_depth ::= "for" "each" "opponent" "," "put" opponent_permanent_targets "into" "its" "owner's" "library" library_depth "from" "the" "top"
+/* @sem Operation::Move{objects:$opponent_permanent_targets, destination:Library{position:FromTop($ordinal_through_seventh), order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]} */
+put_each_opponents_targets_library_depth ::= "for" "each" "opponent" "," "put" opponent_permanent_targets "into" "its" "owner's" "library" ordinal_through_seventh "from" "the" "top"
 
 object_and_each_population ::= object_and_each_filtered | object_and_each_combat_counterpart
 
@@ -6072,8 +6045,6 @@ shared_player_exiles_qualified_graveyard ::= players_singular "exiles" "all" sha
 
 /* @sem TokenSpec::TokenSpec{amount:$counter_amount, words:CreatingEffect, recipe:$token_recipe} */
 opponent_offer_defined ::= counter_amount token_recipe
-
-opponent_offer_token_phrase ::= opponent_offer_token | opponent_offer_defined
 
 /* The event subject's controller creates the described token. */
 /* @sem Operation::@apply(PlayerSet::One(ControllerOf(EventSubject)), $create_singular_attacking) */
@@ -6338,12 +6309,10 @@ discard_maximum_hand ::= target_player "discards" "a" "card" "with" "the" "great
 discard_player_graveyard ::= "exile" "that" "player's" "graveyard"
 
 /* A single chosen permanent and the comparison population describe the same filter. */
-/* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([@agree($extreme_return_noun, $plural), @agree($extreme_return_controller, $extreme_return_controller_2), Property{property:$creature_stat, test:Compare{comparison:Equal, value:Aggregate{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([@agree($extreme_return_noun, $plural), @agree($extreme_return_controller, $extreme_return_controller_2)])}, property:$creature_stat, aggregation:$extreme_return_order}}}])}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand{}, qualifiers:[]}}] */
-return_extreme_choice ::= "return" "a" extreme_return_noun extreme_return_controller "with" "the" extreme_return_order creature_stat "among" plural extreme_return_controller "to" "its" "owner's" "hand"
+/* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([@agree($extreme_return_noun, $plural), @agree($you_control_or_do_not_control, $you_control_or_do_not_control_2), Property{property:$creature_stat, test:Compare{comparison:Equal, value:Aggregate{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([@agree($extreme_return_noun, $plural), @agree($you_control_or_do_not_control, $you_control_or_do_not_control_2)])}, property:$creature_stat, aggregation:$extreme_return_order}}}])}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand{}, qualifiers:[]}}] */
+return_extreme_choice ::= "return" "a" extreme_return_noun you_control_or_do_not_control "with" "the" extreme_return_order creature_stat "among" plural you_control_or_do_not_control "to" "its" "owner's" "hand"
 
 extreme_return_noun ::= noun_creature | noun_land | noun_planeswalker | noun_battle | noun_token
-
-extreme_return_controller ::= modifier_not_controlled | modifier_you_control
 
 /* @sem Aggregation::Minimum */
 extreme_return_lowest ::= "lowest"
@@ -6482,8 +6451,8 @@ instructions_library_exile_reflexive_damage ::= "exile" "all" card_filter "cards
 /* @sem Operation::Move{objects:One(@current_it), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]} */
 exile_current_it ::= "exile" "it"
 
-/* @sem Instruction::[@resolution(Instruction::If{condition:$condition_it_card, then:Program{instructions:[Effect{result:@next, operation:$exile_current_it}, Effect{result:@next, operation:$cast_that_card_permission}]}, otherwise:Program{}})] */
-instructions_conditional_exile_cast ::= exile_current_it "if" condition_it_card "." cast_that_card_permission
+/* @sem Instruction::[@resolution(Instruction::If{condition:$condition_card_single, then:Program{instructions:[Effect{result:@next, operation:$exile_current_it}, Effect{result:@next, operation:$cast_that_card_permission}]}, otherwise:Program{}})] */
+instructions_conditional_exile_cast ::= exile_current_it "if" condition_card_single "." cast_that_card_permission
 
 /* A common controller is a constraint on the announced target group. */
 /* @sem @target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly($number), filter:$plural, constraints:[CommonProperty(Controllers)]}) */
@@ -6564,10 +6533,8 @@ exchange_life_stat_kind ::= exchange_life_power | exchange_life_toughness
 /* @sem Operation::Exchange(_{kind:LifeTotals, first:Player(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Player, count:Exactly(Constant(2)), filter:Any, players:All}), index:0}), second:Player(Target{slot:0, index:1})}) */
 exchange_two_lives ::= "have" "two" "target" "players" "exchange" "life" "totals"
 
-/* @sem Operation::Exchange(_{kind:Control, first:Objects($affected), second:Player($player_ref), until:$end_of_combat_or_turn}) */
-exchange_control_population ::= "you" "and" player_ref "each" "gain" "control" "of" affected "the" "other" "controls" end_of_combat_or_turn
-
-end_of_combat_or_turn ::= until_end_of_combat | until_end_of_turn
+/* @sem Operation::Exchange(_{kind:Control, first:Objects($affected), second:Player($player_ref), until:$end_of_turn_or_combat}) */
+exchange_control_population ::= "you" "and" player_ref "each" "gain" "control" "of" affected "the" "other" "controls" end_of_turn_or_combat
 
 /* The actor and ownership are bound by the enclosing player loop. */
 /* @sem Operation::KeywordEach{actor:One(Bound(0)), action:ObjectKeywordAction::TurnFaceUp, objects:$bound_owned_linked_exile_cards} */
@@ -6577,10 +6544,10 @@ bound_turn_owned_linked_cards_up ::= "turns" "face" "up" bound_owned_linked_exil
 /* @sem Operation::EachNumber{from:$number_digits, to:AnnouncedX, action:$random_mana_value_conjure} */
 number_loop_to_x ::= "for" "each" "number" "between" number_digits "and" "X" "," random_mana_value_conjure
 
-/* @sem Operation::Conjure{actor:One(AbilityController), card:Random(Filter(AllOf([$conjure_card_type, Property{property:ManaValue, test:Compare{comparison:Equal, value:Game(EachValue)}}]))), count:Constant(1), destination:Battlefield{}} */
-random_mana_value_conjure ::= "conjure" ("a" "duplicate" "of")? "a" "random" conjure_card_type "card" "with" "that" "mana" "value" "onto" "the" "battlefield"
+/* @sem Operation::Conjure{actor:One(AbilityController), card:Random(Filter(AllOf([$permanent_card_type, Property{property:ManaValue, test:Compare{comparison:Equal, value:Game(EachValue)}}]))), count:Constant(1), destination:Battlefield{}} */
+random_mana_value_conjure ::= "conjure" ("a" "duplicate" "of")? "a" "random" permanent_card_type "card" "with" "that" "mana" "value" "onto" "the" "battlefield"
 
-conjure_card_type ::= noun_creature | noun_artifact | noun_enchantment | noun_land | noun_planeswalker | noun_battle
+permanent_card_type ::= noun_creature | noun_artifact | noun_enchantment | noun_land | noun_planeswalker | noun_battle
 
 /* The pair and legal block swap form one combat operation, independent of its enclosing ability. */
 /* @sem Operation::ChangeCombat{change:SwapBlocks{first:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(2)), filter:AllOf([State(Blocked), Attacking, $swap_attacking_creatures])}), index:0}, second:Target{slot:0, index:1}, attacking:true}} */
@@ -6813,8 +6780,8 @@ optional_team_players ::= "each" "player" "on" "your" "team"
 /* @sem Instruction::[$player_discard_receipt_loop, $player_discard_receipt_draw] */
 player_discard_receipt_then_draw ::= player_discard_receipt_loop "," "then" player_discard_receipt_draw
 
-/* @sem Instruction::[$player_discard_receipt_loop, $player_discard_receipt_search_choice] */
-player_discard_receipt_search_sequence ::= player_discard_receipt_loop "." player_discard_receipt_search_choice
+/* @sem Instruction::[$player_discard_receipt_loop, $player_discard_receipt_search_singular] */
+player_discard_receipt_search_sequence ::= player_discard_receipt_loop "." player_discard_receipt_search_singular
 
 /* A player loop binds the defender used by its token-creation body. */
 /* @sem %each_player($players_singular, $loop_player_token_creation) */
@@ -6896,8 +6863,8 @@ clause_return_card_property_postcondition ::= "return" target_card "to" "the" "b
 event_total_property_test ::= stat "is" stat_comparison "their" "total" creature_stat
 
 /* The possessive follows the current antecedent; the other object and duration remain independent operands. */
-/* @sem Operation::Exchange{kind:Power, first:Object($exchange_possessive_object), second:Object($object_ref), until:$end_of_combat_or_turn} */
-exchange_referred_power ::= "exchange" exchange_possessive_object "power" "and" "the" "power" "of" object_ref end_of_combat_or_turn
+/* @sem Operation::Exchange{kind:Power, first:Object($exchange_possessive_object), second:Object($object_ref), until:$end_of_turn_or_combat} */
+exchange_referred_power ::= "exchange" exchange_possessive_object "power" "and" "the" "power" "of" object_ref end_of_turn_or_combat
 
 /* @sem ObjectRef::@current_it */
 exchange_possessive_object ::= "its"
@@ -7356,8 +7323,6 @@ instructions_exile_delayed_conditional_entry ::= "exile" target_object "." "retu
 /* @sem BattlefieldArrival::BattlefieldArrival{tapped:false, counters:[], states:[When{filter:$filter_phrase, entry:BattlefieldArrival{tapped:false, counters:[[$counter_kind, Constant(1)]], states:[]}}]} */
 conditional_entry_counter ::= "if" "it" "enters" "as" "a" filter_phrase "," "it" "enters" "with" "an" "additional" counter_kind "counter" "on" "it"
 
-player_discard_receipt_search_choice ::= player_discard_receipt_search_singular
-
 /* The whole sequence binds this consumer to the preceding discard receipt. */
 /* @sem Instruction::ForEachPlayer{players:Matching{binding:0, condition:Compare{left:CountObjects(MovedBy{result:@marked, phase:After, player:Bound(0)}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}}, binding:0, body:Program{instructions:[Optional{decider:Bound(0), body:Program{instructions:[Effect{result:@mark, operation:Search{searcher:Bound(0), library_owner:Bound(0), choices:[$player_search_one_choice]}}, Effect{result:@next, operation:Reveal{objects:Selected(@marked)}}, Effect{result:@next, operation:Move{objects:Selected(@marked), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:Shuffle{players:One(Bound(0))}}]}}]}} */
 player_discard_receipt_search_singular ::= "each" "player" "who" "discarded" "a" "card" "this" "way" "may" "search" "their" "library" "for" player_search_one_choice "," "reveal" "it" "," "put" "it" "into" "their" "hand" "," "then" "shuffle"
@@ -7715,10 +7680,8 @@ rehab_defender_sacrifice ::= "defending" "player" choice_sacrifice_cost "." "if"
 rehab_sacrifice_tap_draw ::= "sacrifice" "any" "number" "of" filter_plural "." "when" "you" "sacrifice" "one" "or" "more" filter_plural "this" "way" "," "tap" "up" "to" "that" "many" "target" filter_plural "and" "draw" "that" "many" "cards"
 
 /* The sacrificed object's before receipt is the sole source of the damage property. */
-/* @sem Instruction::[Optional{decider:AbilityController, body:_{instructions:[Effect{result:@mark, operation:Sacrifice{players:One(AbilityController), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([Not(SameObject(Source)), @agree($noun, $rehab_sacrifice_possessive)])}, choose:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:DealDamage{source:$self_explicit_ref, recipients:Objects(One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:$noun_creature}), index:0})), amount:ObjectProperty{object:Query{objects:Transition{result:@marked, phase:Before}, index:0}, property:ManaValue, information:CurrentOrLastKnown}, rider:Some(ExcessTo(ControllerOf(Target{slot:@last_slot, index:0}))), additional:[], preventable:true}}, If{condition:Compare{left:Game(ExcessDamageThisWay), test:Compare{comparison:Greater, value:Constant(0)}}, then:_{instructions:[Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:Convert{object:$self_explicit_ref_2}}}]}, otherwise:_{}}]}})}]}}] */
-rehab_sacrifice_excess_callback ::= "you" "may" "sacrifice" "another" noun "." "when" "you" "do" "," self_explicit_ref "deals" "damage" "equal" "to" "the" "sacrificed" rehab_sacrifice_possessive "mana" "value" "to" "target" noun_creature "." "if" "excess" "damage" "would" "be" "dealt" "to" "that" "creature" "this" "way" "," "instead" "that" "damage" "is" "dealt" "to" "that" "creature's" "controller" "and" "you" "convert" self_explicit_ref
-
-rehab_sacrifice_possessive ::= chosen_color_artifact | chosen_color_creature
+/* @sem Instruction::[Optional{decider:AbilityController, body:_{instructions:[Effect{result:@mark, operation:Sacrifice{players:One(AbilityController), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([Not(SameObject(Source)), @agree($noun, $creature_or_artifact_possessive)])}, choose:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:DealDamage{source:$self_explicit_ref, recipients:Objects(One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:$noun_creature}), index:0})), amount:ObjectProperty{object:Query{objects:Transition{result:@marked, phase:Before}, index:0}, property:ManaValue, information:CurrentOrLastKnown}, rider:Some(ExcessTo(ControllerOf(Target{slot:@last_slot, index:0}))), additional:[], preventable:true}}, If{condition:Compare{left:Game(ExcessDamageThisWay), test:Compare{comparison:Greater, value:Constant(0)}}, then:_{instructions:[Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:Convert{object:$self_explicit_ref_2}}}]}, otherwise:_{}}]}})}]}}] */
+rehab_sacrifice_excess_callback ::= "you" "may" "sacrifice" "another" noun "." "when" "you" "do" "," self_explicit_ref "deals" "damage" "equal" "to" "the" "sacrificed" creature_or_artifact_possessive "mana" "value" "to" "target" noun_creature "." "if" "excess" "damage" "would" "be" "dealt" "to" "that" "creature" "this" "way" "," "instead" "that" "damage" "is" "dealt" "to" "that" "creature's" "controller" "and" "you" "convert" self_explicit_ref
 
 /* A controlled permanent is chosen before it is exiled; the exclusion is the
    ability's holder, independently of the duration's object. */
@@ -7916,9 +7879,6 @@ linked_exile_entry_timed ::= "put" counter_amount linked_exile_card_population "
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:$linked_exile_card_value_population, count:AsManyAsCan($counter_amount)}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[Changes($changes)]}}, qualifiers:[]}}] */
 linked_exile_entry_types ::= "put" counter_amount linked_exile_card_value_population "onto" "the" "battlefield" "under" "your" "control" "." "that" "creature" changes
 
-/* The count is scoped to the single-card discard that fires this reflexive. */
-instructions_discard_distinct_receipt ::= discard_distinct_direct
-
 /* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@mark, operation:Discard{players:One(AbilityController), amount:Constant(1), random:false}}, Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:DealDamage{source:$self_ref, recipients:$recipients, amount:CountDistinct{objects:Transition{result:@reflexive_performed, phase:After}, property:$discard_distinct_property}, preventable:true, additional:[]}}]}})}]}}] */
 discard_distinct_direct ::= "you" "may" "discard" "a" "card" "." "when" "you" "do" "," self_ref "deals" "X" "damage" "to" recipients "," "where" "X" "is" "the" "number" "of" discard_distinct_property "the" "discarded" "card" "has"
 
@@ -8023,12 +7983,10 @@ ordinal_player_exchange ::= ordinal_player_subject "exchanges" "life" "totals" "
 /* @sem Operation::PlayCards{actor:One(AbilityController), action:CastSpell, cards:Union([Zone(_{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$capped_spell_kinds}), Zone(_{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:$capped_spell_kinds})]), count:UpTo($value), terms:_{cost:Free, into_exile:true}, group:$cast_total_mana_cap} */
 cast_capped_private_spells_exile ::= "you" "may" "cast" "up" "to" value capped_spell_kinds "spells" cast_total_mana_cap "from" "your" "graveyard" "and" "/" "or" "hand" "without" "paying" "their" "mana" "costs" "." "if" "those" "spells" "would" "be" "put" "into" "your" "graveyard" "," "exile" "them" "instead"
 
-capped_spell_kinds ::= capped_spell_kind | capped_spell_kind_pair
+capped_spell_kinds ::= spell_type_head | capped_spell_kind_pair
 
-capped_spell_kind ::= noun | spell_instant | spell_sorcery
-
-/* @sem ObjectFilter::AnyOf([$capped_spell_kind, $capped_spell_kind_2]) */
-capped_spell_kind_pair ::= capped_spell_kind "and" "/" "or" capped_spell_kind
+/* @sem ObjectFilter::AnyOf([$spell_type_head, $spell_type_head_2]) */
+capped_spell_kind_pair ::= spell_type_head "and" "/" "or" spell_type_head
 
 /* The delayed spell change refers to the spell that caused this trigger. */
 /* @sem Instruction::[Effect{result:@next, operation:CreateTrigger{event:$event_next_cast_from_hand, duration:$this_duration, announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:ChangeSpell{subject:One(EventSubject), changes:$spell_changes}}]}, once:true}}] */
@@ -8039,8 +7997,8 @@ clause_next_cast_spell_change ::= "when" event_next_cast_from_hand this_duration
 clause_each_player_draw_hand_deficit ::= "each" "player" "with" "fewer" "cards" "in" "hand" "than" hand_size_maximum "draws" "cards" "equal" "to" "the" "difference"
 
 /* Keep the draft and selection together so the receipt has a proved producer. */
-/* @sem Instruction::[Effect{result:@next, operation:$draft_source_repeated}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:InSet(Transition{result:@prior, phase:After})}, count:AsManyAsCan($number)}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:$draft_single_destination, qualifiers:[]}}] */
-draft_repeated_select_battlefield ::= draft_source_repeated "," "then" "put" number "of" "those" "cards" draft_single_destination
+/* @sem Instruction::[Effect{result:@next, operation:$draft_source_repeated}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:InSet(Transition{result:@prior, phase:After})}, count:AsManyAsCan($number)}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:$battlefield_tapped_or_not, qualifiers:[]}}] */
+draft_repeated_select_battlefield ::= draft_source_repeated "," "then" "put" number "of" "those" "cards" battlefield_tapped_or_not
 
 /* @sem %spell($draft_repeated_select_battlefield) */
 spell_draft_repeated_select ::= draft_repeated_select_battlefield "."
@@ -8345,10 +8303,8 @@ temporary_death_exile_return ::= "if" temporary_controlled_death this_duration "
 /* @sem EventSpec::ZoneChange{objects:AllOf([ControlledBy(One(AbilityController)), OwnedBy(All)]), from:Battlefield, to:Graveyard} */
 temporary_controlled_death ::= "a" "permanent" "you" "control" "would" "be" "put" "into" "a" "graveyard" "from" "the" "battlefield"
 
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetDestination(Exile)}}, Effect{result:@next, operation:CreateDelayedTrigger{event:$temporary_return_event, start:Immediately, body:Program{instructions:[Effect{result:@next, operation:Move{objects:One(Query{objects:InZone{objects:One(EventDestination), zone:Exile}, index:0}), destination:$temporary_return_control, qualifiers:[]}}]}}}]} */
-temporary_exile_delayed_return ::= "exile" "it" "instead" "." "return" "it" "to" "the" "battlefield" temporary_return_control "at" temporary_return_event
-
-temporary_return_control ::= singular_arrival_owner_control | battlefield_control_yours
+/* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetDestination(Exile)}}, Effect{result:@next, operation:CreateDelayedTrigger{event:$temporary_return_event, start:Immediately, body:Program{instructions:[Effect{result:@next, operation:Move{objects:One(Query{objects:InZone{objects:One(EventDestination), zone:Exile}, index:0}), destination:$singular_arrival_control, qualifiers:[]}}]}}}]} */
+temporary_exile_delayed_return ::= "exile" "it" "instead" "." "return" "it" "to" "the" "battlefield" singular_arrival_control "at" temporary_return_event
 
 temporary_return_event ::= delayed_move_any_end | delayed_move_any_upkeep
 
@@ -8750,8 +8706,8 @@ paid_counter_top_exile_play ::= "exile" "the" "top" "X" "cards" "of" "your" "lib
 
 /* The selected player's library supplies both independent top-card operations;
    the intervening perpetual change applies to the conjured arrival. */
-/* @sem Instruction::[Effect{result:@next, operation:Conjure{actor:One(AbilityController), card:Duplicate(Take{objects:Zone(_{scope:Players{zone:Library, players:One($target_opponent_or_player)}, kind:Card, filter:Any}), count:Constant(1), from:Top}), count:$conjure_singular_amount, destination:Hand(CardArrival{counters:[], states:[]})}}, Effect{result:@next, operation:CreatePerpetualEffect{objects:One(Result{result:@prior, phase:After, index:0}), changes:$conjured_perpetual_changes}}, Effect{result:@next, operation:Move{objects:Take{objects:Zone(_{scope:Players{zone:Library, players:One($target_opponent_or_player)}, kind:Card, filter:Any}), count:Constant(1), from:Top}, destination:Exile{visibility:FaceDown, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}] */
-instructions_duplicate_library_perpetual_exile ::= "choose" target_opponent_or_player "." "conjure" conjure_singular_amount "duplicate" "of" "the" "top" "card" "of" "their" "library" "into" "your" "hand" "." "it" "perpetually" conjured_perpetual_changes "then" "they" "exile" "the" "top" "card" "of" "their" "library" "face" "down"
+/* @sem Instruction::[Effect{result:@next, operation:Conjure{actor:One(AbilityController), card:Duplicate(Take{objects:Zone(_{scope:Players{zone:Library, players:One($target_player_or_opponent)}, kind:Card, filter:Any}), count:Constant(1), from:Top}), count:$conjure_singular_amount, destination:Hand(CardArrival{counters:[], states:[]})}}, Effect{result:@next, operation:CreatePerpetualEffect{objects:One(Result{result:@prior, phase:After, index:0}), changes:$conjured_perpetual_changes}}, Effect{result:@next, operation:Move{objects:Take{objects:Zone(_{scope:Players{zone:Library, players:One($target_player_or_opponent)}, kind:Card, filter:Any}), count:Constant(1), from:Top}, destination:Exile{visibility:FaceDown, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}] */
+instructions_duplicate_library_perpetual_exile ::= "choose" target_player_or_opponent "." "conjure" conjure_singular_amount "duplicate" "of" "the" "top" "card" "of" "their" "library" "into" "your" "hand" "." "it" "perpetually" conjured_perpetual_changes "then" "they" "exile" "the" "top" "card" "of" "their" "library" "face" "down"
 
 /* The mixed target alternatives each retain their own target scope. */
 /* @sem ModeSelection::ModeSelection{count:ModeCount{minimum:Constant(1), maximum:Constant(1)}, options:[@scope(Mode::Mode{announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:DuplicateCounters{from:CounterSource::On(Objects(One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:Any}), index:0}))), to:Objects(One(Target{slot:0, index:0})), copies:One}}]}, weight:1}), @scope(Mode::Mode{announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:DuplicateCounters{from:CounterSource::On(Players(One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Player, count:Exactly(Constant(1)), filter:Any, players:All}), index:0}))), to:Players(One(Target{slot:0, index:0})), copies:One}}]}, weight:1})], rules:ModeRules{repetition:OnceEach, availability:Any, targets:MayShare, acceptance:Required}, mechanism:ModeMechanism::Implied} */
@@ -9378,13 +9334,11 @@ choice_named_nonbasic_land ::= "nonbasic" "land" "type"
 /* @sem ValueKind::PermanentType */
 choice_named_permanent ::= "permanent" "type"
 
-/* @sem Operation::ChooseValue{choosers:One(AbilityController), kind:CardType, terms:_{count:Exactly(Constant(1)), options:[$choice_triple_card_type, $choice_triple_card_type_2, $choice_triple_card_type_3]}} */
-choose_card_types_three ::= "choose" choice_triple_card_type "," choice_triple_card_type "," "or" choice_triple_card_type
+/* @sem Operation::ChooseValue{choosers:One(AbilityController), kind:CardType, terms:_{count:Exactly(Constant(1)), options:[$choice_card_type, $choice_card_type_2, $choice_card_type_3]}} */
+choose_card_types_three ::= "choose" choice_card_type "," choice_card_type "," "or" choice_card_type
 
-choice_triple_card_type ::= choice_card_type_artifact | choice_card_type_creature | choice_card_type_land | choice_card_type_enchantment | choice_card_type_instant | choice_card_type_sorcery | choice_card_type_planeswalker | choice_card_type_battle
-
-/* @sem Operation::ChooseValue{choosers:One(AbilityController), kind:Player, terms:_{options:[Players($replacement_event_player)], secret:true, count:Exactly(Constant(1))}} */
-choose_secret_player ::= "secretly" "choose" replacement_event_player
+/* @sem Operation::ChooseValue{choosers:One(AbilityController), kind:Player, terms:_{options:[Players($a_player_or_opponent)], secret:true, count:Exactly(Constant(1))}} */
+choose_secret_player ::= "secretly" "choose" a_player_or_opponent
 
 /* @sem Operation::ChooseValue{choosers:One(AbilityController), kind:CreatureType, terms:_{options:[$choice_creature_type, $choice_creature_type_2, $choice_creature_type_3], secret:true, count:Exactly(Constant(1))}} */
 choose_secret_creature_types_three ::= "secretly" "choose" choice_creature_type "," choice_creature_type "," "or" choice_creature_type
@@ -9528,8 +9482,8 @@ instructions_optional_attach_delayed_unattach ::= "you" "may" "attach" "an" subt
 
 /* The resolution-count callback announces its own targets, independently of
    the enclosing ability and the preceding instructions. */
-/* @sem Instruction::[If{condition:Compare{left:TimesResolvedThisTurn, test:Compare{comparison:Equal, value:$resolution_ordinal}}, then:@reflexive(Program::Program{instructions:[Effect{result:@next, operation:ReflexiveTrigger{announcement:@announcement, body:Program{instructions:$conjoined}}}]}), otherwise:Program{}}] */
-resolution_count_callback ::= "when" "this" "ability" "resolves" "for" "the" resolution_ordinal "time" "this" "turn" "," conjoined
+/* @sem Instruction::[If{condition:Compare{left:TimesResolvedThisTurn, test:Compare{comparison:Equal, value:$spell_ordinal}}, then:@reflexive(Program::Program{instructions:[Effect{result:@next, operation:ReflexiveTrigger{announcement:@announcement, body:Program{instructions:$conjoined}}}]}), otherwise:Program{}}] */
+resolution_count_callback ::= "when" "this" "ability" "resolves" "for" "the" spell_ordinal "time" "this" "turn" "," conjoined
 
 /* Scope the exile producer and its delayed return together, across an intervening copy effect. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:Move{objects:One($target_permanent), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:$controlled_subtypes_copy_target_until_end}, Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:EndStepBegins, players:All}, start:Immediately, body:Program{instructions:[Effect{result:@next, operation:Move{objects:@exile_followup(InZone{objects:One(Result{result:@back(4), phase:After, index:0}), zone:Exile}), destination:Battlefield{controller:Owner, arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}]}}}]} */
@@ -9801,8 +9755,8 @@ spell_named_damage ::= SELF_NAME "deals" number "damage" "to" recipients
 
 /* linked_top_target is shared as target_owner_player. */
 
-/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:Take{objects:Zone{scope:Players{zone:Library, players:One($target_owner_player)}, kind:Card, filter:Any}, count:Constant(1), from:Top}, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, ...$linked_single_play_spending] */
-linked_top_exile_play ::= "exile" "the" "top" "card" "of" target_owner_player "library" "." linked_single_play_spending
+/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:Take{objects:Zone{scope:Players{zone:Library, players:One($target_possessive)}, kind:Card, filter:Any}, count:Constant(1), from:Top}, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, ...$linked_single_play_spending] */
+linked_top_exile_play ::= "exile" "the" "top" "card" "of" target_possessive "library" "." linked_single_play_spending
 
 /* Only paired with the singular exile producer above. */
 /* @sem Instruction::[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:One(Result{result:@marked, phase:After, index:0}), origins:CardPlayOrigins([Exile]), action:Either, filter:Any, terms:Some(_{cost:Normal, spend_as:AnyType})})], duration:WhileExiled(Result{result:@marked, phase:After, index:0}), evaluation:LiveObjects}}] */
@@ -9837,9 +9791,8 @@ source_tapped_target_counter_program ::= source_tapped_target_untap_rule "," "an
 /* @sem Ability::Spell{announcement:@announcement, body:Program{instructions:[...$instructions, Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:KeywordAction::Epic}}]}} */
 shared_spell_epic ::= instructions "." NEWLINE "epic"
 
-spell_epic ::= shared_spell_epic
-/* @sem Ability::@contextual_reminder($spell_epic, $epic_explanation) */
-spell_epic_reminded ::= spell_epic "(" epic_explanation ")"
+/* @sem Ability::@contextual_reminder($shared_spell_epic, $epic_explanation) */
+spell_epic_reminded ::= shared_spell_epic "(" epic_explanation ")"
 epic_explanation ::= epic_without_targets | epic_with_targets
 /* @sem String::'EpicWithoutTargets' */
 epic_without_targets ::= epic_rule
@@ -9968,10 +9921,8 @@ target_counter_grant ::= target_counter_duration "," "it" "has" '"' counter_gran
 target_counter_duration ::= "for" "as" "long" "as" "that" "creature" "has" "a" counter_kind "counter" "on" "it"
 
 /* The choice and the duplicate have distinct receipts; the test and grant both use the conjured arrival. */
-/* @sem Instruction::[Effect{result:@next, operation:ChooseValue(_{choosers:One(AbilityController), kind:Object, terms:_{options:[Filter(InZone(Players{zone:Graveyard, players:One(AbilityController)}))], count:Exactly(Constant(1)), secret:true}})}, Effect{result:@next, operation:Conjure{actor:One(AbilityController), card:Duplicate(One(Result{result:@prior, phase:After, index:0})), count:Constant(1), destination:Hand{}}}, If{condition:ObjectMatches{object:Result{result:@last_result, phase:After, index:0}, filter:Not($duplicate_negative_card_type)}, then:_{instructions:[Effect{result:@next, operation:CreatePerpetualEffect{objects:One(Result{result:@prior, phase:After, index:0}), changes:[GrantKeyword($keyword_name)]}}]}, otherwise:_{}}] */
-instructions_secret_graveyard_duplicate ::= "secretly" "choose" "a" "card" "in" "your" "graveyard" "and" "conjure" "a" "duplicate" "of" "it" "into" "your" "hand" "." "if" "the" "duplicate" "isn't" "a" duplicate_negative_card_type "card" "," "it" "perpetually" "gains" keyword_name
-
-duplicate_negative_card_type ::= noun_land | noun_creature | noun_planeswalker | noun_battle
+/* @sem Instruction::[Effect{result:@next, operation:ChooseValue(_{choosers:One(AbilityController), kind:Object, terms:_{options:[Filter(InZone(Players{zone:Graveyard, players:One(AbilityController)}))], count:Exactly(Constant(1)), secret:true}})}, Effect{result:@next, operation:Conjure{actor:One(AbilityController), card:Duplicate(One(Result{result:@prior, phase:After, index:0})), count:Constant(1), destination:Hand{}}}, If{condition:ObjectMatches{object:Result{result:@last_result, phase:After, index:0}, filter:Not($consonant_permanent_type)}, then:_{instructions:[Effect{result:@next, operation:CreatePerpetualEffect{objects:One(Result{result:@prior, phase:After, index:0}), changes:[GrantKeyword($keyword_name)]}}]}, otherwise:_{}}] */
+instructions_secret_graveyard_duplicate ::= "secretly" "choose" "a" "card" "in" "your" "graveyard" "and" "conjure" "a" "duplicate" "of" "it" "into" "your" "hand" "." "if" "the" "duplicate" "isn't" "a" consonant_permanent_type "card" "," "it" "perpetually" "gains" keyword_name
 
 /* @sem %trigger_instructions($event_clause, $instructions_secret_graveyard_duplicate) */
 triggered_secret_graveyard_duplicate ::= event_clause "," instructions_secret_graveyard_duplicate "."
@@ -10438,10 +10389,8 @@ activated_then_hand_exile ::= cost ":" clause_before_then "," "then" hand_exile_
 instructions_copy_enchanted_card_paid_followup ::= "copy" "the" "enchanted" "instant" "card" "." "you" "may" "cast" "the" "copy" "without" "paying" "its" "mana" "cost" "." "if" "you" "do" "," exile_objects "and" attach_aura_graveyard_card
 
 /* The host is selected on resolution in any graveyard. */
-/* @sem Operation::WithSelections{steps:[_{binding:0, chooser:Players(One(AbilityController)), objects:Zone{scope:Players{zone:Graveyard, players:All}, kind:Card, filter:$aura_graveyard_filter}, count:Exactly(Constant(1)), constraints:[]}], action:AttachEach{actor:One(AbilityController), attachments:One(Source), hosts:Objects(Prepared(0)), each_host:false}} */
-attach_aura_graveyard_card ::= "attach" "this" "Aura" "to" "another" aura_graveyard_filter "card" "in" "a" "graveyard"
-
-aura_graveyard_filter ::= spell_instant | spell_sorcery | filter_phrase
+/* @sem Operation::WithSelections{steps:[_{binding:0, chooser:Players(One(AbilityController)), objects:Zone{scope:Players{zone:Graveyard, players:All}, kind:Card, filter:$object_or_spell_kind}, count:Exactly(Constant(1)), constraints:[]}], action:AttachEach{actor:One(AbilityController), attachments:One(Source), hosts:Objects(Prepared(0)), each_host:false}} */
+attach_aura_graveyard_card ::= "attach" "this" "Aura" "to" "another" object_or_spell_kind "card" "in" "a" "graveyard"
 
 /* The discard payment and its success branch share the enclosing attachment context. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:EventSubject, cost:_{parts:[$cost_discard_random]}, optional:true}}, If{condition:PaymentChosen(@last_result), then:_{instructions:[Effect{result:@next, operation:SetTapped{objects:One(EventSubject)}}]}, otherwise:_{}}]} */
@@ -10832,15 +10781,15 @@ clause_player_gains_control_untaps ::= "the" attacking_player "gains" "control" 
 instructions_observed_hand_exile_condition ::= player_ref "reveals" "their" "hand" "." "you" "may" "choose" "a" adjective_nontype "card" "from" "it" "." "if" "you" "do" "," "that" "player" "exiles" "that" "card" "." "if" exiled_kind "card" "is" "exiled" "this" "way" "," instructions
 
 /* These nouns take the article a in both choice positions. */
-secret_choice_noun ::= noun_creature | noun_land | noun_planeswalker
+creature_land_or_planeswalker ::= noun_creature | noun_land | noun_planeswalker
 
 /* The two secret selections describe the same kind of object, with different controllers. */
-/* @sem ObjectFilter::@agree($secret_choice_noun, $secret_choice_noun_2) */
-secret_opposite_control_pair ::= secret_choice_noun "they" "control" "and" "a" secret_choice_noun "they" "don't" "control"
+/* @sem ObjectFilter::@agree($creature_land_or_planeswalker, $creature_land_or_planeswalker_2) */
+secret_opposite_control_pair ::= creature_land_or_planeswalker "they" "control" "and" "a" creature_land_or_planeswalker "they" "don't" "control"
 
 /* Keep the chosen-object consumer in the same scope as both secret producers. */
-/* @sem Instruction::[ForEachPlayer{players:$players_singular, binding:0, body:_{instructions:[Effect{result:@next, operation:ChooseValue(_{choosers:One(Bound(0)), kind:Object, terms:_{options:[Objects(Zone(_{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([@agree($secret_opposite_control_pair, $secret_choice_noun), ControlledBy(One(Bound(0)))])}))], count:Exactly(Constant(1)), secret:true}})}]}}, ForEachPlayer{players:$players_singular, binding:0, body:_{instructions:[Effect{result:@next, operation:ChooseValue(_{choosers:One(Bound(0)), kind:Object, terms:_{options:[Objects(Zone(_{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([@agree($secret_opposite_control_pair, $secret_choice_noun), ControlledBy(OthersThan(Bound(0)))])}))], count:Exactly(Constant(1)), secret:true}})}]}}, Effect{result:@next, operation:RevealChoices{kind:Object}}, Effect{result:@next, operation:Destroy{objects:Zone(_{scope:Shared(Battlefield), kind:Permanent, filter:InSet(Earlier{what:Selected})}), regeneration:true}}] */
-instructions_secret_opposite_choices_destroy ::= players_singular "secretly" "chooses" "a" secret_opposite_control_pair "." "then" "those" "choices" "are" "revealed" "." "destroy" "each" secret_choice_noun "chosen" "this" "way"
+/* @sem Instruction::[ForEachPlayer{players:$players_singular, binding:0, body:_{instructions:[Effect{result:@next, operation:ChooseValue(_{choosers:One(Bound(0)), kind:Object, terms:_{options:[Objects(Zone(_{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([@agree($secret_opposite_control_pair, $creature_land_or_planeswalker), ControlledBy(One(Bound(0)))])}))], count:Exactly(Constant(1)), secret:true}})}]}}, ForEachPlayer{players:$players_singular, binding:0, body:_{instructions:[Effect{result:@next, operation:ChooseValue(_{choosers:One(Bound(0)), kind:Object, terms:_{options:[Objects(Zone(_{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([@agree($secret_opposite_control_pair, $creature_land_or_planeswalker), ControlledBy(OthersThan(Bound(0)))])}))], count:Exactly(Constant(1)), secret:true}})}]}}, Effect{result:@next, operation:RevealChoices{kind:Object}}, Effect{result:@next, operation:Destroy{objects:Zone(_{scope:Shared(Battlefield), kind:Permanent, filter:InSet(Earlier{what:Selected})}), regeneration:true}}] */
+instructions_secret_opposite_choices_destroy ::= players_singular "secretly" "chooses" "a" secret_opposite_control_pair "." "then" "those" "choices" "are" "revealed" "." "destroy" "each" creature_land_or_planeswalker "chosen" "this" "way"
 
 /* The creature is the arrival of this specific graveyard move; both later
    effects refer to that same arrival, including the replacement duration. */
@@ -10988,10 +10937,8 @@ triggered_exile_other_or_graveyard_modes ::= event_clause "," exile_other_perman
 destroy_event_subject ::= "destroy" "it"
 
 /* The controller chooses a host and the attach action consumes that choice. */
-/* @sem Instruction::Optional{decider:ControllerOf(EventSubject), body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:ControllerOf(EventSubject), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$attachment_choice_noun}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Attach{attachments:One(Source), host:Result{result:@prior, phase:After, index:0}}}]}} */
-event_land_controller_attach_choice ::= "that" "land's" "controller" "may" "attach" "this" "Aura" "to" "a" attachment_choice_noun "of" "their" "choice"
-
-attachment_choice_noun ::= noun_land | noun_creature | noun_planeswalker
+/* @sem Instruction::Optional{decider:ControllerOf(EventSubject), body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:ControllerOf(EventSubject), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$creature_land_or_planeswalker}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Attach{attachments:One(Source), host:Result{result:@prior, phase:After, index:0}}}]}} */
+event_land_controller_attach_choice ::= "that" "land's" "controller" "may" "attach" "this" "Aura" "to" "a" creature_land_or_planeswalker "of" "their" "choice"
 
 /* Each target's current controller independently decides whether to pay. */
 /* @sem Instruction::ForEachObject{objects:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:PerPlayer{players:OpponentsOf(AbilityController), each:UpTo(Constant(1))}, filter:@or($noun, $noun_2)})), binding:0, body:_{instructions:[ForEachPlayer{players:One(ControllerOf(Bound(0))), binding:0, body:_{instructions:[Effect{result:@next, operation:PayCost{player:Bound(0), cost:_{parts:[Move{selections:[_{objects:One(Bound(0))}], destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}}]}, optional:true}}]}}]}} */
@@ -11126,13 +11073,13 @@ fronted_exile_card_permission ::= fronted_permission_duration "," "you" "may" "p
 
 /* Keep the library owner, exile destination, and permission receipt in one
    producer-consumer scope. The two permission forms share the producer. */
-/* @sem ObjectSet::LibraryTops($pilot_library_players) */
-pilot_library_tops ::= "the" "top" "card" "of" pilot_library_players "library"
+/* @sem ObjectSet::LibraryTops($possessive_loop_players) */
+pilot_library_tops ::= "the" "top" "card" "of" possessive_loop_players "library"
 
 /* @sem PlayerSet::All */
 pilot_library_all ::= "each" "player's"
 
-pilot_library_players ::= hand_size_opponents | pilot_library_all
+possessive_loop_players ::= hand_size_opponents | pilot_library_all
 
 /* @sem Instruction::[Effect{result:@mark, operation:Move{objects:$pilot_library_tops, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:Transition{result:@marked, phase:After}, origins:CardPlayOrigins([Exile]), action:Either, filter:Any, terms:Some(_{cost:Normal, spend_as:AnyColor})})], duration:WhileAnyExiled(Transition{result:@marked, phase:After}), evaluation:LiveObjects}}] */
 pilot_exile_library_play ::= "exile" pilot_library_tops "." "you" "may" "play" "those" "cards" "for" "as" "long" "as" "they" "remain" "exiled" "." "if" "you" "cast" "a" "spell" "this" "way" "," "you" "may" "spend" "mana" "as" "though" "it" "were" "mana" "of" "any" "color" "to" "cast" "it"
@@ -11370,8 +11317,8 @@ sacrifice_controlled_population ::= players_singular "sacrifices" affected "they
 return_other_personal_graveyard ::= players_singular "returns" "all" filter_phrase "cards" "from" "their" "graveyard" "that" "weren't" "put" "there" "this" "way" "to" "the" "battlefield"
 
 /* Draw and life changes sharing a single value computed at resolution. */
-/* @sem Instruction::[Effect{result:@mark, operation:BindValue{value:$draw_life_defined_value}}, Effect{result:@next, operation:Draw{players:One(AbilityController), amount:BoundValue(@marked)}}, Effect{result:@next, operation:$bound_draw_life_change}] */
-instructions_draw_and_bound_life ::= "you" "draw" "X" "cards" "and" bound_draw_life_change "," "where" "X" "is" draw_life_defined_value
+/* @sem Instruction::[Effect{result:@mark, operation:BindValue{value:$value_colors_among_controlled_and_cast}}, Effect{result:@next, operation:Draw{players:One(AbilityController), amount:BoundValue(@marked)}}, Effect{result:@next, operation:$bound_draw_life_change}] */
+instructions_draw_and_bound_life ::= "you" "draw" "X" "cards" "and" bound_draw_life_change "," "where" "X" "is" value_colors_among_controlled_and_cast
 
 /* @sem Operation::GainLife{players:One(AbilityController), amount:BoundValue(@marked)} */
 bound_draw_life_gain ::= "gain" "X" "life"
@@ -11401,8 +11348,8 @@ instructions_players_roll_die ::= players_singular shared_singular_die_action
 /* @sem %each_player($players_attacked_by_ref_this_turn, $bound_player_game_outcome) */
 clause_attacked_players_bound_action ::= players_attacked_by_ref_this_turn bound_player_game_outcome
 
-/* @sem Operation::@apply(PlayerSet::One(PlayerRef::Bound(0)), $qualified_opponent_action) */
-bound_player_game_outcome ::= qualified_opponent_action
+/* @sem Operation::@apply(PlayerSet::One(PlayerRef::Bound(0)), $game_result_third) */
+bound_player_game_outcome ::= game_result_third
 
 /* The bound player owns the graveyard and controls the arriving cards. */
 /* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(Bound(0))}, kind:Card, filter:$filter_phrase} */
@@ -11428,10 +11375,10 @@ bound_controlled_taps ::= "taps" "all" filter_plural "they" "control"
 /* @sem PlayerSet::Intersection([OpponentsOf(AbilityController), Matching{binding:0, condition:Not(Compare{left:CountObjects(Zone{scope:Players{zone:Battlefield, players:One(Bound(0))}, kind:Permanent, filter:$filter_phrase}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}})}]) */
 players_opponents_not_controlling ::= "each" "opponent" "who" "doesn't" "control" "a" filter_phrase
 
-/* @sem Instruction::[ForEachPlayer{players:$players_opponents_not_controlling, binding:0, body:Program{instructions:[Effect{result:@next, operation:@apply(PlayerSet::One(PlayerRef::Bound(0)), $qualified_opponent_action)}]}}] */
-clause_qualified_opponent_action ::= players_opponents_not_controlling qualified_opponent_action
+/* @sem Instruction::[ForEachPlayer{players:$players_opponents_not_controlling, binding:0, body:Program{instructions:[Effect{result:@next, operation:@apply(PlayerSet::One(PlayerRef::Bound(0)), $game_result_third)}]}}] */
+clause_qualified_opponent_action ::= players_opponents_not_controlling game_result_third
 
-qualified_opponent_action ::= lose_game_third | win_game_third
+game_result_third ::= lose_game_third | win_game_third
 
 /* The result count belongs to the roll immediately preceding token creation. */
 /* @sem Instruction::[Effect{result:@next, operation:$roll_six_sided_dice}, Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:$dice_parity_count, words:CreatingEffect, recipe:$token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}] */
@@ -11590,8 +11537,8 @@ temporary_cancel_then_action ::= duration "," "if" temporary_cancel_event "," te
 
 temporary_cancel_event ::= temporary_planar_die_event | replacement_player_draw_event | temporary_draw_event
 
-/* @sem ReplacementEvent::Player{event:PlaneswalkByDie, players:$replacement_event_player} */
-temporary_planar_die_event ::= replacement_event_player "would" "planeswalk" "as" "a" "result" "of" "rolling" "the" "planar" "die"
+/* @sem ReplacementEvent::Player{event:PlaneswalkByDie, players:$a_player_or_opponent} */
+temporary_planar_die_event ::= a_player_or_opponent "would" "planeswalk" "as" "a" "result" "of" "rolling" "the" "planar" "die"
 
 temporary_replacement_action ::= temporary_chaos_action | operation
 
@@ -11658,8 +11605,8 @@ planar_reveal_many_walk ::= count_plural "plane" "cards" "." "simultaneously" "p
 planar_reveal_one_chaos ::= "a" "plane" "card" "." "chaos" "ensues" "on" "that" "plane" "." "then" "put" "all" "cards" "revealed" "this" "way" "on" "the" "bottom" "of" "your" "planar" "deck" "in" "any" "order"
 
 /* This amount is used only with the enclosing casting discard above. */
-/* @sem Operation::DealDamage{source:$object_ref, recipients:Objects($affected), amount:Aggregate{objects:CostObjects{payment:Casting{ability:0}, component:[0], view:Performed, phase:After}, property:$mana_value_power_or_toughness, aggregation:Sum}, preventable:true, additional:[]} */
-casting_discard_total_damage ::= object_ref "deals" "damage" "equal" "to" "the" "total" mana_value_power_or_toughness "of" "the" "discarded" "cards" "to" affected
+/* @sem Operation::DealDamage{source:$object_ref, recipients:Objects($affected), amount:Aggregate{objects:CostObjects{payment:Casting{ability:0}, component:[0], view:Performed, phase:After}, property:$power_toughness_or_mana_value, aggregation:Sum}, preventable:true, additional:[]} */
+casting_discard_total_damage ::= object_ref "deals" "damage" "equal" "to" "the" "total" power_toughness_or_mana_value "of" "the" "discarded" "cards" "to" affected
 
 /* The chosen opponent remains the actor of the following instruction. */
 /* @sem Instruction::[Effect{result:@next, operation:$choose_opponent}, Effect{result:@next, operation:@apply(PlayerSet::One(Chosen), $sacrifice_choice_third_plain)}] */
@@ -11925,8 +11872,8 @@ casting_exile_return_conditional_counter ::= casting_exile_return_creature "." c
 line_casting_exile_return_counter ::= "as" "an" "additional" "cost" "to" "cast" "this" "spell" "," casting_exile_controlled_creature "." NEWLINE casting_exile_return_conditional_counter
 
 /* The target and the life-loss history refer to the same announced player. */
-/* @sem Instruction::[Effect{result:@next, operation:LoseLife{players:One($target_opponent_or_player), amount:EventHistory{event:Player{event:LosesLife, players:One(Target{slot:@last_slot, index:0})}, window:ThisTurn, measure:TotalAmount}}}] */
-clause_target_loses_own_history ::= target_opponent_or_player "loses" "life" "equal" "to" "the" "amount" "of" "life" "they" "lost" "this" "turn"
+/* @sem Instruction::[Effect{result:@next, operation:LoseLife{players:One($target_player_or_opponent), amount:EventHistory{event:Player{event:LosesLife, players:One(Target{slot:@last_slot, index:0})}, window:ThisTurn, measure:TotalAmount}}}] */
+clause_target_loses_own_history ::= target_player_or_opponent "loses" "life" "equal" "to" "the" "amount" "of" "life" "they" "lost" "this" "turn"
 
 /* @sem Instruction::[Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:$life_gained_bound}}] */
 clause_you_gain_own_history ::= "you" "gain" "life" "equal" "to" life_gained_bound
@@ -12024,8 +11971,8 @@ dice_keyword_row ::= "•" number "—" "↓" keyword_name
 
 /* A choice of one of two cards and its complementary movement share the
    original selection, even after the chosen card changes zones. */
-/* @sem Instruction::[Effect{result:@mark, operation:ChooseObjects{player:$target_opponent_or_player, objects:Matching{objects:Take{objects:Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(2), from:Top}, filter:Any}, count:AsManyAsCan(Constant(1)), constraints:[]}}, Effect{result:@next, operation:Move{objects:Selected(@marked), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:Move{objects:Unselected(@marked), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
-choice_graveyard_pair_exile ::= target_opponent_or_player "chooses" "one" "of" "the" "top" "two" "cards" "of" "your" "graveyard" "." "exile" "that" "card" "and" "put" "the" "other" "one" "into" "your" "hand"
+/* @sem Instruction::[Effect{result:@mark, operation:ChooseObjects{player:$target_player_or_opponent, objects:Matching{objects:Take{objects:Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(2), from:Top}, filter:Any}, count:AsManyAsCan(Constant(1)), constraints:[]}}, Effect{result:@next, operation:Move{objects:Selected(@marked), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:Move{objects:Unselected(@marked), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
+choice_graveyard_pair_exile ::= target_player_or_opponent "chooses" "one" "of" "the" "top" "two" "cards" "of" "your" "graveyard" "." "exile" "that" "card" "and" "put" "the" "other" "one" "into" "your" "hand"
 
 /* @sem %activate_instructions($cost, $choice_graveyard_pair_exile) */
 activated_graveyard_pair_exile ::= cost ":" choice_graveyard_pair_exile "."
@@ -12122,10 +12069,8 @@ instructions_exile_each_player_cloak ::= clause_exile_each_player_target "." "fo
 discard_one_by_players ::= players_singular "discards" "a" "card"
 
 /* A replaced discard to an unrevealed hidden zone has no defined characteristics. */
-/* @sem Operation::LoseLife{players:Intersection([$players_singular, Matching{binding:0, condition:Not(Compare{left:CountObjects(Matching{objects:MovedBy{result:@marked, phase:After, player:Bound(0)}, filter:AllOf([HasDefinedCharacteristics, $nontype_adjective_or_filter])}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}})}]), amount:$value} */
-discard_receipt_missing_life ::= players_singular "who" "didn't" "discard" "a" nontype_adjective_or_filter "card" "this" "way" "loses" value "life"
-
-nontype_adjective_or_filter ::= adjective_nontype | filter_phrase
+/* @sem Operation::LoseLife{players:Intersection([$players_singular, Matching{binding:0, condition:Not(Compare{left:CountObjects(Matching{objects:MovedBy{result:@marked, phase:After, player:Bound(0)}, filter:AllOf([HasDefinedCharacteristics, $filter_or_nontype_adjective])}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}})}]), amount:$value} */
+discard_receipt_missing_life ::= players_singular "who" "didn't" "discard" "a" filter_or_nontype_adjective "card" "this" "way" "loses" value "life"
 
 /* @sem Instruction::[Effect{result:@mark, operation:$discard_one_by_players}, Effect{result:@next, operation:$discard_receipt_missing_life}] */
 instructions_discard_missing_life ::= discard_one_by_players "." "then" discard_receipt_missing_life
@@ -12352,10 +12297,8 @@ target_player_draw_mode ::= target_player "draws" card_count
 target_player_graveyard_return_mode ::= target_player "returns" "an" target_player_graveyard_types "card" "from" "their" "graveyard" "to" "their" "hand"
 
 /* An article scopes the first type; all three card types remain operands. */
-/* @sem ObjectFilter::AnyOf([$artifact_enchantment_or_instant, $card_word, $card_word_2]) */
-target_player_graveyard_types ::= artifact_enchantment_or_instant "," card_word "," "or" card_word
-
-artifact_enchantment_or_instant ::= noun_artifact | noun_enchantment | spell_instant
+/* @sem ObjectFilter::AnyOf([$spell_type_after_an, $card_word, $card_word_2]) */
+target_player_graveyard_types ::= spell_type_after_an "," card_word "," "or" card_word
 
 /* The optional choice and its arrival state stay together across sentence joins. */
 /* @sem Instruction::[Optional{decider:AbilityController, body:_{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone(_{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:AllOf([$filter_phrase, Property{property:ManaValue, test:NumberTest::Compare{comparison:LessOrEqual, value:$value}}])}), count:AsManyAsCan($counter_amount)}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:true, counters:[], states:[Attacking{}, ChangesUntil{changes:$static_changes, duration:$duration}]}}, qualifiers:[]}}]}}] */
@@ -12692,8 +12635,6 @@ random_exile_cleanup_hand ::= "hand"
 /* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[Move{selections:[_{objects:One($current_card_ref)}], destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}}]}, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:Move{objects:@zone_members(ObjectSet::Zone{scope:Shared(Exile), kind:Card, filter:AllOf([Not(SameObject(Query{objects:CostObjects{payment:Resolution(@marked), component:[0], view:Performed, phase:After}, index:0})), ExiledWith($object_ref)])}), destination:$linked_other_destination, qualifiers:[]}}]}, otherwise:Program{}}] */
 instructions_optional_exile_linked_other ::= "you" "may" "exile" current_card_ref "." "if" "you" "do" "," "return" "each" "other" "card" "exiled" "with" object_ref linked_other_destination
 
-linked_other_destination ::= linked_other_graveyard | linked_other_hand
-
 /* @sem MovementDestination::OwnersGraveyard(CardArrival{counters:[], states:[]}) */
 linked_other_graveyard ::= "to" "its" "owner's" "graveyard"
 
@@ -13005,8 +12946,8 @@ shared_sacrifice_declined_program ::= players_singular "may" "sacrifice" "a" "pe
 /* @sem Operation::ChooseObjects{player:AbilityController, objects:$exile_linked_population, count:AsManyAsCan(Constant(1)), constraints:[AtRandom]} */
 choose_linked_single_random ::= "choose" "a" "card" "at" "random" exile_linked_population
 
-/* @sem Instruction::[Effect{result:@next, operation:$choose_linked_single_random}, Effect{result:@next, operation:Move{objects:InZone{objects:One(Result{result:@prior, phase:After, index:0}), zone:Exile}, destination:$draft_single_destination, qualifiers:[]}}] */
-instructions_choose_linked_random_put ::= choose_linked_single_random "and" "put" "it" draft_single_destination
+/* @sem Instruction::[Effect{result:@next, operation:$choose_linked_single_random}, Effect{result:@next, operation:Move{objects:InZone{objects:One(Result{result:@prior, phase:After, index:0}), zone:Exile}, destination:$battlefield_tapped_or_not, qualifiers:[]}}] */
+instructions_choose_linked_random_put ::= choose_linked_single_random "and" "put" "it" battlefield_tapped_or_not
 
 /* The previously named player chooses the permanent; its owner receives it. */
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:@that_player, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_phrase}, count:AsManyAsCan($counter_amount)}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
@@ -13099,8 +13040,8 @@ chosen_opponent_control_sentence ::= choose_opponent_of_yours "." "that" "player
 choose_opponent_of_yours ::= "choose" "one" "of" "your" "opponents"
 
 /* The repeated description must name the same sole target population. */
-/* @sem Ability::Triggered{event:Spell{event:Cast, players:One(AbilityController), spells:AllOf([$single_controlled_target_cast_intro, TargetsAny(Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([@agree($controlled_target_kind_pair, $controlled_target_kind_pair_2), ControlledBy(One(AbilityController))])}))])}, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:$token_copy_single, words:CreatingEffect, recipe:Copy{object:SoleTargetOf(EventSubject), exceptions:[$copy_not_legendary]}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}} */
-triggered_single_controlled_target_copy ::= "whenever" single_controlled_target_cast_intro controlled_target_kind_pair "you" "control" "," "create" token_copy_single "that" controlled_target_kind_pair "," "except" copy_not_legendary "."
+/* @sem Ability::Triggered{event:Spell{event:Cast, players:One(AbilityController), spells:AllOf([$single_controlled_target_cast_intro, TargetsAny(Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([@agree($graveyard_card_type_union, $graveyard_card_type_union_2), ControlledBy(One(AbilityController))])}))])}, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:$token_copy_single, words:CreatingEffect, recipe:Copy{object:SoleTargetOf(EventSubject), exceptions:[$copy_not_legendary]}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}} */
+triggered_single_controlled_target_copy ::= "whenever" single_controlled_target_cast_intro graveyard_card_type_union "you" "control" "," "create" token_copy_single "that" graveyard_card_type_union "," "except" copy_not_legendary "."
 
 /* A fresh activation frame makes the two fighter slots local to this ability.
    The opponent both chooses and controls the second target. */
@@ -13229,15 +13170,13 @@ clause_walked_player_copy ::= return_walking_players bound_player_copy_controlle
 
 /* Keep the exile receipt and its delayed consumer in one scope; the intervening
    investigate is independent of the exile result. */
-/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:$objects_targets_plain, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:$exile_return_investigate}, Effect{result:@next, operation:CreateDelayedTrigger{event:$delayed_move_end_event, start:Immediately, body:Program{instructions:[Effect{result:@next, operation:Move{objects:InZone{objects:Transition{result:@marked, phase:After}, zone:Exile}, destination:$exile_return_arrival, qualifiers:[]}}]}}}] */
-instructions_exile_investigate_delayed_return ::= "exile" objects_targets_plain "," "then" exile_return_investigate "." "return" "the" "exiled" "cards" "to" "the" "battlefield" exile_return_arrival "at" delayed_move_end_event
+/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:$objects_targets_plain, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:$exile_return_investigate}, Effect{result:@next, operation:CreateDelayedTrigger{event:$delayed_move_end_event, start:Immediately, body:Program{instructions:[Effect{result:@next, operation:Move{objects:InZone{objects:Transition{result:@marked, phase:After}, zone:Exile}, destination:$exile_return_owner_arrival, qualifiers:[]}}]}}}] */
+instructions_exile_investigate_delayed_return ::= "exile" objects_targets_plain "," "then" exile_return_investigate "." "return" "the" "exiled" "cards" "to" "the" "battlefield" exile_return_owner_arrival "at" delayed_move_end_event
 
 exile_return_investigate ::= investigate_once | investigate_twice | investigate_number_times
 
 /* @sem MovementDestination::Battlefield{controller:Owner, arrival:BattlefieldArrival{tapped:true, counters:[], states:[]}} */
 exile_return_owner_arrival ::= "tapped" "under" "their" "owners'" "control"
-
-exile_return_arrival ::= exile_return_owner_arrival
 
 repeat_operation_followup ::= repeat_coin_loss | repeat_optional_payment | repeat_controller_draw_choice
 
@@ -13344,8 +13283,8 @@ instructions_each_player_destroy_controlled ::= "for" "each" "player" "," "destr
 instructions_damage_hand_perpetual_excess ::= excess_damage_producer "." "choose" "a" filter_phrase "card" "in" "your" "hand" "." "it" "perpetually" "gets" "+" "X" "/" "+" "X" "," "where" "X" "is" "the" "amount" "of" "excess" "damage" "dealt" "this" "way"
 
 /* Keep the mill and all its receipt tests together so every test names the same producer. */
-/* @sem Instruction::[Effect{result:@mark, operation:Mill{players:One(AbilityController), amount:$card_count}}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$mill_card_is_filter}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:$clause}, otherwise:Program{}}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$mill_card_is_filter_2}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:$clause_2}, otherwise:Program{}}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$mill_card_is_filter_3}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:$clause_3}, otherwise:Program{}}] */
-instructions_mill_three_matching ::= "mill" card_count "." "if" mill_card_is_filter "," clause "." "if" mill_card_is_filter "," clause "." "if" mill_card_is_filter "," clause
+/* @sem Instruction::[Effect{result:@mark, operation:Mill{players:One(AbilityController), amount:$card_count}}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$mill_matching_single}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:$clause}, otherwise:Program{}}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$mill_matching_single_2}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:$clause_2}, otherwise:Program{}}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$mill_matching_single_3}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:$clause_3}, otherwise:Program{}}] */
+instructions_mill_three_matching ::= "mill" card_count "." "if" mill_matching_single "," clause "." "if" mill_matching_single "," clause "." "if" mill_matching_single "," clause
 
 /* @sem ObjectFilter::$filter_phrase */
 mill_matching_single ::= "a" filter_phrase "card" "is" "milled" "this" "way"
@@ -13464,8 +13403,8 @@ all_card_type_domain ::= "for" "each" "card" "type"
 /* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:ObjectFilter::Any} */
 graveyard_card_of_that_type ::= "up" "to" "one" "card" "of" "that" "type" "from" "your" "graveyard" /* @prefer always */
 
-/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$conjure_card_type} */
-graveyard_filtered_card_of_that_type ::= "up" "to" "one" conjure_card_type "card" "of" "that" "type" "from" "your" "graveyard"
+/* @sem ObjectSet::Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$permanent_card_type} */
+graveyard_filtered_card_of_that_type ::= "up" "to" "one" permanent_card_type "card" "of" "that" "type" "from" "your" "graveyard"
 
 graveyard_type_choice ::= graveyard_card_of_that_type | graveyard_filtered_card_of_that_type
 
@@ -13480,10 +13419,8 @@ returned_type_cards_life ::= return_each_permanent_type "." "you" "lose" value "
 /* @sem Ability::Triggered{event:$event_combat_damage_player, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[@resolution($combat_recipient_conditional_callback)]}} */
 triggered_combat_recipient_conditional_callback ::= "whenever" event_combat_damage_player "," combat_recipient_conditional_callback "."
 
-/* @sem Instruction::If{condition:$combat_recipient_life_condition, then:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$resolving_cost}}, Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, announcement:@announcement, body:$combat_recipient_callback})}]}}]}, otherwise:Program{}} */
-combat_recipient_conditional_callback ::= "you" "may" "pay" resolving_cost "if" combat_recipient_life_condition "." "when" "you" "do" "," combat_recipient_callback
-
-combat_recipient_callback ::= reflexive_callback_program
+/* @sem Instruction::If{condition:$combat_recipient_life_condition, then:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$resolving_cost}}, Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, announcement:@announcement, body:$reflexive_callback_program})}]}}]}, otherwise:Program{}} */
+combat_recipient_conditional_callback ::= "you" "may" "pay" resolving_cost "if" combat_recipient_life_condition "." "when" "you" "do" "," reflexive_callback_program
 
 /* @prefer always */
 /* @sem Operation::Move{objects:One($target_card_opponent_graveyard_with), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]} */
@@ -13731,8 +13668,6 @@ instructions_exile_choose_cast_permission ::= graveyard_exile_receipt "." "choos
 /* @sem Operation::Move{objects:Zone{scope:Players{zone:Graveyard, players:All}, kind:Card, filter:InZone(Players{zone:Graveyard, players:OpponentsOf(AbilityController)})}, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]} */
 graveyard_exile_receipt ::= "exile" "all" "opponents'" "graveyards"
 
-chosen_exile_spending ::= chosen_exile_spending_color | chosen_exile_spending_type
-
 /* @sem SpendAs::AnyColor */
 chosen_exile_spending_color ::= "you" "may" "spend" "mana" "as" "though" "it" "were" "mana" "of" "any" "color" "to" "cast" "that" "spell"
 
@@ -13827,8 +13762,6 @@ observed_choice_a ::= "a"
 
 /* instructions_mill_three_card_tests is shared as instructions_mill_three_matching. */
 
-mill_card_is_filter ::= mill_matching_single
-
 /* The removed counter and both recipient references are the same as the offered placement. */
 /* @sem Instruction::[ChooseOne{decider:AbilityController, options:[Program{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One($object_ref)), kind:$counter_kind, amount:Constant(1)}]}}]}, Program{instructions:[Effect{result:@next, operation:RemoveCounters{removals:[_{player:AbilityController, recipients:Objects(One($object_ref)), kind:$counter_kind, amount:Count(Exactly(Constant(1)))}]}}]}]}] */
 counter_single_put_or_remove ::= "put" "a" counter_kind "counter" "on" object_ref "or" "remove" "one" "from" "it"
@@ -13884,8 +13817,8 @@ instructions_draw_gain_distinct_colors ::= "you" "draw" "X" "cards" "and" "gain"
 distinct_colors_cast_and_battlefield ::= "the" "number" "of" "colors" "among" filter_plural "and" "spells" "you've" "cast" "this" "turn"
 
 /* A linked-card copy and its conditional cast are one producer-consumer unit. */
-/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[PlayerAction{player:AbilityController, body:Program{instructions:[Effect{result:@next, operation:$copy_linked_card_operand}]}}]}, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:Earlier{what:CopiedSpell}, count:Exactly(Constant(1)), terms:_{cost:Free}}}]}}]}, otherwise:Program{}}] */
-instructions_optional_linked_copy_cast ::= "you" "may" copy_linked_card_operand "." "if" "you" "do" "," "you" "may" "cast" "the" "copy" "without" "paying" "its" "mana" "cost"
+/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[PlayerAction{player:AbilityController, body:Program{instructions:[Effect{result:@next, operation:$copy_linked_card_action}]}}]}, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:Earlier{what:CopiedSpell}, count:Exactly(Constant(1)), terms:_{cost:Free}}}]}}]}, otherwise:Program{}}] */
+instructions_optional_linked_copy_cast ::= "you" "may" copy_linked_card_action "." "if" "you" "do" "," "you" "may" "cast" "the" "copy" "without" "paying" "its" "mana" "cost"
 
 /* @sem Operation::CopyCards{actor:One(AbilityController), objects:Zone{scope:Shared(Exile), kind:Card, filter:ExiledWith($object_ref)}, times:$card_count_one} */
 copy_linked_card_action ::= "copy" card_count_one "exiled" "with" object_ref
@@ -13900,10 +13833,8 @@ destroy_graveyard_return_added_identity ::= "destroy" "all" filter_plural "," "t
 put_chosen_group_battlefield ::= "put" "them" "onto" "the" "battlefield" battlefield_control
 
 /* The granted suspend ability belongs to the arrival of this exile action. */
-/* @sem Instruction::[Effect{result:@next, operation:$exile_suspend_counter_producer}, Effect{result:@next, operation:EffectOn{subject:Objects(Transition{result:@prior, phase:After}), effects:[Term{family:ExiledCardEffect, form:AddAbility, operands:[Ability(Mechanic{mechanic:BasicSuspend})]}]}}] */
-instructions_exile_counters_grant_suspend ::= exile_suspend_counter_producer "and" "it" "gains" "suspend"
-
-exile_suspend_counter_producer ::= exile_with_counters
+/* @sem Instruction::[Effect{result:@next, operation:$exile_with_counters}, Effect{result:@next, operation:EffectOn{subject:Objects(Transition{result:@prior, phase:After}), effects:[Term{family:ExiledCardEffect, form:AddAbility, operands:[Ability(Mechanic{mechanic:BasicSuspend})]}]}}] */
+instructions_exile_counters_grant_suspend ::= exile_with_counters "and" "it" "gains" "suspend"
 
 /* Bind the anaphor to both distinct targets of this exchange. */
 /* @sem Ability::Spell{announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:Exchange{kind:LifeTotals, first:Player(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Player, count:Exactly(Constant(1)), filter:Any, players:All}), index:0}), second:Player(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Player, count:Exactly(Constant(1)), filter:Any, players:OthersThan(Target{slot:0, index:0})}), index:0})}}, Effect{result:@next, operation:@created_result(Operation::CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:$counter_a, words:CreatingEffect, recipe:$exchange_life_difference_token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}})}]}} */
@@ -14281,8 +14212,8 @@ clause_starting_optional_hand_entry_plural ::= "starting" "with" "you" "," playe
 clause_each_graveyard_battlefield_return ::= players_singular "returns" value filter_phrase "cards" "from" "their" "graveyard" "to" "the" "battlefield"
 
 /* The bound player chooses from their own zone and controls the arrival. */
-/* @sem Vec<Instruction>::[Effect{result:@next, operation:ChooseObjects{player:Bound(0), objects:Zone{scope:Players{zone:$personal_mill_zone, players:One(Bound(0))}, kind:Card, filter:$filter_phrase}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Battlefield{controller:Player(Bound(0)), arrival:$search_option_entry}, qualifiers:[]}}] */
-bound_personal_card_entry ::= "puts" "a" filter_phrase "card" "from" "their" personal_mill_zone search_option_entry
+/* @sem Vec<Instruction>::[Effect{result:@next, operation:ChooseObjects{player:Bound(0), objects:Zone{scope:Players{zone:$hand_graveyard_or_library, players:One(Bound(0))}, kind:Card, filter:$filter_phrase}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Battlefield{controller:Player(Bound(0)), arrival:$search_option_entry}, qualifiers:[]}}] */
+bound_personal_card_entry ::= "puts" "a" filter_phrase "card" "from" "their" hand_graveyard_or_library search_option_entry
 
 /* @sem Instruction::[ForEachPlayer{players:$players_singular, binding:0, body:Program{instructions:$bound_personal_card_entry}}] */
 clause_each_personal_card_entry ::= players_singular bound_personal_card_entry
@@ -14656,8 +14587,6 @@ exiled_stat_counter_placement ::= "put" "X" counter_kind "counters" "on" affecte
 /* @sem Operation::Move{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plural, $except_plural_filter])}, destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]} */
 return_population_with_exception ::= "return" "all" filter_plural "to" "their" "owners'" "hands" except_plural_filter
 
-protection_grant_choice ::= protection_color_choice
-
 /* The two implied options each announce their own target and grant the same
    quoted ability to the selected holder. */
 /* @sem Ability::@holder(Ability::Scoped{zones:[Graveyard], ability:@scope(Ability::Triggered{event:$granted_controlled_greater_stat_death, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$delayed_graveyard_self_move}]}})}) */
@@ -14858,17 +14787,15 @@ sacrificed_possessive_target ::= sacrificed_possessive_permanent | sacrificed_po
    share a single exile instruction. */
 /* exile_choice_player is shared as target_opponent_or_player. */
 
-/* @sem Vec<Instruction>::[Effect{result:@next, operation:ChooseObjects{player:$target_opponent_or_player, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_phrase, ObjectFilter::ControlledBy(One(Target{slot:0, index:0})))}, count:AsManyAsCan($counter_a)}}, Effect{result:@next, operation:Move{objects:$selected_and_targeted_graveyard, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}] */
-exile_controlled_choice_and_graveyard ::= target_opponent_or_player "exiles" counter_a filter_phrase "they" "control" selected_and_targeted_graveyard
+/* @sem Vec<Instruction>::[Effect{result:@next, operation:ChooseObjects{player:$target_player_or_opponent, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_phrase, ObjectFilter::ControlledBy(One(Target{slot:0, index:0})))}, count:AsManyAsCan($counter_a)}}, Effect{result:@next, operation:Move{objects:$selected_and_targeted_graveyard, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}] */
+exile_controlled_choice_and_graveyard ::= target_player_or_opponent "exiles" counter_a filter_phrase "they" "control" selected_and_targeted_graveyard
 
 /* @sem %spell($exile_controlled_choice_and_graveyard) */
 spell_exile_controlled_choice_and_graveyard ::= exile_controlled_choice_and_graveyard "."
 
-optional_receipt_mill_amount ::= mill_cast_event_amount | mill_cast_fixed_amount
-
 /* The chosen card is drawn from this optional mill payment's own performed receipt. */
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[Mill{count:$optional_receipt_mill_amount}]}, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Matching{objects:CostObjects{payment:Resolution(@marked), component:[0], view:Performed, phase:After}, filter:$milled_return_filter}, count:Exactly(Constant(1)), constraints:[]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}]}}]}, otherwise:Program{}}]} */
-optional_mill_receipt_return_program ::= "you" "may" "mill" optional_receipt_mill_amount "." "if" "you" "do" "," "you" "may" "put" "a" milled_return_filter "card" "from" "among" "them" "into" "your" "hand" "."
+/* @sem Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[Mill{count:$mill_cast_amount}]}, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Matching{objects:CostObjects{payment:Resolution(@marked), component:[0], view:Performed, phase:After}, filter:$milled_return_filter}, count:Exactly(Constant(1)), constraints:[]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}]}}]}, otherwise:Program{}}]} */
+optional_mill_receipt_return_program ::= "you" "may" "mill" mill_cast_amount "." "if" "you" "do" "," "you" "may" "put" "a" milled_return_filter "card" "from" "among" "them" "into" "your" "hand" "."
 
 /* The copy population is the receipt of this exact exile producer. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:Move{objects:$graveyard_typed_many, destination:Exile{visibility:FaceUp, arrival:ExileArrival{}}, qualifiers:[]}}, Effect{result:@next, operation:@created_result(Operation::CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:$token_copy_single, words:CreatingEffect, recipe:CopyEach{objects:Transition{result:@prior, phase:After}, exceptions:$copy_token_characteristics}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}})}]} */
@@ -14894,8 +14821,6 @@ revealed_target_single ::= reveal_opponent_random_single | reveal_player_random_
 
 /* @sem Instruction::[Effect{result:@next, operation:$revealed_target_single}, If{condition:Compare{left:CountObjects(Matching{objects:Observed(@last_result), filter:$spell_instant_or_sorcery}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}, then:Program{instructions:[Effect{result:@mark, operation:Move{objects:One(Query{objects:Observed(@prior), index:0}), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:One(Result{result:@marked, phase:After, index:0}), origins:CardPlayOrigins([Exile]), action:$revealed_it_free_cast, filter:Any, terms:Some(_{cost:Free})})], duration:WhileExiled(Earlier{what:Exiled}), evaluation:LiveObjects}}, Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:EndStepBegins, players:All}, start:Immediately, intervening_if:Compare{left:CountObjects(InZone{objects:One(Result{result:@marked, phase:After, index:0}), zone:Exile}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, body:Program{instructions:[Effect{result:@next, operation:Move{objects:@exile_followup(InZone{objects:One(Result{result:@marked, phase:After, index:0}), zone:Exile}), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}]}}}]}, otherwise:Program{}}] */
 instructions_reveal_spell_exile_permission ::= revealed_target_single "." "if" "it's" "an" spell_instant_or_sorcery "card" "," "exile" "it" "." "you" "may" revealed_it_free_cast "for" "as" "long" "as" "it" "remains" "exiled" "." "at" "the" "beginning" "of" "the" "next" "end" "step" "," "if" "you" "haven't" "cast" "it" "," "return" "it" "to" "its" "owner's" "hand"
-
-copy_linked_card_operand ::= copy_linked_card_action
 
 /* The producer and both counts share one explicitly exiled result. */
 /* @sem Instruction::[Effect{result:@mark, operation:Move{objects:$exile_counted_graveyard_targets, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One($object_ref)), kind:$counter_kind, amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$noun})}]}}, Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$adjective_nontype})}}] */
@@ -15051,8 +14976,8 @@ exile_payment_duplicate_followup ::= "conjure" "a" "duplicate" "of" "it" "into" 
 duplicate_color_type_stats ::= "becomes" "a" mana_color_word becomes_type_one "with" "base" "power" "and" "toughness" value "/" value "in" "addition" "to" "its" "other" "colors" "and" "types"
 
 /* A shared perpetual change applies separately to both current populations. */
-/* @sem Instruction::[Effect{result:@next, operation:CreatePerpetualEffect{objects:$paired_perpetual_battlefield, changes:$paired_perpetual_grants}}, Effect{result:@next, operation:CreatePerpetualEffect{objects:$paired_perpetual_hand, changes:$paired_perpetual_grants}}] */
-instructions_paired_perpetual_populations ::= paired_perpetual_battlefield "and" paired_perpetual_hand "perpetually" paired_perpetual_grants
+/* @sem Instruction::[Effect{result:@next, operation:CreatePerpetualEffect{objects:$damage_each_population, changes:$paired_perpetual_grants}}, Effect{result:@next, operation:CreatePerpetualEffect{objects:$paired_perpetual_hand, changes:$paired_perpetual_grants}}] */
+instructions_paired_perpetual_populations ::= damage_each_population "and" paired_perpetual_hand "perpetually" paired_perpetual_grants
 paired_perpetual_grants ::= event_creatures_gain | chosen_creature_grant
 
 /* The announced graveyard card is selected using the amount of this damage
@@ -15155,10 +15080,10 @@ hand_entry_card_lesser_event_stat ::= card_filter "card" "with" "lesser" power_t
 /* The fallback move and optional alternative retain separate operands. */
 /* conditional_return_destination is shared as linked_other_hand. */
 
-conditional_return_zone ::= linked_other_hand | linked_other_graveyard
+linked_other_destination ::= linked_other_hand | linked_other_graveyard
 
-/* @sem Instruction::[If{condition:ObjectMatches{object:$object_ref, filter:$attacking_or_blocking}, then:Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:Cost{parts:[PlayerAction{player:AbilityController, body:$program}]}, optional:true}}, If{condition:Not(PaymentChosen(@prior)), then:Program{instructions:[Effect{result:@next, operation:Move{objects:$shared_rule_anaphor, destination:$conditional_return_zone, qualifiers:[]}}]}, otherwise:Program{}}]}, otherwise:Program{instructions:[Effect{result:@next, operation:Move{objects:$shared_rule_anaphor, destination:$conditional_return_zone, qualifiers:[]}}]}}] */
-conditional_optional_replacement ::= "return" object_ref conditional_return_zone "." "if" shared_rule_anaphor "is" attacking_or_blocking "," "you" "may" program "instead"
+/* @sem Instruction::[If{condition:ObjectMatches{object:$object_ref, filter:$attacking_or_blocking}, then:Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:Cost{parts:[PlayerAction{player:AbilityController, body:$program}]}, optional:true}}, If{condition:Not(PaymentChosen(@prior)), then:Program{instructions:[Effect{result:@next, operation:Move{objects:$shared_rule_anaphor, destination:$linked_other_destination, qualifiers:[]}}]}, otherwise:Program{}}]}, otherwise:Program{instructions:[Effect{result:@next, operation:Move{objects:$shared_rule_anaphor, destination:$linked_other_destination, qualifiers:[]}}]}}] */
+conditional_optional_replacement ::= "return" object_ref linked_other_destination "." "if" shared_rule_anaphor "is" attacking_or_blocking "," "you" "may" program "instead"
 
 /* Each unit independently chooses one of the listed mana types. */
 /* @sem ManaProduction::Repeat{amount:$value, production:ChooseOne([$mana_unit, ...$mana_combination_tail]), choice:EachUnit} */
@@ -15305,12 +15230,8 @@ spell_choice_control_and_reward ::= clause_each_chooses_words "." chosen_word_co
 mana_drafted_color ::= "one" "mana" "of" "any" "color" "chosen" "as" "you" "drafted" "cards" "named" referenced_card_name
 
 /* The dependent count is tied to this sacrifice and its named population. */
-/* @sem Instruction::[Effect{result:@mark, operation:Sacrifice{players:One(AbilityController), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@agree($sacrifice_receipt_plural, $sacrifice_receipt_singular)}, choose:AsManyAsCan($x_or_plural_count)}}, Effect{result:@next, operation:Draw{players:One(AbilityController), amount:CountObjects(Transition{result:@marked, phase:Before})}}] */
-sacrifice_counted_receipt_draw ::= "sacrifice" x_or_plural_count sacrifice_receipt_plural "." "for" "each" sacrifice_receipt_singular "sacrificed" "this" "way" "," "draw" "a" "card"
-
-sacrifice_receipt_plural ::= plural_land | plural_creature | plural_artifact | plural_enchantment
-
-sacrifice_receipt_singular ::= noun_land | noun_creature | noun_artifact | noun_enchantment
+/* @sem Instruction::[Effect{result:@mark, operation:Sacrifice{players:One(AbilityController), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@agree($plural_permanent_type, $lasting_permanent_type)}, choose:AsManyAsCan($x_or_plural_count)}}, Effect{result:@next, operation:Draw{players:One(AbilityController), amount:CountObjects(Transition{result:@marked, phase:Before})}}] */
+sacrifice_counted_receipt_draw ::= "sacrifice" x_or_plural_count plural_permanent_type "." "for" "each" lasting_permanent_type "sacrificed" "this" "way" "," "draw" "a" "card"
 
 /* The referenced source belongs to the countered ability; the two type
    phrases must agree for recognition and inverse printing. */
@@ -15427,8 +15348,8 @@ put_milled_target_on_battlefield ::= "put" target_card_milled_this_turn "onto" u
 return_face_down_to_owner ::= "return" affected "to" "the" "battlefield" "face" "down" "under" "its" "owner's" "control"
 
 /* The condition gates both actions; the turn refers to the return's arrival. */
-/* @sem Instruction::[@resolution(Instruction::If{condition:$condition_it_card, then:Program{instructions:[Effect{result:@next, operation:$return_face_down_to_owner}, Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:KeywordAction::TurnFaceUp{object:Result{result:@prior, phase:After, index:0}}}}]}, otherwise:Program{}})] */
-instructions_conditional_return_turn_up ::= return_face_down_to_owner "if" condition_it_card "," "then" "turn" "it" "face" "up"
+/* @sem Instruction::[@resolution(Instruction::If{condition:$condition_card_single, then:Program{instructions:[Effect{result:@next, operation:$return_face_down_to_owner}, Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:KeywordAction::TurnFaceUp{object:Result{result:@prior, phase:After, index:0}}}}]}, otherwise:Program{}})] */
+instructions_conditional_return_turn_up ::= return_face_down_to_owner "if" condition_card_single "," "then" "turn" "it" "face" "up"
 
 /* @prefer always */
 /* @sem ObjectSet::Zone(_{scope:Players{zone:Graveyard, players:One(@that_player)}, kind:Card, filter:$graveyard_cast_that_player_pair}) */
@@ -15580,8 +15501,8 @@ trigger_graveyard_perpetual_pump ::= filter_phrase "cards" "in" "your" "graveyar
 triggered_graveyard_perpetual_pump ::= event_clause "," trigger_graveyard_perpetual_pump "."
 
 /* Each player selects one permanent they control. */
-/* @sem %each_player($shuffle_plural_players, $bound_choose_controlled_one) */
-clause_players_choose_controlled_one ::= shuffle_plural_players bound_choose_controlled_one
+/* @sem %each_player($each_player_group, $bound_choose_controlled_one) */
+clause_players_choose_controlled_one ::= each_player_group bound_choose_controlled_one
 
 /* Return the population outside the immediately preceding selection. */
 /* @sem Operation::Move{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$return_unselected_filter, Not(InSet(Selected(@prior)))])}, destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]} */
@@ -15804,10 +15725,8 @@ combat_player_damage_connive ::= "it" "connives" "X" "," "where" "X" "is" combat
 
 combat_player_damage_action ::= combat_player_damage_surveil | combat_player_damage_connive
 
-scoped_player_damage_kind ::= historical_combat_damage | historical_any_damage
-
-/* @sem Ability::Triggered{event:Damage(_{source_kind:Permanent, sources:$event_singular_subject, recipients:Players(All), kind:$scoped_player_damage_kind, grouping:SourceRecipient, subject:Source}), limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$combat_player_damage_action}]}} */
-triggered_combat_player_damage_amount ::= "whenever" event_singular_subject "deals" scoped_player_damage_kind "to" "a" "player" "," combat_player_damage_action "."
+/* @sem Ability::Triggered{event:Damage(_{source_kind:Permanent, sources:$event_singular_subject, recipients:Players(All), kind:$shared_damage_kind, grouping:SourceRecipient, subject:Source}), limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$combat_player_damage_action}]}} */
+triggered_combat_player_damage_amount ::= "whenever" event_singular_subject "deals" shared_damage_kind "to" "a" "player" "," combat_player_damage_action "."
 
 /* Both instructions name the same distributive battlefield population. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects($counter_untap_population), kind:$counter_kind, amount:Constant(1)}]}}, Effect{result:@next, operation:SetTapped{objects:$counter_untap_population, tapped:false}}]} */
@@ -15818,10 +15737,8 @@ program_counters_then_untap_each_many ::= "put" count_plural counter_kind "count
 
 /* The printed population is limited to tapped controlled permanent types: a
    counter-dependent or stat-dependent filter would change after placement. */
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([Tapped, $counter_untap_noun, ControlledBy(One(AbilityController))])} */
-counter_untap_population ::= "each" "tapped" counter_untap_noun "you" "control"
-
-counter_untap_noun ::= noun_creature | noun_artifact | noun_land | noun_enchantment
+/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([Tapped, $lasting_permanent_type, ControlledBy(One(AbilityController))])} */
+counter_untap_population ::= "each" "tapped" lasting_permanent_type "you" "control"
 
 /* A single discarded card paid alongside mana supplies the damage property.
    The payment and consumer are scoped together for inverse printing. */
@@ -16200,8 +16117,8 @@ triggered_entry_optional_reveal_alternative ::= "when" event_self_enters "," cla
 
 /* The payment and the independent alternative both feed the following branch. */
 /* @prefer always */
-/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$reveal_hand_payment, optional:true}}, If{condition:AnyOf(@unordered([PaymentChosen(@marked), $condition_paid_alternative])), then:Program{instructions:$conjoined}, otherwise:Program{}}] */
-clause_optional_reveal_or_condition ::= "you" "may" reveal_hand_payment "." "if" "you" "do" "or" "if" condition_paid_alternative "," conjoined
+/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$reveal_hand_payment, optional:true}}, If{condition:AnyOf(@unordered([PaymentChosen(@marked), $condition_control_another])), then:Program{instructions:$conjoined}, otherwise:Program{}}] */
+clause_optional_reveal_or_condition ::= "you" "may" reveal_hand_payment "." "if" "you" "do" "or" "if" condition_control_another "," conjoined
 
 /* @sem Cost::Cost{parts:[$cost_reveal_filtered_from_hand]} */
 reveal_hand_payment ::= cost_reveal_filtered_from_hand
@@ -16256,10 +16173,8 @@ third_following_pair ::= third_following_action "," "and" third_following_action
 clause_control_followed_by_third_pair ::= player_gains_control_of "," third_following_pair
 
 /* The loop's choices feed the following random selection. */
-/* @sem Program::Program{instructions:[ForEachPlayer{players:$each_opponent_or_player, binding:0, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_plain, ObjectFilter::ControlledBy(One(Bound(0))))}, count:AsManyAsCan(Constant(1))}}]}}, Effect{result:@next, operation:WithSelections{steps:[_{binding:0, chooser:Chance, objects:Selected(@prior), count:AsManyAsCan(Constant(1))}], action:Destroy{objects:Prepared(0), regeneration:true}}}]} */
-program_sentence_each_random_destroy ::= "for" each_opponent_or_player "," "choose" "a" filter_plain "that" "player" "controls" "." "destroy" "one" "of" "them" "chosen" "at" "random" "."
-
-each_opponent_or_player ::= players_each_opponent | players_each
+/* @sem Program::Program{instructions:[ForEachPlayer{players:$each_player_or_opponent, binding:0, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and($filter_plain, ObjectFilter::ControlledBy(One(Bound(0))))}, count:AsManyAsCan(Constant(1))}}]}}, Effect{result:@next, operation:WithSelections{steps:[_{binding:0, chooser:Chance, objects:Selected(@prior), count:AsManyAsCan(Constant(1))}], action:Destroy{objects:Prepared(0), regeneration:true}}}]} */
+program_sentence_each_random_destroy ::= "for" each_player_or_opponent "," "choose" "a" filter_plain "that" "player" "controls" "." "destroy" "one" "of" "them" "chosen" "at" "random" "."
 
 /* A live requirement establishes the active player for the delayed clause. */
 /* @sem %two_effects($active_attack_requirement, $active_nonattacker_delayed_destroy) */
@@ -16368,8 +16283,8 @@ graveyard_return_plain ::= "to" "the" "battlefield"
 graveyard_return_counter ::= "to" "the" "battlefield" "with" "a" counter_kind "counter" "on" "it"
 
 /* The possessive supplies the players whose graveyards form the population. */
-/* @sem ObjectSet::Zone(_{scope:Players{zone:Graveyard, players:$pilot_library_players}, kind:Card, filter:Any}) */
-shared_each_graveyard_population ::= pilot_library_players "graveyard"
+/* @sem ObjectSet::Zone(_{scope:Players{zone:Graveyard, players:$possessive_loop_players}, kind:Card, filter:Any}) */
+shared_each_graveyard_population ::= possessive_loop_players "graveyard"
 
 /* The mill and subsequent independent graveyard movement retain their separate operands. */
 /* @sem Vec<Instruction>::[Effect{result:@next, operation:Mill{players:$players_singular, amount:$mill_third_amount}}, Effect{result:@next, operation:Move{objects:Zone(_{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:Any}), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}] */
@@ -16608,10 +16523,10 @@ sacrifice_each_choice_scoped_a ::= "each" "player" "sacrifices" "a" filter_phras
 /* @sem Operation::Sacrifice{players:All, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_phrase}, choose:AsManyAsCan(Constant(1))} */
 sacrifice_each_choice_scoped_an ::= "each" "player" "sacrifices" "an" filter_phrase "of" "their" "choice"
 
-/* @sem Operation::WithSelections{steps:[_{binding:@selection_id(0), chooser:Players(One(AbilityController)), objects:Difference{objects:Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$return_other_card_filter}, excluding:One(Recorded{result:@prior})}, count:Exactly(Constant(1)), constraints:[]}], action:Move{objects:Prepared(@selection_id(0)), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}} */
-return_other_sacrificed_card ::= "return" "another" return_other_card_filter "card" "from" "your" "graveyard" "to" "your" "hand"
+/* @sem Operation::WithSelections{steps:[_{binding:@selection_id(0), chooser:Players(One(AbilityController)), objects:Difference{objects:Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$permanent_or_card_filter}, excluding:One(Recorded{result:@prior})}, count:Exactly(Constant(1)), constraints:[]}], action:Move{objects:Prepared(@selection_id(0)), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}} */
+return_other_sacrificed_card ::= "return" "another" permanent_or_card_filter "card" "from" "your" "graveyard" "to" "your" "hand"
 
-return_other_card_filter ::= chosen_permanent_card_filter | card_filter
+permanent_or_card_filter ::= chosen_permanent_card_filter | card_filter
 
 owned_exile_selection_population ::= owned_counter_card_from_exile | owned_linked_exile_selection_population
 
@@ -16743,10 +16658,8 @@ instructions_goad_power_counter_receipt ::= opponent_goad_receipt_producer "." "
 opponent_goad_receipt_producer ::= "for" "each" "opponent" "," "goad" opponent_keyword_targets
 
 /* The second group is distinct from the first announced target. */
-/* @sem Instruction::[Effect{result:@next, operation:DealDamage{source:$damage_range_source, recipients:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:DamageRecipient, count:Exactly(Constant(1)), filter:Any})), amount:$number, additional:[_{recipients:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:DamageRecipient, count:UpTo($plural_count_through_hundred), filter:Any, constraints:[DifferentFromTarget(0)]})), amount:$number_2}], preventable:true}}] */
-clause_damage_distinct_range ::= damage_range_source "deals" number "damage" "to" "any" "target" "and" number "damage" "to" "each" "of" "up" "to" plural_count_through_hundred "other" "targets"
-
-damage_range_source ::= damage_source_ref
+/* @sem Instruction::[Effect{result:@next, operation:DealDamage{source:$damage_source_ref, recipients:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:DamageRecipient, count:Exactly(Constant(1)), filter:Any})), amount:$number, additional:[_{recipients:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:DamageRecipient, count:UpTo($plural_count_through_hundred), filter:Any, constraints:[DifferentFromTarget(0)]})), amount:$number_2}], preventable:true}}] */
+clause_damage_distinct_range ::= damage_source_ref "deals" number "damage" "to" "any" "target" "and" number "damage" "to" "each" "of" "up" "to" plural_count_through_hundred "other" "targets"
 
 /* The same plural change applies independently to each zone population. */
 /* @sem Instruction::[Effect{result:@next, operation:CreatePerpetualEffect{objects:$paired_pump_battlefield, changes:$plural_private_pump}}, Effect{result:@next, operation:CreatePerpetualEffect{objects:$paired_pump_hand, changes:$plural_private_pump}}] */
@@ -16969,10 +16882,8 @@ coin_first_spell_action ::= coin_first_take_spell | coin_first_take_spell_same |
 /* @sem Operation::TakeSpell{actor:One(AbilityController), object:$coin_referenced_spell, targets:May} */
 coin_later_take_spell ::= "gain" "control" "of" coin_referenced_spell "and" "you" "may" "choose" "new" "targets" "for" "it"
 
-coin_later_spell_action ::= coin_later_take_spell
-
-/* @sem %effect_program($coin_later_spell_action) */
-coin_later_spell_program ::= coin_later_spell_action
+/* @sem %effect_program($coin_later_take_spell) */
+coin_later_spell_program ::= coin_later_take_spell
 
 coin_spell_followup ::= coin_later_spell_program | program
 
@@ -17113,10 +17024,8 @@ chosen_player_action_then_shared_life ::= "choose" players_singular "." operatio
 shared_player_loss_you_gain_defined ::= "loses" "X" "life" "and" "you" "gain" "X" "life" "," "where" "X" "is" value
 
 /* The chosen defender is the actual result of the preceding defender choice. */
-/* @sem Program::Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One(Source)), changes:[SetController(EventSubject)], duration:$join_attack_duration, evaluation:Snapshot}}, Effect{result:@next, operation:ChooseDefender{actor:One(AbilityController), attacker:EventSubject}}, Effect{result:@next, operation:ChangeCombat{change:AssignAttack{objects:One(Source), to:Object(Result{result:@prior, phase:After, index:0})}}}]}}]} */
-opponent_control_join_attack_program ::= "you" "may" "have" "that" "opponent" "gain" "control" "of" SELF_NAME join_attack_duration "." "if" "you" "do" "," "choose" "a" "player" "or" "planeswalker" "that" "opponent" "is" "attacking" "." SELF_NAME "is" "attacking" "that" "player" "or" "planeswalker" "."
-
-join_attack_duration ::= duration
+/* @sem Program::Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One(Source)), changes:[SetController(EventSubject)], duration:$duration, evaluation:Snapshot}}, Effect{result:@next, operation:ChooseDefender{actor:One(AbilityController), attacker:EventSubject}}, Effect{result:@next, operation:ChangeCombat{change:AssignAttack{objects:One(Source), to:Object(Result{result:@prior, phase:After, index:0})}}}]}}]} */
+opponent_control_join_attack_program ::= "you" "may" "have" "that" "opponent" "gain" "control" "of" SELF_NAME duration "." "if" "you" "do" "," "choose" "a" "player" "or" "planeswalker" "that" "opponent" "is" "attacking" "." SELF_NAME "is" "attacking" "that" "player" "or" "planeswalker" "."
 
 /* The target's own current characteristic supplies the comparison. */
 /* @sem Operation::CreatePerpetualEffect{objects:One($perpetual_optional_possessive), changes:[SetBasePowerToughness{power:Some(ObjectProperty{object:Affected, property:$creature_stat, information:CurrentOrLastKnown}), toughness:None}]} */
@@ -17366,8 +17275,8 @@ revealed_excluded_type_card ::= filter_negative_type_pair "card" "revealed" "thi
 choose_revealed_card_cast_free ::= "choose" counter_a revealed_excluded_type_card "and" "cast" "it" "without" "paying" "its" "mana" "cost"
 
 /* Reveal each participant's own complete hand. */
-/* @sem Instruction::ForEachPlayer{players:$each_opponent_or_player, binding:0, body:_{instructions:[Effect{result:@next, operation:Reveal{objects:Zone{scope:Players{zone:Hand, players:One(Bound(0))}, kind:Card, filter:Any}}}]}} */
-each_player_reveals_own_hand ::= each_opponent_or_player "reveals" "their" "hand"
+/* @sem Instruction::ForEachPlayer{players:$each_player_or_opponent, binding:0, body:_{instructions:[Effect{result:@next, operation:Reveal{objects:Zone{scope:Players{zone:Hand, players:One(Bound(0))}, kind:Card, filter:Any}}}]}} */
+each_player_reveals_own_hand ::= each_player_or_opponent "reveals" "their" "hand"
 
 /* @sem Instruction::[$each_player_reveals_own_hand, Optional{decider:AbilityController, body:_{instructions:[Effect{result:@next, operation:$choose_revealed_card_cast_free}]}}] */
 revealed_hands_optional_action ::= each_player_reveals_own_hand "." "you" "may" choose_revealed_card_cast_free
@@ -17617,8 +17526,8 @@ conditional_controller ::= chosen_player_ref | condition_you
 /* @sem Instruction::[Effect{result:@mark, operation:$target_owned_cards_exile}, Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:EndStepBegins, players:One(Target{slot:0, index:0})}, start:PlayersNextTurn(Target{slot:0, index:0}), body:Program{instructions:[Effect{result:@next, operation:Move{objects:InZone{objects:Transition{result:@marked, phase:After}, zone:Exile}, destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}]}}}] */
 instructions_target_exile_next_turn_return ::= target_owned_cards_exile "." "at" "the" "beginning" "of" "the" "end" "step" "of" "that" "player's" "next" "turn" "," "that" "player" "returns" "those" "cards" "to" "their" "hand"
 
-/* @sem Operation::Move{objects:Zone{scope:Players{zone:$hand_or_graveyard_zone, players:One($target_player_or_opponent)}, kind:Card, filter:$filtered_or_plain_cards}, destination:Exile{visibility:$hand_exile_visibility, arrival:ExileArrival{}}, qualifiers:[]} */
-target_owned_cards_exile ::= target_player_or_opponent "exiles" "all" filtered_or_plain_cards "from" "their" hand_or_graveyard_zone hand_exile_visibility
+/* @sem Operation::Move{objects:Zone{scope:Players{zone:$hand_or_graveyard_zone, players:One($target_player_or_opponent)}, kind:Card, filter:$filtered_or_plain_cards}, destination:Exile{visibility:$exile_visibility, arrival:ExileArrival{}}, qualifiers:[]} */
+target_owned_cards_exile ::= target_player_or_opponent "exiles" "all" filtered_or_plain_cards "from" "their" hand_or_graveyard_zone exile_visibility
 
 /* A single owned library card supplies the marked exile arrival for both
    the permission and the delayed cleanup. */
@@ -17709,7 +17618,7 @@ revealed_card_leading_stats ::= duration "," self_possessive revealed_card_stat_
 /* @sem Change::[SetBasePowerToughness{power:Some($revealed_card_stat_value), toughness:None}, SetBasePowerToughness{power:None, toughness:Some($revealed_card_stat_value_2)}] */
 revealed_card_stat_changes ::= "base" "power" "becomes" revealed_card_stat_value "and" "its" "base" "toughness" "becomes" revealed_card_stat_value
 
-revealed_card_stat_value ::= revealed_card_stat_twice | revealed_card_stat_measure | value_constant
+revealed_card_stat_value ::= revealed_card_stat_twice | revealed_card_stat_measure | count
 
 /* @sem @times(Expr::Constant(2), $revealed_card_stat_measure) */
 revealed_card_stat_twice ::= "twice" revealed_card_stat_measure
@@ -17721,10 +17630,8 @@ revealed_card_stat_measure ::= "that" "card's" power_toughness_or_mana_value
 /* @sem Cost::Cost{parts:[PlayerAction{player:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PayAnyAmount{actor:One(AbilityController), resource:$payment_resource}}]}}]} */
 any_resource_payment ::= "pay" "any" "amount" "of" payment_resource
 
-/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$any_resource_payment, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:Draw{players:$paid_amount_draw_recipient, amount:Performed(@marked)}}]}, otherwise:Program{}}] */
-clause_optional_resource_payment_draw ::= "you" "may" any_resource_payment "." "if" "you" "do" "," paid_amount_draw_recipient "that" "many" "cards"
-
-paid_amount_draw_recipient ::= draw_receipt_you
+/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$any_resource_payment, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:Draw{players:$draw_receipt_you, amount:Performed(@marked)}}]}, otherwise:Program{}}] */
+clause_optional_resource_payment_draw ::= "you" "may" any_resource_payment "." "if" "you" "do" "," draw_receipt_you "that" "many" "cards"
 
 /* A player selects from their own hand; the marked selection survives the look. */
 /* @sem Operation::ChooseObjects{player:$target_player_or_opponent, objects:Zone{scope:Players{zone:Hand, players:One($target_player_or_opponent)}, kind:Card, filter:Any}, count:AsManyAsCan($x_or_plural_count)} */
@@ -18494,8 +18401,8 @@ coin_reflexive_lose_body ::= self_explicit_ref "deals" "damage" "equal" "to" val
 sacrifice_any_base_stat ::= "sacrifice" count_any_number plural_head modifier_base_stat
 
 /* The named object becomes the antecedent of the delayed action. */
-/* @sem EventSpec::Player{event:LosesControl, players:$event_control_loss_base_subject, objects:SameObject(@remember_object($object_ref))} */
-delayed_control_loss_event ::= event_control_loss_base_subject "lose" "control" "of" object_ref
+/* @sem EventSpec::Player{event:LosesControl, players:$permission_players, objects:SameObject(@remember_object($object_ref))} */
+delayed_control_loss_event ::= permission_players "lose" "control" "of" object_ref
 
 /* Keep the controlled attachment, self-attach, and delayed unattach pronouns tied to the same target. */
 /* @prefer always */
@@ -18560,10 +18467,8 @@ instructions_self_exile_return_her_transformed ::= "exile" self_explicit_ref ","
 
 /* The source, damage recipient, and measured kicked object remain independent. */
 /* @prefer always */
-/* @sem Instruction::[Effect{result:@next, operation:DealDamage{source:$have_damage_source, recipients:$recipients, amount:$optional_kicked_count, preventable:true, additional:[]}}] */
-clause_have_kicked_count_damage ::= "have" have_damage_source "deal" "damage" "to" recipients "equal" "to" optional_kicked_count
-
-optional_kicked_count ::= value_times_kicked
+/* @sem Instruction::[Effect{result:@next, operation:DealDamage{source:$have_damage_source, recipients:$recipients, amount:$value_times_kicked, preventable:true, additional:[]}}] */
+clause_have_kicked_count_damage ::= "have" have_damage_source "deal" "damage" "to" recipients "equal" "to" value_times_kicked
 
 /* The delayed return consumes the after receipt of this exact exile. */
 /* @sem Instruction::[Effect{result:@next, operation:Move{objects:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:AnyNumber, filter:$plural})), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:EndStepBegins, players:All}, start:Immediately, body:_{instructions:[Effect{result:@next, operation:Move{objects:InZone{objects:Transition{result:@back(3), phase:After}, zone:Exile}, destination:Battlefield{controller:Owner, arrival:BattlefieldArrival{tapped:true, counters:[], states:[]}}, qualifiers:[]}}]}}}] */
@@ -18929,10 +18834,8 @@ chosen_opponent_required_attack ::= "this" "creature" "attacks" "that" "player" 
 random_opponent_combat_or_tap ::= "choose" random_opponent_not_attacked_last_combat "." chosen_opponent_required_attack "." "if" "you" "can't" "choose" "an" "opponent" "this" "way" "," "tap" "this" "creature"
 
 /* The next named step carries its own event; the following clause retains its actor and operands. */
-/* @sem Instruction::[Effect{result:@next, operation:CreateDelayedTrigger{event:$delayed_next_your_step, start:Immediately, body:Program{instructions:[...$clause_you]}}}] */
-clause_delayed_next_you ::= "at" delayed_next_your_step "," clause_you
-
-delayed_next_your_step ::= delayed_move_your_end | delayed_your_upkeep
+/* @sem Instruction::[Effect{result:@next, operation:CreateDelayedTrigger{event:$your_upkeep_or_end_step, start:Immediately, body:Program{instructions:[...$clause_you]}}}] */
+clause_delayed_next_you ::= "at" your_upkeep_or_end_step "," clause_you
 
 /* A declined payment can establish a recurring trigger for the current combat. */
 /* @sem Ability::Triggered{event:$turn_combat_each, limits:_{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:Cost{parts:[Mana($mana_symbols)]}, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:Program{instructions:[Effect{result:@next, operation:$combat_pair_temporary_trigger}]}, otherwise:Program{}}]}} */
@@ -18975,8 +18878,6 @@ conditional_initial_operation ::= deal_damage | tap_objects
 
 conditional_replacement_operation ::= destroy | gain_control_of
 
-aura_upkeep_creature_ref ::= aura_upkeep_the_creature
-
 /* @sem ObjectRef::EventSubject */
 aura_upkeep_the_creature ::= "the" "creature"
 
@@ -19015,10 +18916,8 @@ damage_x_where_defined ::= object_ref "deals" "X" "damage" "to" affected "," "wh
 damage_x_definition ::= "the" "number" "of" "counters" "removed" "this" "way"
 
 /* A shared plural sacrifice operation keeps the player and population independent. */
-/* @sem Operation::@sacrificed_result(Operation::Sacrifice{players:$players_singular, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$sacrifice_plural_population}}) */
-sacrifice_all_controlled_plural ::= players_singular "sacrifices" "all" sacrifice_plural_population "they" "control"
-
-sacrifice_plural_population ::= sacrifice_plural_three
+/* @sem Operation::@sacrificed_result(Operation::Sacrifice{players:$players_singular, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$sacrifice_plural_three}}) */
+sacrifice_all_controlled_plural ::= players_singular "sacrifices" "all" sacrifice_plural_three "they" "control"
 
 /* @sem ObjectFilter::AnyOf([$filter_plural, $filter_plural_2, $filter_plural_3]) */
 sacrifice_plural_three ::= filter_plural "," filter_plural "," "and" filter_plural
@@ -19083,8 +18982,8 @@ damage_bounded_return_trigger ::= "whenever" "this" "creature" "deals" "combat" 
 /* postfix_conditional_program is shared as program_conditional_postposed_else. */
 
 /* The named target supplies the player for both the history and the loss. */
-/* @sem EventSpec::Player{event:LosesLife, players:One($target_opponent_or_player)} */
-history_target_life_loss ::= target_opponent_or_player "loses" "life" "equal" "to" "the" "life" "that" "player" "lost" "this" "turn"
+/* @sem EventSpec::Player{event:LosesLife, players:One($target_player_or_opponent)} */
+history_target_life_loss ::= target_player_or_opponent "loses" "life" "equal" "to" "the" "life" "that" "player" "lost" "this" "turn"
 
 /* A zero history amount leaves the fallback; otherwise the same player loses that amount. */
 /* @sem Instruction::[If{condition:Compare{left:EventHistory{event:$history_target_life_loss, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}, then:Program{instructions:[Effect{result:@next, operation:LoseLife{players:One(Target{slot:@last_slot, index:0}), amount:EventHistory{event:$history_target_life_loss, window:ThisTurn, measure:TotalAmount}}}]}, otherwise:$program}] */
@@ -19442,8 +19341,8 @@ defending_player_named_piles ::= "each" "defending" "player" "divides" "all" fil
 attacking_objects_choose_named_pile ::= "for" "each" "attacking" "creature" "you" "control" "," "choose" '"' "↓" "left" '"' "or" '"' "↓" "right" "." '"' "that" "creature" "can't" "be" "blocked" "this" "combat" "except" "by" filter_plural "with" keyword_name "and" filter_plural "in" "a" "pile" "with" "the" "chosen" "label"
 
 /* Named conjurations retain their count and ordered library position. */
-/* @sem Operation::Conjure{actor:One(AbilityController), card:Named($referenced_card_name), count:$card_count, destination:Library{position:FromTop($library_depth), arrival:CardArrival{}}} */
-conjure_named_library_depth ::= "conjure" card_count "named" referenced_card_name "into" "your" "library" library_depth "from" "the" "top"
+/* @sem Operation::Conjure{actor:One(AbilityController), card:Named($referenced_card_name), count:$card_count, destination:Library{position:FromTop($ordinal_through_seventh), arrival:CardArrival{}}} */
+conjure_named_library_depth ::= "conjure" card_count "named" referenced_card_name "into" "your" "library" ordinal_through_seventh "from" "the" "top"
 
 /* @sem Ability::Scoped{zones:[Battlefield, Graveyard, Hand, Library, Stack, Exile, Command, Ante], ability:@scope(Ability::Triggered{event:Discard(_{players:One(AbilityController), cards:Any, source_only:true, kind:Any, grouping:Card}), limits:_{}, body:_{instructions:[Effect{result:@next, operation:$conjure_named_library_depth}]}, announcement:@announcement})} */
 triggered_source_discard_conjure_depth ::= "when" "you" "discard" scoped_source_card "," conjure_named_library_depth "."
@@ -19457,10 +19356,8 @@ shared_return_land_type ::= "land" "type"
 
 shared_return_type ::= revealed_creature_type | shared_return_land_type
 
-shared_return_zone ::= hand_exile_graveyard | exchange_private_library
-
-/* @sem Instruction::[ForEachPlayer{players:$players_singular, binding:0, body:Program{instructions:[Effect{result:@next, operation:ChooseValue{choosers:One(Bound(0)), kind:$shared_return_type, terms:_{count:Exactly(Constant(1)), options:[]}}}]}}, ForEachPlayer{players:$players_singular, binding:0, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:Bound(0), objects:Zone{scope:Players{zone:$shared_return_zone, players:$players_singular}, kind:Card, filter:ChosenBy{kind:$shared_return_type, player:Bound(0)}}, count:$each_discard_choice}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}]}}] */
-clause_players_choose_type_return ::= players_singular "chooses" "a" shared_return_type "and" "returns" each_discard_choice "of" "that" "type" "from" "their" shared_return_zone "to" "their" "hand"
+/* @sem Instruction::[ForEachPlayer{players:$players_singular, binding:0, body:Program{instructions:[Effect{result:@next, operation:ChooseValue{choosers:One(Bound(0)), kind:$shared_return_type, terms:_{count:Exactly(Constant(1)), options:[]}}}]}}, ForEachPlayer{players:$players_singular, binding:0, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:Bound(0), objects:Zone{scope:Players{zone:$library_or_graveyard, players:$players_singular}, kind:Card, filter:ChosenBy{kind:$shared_return_type, player:Bound(0)}}, count:$each_discard_choice}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}]}}] */
+clause_players_choose_type_return ::= players_singular "chooses" "a" shared_return_type "and" "returns" each_discard_choice "of" "that" "type" "from" "their" library_or_graveyard "to" "their" "hand"
 
 /* The named destruction and matching follow-up form one optional action scope.
    Both the announced target and its last-known property retain their identity. */
@@ -19533,10 +19430,8 @@ reveal_top_token_entry_and_excluded ::= reveal_top_token_entry "." "if" "it's" "
 
 /* @prefer always */
 /* Both occurrences of the property and the difference refer to the same target and holder. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:SetTapped{objects:One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([CardType(Creature), ControlledBy(One(DefendingPlayerOf(Source)))])}), index:0}), tapped:true}}, If{condition:ObjectMatches{object:Target{slot:0, index:0}, filter:Property{property:$stat, test:NumberTest::Compare{comparison:Greater, value:ObjectProperty{object:Source, property:$stat, information:CurrentOrLastKnown}}}}, then:Program{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One(Source)), kind:$difference_counter_kind, amount:Subtract([ObjectProperty{object:Target{slot:0, index:0}, property:$stat, information:CurrentOrLastKnown}, ObjectProperty{object:Source, property:$stat, information:CurrentOrLastKnown}])}]}}]}, otherwise:Program{}}]} */
-defender_tap_property_difference_program ::= "tap" "target" "creature" "defending" "player" "controls" "." "if" "that" "creature" "has" "greater" stat "than" "this" "creature" "," "put" "a" "number" "of" difference_counter_kind "counters" "on" "this" "creature" "equal" "to" "the" "difference"
-
-difference_counter_kind ::= counter_minus | counter_plus | counter_pt | counter_name
+/* @sem Program::Program{instructions:[Effect{result:@next, operation:SetTapped{objects:One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([CardType(Creature), ControlledBy(One(DefendingPlayerOf(Source)))])}), index:0}), tapped:true}}, If{condition:ObjectMatches{object:Target{slot:0, index:0}, filter:Property{property:$stat, test:NumberTest::Compare{comparison:Greater, value:ObjectProperty{object:Source, property:$stat, information:CurrentOrLastKnown}}}}, then:Program{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One(Source)), kind:$counter_kind, amount:Subtract([ObjectProperty{object:Target{slot:0, index:0}, property:$stat, information:CurrentOrLastKnown}, ObjectProperty{object:Source, property:$stat, information:CurrentOrLastKnown}])}]}}]}, otherwise:Program{}}]} */
+defender_tap_property_difference_program ::= "tap" "target" "creature" "defending" "player" "controls" "." "if" "that" "creature" "has" "greater" stat "than" "this" "creature" "," "put" "a" "number" "of" counter_kind "counters" "on" "this" "creature" "equal" "to" "the" "difference"
 
 /* A destroy action and its graveyard-arrival test share the same receipt. The
    condition stays inside this producer scope, including during inverse printing. */
@@ -19616,10 +19511,8 @@ reveal_each_excluded_hand_card ::= players_singular "reveals" "each" filter_nega
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:ControlledBy(One(Bound(0)))} */
 bound_ranked_permanents ::= "permanents" "they" "control"
 
-bound_ranked_population ::= bound_ranked_permanents
-
-/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_phrase, Extreme{among:$bound_ranked_population, property:$stat, highest:true}])} */
-bound_controlled_greatest_population_independent ::= filter_phrase "they" "control" "with" "the" "greatest" stat "among" bound_ranked_population
+/* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_phrase, Extreme{among:$bound_ranked_permanents, property:$stat, highest:true}])} */
+bound_controlled_greatest_population_independent ::= filter_phrase "they" "control" "with" "the" "greatest" stat "among" bound_ranked_permanents
 
 /* Move a named population from the shared command zone under your control.
    Both filter positions preserve the command-zone population convention. */
@@ -19774,11 +19667,8 @@ instructions_target_hand_count_discard ::= "look" "at" target_possessive "hand" 
 
 /* The damage receipt and its follow-up remain in the unpaid branch, and the
    pronoun refers to the same explicit source as the damage action. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:$damage_receipt_discard_payment, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:Program{instructions:[Effect{result:@next, operation:DealDamage{source:$self_explicit_ref, recipients:Players(One(AbilityController)), amount:$number, preventable:true, additional:[]}}, If{condition:Compare{left:CountPlayers(Intersection([DamagedBy(@last_result), One(AbilityController)])), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:[Effect{result:@next, operation:SetTapped{objects:One($self_explicit_ref), tapped:true}}]}, otherwise:Program{}}]}, otherwise:Program{}}]} */
-program_sentence_damage_unless_payment_receipt ::= self_explicit_ref "deals" number "damage" "to" "you" "unless" "you" damage_receipt_discard_payment "." "if" "it" "deals" "damage" "to" "you" "this" "way" "," "tap" "it" "."
-
-/* @sem Cost::Cost{parts:[$duplicate_discard_payment]} */
-damage_receipt_discard_payment ::= duplicate_discard_payment
+/* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:$willing_discard_payment, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:Program{instructions:[Effect{result:@next, operation:DealDamage{source:$self_explicit_ref, recipients:Players(One(AbilityController)), amount:$number, preventable:true, additional:[]}}, If{condition:Compare{left:CountPlayers(Intersection([DamagedBy(@last_result), One(AbilityController)])), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:[Effect{result:@next, operation:SetTapped{objects:One($self_explicit_ref), tapped:true}}]}, otherwise:Program{}}]}, otherwise:Program{}}]} */
+program_sentence_damage_unless_payment_receipt ::= self_explicit_ref "deals" number "damage" "to" "you" "unless" "you" willing_discard_payment "." "if" "it" "deals" "damage" "to" "you" "this" "way" "," "tap" "it" "."
 
 /* A resolving tap selection supplies the reflexive action receipt. */
 /* @sem Vec<Instruction>::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_plural}, count:AsManyAsCan($number_words), constraints:[]}}, Effect{result:@next, operation:SetTapped{objects:Selected(@prior), tapped:true}}] */
@@ -19844,8 +19734,8 @@ random_attacker_choice ::= "choose" "a" control_untap_creature_filter "at" "rand
 random_attacker_destroy ::= "destroy" "that" "creature"
 
 /* The marked selection is shared by the attack rule and the delayed trigger. */
-/* @sem Instruction::Effect{result:@mark, operation:ChooseObjects{player:$target_opponent_or_player, objects:$chosen_attack_population, count:AnyNumber}} */
-chosen_attack_choice ::= target_opponent_or_player "chooses" "any" "number" "of" chosen_attack_population
+/* @sem Instruction::Effect{result:@mark, operation:ChooseObjects{player:$target_player_or_opponent, objects:$chosen_attack_population, count:AnyNumber}} */
+chosen_attack_choice ::= target_player_or_opponent "chooses" "any" "number" "of" chosen_attack_population
 
 /* @sem Instruction::Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(@that_player)), changes:[PlayerRule(MustAttack{attackers:InSet(Selected(@marked)), defenders:Any}), PlayerRule(Prohibit(AttackWith(Not(InSet(Selected(@marked))))))], duration:DuringNextTurn(@that_player), evaluation:LiveObjects}} */
 chosen_attack_rule ::= "during" "that" "player's" "next" "turn" "," "the" "chosen" "creatures" "attack" "if" "able" "," "and" "other" "creatures" "can't" "attack"
@@ -20002,8 +19892,8 @@ instructions_exile_host_and_attachments_return ::= "exile" enchanted_creature_re
 /* The reveal and the immediate alternative choice share the same target hand
    and filter. Keeping the producer and both consumers in one scope also makes
    inverse printing check those shared operands. */
-/* @sem Instruction::[Effect{result:@next, operation:RevealFromHand{actor:One($target_opponent_or_player), cards:$revealed_hand_capped_filter}}, ChooseOne{decider:AbilityController, options:[_{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone(_{scope:Players{zone:Hand, players:One($target_opponent_or_player)}, kind:Card, filter:$revealed_hand_capped_filter}), count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:$chosen_card_destination, qualifiers:[]}}]}, _{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone(_{scope:Players{zone:Graveyard, players:One($target_opponent_or_player)}, kind:Card, filter:Any}), count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:$chosen_card_destination, qualifiers:[]}}]}]}] */
-filtered_hand_reveal_alternative ::= target_opponent_or_player "reveals" "each" revealed_hand_capped_filter "." "choose" "a" "card" "revealed" "this" "way" "or" "a" "card" "in" "their" "graveyard" "." chosen_card_destination
+/* @sem Instruction::[Effect{result:@next, operation:RevealFromHand{actor:One($target_player_or_opponent), cards:$revealed_hand_capped_filter}}, ChooseOne{decider:AbilityController, options:[_{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone(_{scope:Players{zone:Hand, players:One($target_player_or_opponent)}, kind:Card, filter:$revealed_hand_capped_filter}), count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:$chosen_card_destination, qualifiers:[]}}]}, _{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone(_{scope:Players{zone:Graveyard, players:One($target_player_or_opponent)}, kind:Card, filter:Any}), count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:$chosen_card_destination, qualifiers:[]}}]}]}] */
+filtered_hand_reveal_alternative ::= target_player_or_opponent "reveals" "each" revealed_hand_capped_filter "." "choose" "a" "card" "revealed" "this" "way" "or" "a" "card" "in" "their" "graveyard" "." chosen_card_destination
 
 /* @sem ObjectFilter::AllOf([$adjective_nontype, Property{property:ManaValue, test:NumberTest::Compare{comparison:LessOrEqual, value:$value}}]) */
 revealed_hand_capped_filter ::= adjective_nontype "card" "in" "their" "hand" "with" "mana" "value" value "or" "less"
@@ -20042,10 +19932,10 @@ sacrificed_creature_producer ::= target_player "sacrifices" "a" adjective "creat
 sacrificed_untapped_creature_producer ::= target_player "sacrifices" "an" adjective_untapped "creature" "of" "their" "choice"
 
 /* The enclosing phrase identifies the sacrifice whose Before receipt is queried. */
-/* @sem Instruction::[Effect{result:@next, operation:PayCost{player:AbilityController, cost:Cost{parts:[$duplicate_discard_payment]}, optional:true}}, If{condition:PaymentChosen(@last_result), then:Program{instructions:[Effect{result:@next, operation:Conjure{actor:One(AbilityController), card:Duplicate(One(Query{objects:Transition{result:@back(4), phase:Before}, index:0})), count:Constant(1), destination:Hand(CardArrival{counters:[], states:[]})}}, Effect{result:@next, operation:CreatePerpetualEffect{objects:One(Result{result:@prior, phase:After, index:0}), changes:$duplicate_card_perpetual_changes}}]}, otherwise:Program{}}] */
-sacrificed_duplicate_paid_callback ::= "you" "may" duplicate_discard_payment "." "if" "you" "do" "," "conjure" "a" "duplicate" "of" "the" "sacrificed" "creature" "into" "your" "hand" "." "it" "perpetually" duplicate_card_perpetual_changes
+/* @sem Instruction::[Effect{result:@next, operation:PayCost{player:AbilityController, cost:Cost{parts:[$discard_payment_cost]}, optional:true}}, If{condition:PaymentChosen(@last_result), then:Program{instructions:[Effect{result:@next, operation:Conjure{actor:One(AbilityController), card:Duplicate(One(Query{objects:Transition{result:@back(4), phase:Before}, index:0})), count:Constant(1), destination:Hand(CardArrival{counters:[], states:[]})}}, Effect{result:@next, operation:CreatePerpetualEffect{objects:One(Result{result:@prior, phase:After, index:0}), changes:$duplicate_card_perpetual_changes}}]}, otherwise:Program{}}] */
+sacrificed_duplicate_paid_callback ::= "you" "may" discard_payment_cost "." "if" "you" "do" "," "conjure" "a" "duplicate" "of" "the" "sacrificed" "creature" "into" "your" "hand" "." "it" "perpetually" duplicate_card_perpetual_changes
 
-duplicate_discard_payment ::= cost_discard | cost_discard_filtered | cost_discard_many | cost_discard_filtered_many
+discard_payment_cost ::= cost_discard | cost_discard_filtered | cost_discard_many | cost_discard_filtered_many
 
 /* @sem %spell($instructions_sacrificed_duplicate_callback) */
 spell_sacrificed_duplicate_callback ::= instructions_sacrificed_duplicate_callback
@@ -20110,10 +20000,8 @@ clause_each_player_bound_damage ::= "for" each_player_or_opponent "," bound_play
 bound_player_damage ::= self_explicit_ref "deals" "damage" "to" "that" "player" "and" "each" filter_nonlist_head "that" "player" "controls" "equal" "to" bound_player_controlled_count
 
 /* A named target group is moved by the subsequent plural reference. */
-/* @sem Instruction::[Effect{result:@next, operation:Move{objects:$target_up_to_graveyard_arrivals, destination:$graveyard_arrival_return_destination, qualifiers:[]}}] */
-instructions_choose_graveyard_arrival_return ::= "choose" target_up_to_graveyard_arrivals "." "return" "them" graveyard_arrival_return_destination
-
-graveyard_arrival_return_destination ::= random_partition_entry_tapped | random_partition_entry
+/* @sem Instruction::[Effect{result:@next, operation:Move{objects:$target_up_to_graveyard_arrivals, destination:$random_partition_destination, qualifiers:[]}}] */
+instructions_choose_graveyard_arrival_return ::= "choose" target_up_to_graveyard_arrivals "." "return" "them" random_partition_destination
 
 /* X counts the named counters on the actual affected objects; one color is
    chosen for the entire production. */
@@ -20121,10 +20009,10 @@ graveyard_arrival_return_destination ::= random_partition_entry_tapped | random_
 mana_counter_one_color ::= "X" "mana" "of" "any" "one" "color" "," "where" "X" "is" distribution_counter_count
 
 /* The delayed spell uses the arrival of this specific exile, not an arbitrary prior result. */
-/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Graveyard]}), count:Exactly(Constant(1)), filter:AllOf([$random_graveyard_filter, InZone(Players{zone:Graveyard, players:One(AbilityController)})]), constraints:[AtRandom]}), index:0}), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:CreateDelayedTrigger{event:$random_exile_cast_time, start:Immediately, body:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:One(Result{result:@marked, phase:After, index:0}), count:Exactly(Constant(1)), terms:PlayTerms{cost:Free, into_exile:true}}}]}}]}}}] */
-instructions_random_graveyard_delayed_cast ::= "exile" "target" random_graveyard_filter "card" "from" "your" "graveyard" "chosen" "at" "random" "." "at" random_exile_cast_time "," "you" "may" "cast" "that" "card" "without" "paying" "its" "mana" "cost" "." "if" "that" "spell" "would" "be" "put" "into" "your" "graveyard" "," "exile" "it" "instead"
+/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Graveyard]}), count:Exactly(Constant(1)), filter:AllOf([$random_graveyard_filter, InZone(Players{zone:Graveyard, players:One(AbilityController)})]), constraints:[AtRandom]}), index:0}), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:CreateDelayedTrigger{event:$your_upkeep_or_end_step, start:Immediately, body:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:One(Result{result:@marked, phase:After, index:0}), count:Exactly(Constant(1)), terms:PlayTerms{cost:Free, into_exile:true}}}]}}]}}}] */
+instructions_random_graveyard_delayed_cast ::= "exile" "target" random_graveyard_filter "card" "from" "your" "graveyard" "chosen" "at" "random" "." "at" your_upkeep_or_end_step "," "you" "may" "cast" "that" "card" "without" "paying" "its" "mana" "cost" "." "if" "that" "spell" "would" "be" "put" "into" "your" "graveyard" "," "exile" "it" "instead"
 
-random_exile_cast_time ::= delayed_your_upkeep | delayed_move_your_end
+your_upkeep_or_end_step ::= delayed_your_upkeep | delayed_move_your_end
 
 random_graveyard_filter ::= filter_phrase | random_graveyard_noun_or_sorcery
 
@@ -20253,10 +20141,8 @@ hand_choice_perpetual_grant ::= "gains" '"' "this" "creature" "enters" battlefie
 program_target_mill_return_subtype ::= target_player "mills" exile_positive_card_count "," "then" "puts" "each" subtype "card" "milled" "this" "way" "into" "their" "hand"
 
 /* Lesser refers to the subject of this death event, not an arbitrary prior object. */
-/* @sem %trigger_effect($event_self_or_dies, $death_lesser_return) */
-triggered_death_lesser_return ::= "whenever" event_self_or_dies "," death_lesser_return "."
-
-death_lesser_return ::= death_lesser_return_tapped
+/* @sem %trigger_effect($event_self_or_dies, $death_lesser_return_tapped) */
+triggered_death_lesser_return ::= "whenever" event_self_or_dies "," death_lesser_return_tapped "."
 
 /* @sem Operation::Move{objects:One($death_lesser_graveyard_target), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:true, counters:[], states:[]}}, qualifiers:[]} */
 death_lesser_return_tapped ::= "return" death_lesser_graveyard_target "to" "the" "battlefield" "tapped"
@@ -20371,8 +20257,8 @@ attached_counter_grant ::= "put" "a" counter_kind "counter" "on" enchanted_creat
 attack_active_non_subtype_followup ::= subtype_negated "creatures" "the" "active" "player" "controls" "attack" "this" "turn" "if" "able" "." "at" "the" "beginning" "of" "the" "next" "end" "step" "," "destroy" "each" "of" "those" "creatures" "that" "didn't" "attack" "this" "turn"
 
 /* A hand exile and its draw share the same player and movement receipt. */
-/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:Zone{scope:Players{zone:$hand_or_graveyard_zone, players:One($target_player_or_opponent)}, kind:Card, filter:$filtered_or_plain_cards}, destination:Exile{visibility:$hand_exile_visibility, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:Draw{players:One($target_player_or_opponent), amount:CountObjects(Recorded(@marked))}}] */
-instructions_hand_exile_draw_receipt ::= target_player_or_opponent "exiles" "all" filtered_or_plain_cards "from" "their" hand_or_graveyard_zone hand_exile_visibility "," "then" "draws" "that" "many" "cards"
+/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:Zone{scope:Players{zone:$hand_or_graveyard_zone, players:One($target_player_or_opponent)}, kind:Card, filter:$filtered_or_plain_cards}, destination:Exile{visibility:$exile_visibility, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:Draw{players:One($target_player_or_opponent), amount:CountObjects(Recorded(@marked))}}] */
+instructions_hand_exile_draw_receipt ::= target_player_or_opponent "exiles" "all" filtered_or_plain_cards "from" "their" hand_or_graveyard_zone exile_visibility "," "then" "draws" "that" "many" "cards"
 
 /* The delayed action refers to the preceding continuous effect's affected set. */
 /* @sem Operation::CreateDelayedTrigger{event:Turn{point:EndStepBegins, players:All}, start:Immediately, body:_{instructions:[Effect{result:@next, operation:@sacrificed_result(Operation::Sacrifice{players:One(AbilityController), objects:Affected(0)})}]}} */
@@ -20390,10 +20276,8 @@ return_total_value_target_permanents ::= "return" "any" "number" "of" "target" a
 return_up_to_spell_cards_hand ::= "return" "up" "to" count filter_instant_and_or_sorcery "cards" "from" "your" "graveyard" "to" "your" "hand"
 
 /* The named types determine both the first target and what the second shares. */
-/* @sem Operation::Keyword{actor:One(AbilityController), action:KeywordAction::ExchangeControl{first:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AnyOf([CardType($exchange_named_type), CardType($exchange_named_type_2)])}), index:0}, second:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([Not(SameObject(Target{slot:@last_slot, index:0})), AnyOf([SharesTypeFrom{types:[$exchange_named_type], with:Target{slot:@last_slot, index:0}}, SharesTypeFrom{types:[$exchange_named_type_2], with:Target{slot:@last_slot, index:0}}])])}), index:0}}} */
-exchange_control_shared_types ::= "exchange" "control" "of" "target" exchange_named_type "or" exchange_named_type "and" "another" "target" "permanent" "that" "shares" "one" "of" "those" "types" "with" "it"
-
-exchange_named_type ::= added_artifact | added_creature | added_enchantment | added_land
+/* @sem Operation::Keyword{actor:One(AbilityController), action:KeywordAction::ExchangeControl{first:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AnyOf([CardType($added_singular_card_type), CardType($added_singular_card_type_2)])}), index:0}, second:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([Not(SameObject(Target{slot:@last_slot, index:0})), AnyOf([SharesTypeFrom{types:[$added_singular_card_type], with:Target{slot:@last_slot, index:0}}, SharesTypeFrom{types:[$added_singular_card_type_2], with:Target{slot:@last_slot, index:0}}])])}), index:0}}} */
+exchange_control_shared_types ::= "exchange" "control" "of" "target" added_singular_card_type "or" added_singular_card_type "and" "another" "target" "permanent" "that" "shares" "one" "of" "those" "types" "with" "it"
 
 /* The chooser, controlling player, and target are the same bound player. */
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Player, count:Exactly(Constant(1)), filter:Any, players:All}), index:0}, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$consonant_permanent_type, ControlledBy(One(Target{slot:0, index:0}))])}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One(Result{result:@prior, phase:After, index:0})), kind:$counter_kind, amount:$plural_count_through_hundred}]}}] */
@@ -20637,8 +20521,8 @@ causing_opponent_tap ::= "tap" target_causing_opponent_controls
 /* @sem Instruction::[If{condition:Compare{left:$hand_excess_count, test:NumberTest::Compare{comparison:$hand_excess_relation, value:CountObjects(Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:Any})}}, then:Program{instructions:[Effect{result:@next, operation:Draw{players:$hand_excess_drawer, amount:Subtract([$hand_excess_count, CountObjects(Zone{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:Any})])}}]}, otherwise:Program{}}] */
 clause_hand_excess_difference_draw ::= "if" hand_excess_count hand_excess_relation "," hand_excess_drawer "cards" "equal" "to" "the" "difference"
 
-/* @sem Expr::CountObjects(Zone{scope:Players{zone:Hand, players:One($target_opponent_or_player)}, kind:Card, filter:Any}) */
-hand_excess_count ::= target_opponent_or_player
+/* @sem Expr::CountObjects(Zone{scope:Players{zone:Hand, players:One($target_player_or_opponent)}, kind:Card, filter:Any}) */
+hand_excess_count ::= target_player_or_opponent
 
 hand_excess_relation ::= hand_excess_more | hand_excess_at_least
 
@@ -20827,10 +20711,10 @@ attachment_another_host ::= "another" filter_phrase
 prior_affected_attachments ::= "them"
 
 /* Hidden exile keeps the selected owner and source zone. */
-/* @sem Operation::Move{objects:Zone(_{scope:Players{zone:$hidden_exile_zone, players:One($player_possessive)}, kind:Card, filter:Any}), destination:Exile{visibility:FaceDown, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]} */
-exile_all_library_face_down ::= "exile" "all" "cards" "from" player_possessive hidden_exile_zone "face" "down"
+/* @sem Operation::Move{objects:Zone(_{scope:Players{zone:$library_or_graveyard, players:One($player_possessive)}, kind:Card, filter:Any}), destination:Exile{visibility:FaceDown, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]} */
+exile_all_library_face_down ::= "exile" "all" "cards" "from" player_possessive library_or_graveyard "face" "down"
 
-hidden_exile_zone ::= exchange_private_library | hand_exile_graveyard
+library_or_graveyard ::= exchange_private_library | hand_exile_graveyard
 
 /* The damage event supplies the mana-value limit of the hand selection. */
 /* @sem Expr::EventAmount */
@@ -20936,9 +20820,6 @@ instructions_destroy_death_count_tokens ::= destroy "." "for" "each" filter_phra
 
 /* @sem %spell($instructions_destroy_death_count_tokens) */
 spell_destroy_death_count_tokens ::= instructions_destroy_death_count_tokens "."
-
-/* Both consumers use the same captured definition. */
-draw_life_defined_value ::= value_colors_among_controlled_and_cast
 
 /* The repeated payment and its reflexive damage share one receipt. The
    surrounding death header supplies the antecedent for "it". */
@@ -21530,8 +21411,8 @@ paired_pump_chosen_hand ::= chosen_type_hand_cards
 program_choose_blocking_population ::= "choose" "any" "number" "of" filter_plural "." "they" "block" this_duration "if" "able" "."
 
 /* The copy receipt and the expressed cardinality remain independent operands. */
-/* @sem Operation::PlayCards{actor:One(AbilityController), action:CastSpell, cards:Copies(@prior), count:$cast_created_copy_count, terms:PlayTerms{cost:Normal}} */
-cast_created_card_copies ::= "cast" cast_created_copy_count
+/* @sem Operation::PlayCards{actor:One(AbilityController), action:CastSpell, cards:Copies(@prior), count:$cast_created_copy_one, terms:PlayTerms{cost:Normal}} */
+cast_created_card_copies ::= "cast" cast_created_copy_one
 
 /* Exiling a random bounded-MV instant/sorcery from your graveyard followed by casting it free. */
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone(_{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:AllOf([AnyOf([CardType(Instant), CardType(Sorcery)]), Property{property:ManaValue, test:NumberTest::Compare{comparison:LessOrEqual, value:$value}}])}), count:AsManyAsCan($counter_amount), constraints:[AtRandom]}}, Effect{result:@mark, operation:@seek_move_result(Operation::Move{objects:Selected(@prior), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]})}, Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:One(Result{result:@marked, phase:After, index:0}), count:Exactly(Constant(1)), terms:PlayTerms{cost:Free}}}]}}] */
@@ -22230,10 +22111,8 @@ line_conditional_optional_graveyard_entry ::= paragraph_label? clause_if "." NEW
 
 /* The draw and its failure test share the same producer and count. The fallback
    applies both when the condition is false and when the draw performs nothing. */
-/* @sem Instruction::[If{condition:$conditional_draw_condition, then:Program{instructions:[Effect{result:@mark, operation:Draw{players:One(AbilityController), amount:@agree($card_count_one, $card_count_one_2)}}, If{condition:Compare{left:Performed(@marked), test:NumberTest::Compare{comparison:Equal, value:Constant(0)}}, then:$program, otherwise:Program{}}]}, otherwise:$program}] */
-conditional_draw_failure ::= "draw" card_count_one "if" conditional_draw_condition "." "if" "you" "don't" "draw" card_count_one "this" "way" "," program
-
-conditional_draw_condition ::= condition
+/* @sem Instruction::[If{condition:$condition, then:Program{instructions:[Effect{result:@mark, operation:Draw{players:One(AbilityController), amount:@agree($card_count_one, $card_count_one_2)}}, If{condition:Compare{left:Performed(@marked), test:NumberTest::Compare{comparison:Equal, value:Constant(0)}}, then:$program, otherwise:Program{}}]}, otherwise:$program}] */
+conditional_draw_failure ::= "draw" card_count_one "if" condition "." "if" "you" "don't" "draw" card_count_one "this" "way" "," program
 
 /* Keep the optional sacrifice and its reflexive callback under the condition. */
 /* @sem Instruction::If{condition:$condition_you_control_exact_count, then:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@mark, operation:Sacrifice{players:One(AbilityController), objects:One($self_explicit_ref)}}, Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, announcement:@announcement, body:$conditional_sacrifice_damage_program})}]}}]}, otherwise:Program{}} */
@@ -23071,10 +22950,8 @@ casting_tap_counter_placement ::= casting_tap_counter_single | casting_tap_count
 /* @sem Cost::Cost{parts:[$cost_life]} */
 willing_life_payment ::= cost_life
 
-/* @sem Cost::Cost{parts:[$willing_discard_part]} */
-willing_discard_payment ::= willing_discard_part
-
-willing_discard_part ::= cost_discard | cost_discard_many | cost_discard_filtered | cost_discard_filtered_many
+/* @sem Cost::Cost{parts:[$discard_payment_cost]} */
+willing_discard_payment ::= discard_payment_cost
 
 /* A negative card type is chosen from the observed opponent hand. */
 /* @sem Instruction::[Effect{result:@next, operation:Reveal{objects:Zone(_{scope:Players{zone:Hand, players:One($target_opponent)}, kind:Card, filter:Any})}}, Effect{result:@next, operation:PayCost{player:AbilityController, cost:_{parts:[PlayerAction{player:AbilityController, body:_{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Matching{objects:InZone{objects:Observed(@back(3)), zone:Hand}, filter:@and($adjective_nontype, ObjectFilter::OwnedBy(One($target_opponent)))}, count:AsManyAsCan(Constant(1))}}]}}]}, optional:true}}] */
@@ -23192,8 +23069,6 @@ clause_shared_three_counter_kinds ::= "put" "your" "choice" "of" "a" counter_kin
 /* A color choice and a mixed-zone target retain independent operands. */
 /* @sem Instruction::[Effect{result:@next, operation:$protection_color_choice}, Effect{result:@next, operation:EffectOn{subject:Objects(One($target_spell_or_noun)), effects:[Term{family:SpellOrPermanentEffect, form:SetColor, operands:[Term{family:SettableColor, form:TheChosenColor}]}], until:$duration}}] */
 instructions_mixed_target_chosen_color ::= target_spell_or_noun "becomes" protection_color_choice duration
-
-cast_created_copy_count ::= cast_created_copy_one
 
 /* @sem Count::Exactly(Constant(1)) */
 cast_created_copy_one ::= "the" "copy"
@@ -23321,8 +23196,6 @@ event_spell_gains_quoted_trigger ::= "it" spell_gains_quoted_trigger
 
 /* @sem %trigger($event_you_cast_from_your_graveyard, $event_spell_gains_quoted_trigger) */
 triggered_graveyard_cast_spell_grant ::= event_you_cast_from_your_graveyard "," event_spell_gains_quoted_trigger
-
-counter_event_object_recipient ::= affected
 
 /* A copy program retains its own object reference and copy count. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:CopyOnStack{actor:One(AbilityController), object:$object_ref, times:Constant(2), targets:May}}]} */

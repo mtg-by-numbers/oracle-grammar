@@ -675,15 +675,12 @@ mana_filtered_spells_value_or_x ::= filter_phrase "spells" "with" "mana" "value"
 mana_add_per_snow_spent ::= "add" mana_production "for" "each" "{" "S" "}" "spent" "to" "cast" object_ref
 
 /* A defined total supplies each independently chosen colored mana unit. */
-/* @sem ManaProduction::Repeat{amount:Aggregate{objects:$mana_total_population, property:$creature_stat, aggregation:Sum}, production:ChooseOne([Amount{color:White, amount:Constant(1)}, Amount{color:Blue, amount:Constant(1)}, Amount{color:Black, amount:Constant(1)}, Amount{color:Red, amount:Constant(1)}, Amount{color:Green, amount:Constant(1)}]), choice:EachUnit} */
-mana_combination_total ::= "X" "mana" "in" "any" "combination" "of" "colors" "," "where" "X" "is" "the" "total" creature_stat "of" mana_total_population
+/* @sem ManaProduction::Repeat{amount:Aggregate{objects:$affected, property:$creature_stat, aggregation:Sum}, production:ChooseOne([Amount{color:White, amount:Constant(1)}, Amount{color:Blue, amount:Constant(1)}, Amount{color:Black, amount:Constant(1)}, Amount{color:Red, amount:Constant(1)}, Amount{color:Green, amount:Constant(1)}]), choice:EachUnit} */
+mana_combination_total ::= "X" "mana" "in" "any" "combination" "of" "colors" "," "where" "X" "is" "the" "total" creature_stat "of" affected
 
 /* Both restrictions qualify the same production. */
 /* @sem Instruction::[Effect{result:@next, operation:AddMana{players:One(AbilityController), mana:$mana_combination_total, restriction:All([$mana_spend_only, $mana_persists])}}] */
 mana_combination_total_restricted ::= "add" mana_combination_total "." mana_spend_only "." mana_persists
-
-/* Prefer the plural population when spelling an attacking total. */
-mana_total_population ::= affected
 
 /* The event body is independent of the mana production and spell filter. */
 /* @sem Instruction::[Effect{result:@next, operation:AddMana{players:One(AbilityController), mana:$mana_production, restriction:WhenSpent{spells:$spent_qualified_spell, body:Program($program)}}}] */
@@ -700,8 +697,8 @@ instructions_mana_spent_commander_history ::= "add" mana_production "." "when" "
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:Scry{players:One(AbilityController), amount:$spent_commander_cast_count}}]} */
 spent_commander_history_program ::= "scry" "X" "," "where" "X" "is" spent_commander_cast_count
 
-/* @sem Expr::EventHistory{event:Filtered{event:Spell{event:Cast, players:One(AbilityController), spells:State(Commander)}, condition:WasCastFrom{object:EventSubject, zone:$their_commander_origin}}, window:$their_commander_window, measure:Occurrences} */
-spent_commander_cast_count ::= "the" "number" "of" "times" "it's" "been" "cast" "from" "the" their_commander_origin their_commander_window
+/* @sem Expr::EventHistory{event:Filtered{event:Spell{event:Cast, players:One(AbilityController), spells:State(Commander)}, condition:WasCastFrom{object:EventSubject, zone:$their_commander_origin}}, window:$this_game_or_this_turn, measure:Occurrences} */
+spent_commander_cast_count ::= "the" "number" "of" "times" "it's" "been" "cast" "from" "the" their_commander_origin this_game_or_this_turn
 
 /* A target player's controlled population defines an amount. */
 /* @sem Expr::CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$subtype_plural, ControlledBy(One($target_opponent))])}) */

@@ -359,10 +359,8 @@ goad_named_for_object ::= "goad" "all" filter_plural "with" "a" "name" "chosen" 
 
 /* The following phase sequence is shared by the two postposed forms. */
 /* @prefer always */
-/* @sem Operation::Keyword{actor:One(AbilityController), action:KeywordAction::AdditionalPhase{phases:$postposed_phases}} */
-additional_phase_after ::= "there" "is" "an" "additional" postposed_phases
-
-postposed_phases ::= postposed_combat
+/* @sem Operation::Keyword{actor:One(AbilityController), action:KeywordAction::AdditionalPhase{phases:$postposed_combat}} */
+additional_phase_after ::= "there" "is" "an" "additional" postposed_combat
 
 /* @sem AddedPhases::Combat */
 postposed_combat ::= "combat" "phase" "after" "this" "phase"
@@ -526,8 +524,8 @@ clause_detain_opponent_controlled ::= "detain" "target" noun "an" "opponent" "co
 instructions_explore_twice ::= object_explores "," "then" "it" "explores" "again"
 
 /* Each named player performs the keyword action with a separately bound actor. */
-/* @sem Instruction::[ForEachPlayer{players:$each_opponent_or_player, binding:0, body:Program{instructions:[Effect{result:@next, operation:Keyword{actor:One(Bound(0)), action:$keyword_action_third}}]}}] */
-clause_each_player_keyword_action ::= each_opponent_or_player keyword_action_third
+/* @sem Instruction::[ForEachPlayer{players:$each_player_or_opponent, binding:0, body:Program{instructions:[Effect{result:@next, operation:Keyword{actor:One(Bound(0)), action:$keyword_action_third}}]}}] */
+clause_each_player_keyword_action ::= each_player_or_opponent keyword_action_third
 
 keyword_action_third ::= blights_third | discovers_third
 

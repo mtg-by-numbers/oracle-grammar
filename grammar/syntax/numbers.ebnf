@@ -149,12 +149,8 @@ permanent_count_filter ::= filter_phrase_without_other | permanent_count_explici
 /* @sem $filter_phrase */
 permanent_count_explicit_battlefield ::= filter_phrase "on" "the" "battlefield"
 
-/* @sem Expr::CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and(ObjectFilter::Not(ObjectFilter::SameObject(@pump_other_ref(ObjectRef::@it))), $other_count_filter)}) */
-count_each_other ::= "other" other_count_filter
-
-/* Keep the original generic phrase without a battlefield suffix. The extra
-   explicit suffix is proved only for creature/subtype nouns in this family. */
-other_count_filter ::= filter_phrase
+/* @sem Expr::CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:@and(ObjectFilter::Not(ObjectFilter::SameObject(@pump_other_ref(ObjectRef::@it))), $filter_phrase)}) */
+count_each_other ::= "other" filter_phrase
 
 /* @sem Expr::CountObjects(Zone{scope:Players{zone:Hand, players:One($zone_owner)}, kind:Card, filter:Any}) */
 count_each_card_hand ::= "card" "in" zone_owner "hand"
@@ -292,9 +288,7 @@ value_difference ::= value_atom "minus" value
 /* @sem Expr::Subtract($value_atom, $value) */
 value_in_excess_of ::= value_atom "in" "excess" "of" value
 
-value_constant ::= number_digits | number_words | number_x
-
-value_atom ::= value_distinct_mana_values_in_population | value_equipped_creature_stat | value_colors_spent_creature | value_event_spell_generic_cost | value_referred_type_kinds | value_other_controlled_attached_subtype | value_filtered_exiled_card_receipt | value_distinct_creature_types | value_at_turn_beginning | value_players_control_margin | value_unspent_mana_you | shared_literal_fold_fbbc6baeec88 | value_draft_removed_named | value_discarded_by_player | value_die_result | value_cast_since_last_turn | value_shared_other_subtypes | value_shared_saga_mana | value_times_mutated | value_your_life | mined_value | value_constant | value_number_of | value_power | value_event_subject_base_power | value_toughness | value_mana_value | value_that_card_stat | value_revealed_card_stat | value_discarded_card_stat | value_powers_among | value_your_speed | value_that_much | value_twice | value_number_cards | value_life_lost | life_gained_bound | value_mana_spent | value_sacrificed | value_sacrificed_result | value_stat_of | value_number_on_battlefield | value_number_other | value_greatest | value_greatest_pair | value_colors_among | value_land_types_among | value_card_types | value_devotion | value_party | value_number_died | value_half | value_damage_dealt | value_self_stat | value_self_loyalty | value_power_of_target | value_damage_already | value_cards_drawn | value_cards_discarded | value_died_yours | value_entered_yours | value_sacrificed_count | value_noun_stat | value_turns_begun | value_excess | value_colors_spent | value_damage_to_you | value_life_lost_all | value_damage_already_it | value_destroyed_yours | value_died_this_way | value_revealed_this_way | value_spells_cast_by | value_total_population | value_total_mana_other_cast | value_counters_on_object | value_all_counters_on_object | value_player_counters | value_opponents | value_created_stat | value_differently_named | value_spells_you_cast | value_tokens_created | value_kind_counters_on_population | value_counters_among_population | value_starting_life | value_target_creature_possessive_stat | value_damaged_opponents | value_snow_mana_spent | value_opponents_attacked_turn | value_life_at_turn_beginning | value_cards_cycled_or_discarded | value_self_intensity | value_object_intensity | value_number_put_graveyards | value_battlefield_keyword_count | value_total_number_cards | value_greatest_populations | value_controlled_population | value_damage_his_power | value_damage_her_stat | value_damage_its_intensity | value_chosen_die_result | value_qualified_players | value_owned_controlled_you | value_opponents_owned_controlled_opponents | value_owned_controlled_opponents | starting_life_total | value_noted_measure | value_voting_population | value_all_spells_cast_turn | value_highest_draft_noted_number | value_attacking_you | value_damage_his_toughness | value_largest_shared_group | value_extreme_cards_drawn | value_unique_sticker_vowels | vote_total_value | cast_bound_spell_value | value_total_power_died | defining_symbols | value_target_filtered_permanent_possessive_stat | value_total_owned_exile_graveyard | value_controlled_sharing_creature_type | value_controlled_nonattackers | value_damage_history_total | value_filtered_damage_history | value_craft_land_types | value_craft_colors | value_last_noted_life_total | value_highest_life_all_players_h3 | value_its_loyalty
+value_atom ::= value_distinct_mana_values_in_population | value_equipped_creature_stat | value_colors_spent_creature | value_event_spell_generic_cost | value_referred_type_kinds | value_other_controlled_attached_subtype | value_filtered_exiled_card_receipt | value_distinct_creature_types | value_at_turn_beginning | value_players_control_margin | value_unspent_mana_you | shared_literal_fold_fbbc6baeec88 | value_draft_removed_named | value_discarded_by_player | value_die_result | value_cast_since_last_turn | value_shared_other_subtypes | value_shared_saga_mana | value_times_mutated | value_your_life | mined_value | count | value_number_of | value_power | value_event_subject_base_power | value_toughness | value_mana_value | value_that_card_stat | value_revealed_card_stat | value_discarded_card_stat | value_powers_among | value_your_speed | value_that_much | value_twice | value_number_cards | value_life_lost | life_gained_bound | value_mana_spent | value_sacrificed | value_sacrificed_result | value_stat_of | value_number_on_battlefield | value_number_other | value_greatest | value_greatest_pair | value_colors_among | value_land_types_among | value_card_types | value_devotion | value_party | value_number_died | value_half | value_damage_dealt | value_self_stat | value_self_loyalty | value_power_of_target | value_damage_already | value_cards_drawn | value_cards_discarded | value_died_yours | value_entered_yours | value_sacrificed_count | value_noun_stat | value_turns_begun | value_excess | value_colors_spent | value_damage_to_you | value_life_lost_all | value_damage_already_it | value_destroyed_yours | value_died_this_way | value_revealed_this_way | value_spells_cast_by | value_total_population | value_total_mana_other_cast | value_counters_on_object | value_all_counters_on_object | value_player_counters | value_opponents | value_created_stat | value_differently_named | value_spells_you_cast | value_tokens_created | value_kind_counters_on_population | value_counters_among_population | value_starting_life | value_target_creature_possessive_stat | value_damaged_opponents | value_snow_mana_spent | value_opponents_attacked_turn | value_life_at_turn_beginning | value_cards_cycled_or_discarded | value_self_intensity | value_object_intensity | value_number_put_graveyards | value_battlefield_keyword_count | value_total_number_cards | value_greatest_populations | value_controlled_population | value_damage_his_power | value_damage_her_stat | value_damage_its_intensity | value_chosen_die_result | value_qualified_players | value_owned_controlled_you | value_opponents_owned_controlled_opponents | value_owned_controlled_opponents | starting_life_total | value_noted_measure | value_voting_population | value_all_spells_cast_turn | value_highest_draft_noted_number | value_attacking_you | value_damage_his_toughness | value_largest_shared_group | value_extreme_cards_drawn | value_unique_sticker_vowels | vote_total_value | cast_bound_spell_value | value_total_power_died | defining_symbols | value_target_filtered_permanent_possessive_stat | value_total_owned_exile_graveyard | value_controlled_sharing_creature_type | value_controlled_nonattackers | value_damage_history_total | value_filtered_damage_history | value_craft_land_types | value_craft_colors | value_last_noted_life_total | value_highest_life_all_players_h3 | value_its_loyalty
 
 /* Live objects and cast-event history are different populations. */
 /* @sem Expr::Aggregate{objects:$greatest_population, property:$stat, aggregation:Sum} */
@@ -888,10 +882,8 @@ value_life_lost_turn ::= "the" "amount" "of" "life" "you've" "lost" "this" "turn
 
 card_types_population ::= craft_exiled_cards | card_population | card_types_opponent_population
 
-/* @sem ObjectSet::Zone{scope:$card_types_opponent_scope, kind:Card, filter:Any} */
-card_types_opponent_population ::= "cards" "in" card_types_opponent_scope
-
-card_types_opponent_scope ::= card_zone_opponents_graveyards | card_zone_opponents_hands
+/* @sem ObjectSet::Zone{scope:$card_zone_opponents, kind:Card, filter:Any} */
+card_types_opponent_population ::= "cards" "in" card_zone_opponents
 
 /* @sem ZoneScope::Players{zone:Graveyard, players:OpponentsOf(AbilityController)} */
 card_zone_opponents_graveyards ::= "your" "opponents'" "graveyards"
@@ -1075,8 +1067,8 @@ card_union_repeated_plural ::= card_stacked "cards" "and" "/" "or" card_word
 /* @sem ObjectFilter::AnyOf([Name($referenced_card_name), $filter_phrase]) */
 card_named_or_an ::= "card" "named" referenced_card_name "or" "an" filter_phrase
 
-/* @sem Expr::AmongPlayers{players:$replacement_event_player, number:Permanents($filter_plural), aggregation:Maximum} */
-shared_literal_fold_fbbc6baeec88 ::= "the" "greatest" "number" "of" filter_plural replacement_event_player "controls"
+/* @sem Expr::AmongPlayers{players:$a_player_or_opponent, number:Permanents($filter_plural), aggregation:Maximum} */
+shared_literal_fold_fbbc6baeec88 ::= "the" "greatest" "number" "of" filter_plural a_player_or_opponent "controls"
 
 /* Possessive measurements retain the dealer binding in damage clauses. */
 /* @sem Expr::@its_stat(Expr::ObjectProperty{object:@it, property:Power, information:CurrentOrLastKnown}) */
@@ -1309,10 +1301,8 @@ value_players_control_margin ::= "the" "number" "of" "players" "who" "control" "
 value_damage_her_stat ::= "her" stat
 
 /* Count prior entries of other objects relative to the established referent. */
-/* @sem Expr::EventHistory{event:ZoneChange{objects:AllOf([Not(SameObject(@it)), $other_entry_filter, ControlledBy(One(AbilityController))]), to:Battlefield}, window:ThisTurn, measure:Occurrences} */
-count_each_other_entered_under_your_control ::= "other" other_entry_filter "that" "entered" "the" "battlefield" "under" "your" "control" "this" "turn"
-
-other_entry_filter ::= filter_phrase
+/* @sem Expr::EventHistory{event:ZoneChange{objects:AllOf([Not(SameObject(@it)), $filter_phrase, ControlledBy(One(AbilityController))]), to:Battlefield}, window:ThisTurn, measure:Occurrences} */
+count_each_other_entered_under_your_control ::= "other" filter_phrase "that" "entered" "the" "battlefield" "under" "your" "control" "this" "turn"
 
 /* @sem Expr::@its_stat(Expr::ObjectProperty{object:@it, property:Toughness, information:CurrentOrLastKnown}) */
 value_damage_his_toughness ::= "his" "toughness"
@@ -1427,8 +1417,8 @@ card_population_opponents_owned_exile ::= "cards" "your" "opponents" "own" "in" 
 card_population_owned_exile ::= "cards" "you" "own" "in" "exile"
 
 /* Measure each candidate player separately over the current turn. */
-/* @sem Expr::AmongPlayers{players:$replacement_event_player, number:CardsDrawnThisTurn, aggregation:$extreme_aggregation} */
-value_extreme_cards_drawn ::= "the" extreme_aggregation "number" "of" "cards" replacement_event_player "has" "drawn" "this" "turn"
+/* @sem Expr::AmongPlayers{players:$a_player_or_opponent, number:CardsDrawnThisTurn, aggregation:$extreme_aggregation} */
+value_extreme_cards_drawn ::= "the" extreme_aggregation "number" "of" "cards" a_player_or_opponent "has" "drawn" "this" "turn"
 
 /* Energy history is measured for the named actor, independent of its use. */
 /* @sem Expr::AmongPlayers{players:One($history_draw_actor), number:EnergyPaidOrLostThisTurn, aggregation:Sum} */
@@ -1447,15 +1437,15 @@ value_unique_sticker_vowels ::= "the" "number" "of" "unique" "vowels" "on" stick
 /* @sem Expr::Add([$card_count_many, $card_count_additional_each]) */
 card_count_plus_additional_each ::= card_count_many "plus" card_count_additional_each
 
-/* @sem Expr::EventHistory{event:Filtered{event:Spell{event:Cast, players:One(@that_player), spells:State(Commander)}, condition:WasCastFrom{object:EventSubject, zone:$their_commander_origin}}, window:$their_commander_window, measure:Occurrences} */
-count_each_their_commander_cast ::= "time" "they've" "cast" "a" "commander" "from" "the" their_commander_origin their_commander_window
+/* @sem Expr::EventHistory{event:Filtered{event:Spell{event:Cast, players:One(@that_player), spells:State(Commander)}, condition:WasCastFrom{object:EventSubject, zone:$their_commander_origin}}, window:$this_game_or_this_turn, measure:Occurrences} */
+count_each_their_commander_cast ::= "time" "they've" "cast" "a" "commander" "from" "the" their_commander_origin this_game_or_this_turn
 
 their_commander_origin ::= their_commander_origin_command | hand_exile_graveyard
 
 /* @sem Zone::Command */
 their_commander_origin_command ::= "command" "zone"
 
-their_commander_window ::= history_graveyard_game | bound_attack_this_turn
+this_game_or_this_turn ::= history_graveyard_game | bound_attack_this_turn
 
 /* @sem ObjectSet::Zone{scope:Shared(Exile), kind:Card, filter:AllOf([$adjective_nontype, $modifier_you_own, $modifier_named_counters_on_them])} */
 /* @prefer always */
@@ -1528,8 +1518,8 @@ history_damage_outside_hand_sum ::= value "plus" history_spells_cast_outside_han
 history_spells_cast_outside_hand ::= "the" "number" "of" "spells" "you've" "cast" "from" "anywhere" "other" "than" "your" "hand" "this" "turn"
 
 /* Passive wording counts casts by the ability controller from the stated origin. */
-/* @sem Expr::EventHistory{event:Filtered{event:Spell{event:Cast, players:One(AbilityController), spells:State(Commander)}, condition:WasCastFrom{object:EventSubject, zone:$their_commander_origin}}, window:$their_commander_window, measure:Occurrences} */
-count_each_passive_commander_cast ::= "time" "it's" "been" "cast" "from" "the" their_commander_origin their_commander_window
+/* @sem Expr::EventHistory{event:Filtered{event:Spell{event:Cast, players:One(AbilityController), spells:State(Commander)}, condition:WasCastFrom{object:EventSubject, zone:$their_commander_origin}}, window:$this_game_or_this_turn, measure:Occurrences} */
+count_each_passive_commander_cast ::= "time" "it's" "been" "cast" "from" "the" their_commander_origin this_game_or_this_turn
 
 /* The threshold and hand owner are independent operands of this live count. */
 /* @sem Expr::CountObjects(Zone{scope:Players{zone:Hand, players:One($zone_owner)}, kind:Card, filter:Property{property:ManaValue, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}}}) */

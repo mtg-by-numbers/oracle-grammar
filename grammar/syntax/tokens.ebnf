@@ -1178,10 +1178,8 @@ instructions_linked_copy_sacrifice_own_end ::= "create" token_copy_exiled_plural
 triggered_linked_copy_sacrifice_own_end ::= event_clause "," instructions_linked_copy_sacrifice_own_end "."
 
 /* One implied choice between targets in different zones; each option owns its target. */
-/* @sem ModeSelection::ModeSelection{count:ModeCount{minimum:Constant(1), maximum:Constant(1)}, options:[@scope(Mode::Mode{announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:$count_plural, words:CreatingEffect, recipe:Copy{object:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Graveyard]}), count:Exactly(Constant(1)), filter:$copy_choice_card_type}), index:0}, exceptions:[]}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}, weight:1}), @scope(Mode::Mode{announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:$count_plural, words:CreatingEffect, recipe:Copy{object:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:$copy_choice_card_type_2}), index:0}, exceptions:[]}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}, weight:1})], rules:ModeRules{repetition:OnceEach, availability:Any, targets:MayShare, acceptance:Required}, mechanism:ModeMechanism::Implied} */
-copy_choice_zone_modes ::= "choose" "target" copy_choice_card_type "card" "in" "a" "graveyard" "or" copy_choice_card_type "on" "the" "battlefield" "." "create" count_plural "tokens" "that" "are" "copies" "of" "it" "."
-
-copy_choice_card_type ::= noun_artifact | noun_creature | noun_enchantment | noun_land
+/* @sem ModeSelection::ModeSelection{count:ModeCount{minimum:Constant(1), maximum:Constant(1)}, options:[@scope(Mode::Mode{announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:$count_plural, words:CreatingEffect, recipe:Copy{object:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Graveyard]}), count:Exactly(Constant(1)), filter:$lasting_permanent_type}), index:0}, exceptions:[]}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}, weight:1}), @scope(Mode::Mode{announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:$count_plural, words:CreatingEffect, recipe:Copy{object:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:$lasting_permanent_type_2}), index:0}, exceptions:[]}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}, weight:1})], rules:ModeRules{repetition:OnceEach, availability:Any, targets:MayShare, acceptance:Required}, mechanism:ModeMechanism::Implied} */
+copy_choice_zone_modes ::= "choose" "target" lasting_permanent_type "card" "in" "a" "graveyard" "or" lasting_permanent_type "on" "the" "battlefield" "." "create" count_plural "tokens" "that" "are" "copies" "of" "it" "."
 
 /* @sem Ability::Activated{origin:Ordinary, cost:Cost{parts:[Loyalty($loyalty_heading)]}, limits:ActivationLimits{sorcery:true}, announcement:Announcement{modes:$copy_choice_zone_modes}, body:Program{}} */
 loyalty_copy_choice_zones ::= loyalty_heading ":" copy_choice_zone_modes
@@ -1213,8 +1211,8 @@ instructions_named_token_departure ::= "create" named_token_departure_spec
 /* @sem TokenName::Explicit('Selenia''s Curse') */
 aura_curse_token_name ::= "Selenia's" "Curse"
 
-/* @sem Instruction::[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[_{amount:Constant(1), words:CreatingEffect, recipe:Defined{name:$aura_curse_token_name, colors:$token_colors, supertypes:[Legendary], card_types:[Enchantment], subtypes:$token_subtypes, abilities:[$enchant_player, @holder($replacement_enchanted_life_factor)]}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[AttachedToPlayer($target_opponent_or_player)]}}}] */
-instructions_named_player_aura ::= "create" "a" "legendary" token_colors token_subtypes "enchantment" "token" "named" aura_curse_token_name "attached" "to" target_opponent_or_player "." "the" "token" "has" enchant_player "and" '"' replacement_enchanted_life_factor '"'
+/* @sem Instruction::[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[_{amount:Constant(1), words:CreatingEffect, recipe:Defined{name:$aura_curse_token_name, colors:$token_colors, supertypes:[Legendary], card_types:[Enchantment], subtypes:$token_subtypes, abilities:[$enchant_player, @holder($replacement_enchanted_life_factor)]}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[AttachedToPlayer($target_player_or_opponent)]}}}] */
+instructions_named_player_aura ::= "create" "a" "legendary" token_colors token_subtypes "enchantment" "token" "named" aura_curse_token_name "attached" "to" target_player_or_opponent "." "the" "token" "has" enchant_player "and" '"' replacement_enchanted_life_factor '"'
 
 /* @sem %trigger_instructions($event_clause, $instructions_named_player_aura) */
 triggered_named_player_aura ::= event_clause "," instructions_named_player_aura
@@ -1718,10 +1716,8 @@ coin_flips_won_count ::= "flip" "you" "won"
 /* @sem TokenRecipe::Copy{object:$object_ref, exceptions:[]} */
 counted_copy_recipe ::= "token" "that's" "a" "copy" "of" object_ref
 
-counted_coin_token_recipe ::= counted_copy_recipe | token_recipe
-
-/* @sem Operation::@created_result(Operation::CreateTokens{players:@subject, tokens:[TokenSpec{amount:$coin_flips_won_count, words:CreatingEffect, recipe:$counted_coin_token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}) */
-create_per_coin_won ::= "for" "each" coin_flips_won_count "," "create" "a" counted_coin_token_recipe
+/* @sem Operation::@created_result(Operation::CreateTokens{players:@subject, tokens:[TokenSpec{amount:$coin_flips_won_count, words:CreatingEffect, recipe:$token_or_counted_copy_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}) */
+create_per_coin_won ::= "for" "each" coin_flips_won_count "," "create" "a" token_or_counted_copy_recipe
 
 /* A token's quoted rules use the token as holder, including its own controller. */
 /* @sem Ability::@holder(Ability::Static{kind:Ordinary, affected:Objects(One(Source)), changes:$rule_cant_block}) */
@@ -2392,10 +2388,10 @@ attacked_player_copy_event ::= event_you_attack_player | event_you_attack_player
 random_shared_token_characteristics ::= "choose" "one" "at" "random" "." "create" "a" token_colors token_types "token" "with" "those" "characteristics" "." NEWLINE "•" signed_number "/" signed_number token_subtypes "with" token_abilities "." NEWLINE "•" signed_number "/" signed_number token_subtypes "with" token_abilities "." NEWLINE "•" signed_number "/" signed_number token_subtypes "with" token_abilities_quoted
 
 /* The plural pronoun names precisely the tokens produced by this creation. */
-/* @sem Instruction::[Effect{result:@next, operation:@apply(PlayerSet::One(AbilityController), $created_damage_producer)}, Effect{result:@next, operation:DealDamageFromEach{sources:Created(@prior), recipients:$recipients, amount:$value}}] */
-instructions_created_each_damage ::= created_damage_producer "." "they" "each" "deal" value "damage" "to" recipients
+/* @sem Instruction::[Effect{result:@next, operation:@apply(PlayerSet::One(AbilityController), $create_base_or_tapped)}, Effect{result:@next, operation:DealDamageFromEach{sources:Created(@prior), recipients:$recipients, amount:$value}}] */
+instructions_created_each_damage ::= create_base_or_tapped "." "they" "each" "deal" value "damage" "to" recipients
 
-created_damage_producer ::= create_tapped_base | create_base
+create_base_or_tapped ::= create_tapped_base | create_base
 
 /* Both characteristics share a live graveyard population, independent of any action receipt. */
 /* @sem TokenSpec::TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:Defined{name:FromSubtypes, colors:$token_colors, card_types:$token_types, subtypes:$token_subtypes, power_toughness:[$token_live_graveyard_count, $token_live_graveyard_count]}} */
@@ -2651,8 +2647,6 @@ each_player_except_creates_h3 ::= "each" "player" "except" player_ref "creates" 
 /* @sem Ability::[Mechanic{mechanic:BandsWithOthers, filter:AllOf([CardType(Creature), @agree(ObjectFilter::Name($created_token_name), @agree(ObjectFilter::Name($created_token_name_2), @agree(ObjectFilter::Name($created_token_name_3), @agree(ObjectFilter::Name($created_token_name_4), ObjectFilter::Name($created_token_name_5)))))])}] */
 token_named_bands_reminded ::= '"' "↓" "bands" "with" "other" "creatures" "named" created_token_name "." '"' "(" "any" "creatures" "named" created_token_name "can" "attack" "in" "a" "band" "as" "long" "as" "at" "least" "one" "has" '"' "↓" "bands" "with" "other" "creatures" "named" created_token_name "." '"' "bands" "are" "blocked" "as" "a" "group" "." "if" "at" "least" "two" "creatures" "named" created_token_name "you" "control" "," "one" "of" "which" "has" '"' "↓" "bands" "with" "other" "creatures" "named" created_token_name "," '"' "are" "blocking" "or" "being" "blocked" "by" "the" "same" "creature" "," "you" "divide" "that" "creature's" "combat" "damage" "," "not" "its" "controller" "," "among" "any" "of" "the" "creatures" "it's" "being" "blocked" "by" "or" "is" "blocking" "." ")"
 
-titled_token_name ::= titled_token_kirri
-
 /* Read only the pre-destruction characteristics of the successfully destroyed batch. */
 /* @sem Ability::Spell{announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:$destroy}, Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:CountObjects(Matching{objects:Transition{result:@prior, phase:Before}, filter:$filter_plural}), words:CreatingEffect, recipe:$token_recipe}], entry:BattlefieldArrival{}}}]}} */
 spell_destroy_counted_token_receipt ::= destroy "." "create" "X" token_recipe "," "where" "X" "is" "the" "number" "of" filter_plural "destroyed" "this" "way" "."
@@ -2663,8 +2657,8 @@ token_defined_source_stat_quoted ::= "X" token_recipe_quoted_comma "where" "X" "
 
 /* Choose the color after creating the batch. The affected artifact creatures
    are those controlled at the point the protection is granted. */
-/* @sem Ability::WithPresentation{reminder:true,ability:Spell{announcement:@announcement,body:_{instructions:[Effect{result:@next,operation:@apply(PlayerSet::One(AbilityController),$create_base)},Effect{result:@next,operation:$protection_grant_choice},Effect{result:@next,operation:CreateContinuousEffect{source:Source,affected:Objects($affected),changes:[GrantKeyword(Protection(Objects(_{kind:Any,filter:Chosen(Color)})))],duration:$duration,evaluation:Snapshot}}]}}} */
-spell_create_then_protect_color_choice ::= create_base "," "then" affected "gain" "protection" "from" protection_grant_choice duration "." "(" "they" "can't" "be" "blocked" "," "targeted" "," "dealt" "damage" "," "enchanted" "," "or" "equipped" "by" "anything" "of" "that" "color" "." ")"
+/* @sem Ability::WithPresentation{reminder:true,ability:Spell{announcement:@announcement,body:_{instructions:[Effect{result:@next,operation:@apply(PlayerSet::One(AbilityController),$create_base)},Effect{result:@next,operation:$protection_color_choice},Effect{result:@next,operation:CreateContinuousEffect{source:Source,affected:Objects($affected),changes:[GrantKeyword(Protection(Objects(_{kind:Any,filter:Chosen(Color)})))],duration:$duration,evaluation:Snapshot}}]}}} */
+spell_create_then_protect_color_choice ::= create_base "," "then" affected "gain" "protection" "from" protection_color_choice duration "." "(" "they" "can't" "be" "blocked" "," "targeted" "," "dealt" "damage" "," "enchanted" "," "or" "equipped" "by" "anything" "of" "that" "color" "." ")"
 
 /* Count each still-controlled recipient once, regardless of how many
    counters this player put on it or whether the counters remain there. */

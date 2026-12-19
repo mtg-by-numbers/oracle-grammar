@@ -6,13 +6,11 @@ instructions_top_exile_immediate_play ::= exile_top_cards_of_your_library "." "y
 /* @sem Instruction::[Effect{result:@mark, operation:Draw{players:One(AbilityController), amount:$card_count_many}}, Effect{result:@next, operation:Reveal{objects:InZone{objects:Transition{result:@marked, phase:After}, zone:Hand}}}, Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:InZone{objects:Transition{result:@marked, phase:After}, zone:Hand}, count:UpTo(Constant(1)), terms:_{cost:Free}}}] */
 instructions_draw_reveal_cast_one ::= "draw" card_count_many "and" "reveal" "them" "." "you" "may" "cast" "one" "of" "them" "without" "paying" "its" "mana" "cost"
 
-sacrifice_three_alternatives ::= sacrifice_repeated_article_alternatives
-
 /* @sem ObjectFilter::AnyOf([$noun, $noun_2, $noun_3]) */
 sacrifice_repeated_article_alternatives ::= cost_counter_article noun "," cost_counter_article noun "," "or" cost_counter_article noun
 
-/* @sem CostPart::Sacrifice{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$sacrifice_three_alternatives}, choose:Exactly(Constant(1))} */
-resolving_sacrifice_three_alternatives ::= "sacrifice" sacrifice_three_alternatives
+/* @sem CostPart::Sacrifice{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$sacrifice_repeated_article_alternatives}, choose:Exactly(Constant(1))} */
+resolving_sacrifice_three_alternatives ::= "sacrifice" sacrifice_repeated_article_alternatives
 
 /* @sem Vec<ObjectFilter>::[$noun, $noun_2, $noun_3] */
 sacrifice_three_categories ::= cost_counter_article noun "," cost_counter_article noun "," "and" cost_counter_article noun

@@ -194,16 +194,16 @@ uniform_player_one ::= uniform_player_operation
 /* @sem %sequence($uniform_player_one, $uniform_player_verbs) */
 uniform_player_more ::= uniform_player_one "and" uniform_player_verbs
 uniform_player_operation ::= uniform_mill_defined | uniform_mill | uniform_draw | uniform_discard | uniform_discard_random | uniform_lose
-/* @sem Operation::Mill{players:@subject, amount:$uniform_card_count} */
-uniform_mill ::= "mill" uniform_card_count
-/* @sem Operation::Draw{players:@subject, amount:$uniform_card_count} */
-uniform_draw ::= "draw" uniform_card_count
-/* @sem Operation::Discard{players:@subject, amount:$uniform_card_count, random:false} */
-uniform_discard ::= "discard" uniform_card_count
+/* @sem Operation::Mill{players:@subject, amount:$one_or_many_cards} */
+uniform_mill ::= "mill" one_or_many_cards
+/* @sem Operation::Draw{players:@subject, amount:$one_or_many_cards} */
+uniform_draw ::= "draw" one_or_many_cards
+/* @sem Operation::Discard{players:@subject, amount:$one_or_many_cards, random:false} */
+uniform_discard ::= "discard" one_or_many_cards
 /* @sem Operation::LoseLife{players:@subject, amount:$uniform_number} */
 uniform_lose ::= "lose" uniform_number "life"
 uniform_number ::= number_digits | number_words
-uniform_card_count ::= card_count_one | uniform_cards
+one_or_many_cards ::= card_count_one | uniform_cards
 /* @sem $uniform_number */
 uniform_cards ::= uniform_number "cards"
 
@@ -360,8 +360,8 @@ player_prohibit_activate_nonmana ::= "activate" "abilities" "that" "aren't" "man
 
 /* The candidate pool and the comparison population are independent. The
    choice is one of the candidates tied at the stated life extreme. */
-/* @sem PlayerSet::One(OneOf(Intersection([$replacement_event_player, Matching{binding:0, condition:Compare{left:PlayerNumber{player:Bound(0), number:Life}, test:NumberTest::Compare{comparison:Equal, value:AmongPlayers{players:$choice_life_population, number:Life, aggregation:$extreme_aggregation}}}}]))) */
-players_chosen_extreme_life ::= "choose" replacement_event_player "with" "the" extreme_aggregation "life" "total" "among" choice_life_population "." "that" "player"
+/* @sem PlayerSet::One(OneOf(Intersection([$a_player_or_opponent, Matching{binding:0, condition:Compare{left:PlayerNumber{player:Bound(0), number:Life}, test:NumberTest::Compare{comparison:Equal, value:AmongPlayers{players:$choice_life_population, number:Life, aggregation:$extreme_aggregation}}}}]))) */
+players_chosen_extreme_life ::= "choose" a_player_or_opponent "with" "the" extreme_aggregation "life" "total" "among" choice_life_population "." "that" "player"
 
 choice_life_population ::= choice_life_your_opponents | choice_life_all_players
 
@@ -433,10 +433,8 @@ defender_history_put ::= "put" "a" filter_phrase "onto" "the" "battlefield"
 player_rule_attacked_you_or_defender ::= players_singular "who" "attacked" "you" "or" "a" filter_phrase "this" "turn"
 
 /* Each announced player supplies both the mill recipient and counted zone owner. */
-/* @sem Instruction::[ForEachPlayer{players:$announced_many_players, binding:0, body:Program{instructions:[Effect{result:@next, operation:Mill{players:One(Bound(0)), amount:CountObjects(Zone{scope:Players{zone:$personal_mill_zone, players:One(Bound(0))}, kind:Card, filter:Any})}}]}}] */
-instructions_announced_personal_mill ::= announced_many_players "each" "mill" "cards" "equal" "to" "the" "number" "of" "cards" "in" "their" personal_mill_zone
-
-personal_mill_zone ::= hand_exile_graveyard | exchange_private_hand | exchange_private_library
+/* @sem Instruction::[ForEachPlayer{players:$announced_many_players, binding:0, body:Program{instructions:[Effect{result:@next, operation:Mill{players:One(Bound(0)), amount:CountObjects(Zone{scope:Players{zone:$hand_graveyard_or_library, players:One(Bound(0))}, kind:Card, filter:Any})}}]}}] */
+instructions_announced_personal_mill ::= announced_many_players "each" "mill" "cards" "equal" "to" "the" "number" "of" "cards" "in" "their" hand_graveyard_or_library
 
 /* Thresholds count each iterated player's own controlled permanents. */
 /* @sem PlayerSet::Matching{binding:0, condition:Compare{left:CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plural, ControlledBy(One(Bound(0)))])}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}}} */
@@ -527,8 +525,8 @@ controller_and_scoped_players ::= "you" "and" "those" "players"
 /* @sem %sequence($uniform_player_one, $uniform_player_verbs) */
 uniform_player_then ::= uniform_player_one "," "then" uniform_player_verbs
 
-/* @sem Operation::Discard{players:@subject, amount:$uniform_card_count, random:true} */
-uniform_discard_random ::= "discard" uniform_card_count "at" "random"
+/* @sem Operation::Discard{players:@subject, amount:$one_or_many_cards, random:true} */
+uniform_discard_random ::= "discard" one_or_many_cards "at" "random"
 
 /* Count the named population whose life is below the controller’s life. */
 /* @sem Expr::CountPlayers(Intersection([$players_singular, Matching{binding:0, condition:Compare{left:PlayerNumber{player:Bound(0), number:Life}, test:NumberTest::Compare{comparison:Less, value:PlayerNumber{player:AbilityController, number:Life}}}}])) */
@@ -734,10 +732,8 @@ player_attack_event_and_planeswalkers ::= "them" "or" "planeswalkers" "they" "co
 graveyard_move_player ::= up_to_one_copy_player | target_player | target_opponent
 
 /* Player sources remain distinct from protection against object qualities. */
-/* @sem PlayerKeyword::Protection(Players($player_protection_sources)) */
-player_protection_players ::= "protection" "from" player_protection_sources
-
-player_protection_sources ::= players_singular | player_rule_you
+/* @sem PlayerKeyword::Protection(Players($you_or_each_player)) */
+player_protection_players ::= "protection" "from" you_or_each_player
 
 /* Each player has a distinct next turn for spell-level cast prohibitions. */
 /* @sem Ability::Spell{announcement:@announcement, body:Program{instructions:[ForEachPlayer{players:$players_singular, binding:0, body:Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(Bound(0))), changes:$target_repeated_first, duration:DuringNextTurn(Bound(0)), evaluation:LiveObjects}}]}}]}} */

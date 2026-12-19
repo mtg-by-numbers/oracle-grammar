@@ -100,10 +100,8 @@ copy_keyword_current ::= "it" "has" copy_added_keyword "and" copy_current_payloa
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([Not(Supertype(Legendary)), CardType(Creature)])}), index:0} */
 chosen_nonlegendary_creature ::= "choose" "target" "nonlegendary" "creature"
 
-copy_entry_population ::= filter_plural
-
-/* @sem Instruction::[Effect{result:@next, operation:CreateReplacement{event:Enter{objects:$copy_entry_population}, limit:NextOccurrence, duration:$this_duration, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:Entry(CopyOf{objects:One($chosen_nonlegendary_creature), exceptions:[]})}}]}}}] */
-clause_next_entries_copy_target ::= chosen_nonlegendary_creature "." "the" "next" "time" "one" "or" "more" copy_entry_population "enter" this_duration "," "they" "enter" "as" "copies" "of" "the" "chosen" "creature"
+/* @sem Instruction::[Effect{result:@next, operation:CreateReplacement{event:Enter{objects:$filter_plural}, limit:NextOccurrence, duration:$this_duration, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:Entry(CopyOf{objects:One($chosen_nonlegendary_creature), exceptions:[]})}}]}}}] */
+clause_next_entries_copy_target ::= chosen_nonlegendary_creature "." "the" "next" "time" "one" "or" "more" filter_plural "enter" this_duration "," "they" "enter" "as" "copies" "of" "the" "chosen" "creature"
 
 /* @sem ObjectSet::Zone{scope:Shared(Exile), kind:Card, filter:AllOf([$aura_target_object_type, Counters(_{kind:$counter_kind, comparison:Greater, value:Constant(0)})])} */
 entry_copy_exile_counter ::= aura_target_object_type "card" "in" "exile" "with" "a" counter_kind "counter" "on" "it"
@@ -291,9 +289,8 @@ copy_stats_artifact_creature_keyword ::= "it's" "a" signed_number "/" signed_num
 /* @sem Ability::@entering_controller(Ability::Replacement{active:SourceEntering, event:Enter{objects:SameObject($self_explicit_ref)}, body:Program{instructions:[If{condition:$condition, then:Program{instructions:$entry_copy_optional_actions}, otherwise:Program{}}]}}) */
 conditional_entry_copy_ability ::= "if" condition "," "you" "may" "have" self_explicit_ref "enter" "as" entry_copy_optional_actions
 
-/* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:$conditional_entry_copy_action_choices}}] */
-entry_copy_optional_actions ::= conditional_entry_copy_action_choices
-conditional_entry_copy_action_choices ::= entry_copy_actions
+/* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:$entry_copy_actions}}] */
+entry_copy_optional_actions ::= entry_copy_actions
 
 /* A singular copy retains its types while gaining the stated creature type. */
 /* @sem Vec<CopyException>::[$copy_not_legendary, CopyException::SetPowerToughness{power:$value, toughness:$value_2}, CopyException::Subtypes(Add($becomes_types))] */

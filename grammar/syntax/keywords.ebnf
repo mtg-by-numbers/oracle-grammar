@@ -283,10 +283,8 @@ keyword_ward_holder ::= "ward" cost_ward_holder_life
 keyword_ward_tight_holder ::= "ward" "―" cost_ward_holder_life "."
 
 /* A chosen parity filters the named numeric characteristic in either context. */
-/* @sem ObjectFilter::Property{property:$mana_value_power_or_toughness, test:NumberTest::Compare{comparison:SameParity, value:ChosenParity}} */
-chosen_parity_property ::= mana_value_power_or_toughness "of" "the" "chosen" "quality"
-
-mana_value_power_or_toughness ::= stat_mana_value | stat_power | stat_toughness
+/* @sem ObjectFilter::Property{property:$power_toughness_or_mana_value, test:NumberTest::Compare{comparison:SameParity, value:ChosenParity}} */
+chosen_parity_property ::= power_toughness_or_mana_value "of" "the" "chosen" "quality"
 
 /* @sem $chosen_parity_property */
 protection_chosen_parity ::= "each" chosen_parity_property
@@ -299,8 +297,8 @@ walk_chosen_type ::= "landwalk" "of" "the" "chosen" "type"
 /* @sem Protection::EachWinningColor */
 protection_most_votes ::= "each" "color" "with" "the" "most" "votes" "or" "tied" "for" "most" "votes"
 
-/* @sem ObjectFilter::Property{property:$mana_value_power_or_toughness, test:NumberTest::Compare{comparison:NotEqual, value:ChosenNumber}} */
-chosen_number_other_property ::= mana_value_power_or_toughness "other" "than" "the" "chosen" "number"
+/* @sem ObjectFilter::Property{property:$power_toughness_or_mana_value, test:NumberTest::Compare{comparison:NotEqual, value:ChosenNumber}} */
+chosen_number_other_property ::= power_toughness_or_mana_value "other" "than" "the" "chosen" "number"
 
 /* @sem $chosen_number_other_property */
 protection_other_chosen_number ::= "each" chosen_number_other_property

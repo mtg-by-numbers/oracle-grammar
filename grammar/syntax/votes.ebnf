@@ -96,10 +96,8 @@ vote_wild ::= "wild"
 
 /* The ballot and its outcome are scoped together: the unqualified winning
    cards refer to this graveyard vote, not an arbitrary preceding vote. */
-/* @sem Instruction::[ForEachPlayer{players:All, binding:0, starting_with:AbilityController, body:Program{instructions:[Effect{result:@next, operation:Vote{actor:One(Bound(0)), ballot:GraveyardCards(AllOf([AnyOf([$artifact_or_enchantment_noun, $vote_card_type, $vote_card_type_2]), InZone(Players{zone:Graveyard, players:One(AbilityController)})])), secret:false}}]}}, Effect{result:@next, operation:Move{objects:Zone{scope:Players{zone:Graveyard, players:All}, kind:Card, filter:State(MostVotes)}, destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
-instructions_graveyard_vote_return ::= "starting" "with" "you" "," "each" "player" "votes" "for" "an" artifact_or_enchantment_noun "," vote_card_type "," "or" vote_card_type "card" "in" "your" "graveyard" "." "return" "each" "card" "with" "the" "most" "votes" "or" "tied" "for" "most" "votes" "to" "your" "hand"
-
-vote_card_type ::= noun_artifact | noun_creature | noun_enchantment | noun_land | noun_planeswalker | noun_battle
+/* @sem Instruction::[ForEachPlayer{players:All, binding:0, starting_with:AbilityController, body:Program{instructions:[Effect{result:@next, operation:Vote{actor:One(Bound(0)), ballot:GraveyardCards(AllOf([AnyOf([$artifact_or_enchantment_noun, $permanent_card_type, $permanent_card_type_2]), InZone(Players{zone:Graveyard, players:One(AbilityController)})])), secret:false}}]}}, Effect{result:@next, operation:Move{objects:Zone{scope:Players{zone:Graveyard, players:All}, kind:Card, filter:State(MostVotes)}, destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
+instructions_graveyard_vote_return ::= "starting" "with" "you" "," "each" "player" "votes" "for" "an" artifact_or_enchantment_noun "," permanent_card_type "," "or" permanent_card_type "card" "in" "your" "graveyard" "." "return" "each" "card" "with" "the" "most" "votes" "or" "tied" "for" "most" "votes" "to" "your" "hand"
 
 /* The controller investigates once for each vote for the named option. */
 /* @sem Instruction::[Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:KeywordAction::Investigate{times:$count_each_vote}}}] */

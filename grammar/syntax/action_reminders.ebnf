@@ -1815,8 +1815,8 @@ line_dying_creature_suspend_reminded ::= "when" self_creature "dies" "," instruc
 foretold_hand_card_reminded ::= instructions_draw_foretell "." "(" "on" "a" "later" "turn" "," "you" "may" "cast" "it" "for" "its" "foretell" "cost" "," "even" "if" "this" "creature" "has" "left" "the" "battlefield" "." ")"
 
 /* The Dash reduction has ordinary battlefield activity. */
-/* @sem Ability::[WithPresentation{reminder:true, ability:Static{kind:Ordinary, affected:Players($target_tax_casters), changes:[PlayerRule(KeywordCost{keyword:$reduced_payment_keyword, cards:Any, change:Reduce($single_generic_reduction)})]}}] */
-line_dash_reduction_reminded ::= reduced_payment_keyword "costs" target_tax_casters "pay" "cost" single_generic_reduction "less" source_battlefield_presence_words "."
+/* @sem Ability::[WithPresentation{reminder:true, ability:Static{kind:Ordinary, affected:Players($you_or_your_opponents), changes:[PlayerRule(KeywordCost{keyword:$reduced_payment_keyword, cards:Any, change:Reduce($single_generic_reduction)})]}}] */
+line_dash_reduction_reminded ::= reduced_payment_keyword "costs" you_or_your_opponents "pay" "cost" single_generic_reduction "less" source_battlefield_presence_words "."
 
 /* The reminder belongs to the typed Assist grant for the same first spell. */
 /* @sem Ability::[$first_unqualified_assist_turn_grant, WithPresentation{reminder:true, ability:$first_spell_other_payer_trigger}] */
@@ -2116,8 +2116,8 @@ granted_embalm_copy_note ::= "create" "a" "token" "that's" "a" "copy" "of" "it" 
 embalm_sorcery_note ::= "embalm" "only" "as" "a" "sorcery" "."
 
 /* The card's owner pays the granted Madness ability's own cost. */
-/* @sem Ability::[WithPresentation{reminder:true, ability:Static{kind:Ordinary, affected:Objects($nonbattlefield_owned_subject), changes:[$nonbattlefield_granted_madness]}}] */
-line_reminded_madness_grant ::= nonbattlefield_owned_subject nonbattlefield_granted_madness "." "(" "if" "you" "discard" "a" "card" "with" "madness" "," "discard" "it" "into" "exile" "." "when" "you" "do" "," "cast" "it" "for" "its" "madness" "cost" "or" "put" "it" "into" "your" "graveyard" "." ")"
+/* @sem Ability::[WithPresentation{reminder:true, ability:Static{kind:Ordinary, affected:Objects($nonbattlefield_singular_subject_verb), changes:[$nonbattlefield_granted_madness]}}] */
+line_reminded_madness_grant ::= nonbattlefield_singular_subject_verb nonbattlefield_granted_madness "." "(" "if" "you" "discard" "a" "card" "with" "madness" "," "discard" "it" "into" "exile" "." "when" "you" "do" "," "cast" "it" "for" "its" "madness" "cost" "or" "put" "it" "into" "your" "graveyard" "." ")"
 
 /* The separate Blitz discount still counts only the controller's commander casts. */
 /* @sem Ability::[WithPresentation{reminder:true, ability:Static{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(SpellsHaveAbilities{spells:$spell_mana_grant_subject, abilities:List([$spell_mana_grant_blitz])})]}}, Static{kind:Ordinary, affected:Players(One(AbilityController)), changes:[$spell_blitz_cost_rule]}] */

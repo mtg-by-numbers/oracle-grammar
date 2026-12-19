@@ -576,8 +576,8 @@ companion_all_cards ::= "your" "starting" "deck" "contains" "only" companion_all
 
 companion_all_filter ::= companion_cards_except | companion_cards_one
 /* The two populations are a union, despite Oracle spelling the list with and. */
-/* @sem ObjectFilter::AnyOf([$companion_card_type, $companion_cards_one]) */
-companion_cards_except ::= companion_cards_one "and" companion_card_type "cards"
+/* @sem ObjectFilter::AnyOf([$permanent_card_type, $companion_cards_one]) */
+companion_cards_except ::= companion_cards_one "and" permanent_card_type "cards"
 companion_cards_one ::= companion_cards_parity | companion_cards_value
 
 /* @sem ObjectFilter::Property{property:ManaValue, test:NumberTest::Compare{comparison:SameParity, value:$companion_parity}} */
@@ -619,13 +619,11 @@ companion_deck_size ::= "your" "starting" "deck" "contains" "at" "least" number 
    noun's Any would lose that restriction, so card populations own this domain. */
 /* companion_permanent is shared as chosen_permanent_card_filter. */
 
-companion_card_type ::= noun_creature | noun_artifact | noun_battle | noun_enchantment | noun_land | noun_planeswalker
-companion_type ::= chosen_permanent_card_filter | companion_card_type | adjective_nontype | subtype | companion_folded_type
+companion_type ::= chosen_permanent_card_filter | permanent_card_type | adjective_nontype | subtype | companion_folded_type
 
-companion_type_filter ::= companion_type_list | companion_type_pair | companion_type
+companion_type_filter ::= companion_type_five | companion_type_pair | companion_type
 /* @sem ObjectFilter::AnyOf([$companion_type, $companion_type_2]) */
 companion_type_pair ::= companion_type "or" companion_type
-companion_type_list ::= companion_type_five
 /* @sem ObjectFilter::AnyOf(@unordered([$companion_type, $companion_type_2, $companion_type_3, $companion_type_4, $companion_type_5])) */
 companion_type_five ::= companion_type "," companion_type "," companion_type "," companion_type "," "or" companion_type
 
@@ -833,10 +831,9 @@ bare_decayed ::= "decayed"
 /* @sem @scope(Mode::Mode{announcement:_{targets:[], modes:_{count:ModeCount{minimum:Constant(1), maximum:Constant(1)}, options:[@scope(Mode::Mode{announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:RemoveCounters{removals:[_{player:AbilityController, recipients:Objects(One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:$filter_head}), index:0})), kind:$counter_kind, amount:Count(Exactly($value))}]}}]}, weight:1}), @scope(Mode::Mode{announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:RemoveCounters{removals:[_{player:AbilityController, recipients:Objects(One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Exile]}), count:Exactly(Constant(1)), filter:State(Suspended)}), index:0})), kind:$counter_kind, amount:Count(Exactly($value))}]}}]}, weight:1})], rules:ModeRules{repetition:OnceEach, availability:Any, targets:MayShare, acceptance:Required}, mechanism:ModeMechanism::Implied}}, body:_{}, weight:1}) */
 suspended_counter_remove_mode ::= "•" "remove" value counter_kind "counters" "from" "target" filter_head "or" "suspended" "card" "."
 
-/* @sem @scope(Mode::Mode{announcement:_{targets:[], modes:_{count:ModeCount{minimum:Constant(1), maximum:Constant(1)}, options:[@scope(Mode::Mode{announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:@and($suspended_counter_put_domain, ObjectFilter::@agree(ObjectFilter::Counters(_{kind:$counter_kind, comparison:Greater, value:Constant(0)}), ObjectFilter::Counters(_{kind:$counter_kind_2, comparison:Greater, value:Constant(0)})))}), index:0})), kind:$counter_kind, amount:$value}]}}]}, weight:1}), @scope(Mode::Mode{announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Exile]}), count:Exactly(Constant(1)), filter:State(Suspended)}), index:0})), kind:$counter_kind, amount:$value}]}}]}, weight:1})], rules:ModeRules{repetition:OnceEach, availability:Any, targets:MayShare, acceptance:Required}, mechanism:ModeMechanism::Implied}}, body:_{}, weight:1}) */
-suspended_counter_put_mode ::= "•" "put" value counter_kind "counters" "on" "target" suspended_counter_put_domain "with" "a" counter_kind "counter" "on" "it" "or" "suspended" "card" "."
+/* @sem @scope(Mode::Mode{announcement:_{targets:[], modes:_{count:ModeCount{minimum:Constant(1), maximum:Constant(1)}, options:[@scope(Mode::Mode{announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:@and($exchange_kind, ObjectFilter::@agree(ObjectFilter::Counters(_{kind:$counter_kind, comparison:Greater, value:Constant(0)}), ObjectFilter::Counters(_{kind:$counter_kind_2, comparison:Greater, value:Constant(0)})))}), index:0})), kind:$counter_kind, amount:$value}]}}]}, weight:1}), @scope(Mode::Mode{announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Exile]}), count:Exactly(Constant(1)), filter:State(Suspended)}), index:0})), kind:$counter_kind, amount:$value}]}}]}, weight:1})], rules:ModeRules{repetition:OnceEach, availability:Any, targets:MayShare, acceptance:Required}, mechanism:ModeMechanism::Implied}}, body:_{}, weight:1}) */
+suspended_counter_put_mode ::= "•" "put" value counter_kind "counters" "on" "target" exchange_kind "with" "a" counter_kind "counter" "on" "it" "or" "suspended" "card" "."
 
-suspended_counter_put_domain ::= noun_permanent | noun_artifact | noun_battle | noun_creature | noun_enchantment | noun_land | noun_planeswalker
 /* Permanent/Battlefield is already the target domain. Typeless permanents
    remain eligible when they have the printed counter. */
 /* suspended_counter_permanent is shared as noun_permanent. */

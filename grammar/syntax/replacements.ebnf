@@ -574,10 +574,8 @@ clause_relative_upkeep_after ::= relative_upkeep_action "at" "the" "beginning" "
 relative_upkeep_action ::= may_body | clause_may
 
 /* The named flip condition remains with its delayed performing action. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:CombatEnds, players:All}, start:Immediately, body:Program{instructions:[Effect{result:@mark, operation:FlipCoin{player:AbilityController, protocol:@coin_protocol}}, If{condition:CoinFlip{result:@marked, outcome:$delayed_coin_outcome}, then:Program{instructions:$conjoined}, otherwise:Program{}}]}}}]}*/
-program_sentence_delayed_coin ::= "flip" "a" "coin" "at" "end" "of" "combat" "." "if" "you" delayed_coin_outcome "the" "flip" "," conjoined "."
-
-delayed_coin_outcome ::= flip_lost | flip_won
+/* @sem Program::Program{instructions:[Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:CombatEnds, players:All}, start:Immediately, body:Program{instructions:[Effect{result:@mark, operation:FlipCoin{player:AbilityController, protocol:@coin_protocol}}, If{condition:CoinFlip{result:@marked, outcome:$flip_outcome}, then:Program{instructions:$conjoined}, otherwise:Program{}}]}}}]}*/
+program_sentence_delayed_coin ::= "flip" "a" "coin" "at" "end" "of" "combat" "." "if" "you" flip_outcome "the" "flip" "," conjoined "."
 
 /* Both arms belong to the same resolution-time payment decision. */
 /* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:$payment, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:$conjoined}, otherwise:Program{instructions:$conjoined_2}}] */
@@ -842,8 +840,8 @@ next_draw_replaced ::= "the" "next" "time" "you" "would" "draw" "a" "card" this_
 
 /* The chosen card belongs to the revealed hand's owner; its native single
    object result and the written library depth remain distinct operands. */
-/* @sem Operation::Move{objects:One(Result{result:@marked, phase:After, index:0}), destination:Library{position:FromTop($library_depth), order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]} */
-hand_put_library_depth ::= "that" "player" "puts" "that" "card" "into" "their" "library" library_depth "from" "the" "top"
+/* @sem Operation::Move{objects:One(Result{result:@marked, phase:After, index:0}), destination:Library{position:FromTop($ordinal_through_seventh), order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]} */
+hand_put_library_depth ::= "that" "player" "puts" "that" "card" "into" "their" "library" ordinal_through_seventh "from" "the" "top"
 
 /* This prefix owns its complete sentence; declining every offered mana payment
    is the only branch in which the following instructions happen. */
@@ -978,10 +976,10 @@ replacement_twice_created_tokens ::= "it" "creates" "twice" "that" "many" "of" "
 /* @sem Ability::Replacement{active:Battlefield, event:$replacement_effect_creates_tokens, body:Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:$replacement_effect_token_outcome}}]}} */
 replacement_effect_token_copies ::= "if" replacement_effect_creates_tokens "," replacement_effect_token_outcome "instead" "."
 
-replacement_event_player ::= fewer_an_opponent | event_a_player
+a_player_or_opponent ::= fewer_an_opponent | event_a_player
 
-/* @sem ReplacementEvent::Player{event:BeginExtraTurn, players:$replacement_event_player} */
-replacement_extra_turn_event ::= replacement_event_player "would" "begin" "an" "extra" "turn"
+/* @sem ReplacementEvent::Player{event:BeginExtraTurn, players:$a_player_or_opponent} */
+replacement_extra_turn_event ::= a_player_or_opponent "would" "begin" "an" "extra" "turn"
 
 replacement_gain_life_event ::= replacement_any_gain_life_event | replacement_controller_effect_gain_life_event
 
@@ -1288,10 +1286,8 @@ clause_target_upkeep_return ::= return_under_that_player "at" "the" "beginning" 
 
 /* The event subject performs the replacement; the chosen opponent remains the
    library owner. These bodies are scoped to a single draw replacement. */
-/* @sem ReplacementEvent::Player{event:Draw, players:$replacement_event_player} */
-replacement_player_draw_event ::= replacement_event_player "would" "draw" "a" "card"
-
-replacement_exile_visibility ::= hand_exile_face_up | hand_exile_face_down
+/* @sem ReplacementEvent::Player{event:Draw, players:$a_player_or_opponent} */
+replacement_player_draw_event ::= a_player_or_opponent "would" "draw" "a" "card"
 
 /* @sem ObjectSet::Take{objects:Zone{scope:Players{zone:Library, players:One(EventSubject)}, kind:Card, filter:Any}, count:Constant(1), from:Top} */
 replacement_drawn_card ::= "that" "card"
@@ -1304,11 +1300,11 @@ replacement_opponent_top_cards ::= "the" "top" count_plural "cards" "of" "one" "
 
 replacement_opponent_top_slice ::= replacement_opponent_top_card | replacement_opponent_top_cards
 
-/* @sem Instruction::[Effect{result:@next, operation:Move{objects:$replacement_drawn_card, destination:Exile{visibility:$replacement_exile_visibility, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}] */
-replacement_draw_exile_card ::= "that" "player" "exiles" replacement_drawn_card replacement_exile_visibility
+/* @sem Instruction::[Effect{result:@next, operation:Move{objects:$replacement_drawn_card, destination:Exile{visibility:$exile_visibility, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}] */
+replacement_draw_exile_card ::= "that" "player" "exiles" replacement_drawn_card exile_visibility
 
-/* @sem Instruction::[Effect{result:@next, operation:ChooseValue{choosers:One(EventSubject), kind:Player, terms:_{count:Exactly(Constant(1)), options:[Players(OpponentsOf(EventSubject))]}}}, Effect{result:@next, operation:Move{objects:$replacement_opponent_top_slice, destination:Exile{visibility:$replacement_exile_visibility, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}] */
-replacement_draw_exile_opponent_top ::= "that" "player" "exiles" replacement_opponent_top_slice replacement_exile_visibility
+/* @sem Instruction::[Effect{result:@next, operation:ChooseValue{choosers:One(EventSubject), kind:Player, terms:_{count:Exactly(Constant(1)), options:[Players(OpponentsOf(EventSubject))]}}}, Effect{result:@next, operation:Move{objects:$replacement_opponent_top_slice, destination:Exile{visibility:$exile_visibility, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}] */
+replacement_draw_exile_opponent_top ::= "that" "player" "exiles" replacement_opponent_top_slice exile_visibility
 
 replacement_draw_exile_body ::= replacement_draw_exile_card | replacement_draw_exile_opponent_top
 
@@ -1631,10 +1627,8 @@ combat_prevention_guard ::= condition | combat_prevention_an_counter
 /* @sem Condition::ObjectMatches{object:$object_ref, filter:Counters(_{kind:$counter_kind, comparison:Greater, value:Constant(0)})} */
 combat_prevention_an_counter ::= object_ref "has" "an" counter_kind "counter" "on" "it"
 
-/* @sem Operation::Search{searcher:AbilityController, library_owner:AbilityController, choices:[$draw_replacement_search_choice]} */
-search_draw_replacement_card ::= "search" "your" "library" "for" draw_replacement_search_choice
-
-draw_replacement_search_choice ::= search_choice_any | search_choice_filtered | search_choice_modified
+/* @sem Operation::Search{searcher:AbilityController, library_owner:AbilityController, choices:[$single_search_choice]} */
+search_draw_replacement_card ::= "search" "your" "library" "for" single_search_choice
 
 /* Graveyard-scoped replacement phrases retain their own event and response. */
 /* graveyard_each_entry_event is shared as each_filtered_entry_event. */
@@ -1674,10 +1668,10 @@ replacement_revealed_source ::= self_ref_named
 /* @sem Ability::Replacement{active:Battlefield, event:$enchanted_player_card_event, body:_{instructions:[Effect{result:@next, operation:Reveal{objects:One(EventSubject)}}, Effect{result:@next, operation:ModifyEvent{change:$enchanted_owner_library_change}}]}} */
 replacement_enchanted_player_card_reveal ::= "if" enchanted_player_card_event "," "instead" "that" "card" "is" "revealed" "and" enchanted_owner_library_change "."
 
-/* @sem EventSpec::ZoneChange{objects:AllOf([$temporary_graveyard_card, OwnedBy(One(EnchantedBy(Source))), IsCard]), to:$enchanted_player_card_zone} */
-enchanted_player_card_event ::= temporary_graveyard_card "would" "be" "put" "into" "enchanted" "player's" enchanted_player_card_zone "from" "anywhere"
+/* @sem EventSpec::ZoneChange{objects:AllOf([$temporary_graveyard_card, OwnedBy(One(EnchantedBy(Source))), IsCard]), to:$own_graveyard_or_hand} */
+enchanted_player_card_event ::= temporary_graveyard_card "would" "be" "put" "into" "enchanted" "player's" own_graveyard_or_hand "from" "anywhere"
 
-enchanted_player_card_zone ::= ordered_graveyard | shuffle_own_hand
+own_graveyard_or_hand ::= ordered_graveyard | shuffle_own_hand
 
 enchanted_owner_library_change ::= enchanted_owner_library_bottom | enchanted_owner_library_top
 
@@ -1889,10 +1883,8 @@ replacement_zone_redirect ::= "if" replacement_graveyard_event "," replacement_z
 
 replacement_graveyard_event ::= replacement_filtered_death | replacement_card_or_token_your_zone | replacement_typed_card_graveyard | replacement_owned_battlefield_graveyard | replacement_owned_death_or_card | replacement_permanent_graveyard | replacement_opponent_card_graveyard | replacement_your_card_graveyard | replacement_controlled_card_graveyard | replacement_card_or_token_zone | replacement_colored_permanent_spell_card_graveyard | replacement_history_qualified_card_zone | replacement_uncast_entry_event
 
-replacement_owned_graveyard_filter ::= filter_phrase
-
-/* @sem ReplacementEvent::ZoneChange{objects:AllOf([$replacement_owned_graveyard_filter, OwnedBy(One(AbilityController))]), from:Battlefield, to:Graveyard} */
-replacement_owned_battlefield_graveyard ::= "a" replacement_owned_graveyard_filter "would" "be" "put" "into" "your" "graveyard" "from" "the" "battlefield"
+/* @sem ReplacementEvent::ZoneChange{objects:AllOf([$filter_phrase, OwnedBy(One(AbilityController))]), from:Battlefield, to:Graveyard} */
+replacement_owned_battlefield_graveyard ::= "a" filter_phrase "would" "be" "put" "into" "your" "graveyard" "from" "the" "battlefield"
 
 /* @sem ReplacementEvent::Either([ZoneChange{objects:AllOf([Not(Token), $filter_phrase, OwnedBy(OpponentsOf(AbilityController))]), from:Battlefield, to:Graveyard}, ZoneChange{objects:AllOf([$filter_phrase_2, IsCard, OwnedBy(OpponentsOf(AbilityController)), Not(InZone(Shared(Battlefield)))]), to:Graveyard}]) */
 replacement_owned_death_or_card ::= "a" "nontoken" filter_phrase "an" "opponent" "owns" "would" "die" "or" "a" filter_phrase "card" "not" "on" "the" "battlefield" "would" "be" "put" "into" "an" "opponent's" "graveyard"
@@ -2004,7 +1996,7 @@ draw_skip_while_library ::= "if" draw_event "while" draw_library_condition "," d
 
 /* A repeated single-die roll supplies the indexed results used by entry stats.
    At least two rolls are required by the supported result phrases. */
-entry_single_die_roll ::= roll_d6 | roll_d6_notation | roll_d4 | roll_d8 | roll_d10 | roll_d12 | plain_roll_d20
+single_die_roll ::= roll_d6 | roll_d6_notation | roll_d4 | roll_d8 | roll_d10 | roll_d12 | plain_roll_d20
 
 /* @sem Expr::Constant(3) */
 entry_roll_three_times ::= "three" "times"
@@ -2017,8 +2009,8 @@ entry_first_die_result ::= "the" "first" "result"
 /* @sem Expr::Dice(Nth(2)) */
 entry_second_die_result ::= "the" "second" "result"
 
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:Repeat{times:$loyalty_turn_allowance, body:$entry_single_die_roll}}, Effect{result:@next, operation:ModifyEvent{change:Entry(Changes([SetBasePowerToughness{power:Some($entry_die_result), toughness:None}, SetBasePowerToughness{power:None, toughness:Some($entry_die_result_2)}]))}}]} */
-entry_roll_stats_program ::= entry_single_die_roll loyalty_turn_allowance "." "its" "base" "power" "becomes" entry_die_result "and" "its" "base" "toughness" "becomes" entry_die_result
+/* @sem Program::Program{instructions:[Effect{result:@next, operation:Repeat{times:$loyalty_turn_allowance, body:$single_die_roll}}, Effect{result:@next, operation:ModifyEvent{change:Entry(Changes([SetBasePowerToughness{power:Some($entry_die_result), toughness:None}, SetBasePowerToughness{power:None, toughness:Some($entry_die_result_2)}]))}}]} */
+entry_roll_stats_program ::= single_die_roll loyalty_turn_allowance "." "its" "base" "power" "becomes" entry_die_result "and" "its" "base" "toughness" "becomes" entry_die_result
 
 /* A skipped step is the optional payment; the follow-up uses that payment's receipt. */
 /* @sem ReplacementEvent::Player{event:BeginDrawStep, players:One(AbilityController)} */
@@ -2451,10 +2443,8 @@ replacement_untap_counter_payment ::= untap_step_replacement_event "," untap_cou
 clause_exile_return_face_down ::= exile_objects "," "then" "return" "it" "to" "the" "battlefield" "face" "down" "under" "its" "owner's" "control"
 
 /* This plural return consumes the union produced by the preceding exile. */
-/* @sem Instruction::[Effect{result:@mark, operation:$plural_exile_producer}, Effect{result:@next, operation:Move{objects:InZone{objects:Transition{result:@marked, phase:After}, zone:Exile}, destination:Battlefield{controller:Owner, arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}] */
-clause_exile_two_return_group ::= plural_exile_producer "." "then" "return" "them" "to" "the" "battlefield" "under" "their" "owners'" "control"
-
-plural_exile_producer ::= exile_two_groups
+/* @sem Instruction::[Effect{result:@mark, operation:$exile_two_groups}, Effect{result:@next, operation:Move{objects:InZone{objects:Transition{result:@marked, phase:After}, zone:Exile}, destination:Battlefield{controller:Owner, arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}] */
+clause_exile_two_return_group ::= exile_two_groups "." "then" "return" "them" "to" "the" "battlefield" "under" "their" "owners'" "control"
 
 /* A condition qualifies the whole damage replacement; event and multiplier are
    independently printable from their current operands. */
@@ -2859,10 +2849,8 @@ source_yours_mana_parity ::= "a" "source" "you" "control" "with" "an" number_par
    operands of the event; the outcome retains the event's mana type. */
 /* tapped_mana_permanent is shared as chosen_permanent_card_filter. */
 
-tapped_mana_source ::= chosen_permanent_card_filter | noun_artifact | noun_creature | noun_enchantment | noun_land | noun_planeswalker | noun_battle
-
-/* @sem ReplacementEvent::ProduceMana{sources:$tapped_mana_source, by:AbilityController} */
-you_tap_for_mana_event ::= "you" "tap" "a" tapped_mana_source "for" "mana"
+/* @sem ReplacementEvent::ProduceMana{sources:$graveyard_arrival_card_filter, by:AbilityController} */
+you_tap_for_mana_event ::= "you" "tap" "a" graveyard_arrival_card_filter "for" "mana"
 
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetAmount(Multiply([Constant(2), EventAmount]))}}]} */
 mana_twice_outcome ::= "it" "produces" "twice" "as" "much" "of" "that" "mana" "instead"
@@ -2969,8 +2957,8 @@ entry_exile_required_counter_program ::= "exile" number filter_phrase "cards" "f
 /* @sem %as_enters($object_ref, $entry_exile_required_counter_program) */
 entry_exile_required_counter_ability ::= "as" object_ref "enters" "," entry_exile_required_counter_program "."
 
-/* @sem ReplacementEvent::Player{event:GainLife, players:$replacement_event_player} */
-replacement_any_gain_life_event ::= replacement_event_player "would" "gain" "life"
+/* @sem ReplacementEvent::Player{event:GainLife, players:$a_player_or_opponent} */
+replacement_any_gain_life_event ::= a_player_or_opponent "would" "gain" "life"
 
 /* GainLifeByEffect includes the causing spell or ability's controller. */
 /* @sem ReplacementEvent::Player{event:GainLifeByEffect, players:All} */
@@ -3071,7 +3059,7 @@ replacement_revealed_card_kind ::= replacement_revealed_a_kind | replacement_rev
 /* @sem $replacement_a_kind */
 replacement_revealed_a_kind ::= "a" replacement_a_kind
 
-replacement_a_kind ::= noun_creature | noun_land | noun_planeswalker | noun_permanent | noun_room | noun_token | noun_battle | noun_commander | noun_wall_folded
+replacement_a_kind ::= noun_creature | noun_land | noun_planeswalker | noun_permanent | st_room | noun_token | noun_battle | noun_commander | noun_wall_folded
 
 /* @sem $replacement_an_kind */
 replacement_revealed_an_kind ::= "an" replacement_an_kind
@@ -3189,8 +3177,8 @@ replacement_enchanted_life_factor ::= "if" "enchanted" "player" "would" "lose" "
 replacement_exile_card_and_operation ::= "instead" "exile" "that" "card" "and" operation
 
 /* The card descriptor and the owner of its destination remain independent operands. */
-/* @sem ReplacementEvent::ZoneChange{objects:AllOf([$replacement_card_descriptor, OwnedBy(One(AbilityController)), IsCard]), to:$enchanted_player_card_zone} */
-replacement_your_card_graveyard ::= "a" replacement_card_descriptor "would" "be" "put" "into" "your" enchanted_player_card_zone "from" "anywhere"
+/* @sem ReplacementEvent::ZoneChange{objects:AllOf([$replacement_card_descriptor, OwnedBy(One(AbilityController)), IsCard]), to:$own_graveyard_or_hand} */
+replacement_your_card_graveyard ::= "a" replacement_card_descriptor "would" "be" "put" "into" "your" own_graveyard_or_hand "from" "anywhere"
 
 replacement_card_descriptor ::= hand_one_any | replacement_creature_card | replacement_land_card
 
@@ -3550,13 +3538,8 @@ equipped_damage_factor_outcome ::= "it" "deals" double_or_triple_factor "that" "
 /* @sem Ability::Replacement{active:Battlefield, event:$other_equipped_combat_event, body:$equipped_damage_factor_outcome} */
 replacement_other_equipped_combat ::= "if" other_equipped_combat_event "," equipped_damage_factor_outcome "."
 
-/* The card type union belongs to the moving card; ownership and token status
-   remain independent of its destination. */
-/* @sem ObjectFilter::AnyOf([$spell_type_after_an, $spell_type_after_or]) */
-replacement_card_type_union ::= spell_type_after_an "or" spell_type_after_or
-
-/* @sem ReplacementEvent::ZoneChange{objects:AllOf([$replacement_card_type_union, OwnedBy(All), IsCard]), to:Graveyard} */
-replacement_typed_card_graveyard ::= "an" replacement_card_type_union "card" "would" "be" "put" "into" "a" "graveyard" "from" "anywhere"
+/* @sem ReplacementEvent::ZoneChange{objects:AllOf([$spell_type_pair, OwnedBy(All), IsCard]), to:Graveyard} */
+replacement_typed_card_graveyard ::= "an" spell_type_pair "card" "would" "be" "put" "into" "a" "graveyard" "from" "anywhere"
 
 /* The counter is part of the replacement destination, not a separate action. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetDestination(Exile)}}, Effect{result:@next, operation:ModifyEvent{change:AddCounters(_{kind:$counter_kind, amount:Constant(1)})}}]} */
@@ -3630,8 +3613,8 @@ replacement_poison_receive_limit ::= "if" replacement_you_receive_poison_event "
 
 /* Cards and tokens headed for the named player's zone retain their owner;
    the replacement outcome is shared with other singular zone events. */
-/* @sem ReplacementEvent::ZoneChange{objects:AllOf([AnyOf([IsCard, Token]), OwnedBy(One(AbilityController))]), to:$enchanted_player_card_zone} */
-replacement_card_or_token_your_zone ::= "a" "card" "or" "token" "would" "be" "put" "into" "your" enchanted_player_card_zone "from" "anywhere"
+/* @sem ReplacementEvent::ZoneChange{objects:AllOf([AnyOf([IsCard, Token]), OwnedBy(One(AbilityController))]), to:$own_graveyard_or_hand} */
+replacement_card_or_token_your_zone ::= "a" "card" "or" "token" "would" "be" "put" "into" "your" own_graveyard_or_hand "from" "anywhere"
 
 /* A coin replacement keeps the affected player set on the event. */
 /* @sem ReplacementEvent::Player{event:FlipCoin, players:One(AbilityController)} */
@@ -3675,8 +3658,8 @@ replacement_create_extra_many_outcome ::= "instead" "create" "those" "tokens" "p
 replacement_extra_outcome ::= replacement_create_extra_outcome | replacement_create_extra_many_outcome
 
 /* Cards and tokens share the owner and destination of the impending event. */
-/* @sem ReplacementEvent::ZoneChange{objects:AllOf([AnyOf([IsCard, Token]), OwnedBy(All)]), to:$enchanted_player_card_zone} */
-replacement_card_or_token_zone ::= "a" "card" "or" "token" "would" "be" "put" "into" "a" enchanted_player_card_zone "from" "anywhere"
+/* @sem ReplacementEvent::ZoneChange{objects:AllOf([AnyOf([IsCard, Token]), OwnedBy(All)]), to:$own_graveyard_or_hand} */
+replacement_card_or_token_zone ::= "a" "card" "or" "token" "would" "be" "put" "into" "a" own_graveyard_or_hand "from" "anywhere"
 
 /* The prevention and its consumed receipt stay within the same replacement. */
 /* @sem Operation::CreateReplacement{event:Damage(_{source_kind:Any, sources:Any, recipients:$prevent_to, kind:$prevent_damage, grouping:SourceRecipient, subject:Recipient}), limit:TotalDamage($value), duration:$this_duration, body:$prevent_receipt_body} */
@@ -3691,8 +3674,8 @@ replacement_colored_permanent_spell_card_graveyard ::= "a" replacement_color_uni
 
 /* A card's activated ability, owner, destination and history independently
    qualify the pending zone change. */
-/* @sem ReplacementEvent::ZoneChange{objects:AllOf(@unordered([$replacement_card_ability, $replacement_graveyard_owner, $replacement_card_history, IsCard])), to:$enchanted_player_card_zone} */
-replacement_history_qualified_card_zone ::= "a" "card" replacement_card_ability "would" "be" "put" "into" replacement_graveyard_owner enchanted_player_card_zone "from" "anywhere" "and" replacement_card_history
+/* @sem ReplacementEvent::ZoneChange{objects:AllOf(@unordered([$replacement_card_ability, $replacement_graveyard_owner, $replacement_card_history, IsCard])), to:$own_graveyard_or_hand} */
+replacement_history_qualified_card_zone ::= "a" "card" replacement_card_ability "would" "be" "put" "into" replacement_graveyard_owner own_graveyard_or_hand "from" "anywhere" "and" replacement_card_history
 
 /* @sem ObjectFilter::$cycling_ability_filter */
 replacement_card_ability ::= "that" "has" "a" cycling_ability_filter
@@ -3812,8 +3795,8 @@ resolving_damage_source_choice ::= counter_amount next_chosen_sources
 /* @sem EventSpec::Damage(_{source_kind:Any, sources:SameObject(Result{result:@prior, phase:Before, index:0}), recipients:Objects(SameObject($object_ref)), kind:Any, grouping:SourceRecipient, subject:Recipient}) */
 chosen_damage_to_object ::= "all" "damage" "that" "would" "be" "dealt" "to" object_ref
 
-/* @sem Instruction::[Effect{result:@next, operation:$resolving_damage_source_choice}, Effect{result:@next, operation:CreateReplacement{event:$chosen_damage_to_object, limit:UntilExpired, duration:$this_duration, body:Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:RedirectDamage{recipients:$redirect_destination, amount:All}}}]}}}] */
-instructions_all_chosen_damage_redirect ::= chosen_damage_to_object this_duration "by" resolving_damage_source_choice "is" "dealt" "to" redirect_destination "instead"
+/* @sem Instruction::[Effect{result:@next, operation:$resolving_damage_source_choice}, Effect{result:@next, operation:CreateReplacement{event:$chosen_damage_to_object, limit:UntilExpired, duration:$this_duration, body:Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:RedirectDamage{recipients:$damage_objects_or_recipients, amount:All}}}]}}}] */
+instructions_all_chosen_damage_redirect ::= chosen_damage_to_object this_duration "by" resolving_damage_source_choice "is" "dealt" "to" damage_objects_or_recipients "instead"
 
 /* The source controller and chosen-type qualifier remain separate operands. */
 /* @sem ReplacementEvent::Damage(_{source_kind:Any, sources:$outgoing_qualified_sources, recipients:Any, kind:Any, grouping:SourceRecipient, subject:Recipient}) */
@@ -4132,10 +4115,10 @@ entry_additional_counter_per_mana_source ::= "with" "an" "additional" counter_ki
 entry_singular_mana_source_count ::= "for" "each" "mana" "from" "an" filter_phrase "source" "spent" "to" "cast" "it"
 
 /* Reveal and choose from the same filtered hand; the choice result supplies the grant. */
-/* @sem Instruction::[Effect{result:@next, operation:Reveal{objects:Zone{scope:Players{zone:Hand, players:One($player_ref)}, kind:Card, filter:AnyOf([$revealed_hand_type, $revealed_hand_type_2])}}}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Hand, players:One($player_ref)}, kind:Card, filter:AnyOf([$revealed_hand_type, $revealed_hand_type_2])}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:CreatePerpetualEffect{objects:One(Result{result:@prior, phase:After, index:0}), changes:[GrantAbility(Ability::@entering_controller($quoted_permanent_enters_tapped))]}}] */
-revealed_hand_choice_entry_grant ::= player_ref "reveals" "all" revealed_hand_type "and" revealed_hand_type "cards" "in" "their" "hand" "." "choose" "one" "of" "them" "." "that" "card" "perpetually" "gains" quoted_permanent_enters_tapped
+/* @sem Instruction::[Effect{result:@next, operation:Reveal{objects:Zone{scope:Players{zone:Hand, players:One($player_ref)}, kind:Card, filter:AnyOf([$lasting_permanent_type, $lasting_permanent_type_2])}}}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Hand, players:One($player_ref)}, kind:Card, filter:AnyOf([$lasting_permanent_type, $lasting_permanent_type_2])}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:CreatePerpetualEffect{objects:One(Result{result:@prior, phase:After, index:0}), changes:[GrantAbility(Ability::@entering_controller($quoted_permanent_enters_tapped))]}}] */
+revealed_hand_choice_entry_grant ::= player_ref "reveals" "all" lasting_permanent_type "and" lasting_permanent_type "cards" "in" "their" "hand" "." "choose" "one" "of" "them" "." "that" "card" "perpetually" "gains" quoted_permanent_enters_tapped
 
-revealed_hand_type ::= noun_creature | noun_artifact | noun_enchantment | noun_land
+lasting_permanent_type ::= noun_creature | noun_artifact | noun_enchantment | noun_land
 
 /* @sem %trigger_instructions($event_clause, $revealed_hand_choice_entry_grant) */
 triggered_revealed_hand_choice_entry_grant ::= event_clause "," revealed_hand_choice_entry_grant

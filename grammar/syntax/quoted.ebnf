@@ -14,7 +14,7 @@ program_sentence_action_once ::= "you" "may" program "." action_once_suffix
 /* @sem () */
 action_once_suffix ::= "do" "this" "only" "once" "each" "turn" "."
 
-ordinary_program_sentence ::= hand_exile_draw_play_program | program_paid_creature_delayed_sacrifice_return | program_private_choice_incorporate | program_conditional_copy_exception | program_sentence_may_reflexive_quoted | program_sentence_mana_life_persists | program_sentence_search_and_move | program_sentence_die_table | program_sentence_added_die_table | program_sentence_seek_engines | program_sentence_delayed_coin | program_sentence_indefinite_bonus | program_sentence_repeat_mana | program_sentence_move_attachment | program_sentence_plain | program_sentence_quoted | program_sentence_reflexive_modal | program_sentence_reduced_payment | program_tap_x_attack_rewards | explored_self_optional_copy | program_sentence_counter_choice_reflexive_modal | program_sentence_chosen_attackers | program_look_attacking_return | program_damage_other_controller_type_grant | active_control_payment_sentence | program_sentence_indefinite_keyword_trigger | program_counters_controlled_target_conditional_animation | program_target_retarget_added_table | program_choice_timed_player_rule | program_exile_receipt_die_table | program_sentence_grouped_die_table | program_sentence_chosen_counter_grant | program_choose_blocking_population | source_type_then_pump_sentence | program_tap_remove_counter_mana | program_sentence_then_hand_grant | program_counted_graveyard_die_table | program_chosen_target_die_table
+ordinary_program_sentence ::= hand_exile_draw_play_program | program_paid_creature_delayed_sacrifice_return | program_private_choice_incorporate | program_conditional_copy_exception | program_sentence_may_reflexive_quoted | program_sentence_mana_life_persists | program_sentence_search_and_move | program_sentence_die_table | program_sentence_added_die_table | program_sentence_seek_engines | program_sentence_delayed_coin | program_sentence_indefinite_bonus | program_sentence_repeat_mana | move_attachment_return | program_sentence_plain | program_sentence_quoted | program_sentence_reflexive_modal | program_sentence_reduced_payment | program_tap_x_attack_rewards | explored_self_optional_copy | program_sentence_counter_choice_reflexive_modal | program_sentence_chosen_attackers | program_look_attacking_return | program_damage_other_controller_type_grant | active_control_payment_sentence | program_sentence_indefinite_keyword_trigger | program_counters_controlled_target_conditional_animation | program_target_retarget_added_table | program_choice_timed_player_rule | program_exile_receipt_die_table | program_sentence_grouped_die_table | program_sentence_chosen_counter_grant | program_choose_blocking_population | source_type_then_pump_sentence | program_tap_remove_counter_mana | program_sentence_then_hand_grant | program_counted_graveyard_die_table | program_chosen_target_die_table
 
 /* @sem $program */
 program_sentence_plain ::= program "."
@@ -297,8 +297,6 @@ verb_base_attacking_quoted_list ::= verb_base_attacking_quoted
 /* @sem Instruction::Effect{result:@next, operation:$create_prefix_attacking_quoted} */
 verb_base_attacking_quoted ::= create_prefix_attacking_quoted
 
-token_recipe_quote_base ::= token_recipe_base
-
 /* The entry modifier belongs to the creation, not to the token recipe. */
 /* @sem Operation::@created_result(Operation::CreateTokens{players:@subject, tokens:[$token_prefix_attacking_quoted], entry:BattlefieldArrival{tapped:true, counters:[], states:[Attacking{}]}}) */
 create_prefix_attacking_quoted ::= "create" token_prefix_attacking_quoted
@@ -348,8 +346,8 @@ program_sentence_chosen_hand_spell_perpetual ::= instructions_choose_hand_perpet
 closed_player_rule_pair ::= '"' player_rule_ability "and" player_rule_ability "." '"'
 
 /* The quantity and the following intrinsic abilities independently qualify the recipe. */
-/* @sem TokenSpec::TokenSpec{amount:$value, words:CreatingEffect, recipe:@token_abilities($token_recipe_quote_base, $token_description_after_quoted)} */
-token_equal_then_quoted ::= "a" "number" "of" token_recipe_quote_base "equal" "to" value token_description_after_quoted
+/* @sem TokenSpec::TokenSpec{amount:$value, words:CreatingEffect, recipe:@token_abilities($token_recipe_base, $token_description_after_quoted)} */
+token_equal_then_quoted ::= "a" "number" "of" token_recipe_base "equal" "to" value token_description_after_quoted
 
 /* The anaphor in this continuation names the source introduced by the first clause. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:$source_explores}, $optional_source_copy]} */
@@ -570,8 +568,8 @@ program_conditional_copy_exception ::= instructions_conditional_copy_exception
 /* @sem %effect($prior_result_aura_two_activations) */
 clause_prior_aura_two_activations ::= prior_result_aura_two_activations
 
-/* @sem TokenRecipe::@token_abilities($token_recipe_quote_base, $token_description_quoted) */
-token_recipe_quoted_standard ::= token_recipe_quote_base token_description_quoted
+/* @sem TokenRecipe::@token_abilities($token_recipe_base, $token_description_quoted) */
+token_recipe_quoted_standard ::= token_recipe_base token_description_quoted
 
 /* This anaphor refers to the creature tokens just described. */
 /* @sem TokenRecipe::@token_abilities($token_creature_statless_singular, $token_creature_description_quoted) */
@@ -700,8 +698,8 @@ goaded_grant_quoted ::= "it's" "goaded" "for" "the" "rest" "of" "the" "game" "an
 clause_operation_you_create_quoted ::= operation "and" "you" "create" token_groups_quoted
 
 /* The recipient creates the emblem; the quoted ability has its own holder. */
-/* @sem Instruction::[Effect{result:@next, operation:CreateEmblem{actor:One($target_opponent_or_player), abilities:[$token_quoted_sentence]}}] */
-clause_target_emblem_quoted ::= target_opponent_or_player "gets" "an" "emblem" "with" token_quoted_sentence
+/* @sem Instruction::[Effect{result:@next, operation:CreateEmblem{actor:One($target_player_or_opponent), abilities:[$token_quoted_sentence]}}] */
+clause_target_emblem_quoted ::= target_player_or_opponent "gets" "an" "emblem" "with" token_quoted_sentence
 
 /* @prefer always */
 /* @sem %effect_program($add_event_controller_mana) */

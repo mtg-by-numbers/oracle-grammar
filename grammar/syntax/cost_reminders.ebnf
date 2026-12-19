@@ -74,9 +74,8 @@ reminded_basic_landcycling ::= "basic" "landcycling" cycling_cost "(" cycling_re
 labelled_basic_landcycling_reminder ::= ability_label "—" "basic" "landcycling" cycling_cost "(" cycling_reminder_cost ":" "search" "your" "library" "for" "a" "basic" "land" "card" "," "reveal" "it" "," "put" "it" "into" "your" "hand" "," "then" "shuffle" "." ")"
 
 /* A nonmana payment can include mana before its worded components. */
-/* @sem CostPart::[$cost_mana, ...$keyword_after_mana] */
-keyword_mixed_cost ::= cost_mana "," keyword_after_mana
-keyword_after_mana ::= keyword_after_mana_one
+/* @sem CostPart::[$cost_mana, ...$keyword_after_mana_one] */
+keyword_mixed_cost ::= cost_mana "," keyword_after_mana_one
 /* @sem CostPart::[$keyword_word_cost] */
 keyword_after_mana_one ::= "↑" keyword_word_cost
 

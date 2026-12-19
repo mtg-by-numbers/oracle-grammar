@@ -134,10 +134,6 @@ disturb_explained ::= "disturb" keyword_payment "(" "you" "may" "cast" "this" "c
 escape_explained ::= escape_reminder_head "(" "you" "may" "cast" "this" "card" "from" "your" "graveyard" "for" "its" "escape" "cost" "." ")"
 escape_reminder_head ::= keyword_escape | mechanic_escape_cost | mechanic_escape_exile_others
 
-/* Attachment continuations name the actual performed movement, not the old
-   card, an entering event, or an unrelated token batch. */
-program_sentence_move_attachment ::= move_attachment_return
-
 /* The targeted return is a player action; its inner Move owns the receipt used
    by the separately optional attachment. The enclosing payment precedes it. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:Cost{parts:[PlayerAction{player:AbilityController, body:Program{instructions:[Effect{result:@mark, operation:Move{objects:One($move_attachment_target), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}]}}]}, optional:true}}, If{condition:PaymentChosen(@back(2)), then:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:Attach{attachments:One(Result{result:@marked, phase:After, index:0}), host:$self_explicit_ref}}]}}]}, otherwise:Program{}}]} */
@@ -233,15 +229,14 @@ repeat_mana_exile_copy ::= "put" "that" "many" counter_kind "counters" "on" self
 
 /* Other excludes the literal holder independently of callback target slots.
    The amount remains payments performed, even when counters are prevented. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One($self_ref_holder)), kind:$counter_kind, amount:Performed(@marked)}]}}, Effect{result:@next, operation:KeywordEach{actor:One(AbilityController), action:ObjectKeywordAction::PhaseOut{}, objects:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:UpTo(Performed(@marked)), filter:@and(ObjectFilter::Not(SameObject($self_ref_holder)), $repeat_mana_phase_filter)}))}}]} */
-repeat_mana_phase_out ::= "put" "that" "many" counter_kind "counters" "on" self_ref_holder "," "then" "up" "to" "that" "many" "other" "target" repeat_mana_phase_filter "phase" "out"
+/* @sem Program::Program{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One($self_ref_holder)), kind:$counter_kind, amount:Performed(@marked)}]}}, Effect{result:@next, operation:KeywordEach{actor:One(AbilityController), action:ObjectKeywordAction::PhaseOut{}, objects:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:UpTo(Performed(@marked)), filter:@and(ObjectFilter::Not(SameObject($self_ref_holder)), $filter_plural)}))}}]} */
+repeat_mana_phase_out ::= "put" "that" "many" counter_kind "counters" "on" self_ref_holder "," "then" "up" "to" "that" "many" "other" "target" filter_plural "phase" "out"
 
 /* Written and/or joins alternative card types, never their intersection.
    Keep these list spellings inside the resolution-payment callback owner. */
 repeat_mana_card_filter ::= card_filter | repeat_mana_card_union
 /* @sem ObjectFilter::AnyOf([$card_word, $card_word_2]) */
 repeat_mana_card_union ::= card_word "and" "/" "or" card_word
-repeat_mana_phase_filter ::= filter_plural
 
 /* @sem Ability::Mechanic{mechanic:CumulativeUpkeep, cost:$keyword_payment} */
 keyword_cumulative_upkeep ::= "cumulative" "upkeep" keyword_payment
