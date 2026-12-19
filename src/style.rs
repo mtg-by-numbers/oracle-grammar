@@ -1028,7 +1028,7 @@ impl Model {
         self.ids.get(key).copied()
     }
 
-    fn print_weights(&self, unkeyed: bool) -> &HashMap<u64, f32> {
+    pub(crate) fn print_weights(&self, unkeyed: bool) -> &HashMap<u64, f32> {
         if unkeyed || !self.defaults_only {
             self.learned.as_ref().unwrap_or(&self.three)
         } else {
@@ -1068,7 +1068,7 @@ impl Model {
     }
 
     #[inline]
-    fn step(
+    pub(crate) fn step(
         &self,
         three: &HashMap<u64, f32>,
         a: Option<u32>,

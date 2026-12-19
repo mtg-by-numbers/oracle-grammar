@@ -384,22 +384,52 @@ are identical too.
    | Instructions | 128.0 G | 117.5 G |
    | Cycles | 102.8 G | 93.8 G |
 
-   Lazy k-best and fully incremental scoring cannot keep prints exact, so
-   they were not done.
+   This item first said that lazy k-best and incremental scoring cannot keep
+   prints exact. That holds for forms that add in another order or trust the
+   score to fall over joins. Item 9 has the exact forms.
+9. **Exact lazy beam cuts and fewer allocations.** A beam cut needs only the
+   derivations it keeps, in order, but it used to read the words of every one.
 
-   - *Incremental scoring.* A score is an `f32` sum over a derivation's whole
-     token rope, with trigram boundary terms, rule-break penalties and
-     preference weights. Combining partial sums changes the order of
-     addition, so close candidates can rank differently.
-   - *Lazy k-best.* The score is not monotone over joins, so a lazy frontier
-     can drop a candidate that the full beam keeps.
+   - *Incremental scoring, as a bound.* A join changes only the likelihood of
+     the two words after it, so a text's likelihood joins in constant time
+     from parts that many derivations share. That sum, plus the worth of the
+     derivation's choices and an allowance for rounding, is the most it can
+     score: a broken rule only takes away. Keeping exact scores up to date
+     at every join would cost more. It would read 60 million tokens on the
+     sample, against 32 million read for texts not scored before.
+   - *Lazy k-best.* Derivations are read best bound first. One is settled
+     once no unread bound reaches its score, and settled ones are chosen by
+     the unchanged rule. Reading stops when the beam is full and no unread
+     derivation could bring a new production, or the first text that passes
+     over a better word for the card. A simulation on the sample showed that
+     stopping on the bound alone saves 7% of reads, since 89% of cuts never
+     fill the half of the beam kept for distinct productions. Also checking
+     which productions are left saves 47%.
+   - Bounded and traced searches still read every derivation in the original
+     order, so work limits and print dependencies do not change.
+   - *Allocation.* A record pattern carries its one solution without a list.
+     Ropes append a word or a literal run in one allocation instead of two.
+     An `@and` split is ruled out by the shape its first part would have
+     before that part is built, and the other parts are copied only after a
+     match. Structural replacement copies only the records it changes.
+     Printing makes 26% fewer allocations.
 
-   Both would change prints and need their own validation, as keyed-print
-   reuse does. The exact part of incremental scoring is item 7's per-text
-   score cache. Allocation remains the largest constant cost. Allocating and
-   freeing are about a fifth of print time, and dropping a renderer's memo
-   alone takes 5%. An arena for printer derivations is the next structural
-   step.
+   A randomized test compares each cut with reading everything. A build with
+   debug assertions also printed the full corpus: no score passed its bound,
+   and no ruled-out split matched. The full corpus is identical.
+
+   | Measure, 1,157 readings, one thread, opt-level 3 | 0.23.1 | After |
+   | --- | ---: | ---: |
+   | Print time (median of 3, busy machine) | 34.1 s | 32.1 s |
+   | Instructions | 117.4 G | 106.1 G |
+   | Cycles | 95.5 G | 89.4 G |
+   | Allocations, 150 readings, without loading | 16.4 M | 12.1 M |
+
+   Unification and verification are now the largest parts. Allocating and
+   freeing are still close to a fifth of print time. Much of what is left
+   belongs to canonicalization in the contract crate, which copies shared
+   records as it walks them, and to dropping a renderer's memo. Faster
+   canonicalization or an arena for derivations are the next steps.
 
 Optimization level matters as much as most code changes. The repository's
 release profile builds the frontend and model crates at opt-level 1 for

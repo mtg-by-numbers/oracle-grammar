@@ -20,6 +20,7 @@ mod frontier;
 pub mod memo;
 mod prefer;
 mod scores;
+mod select;
 pub(crate) mod words;
 
 pub use frontier::{Blame, Frontier};
@@ -145,6 +146,8 @@ pub struct Renderer<'a, const BOUNDED: bool = false> {
     tok_buf: Vec<RToken>,
     scores: scores::Scores,
     branches: branches::Cache,
+    /// Scratch for the word likelihoods of shared parts while a beam is cut.
+    segments: HashMap<usize, select::Segment>,
     /// Dynamic word strings from `Class::Word`/`Capitalized` not present in `grammar.word_table`.
     dyn_words: Vec<String>,
     dyn_ids: HashMap<String, u32>,
@@ -203,6 +206,7 @@ impl<'a, const BOUNDED: bool> Renderer<'a, BOUNDED> {
             tok_buf: Vec::with_capacity(64),
             scores: scores::Scores::default(),
             branches: branches::Cache::default(),
+            segments: HashMap::default(),
             dyn_words: Vec::new(),
             dyn_ids: HashMap::default(),
         }
@@ -335,53 +339,45 @@ impl<'a, const BOUNDED: bool> Renderer<'a, BOUNDED> {
             + PREFER_WEIGHT * (derivation.preferred as f32 - derivation.missed as f32)
     }
 
-    /// `found` best first, with the alternative each came from, keeping one tree of each
-    /// text: a beam full of one text in many derivations has no room for another text.
-    fn scored(&mut self, found: Vec<Derivation>, opens: &[usize]) -> Vec<(usize, Derivation)> {
-        let mut scored: Vec<(f32, u64, usize, Derivation)> = Vec::with_capacity(found.len());
-        for (at, derivation) in found.into_iter().enumerate() {
-            derivation.tokens.items_into(&mut self.tok_buf);
-            let mut hasher = rustc_hash::FxHasher::default();
-            self.tok_buf.hash(&mut hasher);
-            let hash = hasher.finish();
-            self.work.ranked += 1;
-            self.work.read += self.tok_buf.len() as u64;
-            let defaults = self.use_default_weights();
-            let flags = derivation.style_flags;
-            let key = (hash, self.tok_buf.len(), flags, self.context, defaults);
-            let (text, broken) = self.scores.get_or(key, || {
-                let table = &self.grammar.word_table;
-                let tokens = &self.tok_buf;
-                let context = &self.contexts[self.context];
-                (
-                    self.style
-                        .score_rtokens(tokens, table, &self.dyn_words, false, defaults),
-                    crate::style::broken_rules_rtokens(
-                        tokens,
-                        flags,
-                        context,
-                        table,
-                        &self.dyn_words,
-                    ),
-                )
-            });
-            let score = text + (self.weight_of_choices(&derivation) - broken);
-            let alternative = opens.partition_point(|open| *open <= at);
-            scored.push((score, hash, alternative, derivation));
+    /// What the style model, the choices and the broken rules make of one derivation,
+    /// and its text.
+    fn score_one(&mut self, derivation: &Derivation) -> (f32, u64) {
+        derivation.tokens.items_into(&mut self.tok_buf);
+        let mut hasher = rustc_hash::FxHasher::default();
+        self.tok_buf.hash(&mut hasher);
+        let hash = hasher.finish();
+        self.work.ranked += 1;
+        self.work.read += self.tok_buf.len() as u64;
+        let defaults = self.use_default_weights();
+        let flags = derivation.style_flags;
+        let key = (hash, self.tok_buf.len(), flags, self.context, defaults);
+        let (text, broken) = self.scores.get_or(key, || {
+            let table = &self.grammar.word_table;
+            let tokens = &self.tok_buf;
+            let context = &self.contexts[self.context];
+            (
+                self.style
+                    .score_rtokens(tokens, table, &self.dyn_words, false, defaults),
+                crate::style::broken_rules_rtokens(tokens, flags, context, table, &self.dyn_words),
+            )
+        });
+        (text + (self.weight_of_choices(derivation) - broken), hash)
+    }
+
+    /// `found` best first, keeping one tree of each text: a beam full of one text in many
+    /// derivations has no room for another text.
+    fn ranked(&mut self, found: Vec<Derivation>) -> Vec<Derivation> {
+        let mut scored: Vec<(f32, u64, Derivation)> = Vec::with_capacity(found.len());
+        for derivation in found {
+            let (score, text) = self.score_one(&derivation);
+            scored.push((score, text, derivation));
         }
         scored.sort_by(|a, b| b.0.total_cmp(&a.0));
         let mut seen = HashSet::default();
         scored
             .into_iter()
-            .filter(|(_, text, ..)| seen.insert(*text))
-            .map(|(_, _, alternative, derivation)| (alternative, derivation))
-            .collect()
-    }
-
-    fn ranked(&mut self, found: Vec<Derivation>) -> Vec<Derivation> {
-        self.scored(found, &[])
-            .into_iter()
-            .map(|(_, derivation)| derivation)
+            .filter(|(_, text, _)| seen.insert(*text))
+            .map(|(_, _, derivation)| derivation)
             .collect()
     }
 
@@ -799,56 +795,6 @@ impl<'a, const BOUNDED: bool> Renderer<'a, BOUNDED> {
             );
         }
         found
-    }
-
-    /// At most the beam's width, reserving representatives of ability productions
-    /// through aliases and card-list wrappers, or alternatives for other values.
-    /// A rule is ranked with no text around it, and what reads best alone may read worst
-    /// in a sentence: every `this <noun>` beats `it` until there is something to refer to,
-    /// so the best text that passes over a better word for the card keeps a place too.
-    /// `opens` says where each alternative starts in `found`.
-    fn best_of_each(
-        &mut self,
-        rule: RuleId,
-        found: Vec<Derivation>,
-        opens: &[usize],
-    ) -> Vec<Derivation> {
-        if found.len() <= self.cap {
-            return found;
-        }
-        self.work.cuts += 1;
-        self.truncated = true;
-        let mut seen = HashSet::default();
-        let mut reserved = self.cap / 2;
-        let mut first = Vec::new();
-        let mut rest = Vec::new();
-        let fewest = found.iter().map(|derivation| derivation.missed).min();
-        let mut passing = true;
-        for (alternative, derivation) in self.scored(found, opens) {
-            let distinct = if reserved > 0 {
-                // Bounded searches charge the original logical work. A trace
-                // must observe each rule even if a subtree was seen earlier.
-                let cache =
-                    (!BOUNDED && !crate::print_trace::active()).then_some(&mut self.branches);
-                let (branch, nodes) =
-                    branches::of(self.grammar, rule, alternative, &derivation, cache);
-                self.work.branch_nodes += nodes;
-                seen.insert(branch)
-            } else {
-                false
-            };
-            let passes = passing && Some(derivation.missed) > fewest;
-            if distinct || passes {
-                reserved = reserved.saturating_sub(usize::from(distinct));
-                passing &= !passes;
-                first.push(derivation);
-            } else {
-                rest.push(derivation);
-            }
-        }
-        rest.truncate(self.cap - first.len());
-        first.append(&mut rest);
-        first
     }
 
     fn allowed(&self, rule: RuleId, index: usize) -> bool {

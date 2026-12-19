@@ -541,10 +541,17 @@ source. Failure leaves the ordinary search available.
 
 Independent spelling choices for abilities, nested scopes and modes retain
 their original product order and candidate bounds. Inverse list matching
-can borrow a range until its operand is needed. Beam selection may reuse
-complete summaries of immutable derivation subtrees, preserving condition
-and ability identities and the original overflow behavior. Traced and
-work-limited walks still visit each node. Verification retries may share
+can borrow a range until its operand is needed. A conjunction split is
+skipped when its first part cannot take the shape the split would have.
+
+A beam cut reads the words of a derivation only while it could still be kept
+or come before one that is. Each derivation is bounded by the likelihood of
+its words, joined from shared parts, plus the worth of its choices; a broken
+style rule only lowers a score. The cut keeps exactly what reading every
+derivation would. Beam selection may also reuse complete summaries of
+immutable derivation subtrees, preserving condition and ability identities
+and the original overflow behavior. Traced and work-limited searches still
+read every derivation and visit each node. Verification retries may share
 parser and binding results within one fixed print request.
 
 Closed literal ability declarations also expose a checked canonical inverse

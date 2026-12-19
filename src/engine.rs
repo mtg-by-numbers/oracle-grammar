@@ -226,6 +226,12 @@ pub fn rank_readings_by<T, Score: Ord>(
 }
 
 impl Engine {
+    /// The style model ranking prints, for tests of the beam itself.
+    #[cfg(test)]
+    pub(crate) fn style_model(&self) -> &Model {
+        &self.style
+    }
+
     pub fn load() -> Result<Self, String> {
         Self::load_with(&[])
     }

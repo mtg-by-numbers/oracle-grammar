@@ -24,6 +24,14 @@ enum Knot<T> {
     Extend(Rope<T>, Arc<[T]>),
 }
 
+/// What a run of items comes to, joined from the parts of the run.
+pub(crate) trait Measure<T> {
+    type Out: Copy + Default;
+    fn item(&mut self, item: &T) -> Self::Out;
+    /// What `left` then `right` comes to. The default is of no items.
+    fn join(&mut self, left: &Self::Out, right: &Self::Out) -> Self::Out;
+}
+
 /// What is left to read of a rope, in order.
 enum Pending<'a, T> {
     Rope(&'a Rope<T>),
@@ -110,6 +118,62 @@ impl<T: Clone> Rope<T> {
                 }
             }
         }
+    }
+
+    /// What the items come to. `shared` holds what each joined part came to, by where it
+    /// is, so a part that many ropes share is measured once. Every rope measured with one
+    /// `shared` must live until it is cleared.
+    pub(crate) fn measured<M: Measure<T>>(
+        &self,
+        shared: &mut rustc_hash::FxHashMap<usize, M::Out>,
+        measure: &mut M,
+    ) -> M::Out {
+        let Some(knot) = &self.0 else {
+            return M::Out::default();
+        };
+        let run = |measure: &mut M, start: M::Out, items: &[T]| {
+            items.iter().fold(start, |sum, item| {
+                let item = measure.item(item);
+                measure.join(&sum, &item)
+            })
+        };
+        match &**knot {
+            Knot::Leaf(item) => measure.item(item),
+            Knot::Chunk(items) => run(measure, M::Out::default(), items),
+            Knot::Join(left, right) => {
+                let left = left.measured_part(shared, measure);
+                let right = right.measured_part(shared, measure);
+                measure.join(&left, &right)
+            }
+            Knot::Push(left, item) => {
+                let left = left.measured_part(shared, measure);
+                let item = measure.item(item);
+                measure.join(&left, &item)
+            }
+            Knot::Extend(left, items) => {
+                let left = left.measured_part(shared, measure);
+                run(measure, left, items)
+            }
+        }
+    }
+
+    /// [`Self::measured`], from `shared` where this part was measured before. A part of
+    /// one item or one run is measured again: looking it up costs as much.
+    fn measured_part<M: Measure<T>>(
+        &self,
+        shared: &mut rustc_hash::FxHashMap<usize, M::Out>,
+        measure: &mut M,
+    ) -> M::Out {
+        let at = match self.0.as_deref() {
+            None | Some(Knot::Leaf(_) | Knot::Chunk(_)) => return self.measured(shared, measure),
+            Some(knot) => std::ptr::from_ref(knot).addr(),
+        };
+        if let Some(known) = shared.get(&at) {
+            return *known;
+        }
+        let out = self.measured(shared, measure);
+        shared.insert(at, out);
+        out
     }
 
     /// The items in order.
@@ -288,5 +352,26 @@ impl Derivation {
             kids: self.kids.items(),
         }));
         self.kids = Rope::default();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Rope;
+    use std::sync::Arc;
+
+    /// Every way to add to a rope keeps the items in order, whatever came before.
+    #[test]
+    fn every_append_keeps_the_order() {
+        let run: Arc<[u32]> = Arc::from([3, 4, 5]);
+        let empty: Arc<[u32]> = Arc::from([]);
+        let left = Rope::default().push(1).push(2).extend(&run);
+        let right = Rope::default().extend(&run).push(6).extend(&empty);
+        assert_eq!(left.items(), [1, 2, 3, 4, 5]);
+        assert_eq!(right.items(), [3, 4, 5, 6]);
+        let joined = left.join(&right).push(7).join(&Rope::default());
+        assert_eq!(joined.items(), [1, 2, 3, 4, 5, 3, 4, 5, 6, 7]);
+        assert_eq!(left.items(), [1, 2, 3, 4, 5]);
+        assert!(Rope::<u32>::default().extend(&empty).items().is_empty());
     }
 }
