@@ -185,6 +185,6 @@ too_many_lines = "forbid"
 too_many_arguments = "forbid"
 
 [workspace]
-members = ["crates/oracle-ir", "crates/oracle-ir-contract"]
+members = ["crates/oracle-ir", "crates/oracle-ir-contract", "crates/oracle-ir-hints"]
 default-members = [".", "crates/oracle-ir", "crates/oracle-ir-contract"]
 resolver = "2"
