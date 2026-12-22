@@ -394,3 +394,51 @@ fn cards_exiled_this_way_must_follow_an_exile() {
         "{refused:?}"
     );
 }
+
+#[test]
+fn once_during_each_of_your_turns_keeps_the_turn_window() {
+    for (name, type_line, mana_cost, text) in [
+        (
+            "Vision, Spectral Synthezoid",
+            "Legendary Artifact Creature — Synth Hero",
+            "{3}{W}{U}",
+            "Flying\nOnce during each of your turns, you may cast a noncreature or Robot spell from your hand without paying its mana cost.",
+        ),
+        (
+            "Zaffai and the Tempests",
+            "Legendary Creature — Human Wizard",
+            "{4}{U}{R}",
+            "Once during each of your turns, you may cast an instant or sorcery spell from your hand without paying its mana cost.",
+        ),
+    ] {
+        let abilities = read(name, type_line, mana_cost, text);
+        let [permission] = found(&abilities, "PlayPermission")[..] else {
+            panic!("one play permission for {name}: {abilities}");
+        };
+        assert_eq!(
+            permission["terms"]["limit"],
+            node!({"EachTurn": 1}),
+            "{name}"
+        );
+        assert_eq!(
+            permission["terms"]["during"],
+            node!({"kind": "One", "args": {"kind": "Affected"}}),
+            "{name}"
+        );
+    }
+    for text in [
+        "Once during each of your turns, you may cast a spell from your hand by paying life equal to its mana value rather than paying its mana cost.",
+        "Once during each of your turns, you may cast two spells from your hand by paying life equal to their mana values rather than paying their mana costs.",
+    ] {
+        let abilities = read("Access Maze", "Enchantment — Room", "{5}{B}{B}", text);
+        let [action] = found(&abilities, "SpecialAction")[..] else {
+            panic!("one special action for {text}: {abilities}");
+        };
+        assert_eq!(action["limit"], node!({"EachTurn": 1}), "{text}");
+        assert_eq!(
+            action["during"],
+            node!({"kind": "One", "args": {"kind": "AbilityController"}}),
+            "{text}"
+        );
+    }
+}

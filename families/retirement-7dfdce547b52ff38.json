@@ -103,7 +103,12 @@
                     "limit": {
                       "EachTurn": 1
                     },
-                    "during": null,
+                    "during": {
+                      "kind": "One",
+                      "args": {
+                        "kind": "AbilityController"
+                      }
+                    },
                     "instant_speed": false
                   }
                 }
@@ -218,7 +223,12 @@
                     "limit": {
                       "EachTurn": 1
                     },
-                    "during": null,
+                    "during": {
+                      "kind": "One",
+                      "args": {
+                        "kind": "AbilityController"
+                      }
+                    },
                     "instant_speed": false
                   }
                 }
@@ -333,7 +343,12 @@
                     "limit": {
                       "EachTurn": 1
                     },
-                    "during": null,
+                    "during": {
+                      "kind": "One",
+                      "args": {
+                        "kind": "AbilityController"
+                      }
+                    },
                     "instant_speed": false
                   }
                 }
@@ -476,7 +491,12 @@
                     "limit": {
                       "EachTurn": 1
                     },
-                    "during": null,
+                    "during": {
+                      "kind": "One",
+                      "args": {
+                        "kind": "AbilityController"
+                      }
+                    },
                     "instant_speed": false
                   }
                 }
@@ -613,7 +633,12 @@
                     "limit": {
                       "EachTurn": 1
                     },
-                    "during": null,
+                    "during": {
+                      "kind": "One",
+                      "args": {
+                        "kind": "AbilityController"
+                      }
+                    },
                     "instant_speed": false
                   }
                 }

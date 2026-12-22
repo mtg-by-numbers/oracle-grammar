@@ -177,7 +177,12 @@
                       "limit": {
                         "EachTurn": 1
                       },
-                      "during": null,
+                      "during": {
+                        "kind": "One",
+                        "args": {
+                          "kind": "Affected"
+                        }
+                      },
                       "cost": "Free",
                       "spend_as": null,
                       "into_exile": false,
@@ -374,7 +379,12 @@
                       "limit": {
                         "EachTurn": 1
                       },
-                      "during": null,
+                      "during": {
+                        "kind": "One",
+                        "args": {
+                          "kind": "Affected"
+                        }
+                      },
                       "cost": "Free",
                       "spend_as": null,
                       "into_exile": false,
@@ -692,7 +702,12 @@
                       "limit": {
                         "EachTurn": 1
                       },
-                      "during": null,
+                      "during": {
+                        "kind": "One",
+                        "args": {
+                          "kind": "Affected"
+                        }
+                      },
                       "cost": "Free",
                       "spend_as": null,
                       "into_exile": false,

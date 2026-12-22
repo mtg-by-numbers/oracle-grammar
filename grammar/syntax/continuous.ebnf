@@ -5249,10 +5249,10 @@ attack_other_base_stats ::= "that" "creature's" "base" "power" "and" "toughness"
 attack_other_optional_stats ::= "you" "may" "have" attack_other_base_stats
 
 /* A once-per-turn special action wrapping a reusable cast operation. */
-/* @sem Ability::Static(_{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(SpecialAction{body:Program{instructions:[Effect{result:@next, operation:$cast_hand_alternative_life}]}, limit:EachTurn(1)})]}) */
+/* @sem Ability::Static(_{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(SpecialAction{body:Program{instructions:[Effect{result:@next, operation:$cast_hand_alternative_life}]}, limit:EachTurn(1), during:One(AbilityController)})]}) */
 static_once_your_turn_cast_hand ::= "once" "during" "each" "of" "your" "turns" "," "you" "may" cast_hand_alternative_life "."
 
-/* @sem Ability::Static(_{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(SpecialAction{body:Program{instructions:[Effect{result:@next, operation:$cast_hand_alternative_life_plural}]}, limit:EachTurn(1)})]}) */
+/* @sem Ability::Static(_{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(SpecialAction{body:Program{instructions:[Effect{result:@next, operation:$cast_hand_alternative_life_plural}]}, limit:EachTurn(1), during:One(AbilityController)})]}) */
 static_once_your_turn_cast_hand_plural ::= "once" "during" "each" "of" "your" "turns" "," "you" "may" cast_hand_alternative_life_plural "."
 
 /* A base power is an independent characteristic change. */
@@ -7163,7 +7163,7 @@ static_own_hand_cast_permission ::= own_hand_cast_permission_change "."
 
 own_hand_cast_permission_change ::= own_hand_once_free_instant_sorcery | own_hand_once_free_cast | own_hand_energy_flash_cast
 
-/* @sem Change::PlayerRule(PlayPermission{cards:Zone(_{scope:Players{zone:Hand, players:One(Affected)}, kind:Card, filter:Any}), origins:CardPlayOrigins([Hand]), action:CastSpell, filter:$own_hand_disjunct_spell, terms:Some(_{limit:EachTurn(1), cost:Free})}) */
+/* @sem Change::PlayerRule(PlayPermission{cards:Zone(_{scope:Players{zone:Hand, players:One(Affected)}, kind:Card, filter:Any}), origins:CardPlayOrigins([Hand]), action:CastSpell, filter:$own_hand_disjunct_spell, terms:Some(_{limit:EachTurn(1), during:One(Affected), cost:Free})}) */
 own_hand_once_free_cast ::= "once" "during" "each" "of" "your" "turns" "," "you" "may" "cast" own_hand_disjunct_spell "from" "your" "hand" "without" "paying" "its" "mana" "cost"
 
 /* @sem ObjectFilter::@or($adjective_nontype, $filter_phrase) */
