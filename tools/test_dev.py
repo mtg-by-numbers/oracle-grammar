@@ -1,5 +1,6 @@
 """Protect the fast loop: syntax/reference changes do not invalidate binaries."""
 from pathlib import Path
+import hashlib
 import shutil
 import json
 import os
@@ -341,7 +342,13 @@ class ReceiptTests(unittest.TestCase):
         (self.root/'src/engine.rs').write_text('')
         (self.root/'grammar/syntax').mkdir(parents=True, exist_ok=True)
         (self.root/'grammar/syntax/card.ebnf').write_text('card ::= "a"\n')
-        (self.work/'family-passes.jsonl').write_text('prior')
+        helper = self.work/'family-check'
+        helper.write_bytes(b'helper-v1')
+        exe = list(hashlib.sha256(b'helper-v1').digest())
+        header = json.dumps({'kind': 'header', 'format': 2,
+                             'input': {'schema': 241, 'executable': exe, 'grammar': [0] * 32},
+                             'core': ''})
+        (self.work/'family-passes.jsonl').write_text(header + '\n')
         (self.work/'family-grammar').mkdir()
         commands = []
         real_run = subprocess.run
@@ -352,7 +359,7 @@ class ReceiptTests(unittest.TestCase):
             commands.append(command)
             for arg in command:
                 if arg.startswith('--record-results='):
-                    Path(arg.split('=', 1)[1]).write_text('new-receipt\n')
+                    Path(arg.split('=', 1)[1]).write_text(header + '\n')
             return subprocess.CompletedProcess(command, 0)
 
         with patch.object(dev, 'ready', return_value={'binaries': {'family-check': 'h'}}), \
@@ -361,7 +368,7 @@ class ReceiptTests(unittest.TestCase):
         self.assertIn(f'--reuse-results={self.work/"family-passes.jsonl"}', commands[0])
         self.assertIn(f'--reuse-grammar={self.work/"family-grammar"}', commands[0])
         self.assertIn('--record-traces', commands[0])
-        self.assertEqual((self.work/'family-passes.jsonl').read_text(), 'new-receipt\n')
+        self.assertEqual((self.work/'family-passes.jsonl').read_text(), header + '\n')
         self.assertEqual((self.work/'family-grammar/syntax/card.ebnf').read_text(), 'card ::= "a"\n')
         commands.clear()
         with patch.object(dev, 'ready', return_value={'binaries': {'family-check': 'h'}}), \
@@ -369,6 +376,22 @@ class ReceiptTests(unittest.TestCase):
             dev.run('families', ['--fresh'])
         self.assertFalse(any(arg.startswith('--reuse-results=') for arg in commands[0]))
         self.assertIn('--record-traces', commands[0])
+        # Incompatible format-1 or rebuilt-helper caches are ignored cleanly instead of failing.
+        (self.work/'family-passes.jsonl').write_text(
+            json.dumps({'kind': 'header', 'format': 1,
+                        'input': {'schema': 241, 'executable': exe, 'grammar': [0] * 32}}) + '\n'
+        )
+        commands.clear()
+        with patch.object(dev, 'ready', return_value={'binaries': {'family-check': 'h'}}), \
+             patch.object(dev.subprocess, 'run', side_effect=fake_run):
+            dev.run('families', [])
+        self.assertFalse(any(arg.startswith('--reuse-results=') for arg in commands[0]))
+        helper.write_bytes(b'helper-v2')
+        commands.clear()
+        with patch.object(dev, 'ready', return_value={'binaries': {'family-check': 'h'}}), \
+             patch.object(dev.subprocess, 'run', side_effect=fake_run):
+            dev.run('families', [])
+        self.assertFalse(any(arg.startswith('--reuse-results=') for arg in commands[0]))
 
 if __name__ == '__main__':
     unittest.main()

@@ -138,7 +138,8 @@ enum Entry {
     Header {
         format: u32,
         input: Identity,
-        core: String,
+        #[serde(default)]
+        core: Option<String>,
     },
     Passed {
         key: Hash,
@@ -170,7 +171,7 @@ impl Receipt {
         let Some(Entry::Header {
             format: FORMAT,
             input,
-            core,
+            core: Some(core),
         }) = read_entry(&mut reader, &mut line)?
         else {
             return Err("unrecognized family receipt header".into());
@@ -243,7 +244,7 @@ impl Recorder {
         recorder.write(&Entry::Header {
             format: FORMAT,
             input,
-            core,
+            core: Some(core),
         })?;
         Ok(recorder)
     }

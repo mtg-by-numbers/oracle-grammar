@@ -186,7 +186,8 @@ def run(action, args, stdout=None):
         next_receipt.unlink()
     reuse_args = [f'--record-results={next_receipt}', '--record-traces']
     if (not fresh and 'ORACLE_GRAMMAR_DIR' not in os.environ
-            and prev_receipt.is_file() and prev_grammar.is_dir()):
+            and prev_receipt.is_file() and prev_grammar.is_dir()
+            and usable_family_receipt(prev_receipt, WORK/binary)):
         reuse_args = [f'--reuse-results={prev_receipt}', f'--reuse-grammar={prev_grammar}',
                       *reuse_args]
     before = tree()
@@ -199,6 +200,23 @@ def run(action, args, stdout=None):
     finally:
         if next_receipt.exists():
             next_receipt.unlink()
+
+
+def usable_family_receipt(receipt_path, binary_path):
+    """Return True when a cached family receipt matches the current format and helper binary."""
+    try:
+        with receipt_path.open('rb') as stream:
+            first = stream.readline(1_048_576)
+        if not first.endswith(b'\n'):
+            return False
+        header = json.loads(first)
+        if header.get('kind') != 'header' or header.get('format') != 2:
+            return False
+        with binary_path.open('rb') as stream:
+            executable = list(hashlib.file_digest(stream, 'sha256').digest())
+    except (OSError, ValueError, TypeError):
+        return False
+    return header.get('input', {}).get('executable') == executable
 
 
 def save_family_baseline(next_receipt, prev_receipt, prev_grammar):
@@ -414,7 +432,6 @@ def check(force=False):
         clippy_before = gate_digest('clippy')
         clippy = {**build_environment(),
                   'ORACLE_GRAMMAR_THREADS': environment['ORACLE_GRAMMAR_THREADS']}
-        clippy.setdefault('CARGO_PROFILE_DEV_DEBUG', '0')
         clippy_result = Gate('clippy', CLIPPY, clippy).wait()
         results.append(clippy_result)
         if clippy_result[1] == 'passed':
