@@ -8,7 +8,7 @@
       "path": "crates/oracle-ir"
     },
     "oracle-ir-contract": {
-      "version": "0.20.0",
+      "version": "0.20.1",
       "path": "crates/oracle-ir-contract"
     }
   },

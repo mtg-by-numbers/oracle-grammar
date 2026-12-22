@@ -167,7 +167,7 @@ dependencies = [
 
 [[package]]
 name = "oracle-ir-contract"
-version = "0.20.0"
+version = "0.20.1"
 dependencies = [
  "itoa",
  "oracle-ir",
@@ -179,7 +179,7 @@ dependencies = [
 
 [[package]]
 name = "oracle-ir-grammar"
-version = "0.25.3"
+version = "0.25.4"
 dependencies = [
  "oracle-ir",
  "oracle-ir-contract",
