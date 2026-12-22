@@ -12,16 +12,14 @@
           "kind": "Triggered",
           "args": {
             "event": {
-              "ZoneChange": {
+              "Player": {
+                "event": "EntersUnderControl",
+                "players": {
+                  "kind": "All"
+                },
                 "objects": {
                   "kind": "AllOf",
                   "args": [
-                    {
-                      "kind": "Not",
-                      "args": {
-                        "kind": "Token"
-                      }
-                    },
                     {
                       "kind": "CardType",
                       "args": "Creature"
@@ -34,11 +32,15 @@
                           "kind": "AbilityController"
                         }
                       }
+                    },
+                    {
+                      "kind": "Not",
+                      "args": {
+                        "kind": "Token"
+                      }
                     }
                   ]
-                },
-                "from": null,
-                "to": "Battlefield"
+                }
               }
             },
             "intervening_if": {
@@ -52,12 +54,20 @@
                   "args": {
                     "kind": "Cast",
                     "args": {
-                      "by": null,
+                      "by": {
+                        "kind": "One",
+                        "args": {
+                          "kind": "AbilityController"
+                        }
+                      },
                       "from": {
                         "Players": {
                           "zone": "Hand",
                           "players": {
-                            "kind": "All"
+                            "kind": "One",
+                            "args": {
+                              "kind": "AbilityController"
+                            }
                           }
                         }
                       }
@@ -79,7 +89,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "CreateContinuousEffect",
                       "args": {
@@ -152,19 +162,27 @@
                       "kind": "ObjectMatches",
                       "args": {
                         "object": {
-                          "kind": "EventSubject"
+                          "kind": "Source"
                         },
                         "filter": {
                           "kind": "Not",
                           "args": {
                             "kind": "Cast",
                             "args": {
-                              "by": null,
+                              "by": {
+                                "kind": "One",
+                                "args": {
+                                  "kind": "AbilityController"
+                                }
+                              },
                               "from": {
                                 "Players": {
                                   "zone": "Hand",
                                   "players": {
-                                    "kind": "All"
+                                    "kind": "One",
+                                    "args": {
+                                      "kind": "AbilityController"
+                                    }
                                   }
                                 }
                               }
@@ -178,7 +196,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 0,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "ModifyEvent",
                               "args": {
@@ -242,19 +260,27 @@
               "kind": "ObjectMatches",
               "args": {
                 "object": {
-                  "kind": "EventSubject"
+                  "kind": "Source"
                 },
                 "filter": {
                   "kind": "Not",
                   "args": {
                     "kind": "Cast",
                     "args": {
-                      "by": null,
+                      "by": {
+                        "kind": "One",
+                        "args": {
+                          "kind": "AbilityController"
+                        }
+                      },
                       "from": {
                         "Players": {
                           "zone": "Hand",
                           "players": {
-                            "kind": "All"
+                            "kind": "One",
+                            "args": {
+                              "kind": "AbilityController"
+                            }
                           }
                         }
                       }
@@ -276,7 +302,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Keyword",
                       "args": {
@@ -326,19 +352,27 @@
               "kind": "ObjectMatches",
               "args": {
                 "object": {
-                  "kind": "EventSubject"
+                  "kind": "Source"
                 },
                 "filter": {
                   "kind": "Not",
                   "args": {
                     "kind": "Cast",
                     "args": {
-                      "by": null,
+                      "by": {
+                        "kind": "One",
+                        "args": {
+                          "kind": "AbilityController"
+                        }
+                      },
                       "from": {
                         "Players": {
                           "zone": "Graveyard",
                           "players": {
-                            "kind": "All"
+                            "kind": "One",
+                            "args": {
+                              "kind": "AbilityController"
+                            }
                           }
                         }
                       }
@@ -360,7 +394,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Keyword",
                       "args": {
@@ -441,19 +475,27 @@
                       "kind": "ObjectMatches",
                       "args": {
                         "object": {
-                          "kind": "EventSubject"
+                          "kind": "Source"
                         },
                         "filter": {
                           "kind": "Not",
                           "args": {
                             "kind": "Cast",
                             "args": {
-                              "by": null,
+                              "by": {
+                                "kind": "One",
+                                "args": {
+                                  "kind": "AbilityController"
+                                }
+                              },
                               "from": {
                                 "Players": {
                                   "zone": "Hand",
                                   "players": {
-                                    "kind": "All"
+                                    "kind": "One",
+                                    "args": {
+                                      "kind": "AbilityController"
+                                    }
                                   }
                                 }
                               }
@@ -467,7 +509,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 0,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "ModifyEvent",
                               "args": {
@@ -581,7 +623,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 1,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "EffectOn",
                       "args": {
@@ -691,19 +733,27 @@
               "kind": "ObjectMatches",
               "args": {
                 "object": {
-                  "kind": "EventSubject"
+                  "kind": "Source"
                 },
                 "filter": {
                   "kind": "Not",
                   "args": {
                     "kind": "Cast",
                     "args": {
-                      "by": null,
+                      "by": {
+                        "kind": "One",
+                        "args": {
+                          "kind": "AbilityController"
+                        }
+                      },
                       "from": {
                         "Players": {
                           "zone": "Hand",
                           "players": {
-                            "kind": "All"
+                            "kind": "One",
+                            "args": {
+                              "kind": "AbilityController"
+                            }
                           }
                         }
                       }
@@ -725,7 +775,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Keyword",
                       "args": {
@@ -781,7 +831,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Destroy",
                       "args": {
@@ -837,7 +887,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Keyword",
                       "args": {
@@ -921,19 +971,27 @@
               "kind": "ObjectMatches",
               "args": {
                 "object": {
-                  "kind": "EventSubject"
+                  "kind": "Source"
                 },
                 "filter": {
                   "kind": "Not",
                   "args": {
                     "kind": "Cast",
                     "args": {
-                      "by": null,
+                      "by": {
+                        "kind": "One",
+                        "args": {
+                          "kind": "AbilityController"
+                        }
+                      },
                       "from": {
                         "Players": {
                           "zone": "Graveyard",
                           "players": {
-                            "kind": "All"
+                            "kind": "One",
+                            "args": {
+                              "kind": "AbilityController"
+                            }
                           }
                         }
                       }
@@ -955,7 +1013,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Keyword",
                       "args": {
@@ -1011,7 +1069,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Destroy",
                       "args": {
@@ -1067,7 +1125,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Keyword",
                       "args": {

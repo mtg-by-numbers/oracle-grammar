@@ -65,7 +65,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 1,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Draw",
                       "args": {
@@ -81,10 +81,12 @@
                             "kind": "Matching",
                             "args": {
                               "objects": {
-                                "kind": "Transition",
+                                "kind": "TransitionWhere",
                                 "args": {
                                   "result": 0,
-                                  "phase": "After"
+                                  "phase": "After",
+                                  "from": null,
+                                  "to": "Graveyard"
                                 }
                               },
                               "filter": {
@@ -189,7 +191,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 1,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Draw",
                       "args": {
@@ -205,10 +207,12 @@
                             "kind": "Matching",
                             "args": {
                               "objects": {
-                                "kind": "Transition",
+                                "kind": "TransitionWhere",
                                 "args": {
                                   "result": 0,
-                                  "phase": "After"
+                                  "phase": "After",
+                                  "from": null,
+                                  "to": "Graveyard"
                                 }
                               },
                               "filter": {
@@ -294,7 +298,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 1,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Draw",
                       "args": {
@@ -310,10 +314,12 @@
                             "kind": "Matching",
                             "args": {
                               "objects": {
-                                "kind": "Transition",
+                                "kind": "TransitionWhere",
                                 "args": {
                                   "result": 0,
-                                  "phase": "After"
+                                  "phase": "After",
+                                  "from": null,
+                                  "to": "Graveyard"
                                 }
                               },
                               "filter": {
@@ -423,7 +429,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 1,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Draw",
                       "args": {
@@ -439,10 +445,12 @@
                             "kind": "Matching",
                             "args": {
                               "objects": {
-                                "kind": "Transition",
+                                "kind": "TransitionWhere",
                                 "args": {
                                   "result": 0,
-                                  "phase": "After"
+                                  "phase": "After",
+                                  "from": null,
+                                  "to": "Graveyard"
                                 }
                               },
                               "filter": {
@@ -568,7 +576,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 1,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Draw",
                       "args": {
@@ -584,10 +592,12 @@
                             "kind": "Matching",
                             "args": {
                               "objects": {
-                                "kind": "Transition",
+                                "kind": "TransitionWhere",
                                 "args": {
                                   "result": 0,
-                                  "phase": "After"
+                                  "phase": "After",
+                                  "from": null,
+                                  "to": "Graveyard"
                                 }
                               },
                               "filter": {

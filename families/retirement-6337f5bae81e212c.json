@@ -71,78 +71,73 @@
                   }
                 },
                 {
-                  "kind": "Group",
+                  "kind": "Effect",
                   "args": {
-                    "instructions": [
-                      {
-                        "kind": "Effect",
-                        "args": {
-                          "result": 1,
-                          "operation": {
-                            "kind": "ChooseObjects",
-                            "args": {
-                              "player": {
-                                "kind": "AbilityController"
-                              },
-                              "objects": {
-                                "kind": "Matching",
-                                "args": {
-                                  "objects": {
-                                    "kind": "Transition",
-                                    "args": {
-                                      "result": 0,
-                                      "phase": "After"
-                                    }
-                                  },
-                                  "filter": {
-                                    "kind": "CardType",
-                                    "args": "Creature"
-                                  }
-                                }
-                              },
-                              "count": {
-                                "UpTo": {
-                                  "kind": "Constant",
-                                  "args": 2
-                                }
-                              },
-                              "constraints": []
+                    "result": 1,
+                    "operation": {
+                      "kind": "ChooseObjects",
+                      "args": {
+                        "player": {
+                          "kind": "AbilityController"
+                        },
+                        "objects": {
+                          "kind": "Matching",
+                          "args": {
+                            "objects": {
+                              "kind": "TransitionWhere",
+                              "args": {
+                                "result": 0,
+                                "phase": "After",
+                                "from": null,
+                                "to": "Graveyard"
+                              }
+                            },
+                            "filter": {
+                              "kind": "CardType",
+                              "args": "Creature"
                             }
                           }
-                        }
-                      },
-                      {
-                        "kind": "Effect",
-                        "args": {
-                          "result": 2,
-                          "operation": {
-                            "kind": "Move",
-                            "args": {
-                              "objects": {
-                                "kind": "Selected",
-                                "args": 1
-                              },
-                              "destination": {
-                                "Exile": {
-                                  "visibility": "FaceUp",
-                                  "arrival": {
-                                    "counters": [],
-                                    "states": []
-                                  }
-                                }
-                              },
-                              "qualifiers": []
-                            }
+                        },
+                        "count": {
+                          "UpTo": {
+                            "kind": "Constant",
+                            "args": 2
                           }
-                        }
+                        },
+                        "constraints": []
                       }
-                    ]
+                    }
                   }
                 },
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 3,
+                    "result": 2,
+                    "operation": {
+                      "kind": "Move",
+                      "args": {
+                        "objects": {
+                          "kind": "Selected",
+                          "args": 1
+                        },
+                        "destination": {
+                          "Exile": {
+                            "visibility": "FaceUp",
+                            "arrival": {
+                              "counters": [],
+                              "states": []
+                            }
+                          }
+                        },
+                        "qualifiers": []
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
+                    "result": 4294967295,
                     "operation": {
                       "kind": "CreateTokens",
                       "args": {
@@ -312,78 +307,73 @@
                   }
                 },
                 {
-                  "kind": "Group",
+                  "kind": "Effect",
                   "args": {
-                    "instructions": [
-                      {
-                        "kind": "Effect",
-                        "args": {
-                          "result": 1,
-                          "operation": {
-                            "kind": "ChooseObjects",
-                            "args": {
-                              "player": {
-                                "kind": "AbilityController"
-                              },
-                              "objects": {
-                                "kind": "Matching",
-                                "args": {
-                                  "objects": {
-                                    "kind": "Transition",
-                                    "args": {
-                                      "result": 0,
-                                      "phase": "After"
-                                    }
-                                  },
-                                  "filter": {
-                                    "kind": "CardType",
-                                    "args": "Creature"
-                                  }
-                                }
-                              },
-                              "count": {
-                                "UpTo": {
-                                  "kind": "Constant",
-                                  "args": 2
-                                }
-                              },
-                              "constraints": []
+                    "result": 1,
+                    "operation": {
+                      "kind": "ChooseObjects",
+                      "args": {
+                        "player": {
+                          "kind": "AbilityController"
+                        },
+                        "objects": {
+                          "kind": "Matching",
+                          "args": {
+                            "objects": {
+                              "kind": "TransitionWhere",
+                              "args": {
+                                "result": 0,
+                                "phase": "After",
+                                "from": null,
+                                "to": "Graveyard"
+                              }
+                            },
+                            "filter": {
+                              "kind": "CardType",
+                              "args": "Creature"
                             }
                           }
-                        }
-                      },
-                      {
-                        "kind": "Effect",
-                        "args": {
-                          "result": 2,
-                          "operation": {
-                            "kind": "Move",
-                            "args": {
-                              "objects": {
-                                "kind": "Selected",
-                                "args": 1
-                              },
-                              "destination": {
-                                "Exile": {
-                                  "visibility": "FaceUp",
-                                  "arrival": {
-                                    "counters": [],
-                                    "states": []
-                                  }
-                                }
-                              },
-                              "qualifiers": []
-                            }
+                        },
+                        "count": {
+                          "UpTo": {
+                            "kind": "Constant",
+                            "args": 2
                           }
-                        }
+                        },
+                        "constraints": []
                       }
-                    ]
+                    }
                   }
                 },
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 3,
+                    "result": 2,
+                    "operation": {
+                      "kind": "Move",
+                      "args": {
+                        "objects": {
+                          "kind": "Selected",
+                          "args": 1
+                        },
+                        "destination": {
+                          "Exile": {
+                            "visibility": "FaceUp",
+                            "arrival": {
+                              "counters": [],
+                              "states": []
+                            }
+                          }
+                        },
+                        "qualifiers": []
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
+                    "result": 4294967295,
                     "operation": {
                       "kind": "CreateTokens",
                       "args": {
@@ -553,78 +543,73 @@
                   }
                 },
                 {
-                  "kind": "Group",
+                  "kind": "Effect",
                   "args": {
-                    "instructions": [
-                      {
-                        "kind": "Effect",
-                        "args": {
-                          "result": 1,
-                          "operation": {
-                            "kind": "ChooseObjects",
-                            "args": {
-                              "player": {
-                                "kind": "AbilityController"
-                              },
-                              "objects": {
-                                "kind": "Matching",
-                                "args": {
-                                  "objects": {
-                                    "kind": "Transition",
-                                    "args": {
-                                      "result": 0,
-                                      "phase": "After"
-                                    }
-                                  },
-                                  "filter": {
-                                    "kind": "CardType",
-                                    "args": "Artifact"
-                                  }
-                                }
-                              },
-                              "count": {
-                                "UpTo": {
-                                  "kind": "Constant",
-                                  "args": 2
-                                }
-                              },
-                              "constraints": []
+                    "result": 1,
+                    "operation": {
+                      "kind": "ChooseObjects",
+                      "args": {
+                        "player": {
+                          "kind": "AbilityController"
+                        },
+                        "objects": {
+                          "kind": "Matching",
+                          "args": {
+                            "objects": {
+                              "kind": "TransitionWhere",
+                              "args": {
+                                "result": 0,
+                                "phase": "After",
+                                "from": null,
+                                "to": "Graveyard"
+                              }
+                            },
+                            "filter": {
+                              "kind": "CardType",
+                              "args": "Artifact"
                             }
                           }
-                        }
-                      },
-                      {
-                        "kind": "Effect",
-                        "args": {
-                          "result": 2,
-                          "operation": {
-                            "kind": "Move",
-                            "args": {
-                              "objects": {
-                                "kind": "Selected",
-                                "args": 1
-                              },
-                              "destination": {
-                                "Exile": {
-                                  "visibility": "FaceUp",
-                                  "arrival": {
-                                    "counters": [],
-                                    "states": []
-                                  }
-                                }
-                              },
-                              "qualifiers": []
-                            }
+                        },
+                        "count": {
+                          "UpTo": {
+                            "kind": "Constant",
+                            "args": 2
                           }
-                        }
+                        },
+                        "constraints": []
                       }
-                    ]
+                    }
                   }
                 },
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 3,
+                    "result": 2,
+                    "operation": {
+                      "kind": "Move",
+                      "args": {
+                        "objects": {
+                          "kind": "Selected",
+                          "args": 1
+                        },
+                        "destination": {
+                          "Exile": {
+                            "visibility": "FaceUp",
+                            "arrival": {
+                              "counters": [],
+                              "states": []
+                            }
+                          }
+                        },
+                        "qualifiers": []
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
+                    "result": 4294967295,
                     "operation": {
                       "kind": "CreateTokens",
                       "args": {
@@ -827,78 +812,73 @@
                   }
                 },
                 {
-                  "kind": "Group",
+                  "kind": "Effect",
                   "args": {
-                    "instructions": [
-                      {
-                        "kind": "Effect",
-                        "args": {
-                          "result": 1,
-                          "operation": {
-                            "kind": "ChooseObjects",
-                            "args": {
-                              "player": {
-                                "kind": "AbilityController"
-                              },
-                              "objects": {
-                                "kind": "Matching",
-                                "args": {
-                                  "objects": {
-                                    "kind": "Transition",
-                                    "args": {
-                                      "result": 0,
-                                      "phase": "After"
-                                    }
-                                  },
-                                  "filter": {
-                                    "kind": "CardType",
-                                    "args": "Creature"
-                                  }
-                                }
-                              },
-                              "count": {
-                                "UpTo": {
-                                  "kind": "Constant",
-                                  "args": 2
-                                }
-                              },
-                              "constraints": []
+                    "result": 1,
+                    "operation": {
+                      "kind": "ChooseObjects",
+                      "args": {
+                        "player": {
+                          "kind": "AbilityController"
+                        },
+                        "objects": {
+                          "kind": "Matching",
+                          "args": {
+                            "objects": {
+                              "kind": "TransitionWhere",
+                              "args": {
+                                "result": 0,
+                                "phase": "After",
+                                "from": null,
+                                "to": "Graveyard"
+                              }
+                            },
+                            "filter": {
+                              "kind": "CardType",
+                              "args": "Creature"
                             }
                           }
-                        }
-                      },
-                      {
-                        "kind": "Effect",
-                        "args": {
-                          "result": 2,
-                          "operation": {
-                            "kind": "Move",
-                            "args": {
-                              "objects": {
-                                "kind": "Selected",
-                                "args": 1
-                              },
-                              "destination": {
-                                "Exile": {
-                                  "visibility": "FaceUp",
-                                  "arrival": {
-                                    "counters": [],
-                                    "states": []
-                                  }
-                                }
-                              },
-                              "qualifiers": []
-                            }
+                        },
+                        "count": {
+                          "UpTo": {
+                            "kind": "Constant",
+                            "args": 2
                           }
-                        }
+                        },
+                        "constraints": []
                       }
-                    ]
+                    }
                   }
                 },
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 3,
+                    "result": 2,
+                    "operation": {
+                      "kind": "Move",
+                      "args": {
+                        "objects": {
+                          "kind": "Selected",
+                          "args": 1
+                        },
+                        "destination": {
+                          "Exile": {
+                            "visibility": "FaceUp",
+                            "arrival": {
+                              "counters": [],
+                              "states": []
+                            }
+                          }
+                        },
+                        "qualifiers": []
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
+                    "result": 4294967295,
                     "operation": {
                       "kind": "CreateTokens",
                       "args": {
@@ -1095,78 +1075,73 @@
                   }
                 },
                 {
-                  "kind": "Group",
+                  "kind": "Effect",
                   "args": {
-                    "instructions": [
-                      {
-                        "kind": "Effect",
-                        "args": {
-                          "result": 1,
-                          "operation": {
-                            "kind": "ChooseObjects",
-                            "args": {
-                              "player": {
-                                "kind": "AbilityController"
-                              },
-                              "objects": {
-                                "kind": "Matching",
-                                "args": {
-                                  "objects": {
-                                    "kind": "Transition",
-                                    "args": {
-                                      "result": 0,
-                                      "phase": "After"
-                                    }
-                                  },
-                                  "filter": {
-                                    "kind": "CardType",
-                                    "args": "Artifact"
-                                  }
-                                }
-                              },
-                              "count": {
-                                "UpTo": {
-                                  "kind": "Constant",
-                                  "args": 2
-                                }
-                              },
-                              "constraints": []
+                    "result": 1,
+                    "operation": {
+                      "kind": "ChooseObjects",
+                      "args": {
+                        "player": {
+                          "kind": "AbilityController"
+                        },
+                        "objects": {
+                          "kind": "Matching",
+                          "args": {
+                            "objects": {
+                              "kind": "TransitionWhere",
+                              "args": {
+                                "result": 0,
+                                "phase": "After",
+                                "from": null,
+                                "to": "Graveyard"
+                              }
+                            },
+                            "filter": {
+                              "kind": "CardType",
+                              "args": "Artifact"
                             }
                           }
-                        }
-                      },
-                      {
-                        "kind": "Effect",
-                        "args": {
-                          "result": 2,
-                          "operation": {
-                            "kind": "Move",
-                            "args": {
-                              "objects": {
-                                "kind": "Selected",
-                                "args": 1
-                              },
-                              "destination": {
-                                "Exile": {
-                                  "visibility": "FaceUp",
-                                  "arrival": {
-                                    "counters": [],
-                                    "states": []
-                                  }
-                                }
-                              },
-                              "qualifiers": []
-                            }
+                        },
+                        "count": {
+                          "UpTo": {
+                            "kind": "Constant",
+                            "args": 2
                           }
-                        }
+                        },
+                        "constraints": []
                       }
-                    ]
+                    }
                   }
                 },
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 3,
+                    "result": 2,
+                    "operation": {
+                      "kind": "Move",
+                      "args": {
+                        "objects": {
+                          "kind": "Selected",
+                          "args": 1
+                        },
+                        "destination": {
+                          "Exile": {
+                            "visibility": "FaceUp",
+                            "arrival": {
+                              "counters": [],
+                              "states": []
+                            }
+                          }
+                        },
+                        "qualifiers": []
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
+                    "result": 4294967295,
                     "operation": {
                       "kind": "CreateTokens",
                       "args": {

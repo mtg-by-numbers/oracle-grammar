@@ -39,7 +39,7 @@ verb_base ::= verb_operation_base
 verb_third ::= verb_operation_third
 
 verb_operation_base ::= lose_unspent_mana_base | shuffle_base | energy_get_base | create_base | create_tapped_base | create_attacking_base | mill_base | scry_base | scry_equal | surveil_base | draw_base | discard_random_base | discard_base | discard_hand_base | discard_all_base | gain_life_base | lose_life_base | lose_life_all_but_base | lose_game_base | win_game_base | surveil_defined_base
-verb_operation_third ::= sacrifice_chosen_pile_third | discover_third | discard_event_damage_third | choose_number_third | sacrifice_keep_chosen_third | sacrifice_choose_keep_third | shuffle_third | energy_get_third | create_third | create_tapped_third | create_attacking_third | mill_third | scry_third | surveil_third | draw_third | discard_random_third | discard_third | gain_life_third | lose_life_third | sacrifice_choice_third | lose_game_third | win_game_third | turn_keyword_third | surveil_defined_third | create_spell_mana_value_third | lose_unspent_mana_third | sacrifice_ordered_later
+verb_operation_third ::= sacrifice_chosen_pile_third | discover_third | discard_event_damage_third | choose_number_third | sacrifice_keep_chosen_third | shuffle_third | energy_get_third | create_third | create_tapped_third | create_attacking_third | mill_third | scry_third | surveil_third | draw_third | discard_random_third | discard_third | gain_life_third | lose_life_third | sacrifice_choice_third | lose_game_third | win_game_third | turn_keyword_third | surveil_defined_third | create_spell_mana_value_third | lose_unspent_mana_third | sacrifice_ordered_later
 
 /* Choice and following conjoined verbs share the clause's actual player set,
    including a player announced after an earlier target or an event's actor. */
@@ -2899,9 +2899,9 @@ attack_batch_divided_damage ::= damage_source_ref "deals" "that" "much" "damage"
 /* @sem Operation::DealDamage{source:$object_ref, recipients:Union([$recipients, $recipients_2]), amount:$value, preventable:true, additional:[]} */
 shared_equal_damage_two_recipients ::= object_ref "deals" "damage" "equal" "to" value "to" recipients "and" "that" "much" "damage" "to" recipients
 
-/* Each player makes an independent survivor choice, followed by counted tapped token creation. */
-/* @sem Instruction::[ForEachPlayer{players:$players_singular, binding:0, body:Program{instructions:[Effect{result:@next, operation:@apply(PlayerSet::One(Bound(0)), $sacrifice_choose_keep_third)}]}}, Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:CountObjects($affected), words:Rules, recipe:$token_named_recipe}], entry:BattlefieldArrival{tapped:true, counters:[], states:[]}}}] */
-instructions_each_choose_keep_you_tapped_tokens ::= players_singular sacrifice_choose_keep_third "." "then" "you" "create" "a" "tapped" token_named_recipe "token" "for" affected
+/* Each player makes an independent survivor choice, then sacrifices the unselected permanents, followed by counted tapped token creation. */
+/* @sem Instruction::[ForEachPlayer{players:$players_singular, binding:0, body:Program{instructions:[Effect{result:@next, operation:$bound_choose_controlled_up_to}]}}, Effect{result:@next, operation:@sacrificed_result(Operation::Sacrifice{players:$players_singular, objects:Unselected(@prior)})}, Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:CountObjects($affected), words:Rules, recipe:$token_named_recipe}], entry:BattlefieldArrival{tapped:true, counters:[], states:[]}}}] */
+instructions_each_choose_keep_you_tapped_tokens ::= players_singular bound_choose_controlled_up_to "," "then" "sacrifices" "the" "rest" "." "then" "you" "create" "a" "tapped" token_named_recipe "token" "for" affected
 
 /* @sem Recipients::Players(Matching{binding:0, condition:Not(PlayerState{player:Bound(0), state:$possessed_player_state})}) */
 recipients_without_player_state ::= "each" "player" "who" "doesn't" "have" possessed_player_state

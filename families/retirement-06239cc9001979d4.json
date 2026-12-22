@@ -51,29 +51,27 @@
                               }
                             },
                             "spells": {
-                              "kind": "AllOf",
-                              "args": [
-                                {
-                                  "kind": "Any"
-                                },
-                                {
-                                  "kind": "Not",
-                                  "args": {
-                                    "kind": "Cast",
-                                    "args": {
-                                      "by": null,
-                                      "from": {
-                                        "Players": {
-                                          "zone": "Hand",
-                                          "players": {
-                                            "kind": "All"
+                              "kind": "Not",
+                              "args": {
+                                "kind": "Cast",
+                                "args": {
+                                  "by": null,
+                                  "from": {
+                                    "Players": {
+                                      "zone": "Hand",
+                                      "players": {
+                                        "kind": "One",
+                                        "args": {
+                                          "kind": "CasterOf",
+                                          "args": {
+                                            "kind": "Candidate"
                                           }
                                         }
                                       }
                                     }
                                   }
                                 }
-                              ]
+                              }
                             }
                           }
                         },
@@ -126,7 +124,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "DealDamage",
                       "args": {
@@ -147,6 +145,8 @@
                             "information": "CurrentOrLastKnown"
                           }
                         },
+                        "rider": null,
+                        "additional": [],
                         "preventable": true
                       }
                     }
@@ -210,29 +210,27 @@
                               }
                             },
                             "spells": {
-                              "kind": "AllOf",
-                              "args": [
-                                {
-                                  "kind": "Any"
-                                },
-                                {
-                                  "kind": "Not",
-                                  "args": {
-                                    "kind": "Cast",
-                                    "args": {
-                                      "by": null,
-                                      "from": {
-                                        "Players": {
-                                          "zone": "Hand",
-                                          "players": {
-                                            "kind": "All"
+                              "kind": "Not",
+                              "args": {
+                                "kind": "Cast",
+                                "args": {
+                                  "by": null,
+                                  "from": {
+                                    "Players": {
+                                      "zone": "Hand",
+                                      "players": {
+                                        "kind": "One",
+                                        "args": {
+                                          "kind": "CasterOf",
+                                          "args": {
+                                            "kind": "Candidate"
                                           }
                                         }
                                       }
                                     }
                                   }
                                 }
-                              ]
+                              }
                             }
                           }
                         },
@@ -285,7 +283,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "DealDamage",
                       "args": {
@@ -306,6 +304,8 @@
                             "information": "CurrentOrLastKnown"
                           }
                         },
+                        "rider": null,
+                        "additional": [],
                         "preventable": true
                       }
                     }
@@ -385,7 +385,13 @@
                                         "Players": {
                                           "zone": "Hand",
                                           "players": {
-                                            "kind": "All"
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "CasterOf",
+                                              "args": {
+                                                "kind": "Candidate"
+                                              }
+                                            }
                                           }
                                         }
                                       }
@@ -445,7 +451,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "DealDamage",
                       "args": {
@@ -466,6 +472,8 @@
                             "information": "CurrentOrLastKnown"
                           }
                         },
+                        "rider": null,
+                        "additional": [],
                         "preventable": true
                       }
                     }
@@ -631,29 +639,27 @@
                               }
                             },
                             "spells": {
-                              "kind": "AllOf",
-                              "args": [
-                                {
-                                  "kind": "Any"
-                                },
-                                {
-                                  "kind": "Not",
-                                  "args": {
-                                    "kind": "Cast",
-                                    "args": {
-                                      "by": null,
-                                      "from": {
-                                        "Players": {
-                                          "zone": "Hand",
-                                          "players": {
-                                            "kind": "All"
+                              "kind": "Not",
+                              "args": {
+                                "kind": "Cast",
+                                "args": {
+                                  "by": null,
+                                  "from": {
+                                    "Players": {
+                                      "zone": "Hand",
+                                      "players": {
+                                        "kind": "One",
+                                        "args": {
+                                          "kind": "CasterOf",
+                                          "args": {
+                                            "kind": "Candidate"
                                           }
                                         }
                                       }
                                     }
                                   }
                                 }
-                              ]
+                              }
                             }
                           }
                         },
@@ -706,7 +712,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "DealDamage",
                       "args": {
@@ -727,6 +733,8 @@
                             "information": "CurrentOrLastKnown"
                           }
                         },
+                        "rider": null,
+                        "additional": [],
                         "preventable": true
                       }
                     }
@@ -886,29 +894,27 @@
                               }
                             },
                             "spells": {
-                              "kind": "AllOf",
-                              "args": [
-                                {
-                                  "kind": "Any"
-                                },
-                                {
-                                  "kind": "Not",
-                                  "args": {
-                                    "kind": "Cast",
-                                    "args": {
-                                      "by": null,
-                                      "from": {
-                                        "Players": {
-                                          "zone": "Hand",
-                                          "players": {
-                                            "kind": "All"
+                              "kind": "Not",
+                              "args": {
+                                "kind": "Cast",
+                                "args": {
+                                  "by": null,
+                                  "from": {
+                                    "Players": {
+                                      "zone": "Hand",
+                                      "players": {
+                                        "kind": "One",
+                                        "args": {
+                                          "kind": "CasterOf",
+                                          "args": {
+                                            "kind": "Candidate"
                                           }
                                         }
                                       }
                                     }
                                   }
                                 }
-                              ]
+                              }
                             }
                           }
                         },
@@ -961,7 +967,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "DealDamage",
                       "args": {
@@ -982,6 +988,8 @@
                             "information": "CurrentOrLastKnown"
                           }
                         },
+                        "rider": null,
+                        "additional": [],
                         "preventable": true
                       }
                     }

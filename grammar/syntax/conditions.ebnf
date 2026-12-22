@@ -3712,7 +3712,7 @@ condition_attack_group_defender_count ::= condition_at_least "of" "those" "creat
 attack_group_defender ::= "attacking" "you" "and" "/" "or" "planeswalkers" "you" "control"
 
 /* Negative cast tests retain the referenced object and the named origin zone. */
-/* @sem Condition::ObjectMatches{object:$object_ref, filter:Not(Cast{from:Players{zone:$greatest_card_zone, players:All}})} */
+/* @sem Condition::ObjectMatches{object:$object_ref, filter:Not(Cast{by:One(AbilityController), from:Players{zone:$greatest_card_zone, players:One(AbilityController)}})} */
 condition_you_didnt_cast_from_zone ::= "you" "didn't" "cast" object_ref "from" "your" greatest_card_zone
 
 /* @sem Condition::Compare{left:CountObjects(Zone{scope:Shared(Exile), kind:Card, filter:ExiledWith(Source)}), test:NumberTest::Compare{comparison:Equal, value:Constant(0)}} */
@@ -3733,7 +3733,7 @@ event_creature_stat_comparison ::= "that" "creature's" creature_stat "is" event_
 event_stat_comparison ::= comparison_greater | comparison_less
 
 /* The land play and filtered spell cast share this-turn history and the controller. */
-/* @sem Condition::AnyOf([PlayerDid{player:AbilityController, event:PlayedLandNotFromHand, window:ThisTurn}, Compare{left:EventHistory{event:Spell{event:Cast, players:One(AbilityController), spells:@and($spell_filter, ObjectFilter::Not(Cast{from:Players{zone:Hand, players:All}}))}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}]) */
+/* @sem Condition::AnyOf([PlayerDid{player:AbilityController, event:PlayedLandNotFromHand, window:ThisTurn}, Compare{left:EventHistory{event:Spell{event:Cast, players:One(AbilityController), spells:@and($spell_filter, ObjectFilter::Not(Cast{from:Players{zone:Hand, players:One(CasterOf(Candidate))}}))}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}]) */
 condition_play_land_or_cast_outside_hand ::= "you've" "played" "a" "land" "or" "cast" spell_filter "this" "turn" "from" "anywhere" "other" "than" "your" "hand"
 
 /* The named opponent is compared with every other player. */

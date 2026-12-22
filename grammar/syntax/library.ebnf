@@ -345,7 +345,7 @@ instructions_dig ::= exile_mana_threshold_free_cast | conjure_random_creature_ev
 grouped_look_put_more ::= look_top "." look_hand_graveyard_split "." instructions
 
 /* The selected and remaining cards both retain their observation and move receipts. */
-/* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:AsManyAsCan($look_hand_count), constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:$rest_graveyard}] */
+/* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:$look_hand_count, constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:$rest_graveyard}] */
 look_hand_graveyard_split ::= "put" look_hand_count "into" "your" "hand" "and" rest_graveyard
 
 /* @sem %sequence($dig_block, $instructions) */
@@ -1135,8 +1135,10 @@ play_those_cards_permission ::= duration "," "you" "may" "play" "those" "cards"
 clause_shuffle_hands_draw ::= players_singular "shuffles" "the" "cards" "from" "their" "hand" "into" "their" "library" "," "then" "draws" "that" "many" "cards"
 
 /* Oracle may omit the already established group after the number. */
-look_hand_count ::= number | look_hand_count_of | look_hand_up_to_them
-/* @sem $number */
+look_hand_count ::= look_hand_count_required | look_hand_count_of | look_hand_up_to_them
+/* @sem Count::AsManyAsCan($number) */
+look_hand_count_required ::= number
+/* @sem Count::AsManyAsCan($number) */
 look_hand_count_of ::= number "of" ("them" | "those" "cards")
 
 /* An unqualified search for two cards requires both when available. */
@@ -5087,7 +5089,7 @@ foreign_observed_graveyard_split ::= "put" value "of" "those" "cards" "into" "th
 foreign_look_graveyard_partition ::= "look" "at" "the" "top" top_count "of" target_possessive "library" "." foreign_observed_graveyard_split
 
 /* This producer fixes the hand destination before the receipt is tested. */
-/* @sem Instruction::[Effect{result:@mark, operation:$reveal_top}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:AsManyAsCan($look_hand_count), constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:$dig_hand_rest}, If{condition:Compare{left:CountObjects(Matching{objects:Union([Transition{result:@back(2), phase:Before}]), filter:$filter_phrase}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:$program, otherwise:_{}}] */
+/* @sem Instruction::[Effect{result:@mark, operation:$reveal_top}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:$look_hand_count, constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:$dig_hand_rest}, If{condition:Compare{left:CountObjects(Matching{objects:Union([Transition{result:@back(2), phase:Before}]), filter:$filter_phrase}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:$program, otherwise:_{}}] */
 dig_reveal_hand_graveyard_if ::= reveal_top "." "put" look_hand_count "into" "your" "hand" "and" dig_hand_rest "." "if" "you" "put" "an" filter_phrase "card" "into" "your" "hand" "this" "way" "," program
 
 dig_hand_rest ::= hand_other_graveyard | rest_graveyard
@@ -5523,7 +5525,7 @@ reveal_until_all_many ::= reveal_until_your_library count_plural card_filter "ca
 clause_search_plural_follow ::= search search_plural_follow
 
 /* Keep the mill producer and its counted arrival receipt in one print contract. */
-/* @sem Instruction::[Effect{result:@mark, operation:Mill{players:One(AbilityController), amount:$card_count}}, Effect{result:@next, operation:CreateTrigger{event:Object{event:Attacks, objects:CardType(Creature)}, duration:EndOfTurn, announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One(EventSubject)), changes:[Pump{power:@times($number_digits, Expr::CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$noun})), toughness:@times($number_digits_2, Expr::CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$noun}))}], duration:EndOfTurn, evaluation:Snapshot}}]}}}] */
+/* @sem Instruction::[Effect{result:@mark, operation:Mill{players:One(AbilityController), amount:$card_count}}, Effect{result:@next, operation:CreateTrigger{event:Object{event:Attacks, objects:CardType(Creature)}, duration:EndOfTurn, announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One(EventSubject)), changes:[Pump{power:@times($number_digits, Expr::CountObjects(Matching{objects:TransitionWhere{result:@marked, phase:After, to:Graveyard}, filter:$noun})), toughness:@times($number_digits_2, Expr::CountObjects(Matching{objects:TransitionWhere{result:@marked, phase:After, to:Graveyard}, filter:$noun}))}], duration:EndOfTurn, evaluation:Snapshot}}]}}}] */
 instructions_mill_attack_receipt_pump ::= "mill" card_count "." "whenever" "a" "creature" "attacks" "this" "turn" "," "it" "gets" "+" number_digits "/" "+" number_digits "until" "end" "of" "turn" "for" "each" noun "card" "put" "into" "your" "graveyard" "this" "way"
 
 /* @sem %spell($instructions_mill_attack_receipt_pump) */
@@ -5963,16 +5965,16 @@ exile_creature_controller_reveal ::= "exile" target_plain_or_qualified_creature 
 /* @sem ObjectSet::Union([Zone(_{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:$filter_phrase}), Zone(_{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:$filter_phrase})]) */
 hand_library_filtered_cards ::= filter_phrase "cards" "in" "your" "hand" "and" "library"
 
-/* @sem $number */
+/* @sem Count::UpTo($number) */
 look_hand_up_to_them ::= "up" "to" number "of" "them"
 
 /* Announced X is the observed quantity; the chosen cap remains an operand. */
 /* @prefer always */
-/* @sem @scope(Mode::Mode{announcement:@announcement, body:Program{instructions:[Effect{result:@mark, operation:LookAt{player:AbilityController, objects:Take{objects:Zone(_{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}), count:AnnouncedX, from:Top}}}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:AsManyAsCan($number), constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:$rest_bottom}]}, weight:1}) */
+/* @sem @scope(Mode::Mode{announcement:@announcement, body:Program{instructions:[Effect{result:@mark, operation:LookAt{player:AbilityController, objects:Take{objects:Zone(_{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}), count:AnnouncedX, from:Top}}}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:UpTo($number), constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:$rest_bottom}]}, weight:1}) */
 mode_look_announced_x_hand ::= "•" "look" "at" "the" "top" "X" "cards" "of" "your" "library" "." "put" "up" "to" number "of" "them" "into" "your" "hand" "and" rest_bottom "."
 
 /* A repeated mill and its conditional use share the same recorded arrival. */
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:MillUntil{actor:$players_singular, cards:$filter_phrase, at_most:$card_count}}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$filter_phrase_2}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}}, then:Program{instructions:[Effect{result:@next, operation:$operation}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Matching{objects:Transition{result:@marked, phase:After}, filter:$filter_phrase_2}, count:AsManyAsCan($value_2)}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{}}, qualifiers:[]}}]}, otherwise:Program{}}]} */
+/* @sem Program::Program{instructions:[Effect{result:@mark, operation:MillUntil{actor:$players_singular, cards:$filter_phrase, at_most:$card_count}}, If{condition:Compare{left:CountObjects(Matching{objects:TransitionWhere{result:@marked, phase:After, to:Graveyard}, filter:$filter_phrase_2}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}}, then:Program{instructions:[Effect{result:@next, operation:$operation}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Matching{objects:TransitionWhere{result:@marked, phase:After, to:Graveyard}, filter:$filter_phrase_2}, count:AsManyAsCan($value_2)}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{}}, qualifiers:[]}}]}, otherwise:Program{}}]} */
 repeated_mill_conditional_entry ::= players_singular "mills" "a" "card" "," "then" "repeats" "this" "process" "until" "a" filter_phrase "card" "or" card_count "have" "been" "put" "into" "their" "graveyard" "this" "way" "," "whichever" "comes" "first" "." "if" value "or" "more" filter_phrase "cards" "were" "put" "into" "that" "graveyard" "this" "way" "," operation "and" "put" value "of" "them" "onto" "the" "battlefield" "under" "your" "control"
 
 /* @sem %limited_activation($cost, $repeated_mill_conditional_entry, $limit_x_nonzero) */
@@ -6256,7 +6258,7 @@ search_filter_no_abilities ::= filter_phrase "card" modifier_no_abilities
 /* @sem Instruction::[...$look_hand_rest_grave, $look_grave_max_life] */
 dig_hand_grave_max_life ::= look_hand_rest_grave "." look_grave_max_life
 
-/* @sem Instruction::Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:Aggregate{objects:Matching{objects:Transition{result:@prior, phase:After}, filter:$noun}, property:Power, aggregation:Maximum}}} */
+/* @sem Instruction::Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:Aggregate{objects:Matching{objects:TransitionWhere{result:@prior, phase:After, to:Graveyard}, filter:$noun}, property:Power, aggregation:Maximum}}} */
 look_grave_max_life ::= "you" "gain" "life" "equal" "to" "the" "greatest" "power" "among" noun "cards" "put" "into" "your" "graveyard" "this" "way"
 
 /* A looked-at slice is split between its owner's hand and graveyard. */
@@ -6422,7 +6424,7 @@ clause_paid_look_hand_split ::= "you" "may" pay_mana "." "if" "you" "do" "," loo
 /* @sem %mark_and_continue($look_top, $look_other_hand_split) */
 look_paid_other_partition ::= look_top "." look_other_hand_split
 
-/* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:AsManyAsCan($look_hand_count), constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:$hand_other_graveyard}] */
+/* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:$look_hand_count, constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:$hand_other_graveyard}] */
 look_other_hand_split ::= "put" look_hand_count "into" "your" "hand" "and" hand_other_graveyard
 
 /* The selected cards come from this mill payment, not an arbitrary prior receipt. */
@@ -6765,7 +6767,7 @@ search_each_type_those ::= "," found_those_battlefield search_shuffle
 /* @sem SearchChoice::SearchChoice{filter:$filter_phrase, count:AnyNumber, constraints:[OneForEach([Subtype(Plains), Subtype(Island), Subtype(Swamp), Subtype(Mountain), Subtype(Forest)])]} */
 search_choice_each_basic_type ::= "a" filter_phrase "card" "of" "each" "basic" "land" "type"
 
-/* @sem Instruction::[Instruction::Effect{result:@next, operation:Operation::ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:AsManyAsCan($look_hand_count), constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Instruction::Effect{result:@next, operation:Operation::Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
+/* @sem Instruction::[Instruction::Effect{result:@next, operation:Operation::ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:$look_hand_count, constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Instruction::Effect{result:@next, operation:Operation::Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
 look_put_hand ::= "put" look_hand_count "into" "your" "hand"
 
 /* @sem Instruction::[...$look_put_hand, Instruction::Effect{result:@next, operation:$rest_bottom}] */

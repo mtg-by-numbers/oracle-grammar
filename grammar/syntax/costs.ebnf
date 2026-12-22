@@ -2981,7 +2981,7 @@ activation_cost_choice ::= activation_cost_choice_left "or" activation_cost_part
 /* @sem %optional_payment_program($mana_life_resolution_payment, $program) */
 optional_mana_life_paid_program ::= "you" "may" mana_life_resolution_payment "." "if" "you" "do" "," program "."
 
-/* @sem Cost::Cost{parts:[Choice([Cost{parts:[$cost_mana]}, Cost{parts:[Life($value)]}])]} */
+/* @sem Cost::Cost{parts:[$cost_mana, Life($value)]} */
 mana_life_resolution_payment ::= "pay" cost_mana "and" value "life"
 
 /* Activated mixed-zone color changes share the target and duration phrase. */

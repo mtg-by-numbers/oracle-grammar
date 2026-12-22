@@ -46,29 +46,17 @@
                         "cost": {
                           "parts": [
                             {
-                              "Choice": [
+                              "Mana": [
                                 {
-                                  "parts": [
-                                    {
-                                      "Mana": [
-                                        {
-                                          "Generic": 4
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                },
-                                {
-                                  "parts": [
-                                    {
-                                      "Life": {
-                                        "kind": "Constant",
-                                        "args": 2
-                                      }
-                                    }
-                                  ]
+                                  "Generic": 4
                                 }
                               ]
+                            },
+                            {
+                              "Life": {
+                                "kind": "Constant",
+                                "args": 2
+                              }
                             }
                           ]
                         },
@@ -87,77 +75,70 @@
                     "then": {
                       "instructions": [
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 1,
-                                  "operation": {
-                                    "kind": "ChooseObjects",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "objects": {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Exile"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "ExiledWith",
-                                            "args": {
-                                              "kind": "Source"
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "count": {
-                                        "AsManyAsCan": {
-                                          "kind": "Constant",
-                                          "args": 1
-                                        }
-                                      },
-                                      "constraints": []
+                            "result": 1,
+                            "operation": {
+                              "kind": "ChooseObjects",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "objects": {
+                                  "kind": "Zone",
+                                  "args": {
+                                    "scope": {
+                                      "Shared": "Exile"
+                                    },
+                                    "kind": "Card",
+                                    "filter": {
+                                      "kind": "ExiledWith",
+                                      "args": {
+                                        "kind": "Source"
+                                      }
                                     }
                                   }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 2,
-                                  "operation": {
-                                    "kind": "Move",
-                                    "args": {
-                                      "objects": {
-                                        "kind": "Selected",
-                                        "args": 1
-                                      },
-                                      "destination": {
-                                        "Battlefield": {
-                                          "controller": {
-                                            "Player": {
-                                              "kind": "AbilityController"
-                                            }
-                                          },
-                                          "arrival": {
-                                            "controller": null,
-                                            "tapped": false,
-                                            "counters": [],
-                                            "states": []
-                                          }
-                                        }
-                                      },
-                                      "qualifiers": []
-                                    }
+                                },
+                                "count": {
+                                  "AsManyAsCan": {
+                                    "kind": "Constant",
+                                    "args": 1
                                   }
-                                }
+                                },
+                                "constraints": []
                               }
-                            ]
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967295,
+                            "operation": {
+                              "kind": "Move",
+                              "args": {
+                                "objects": {
+                                  "kind": "Selected",
+                                  "args": 1
+                                },
+                                "destination": {
+                                  "Battlefield": {
+                                    "controller": {
+                                      "Player": {
+                                        "kind": "AbilityController"
+                                      }
+                                    },
+                                    "arrival": {
+                                      "controller": null,
+                                      "tapped": false,
+                                      "counters": [],
+                                      "states": []
+                                    }
+                                  }
+                                },
+                                "qualifiers": []
+                              }
+                            }
                           }
                         }
                       ]
@@ -220,29 +201,17 @@
                         "cost": {
                           "parts": [
                             {
-                              "Choice": [
+                              "Mana": [
                                 {
-                                  "parts": [
-                                    {
-                                      "Mana": [
-                                        {
-                                          "Generic": 3
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                },
-                                {
-                                  "parts": [
-                                    {
-                                      "Life": {
-                                        "kind": "Constant",
-                                        "args": 2
-                                      }
-                                    }
-                                  ]
+                                  "Generic": 3
                                 }
                               ]
+                            },
+                            {
+                              "Life": {
+                                "kind": "Constant",
+                                "args": 2
+                              }
                             }
                           ]
                         },
@@ -261,77 +230,70 @@
                     "then": {
                       "instructions": [
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 1,
-                                  "operation": {
-                                    "kind": "ChooseObjects",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "objects": {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Exile"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "ExiledWith",
-                                            "args": {
-                                              "kind": "Source"
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "count": {
-                                        "AsManyAsCan": {
-                                          "kind": "Constant",
-                                          "args": 1
-                                        }
-                                      },
-                                      "constraints": []
+                            "result": 1,
+                            "operation": {
+                              "kind": "ChooseObjects",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "objects": {
+                                  "kind": "Zone",
+                                  "args": {
+                                    "scope": {
+                                      "Shared": "Exile"
+                                    },
+                                    "kind": "Card",
+                                    "filter": {
+                                      "kind": "ExiledWith",
+                                      "args": {
+                                        "kind": "Source"
+                                      }
                                     }
                                   }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 2,
-                                  "operation": {
-                                    "kind": "Move",
-                                    "args": {
-                                      "objects": {
-                                        "kind": "Selected",
-                                        "args": 1
-                                      },
-                                      "destination": {
-                                        "Battlefield": {
-                                          "controller": {
-                                            "Player": {
-                                              "kind": "AbilityController"
-                                            }
-                                          },
-                                          "arrival": {
-                                            "controller": null,
-                                            "tapped": false,
-                                            "counters": [],
-                                            "states": []
-                                          }
-                                        }
-                                      },
-                                      "qualifiers": []
-                                    }
+                                },
+                                "count": {
+                                  "AsManyAsCan": {
+                                    "kind": "Constant",
+                                    "args": 1
                                   }
-                                }
+                                },
+                                "constraints": []
                               }
-                            ]
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967295,
+                            "operation": {
+                              "kind": "Move",
+                              "args": {
+                                "objects": {
+                                  "kind": "Selected",
+                                  "args": 1
+                                },
+                                "destination": {
+                                  "Battlefield": {
+                                    "controller": {
+                                      "Player": {
+                                        "kind": "AbilityController"
+                                      }
+                                    },
+                                    "arrival": {
+                                      "controller": null,
+                                      "tapped": false,
+                                      "counters": [],
+                                      "states": []
+                                    }
+                                  }
+                                },
+                                "qualifiers": []
+                              }
+                            }
                           }
                         }
                       ]
@@ -394,29 +356,17 @@
                         "cost": {
                           "parts": [
                             {
-                              "Choice": [
+                              "Mana": [
                                 {
-                                  "parts": [
-                                    {
-                                      "Mana": [
-                                        {
-                                          "Generic": 4
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                },
-                                {
-                                  "parts": [
-                                    {
-                                      "Life": {
-                                        "kind": "Constant",
-                                        "args": 3
-                                      }
-                                    }
-                                  ]
+                                  "Generic": 4
                                 }
                               ]
+                            },
+                            {
+                              "Life": {
+                                "kind": "Constant",
+                                "args": 3
+                              }
                             }
                           ]
                         },
@@ -435,77 +385,70 @@
                     "then": {
                       "instructions": [
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 1,
-                                  "operation": {
-                                    "kind": "ChooseObjects",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "objects": {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Exile"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "ExiledWith",
-                                            "args": {
-                                              "kind": "Source"
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "count": {
-                                        "AsManyAsCan": {
-                                          "kind": "Constant",
-                                          "args": 1
-                                        }
-                                      },
-                                      "constraints": []
+                            "result": 1,
+                            "operation": {
+                              "kind": "ChooseObjects",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "objects": {
+                                  "kind": "Zone",
+                                  "args": {
+                                    "scope": {
+                                      "Shared": "Exile"
+                                    },
+                                    "kind": "Card",
+                                    "filter": {
+                                      "kind": "ExiledWith",
+                                      "args": {
+                                        "kind": "Source"
+                                      }
                                     }
                                   }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 2,
-                                  "operation": {
-                                    "kind": "Move",
-                                    "args": {
-                                      "objects": {
-                                        "kind": "Selected",
-                                        "args": 1
-                                      },
-                                      "destination": {
-                                        "Battlefield": {
-                                          "controller": {
-                                            "Player": {
-                                              "kind": "AbilityController"
-                                            }
-                                          },
-                                          "arrival": {
-                                            "controller": null,
-                                            "tapped": false,
-                                            "counters": [],
-                                            "states": []
-                                          }
-                                        }
-                                      },
-                                      "qualifiers": []
-                                    }
+                                },
+                                "count": {
+                                  "AsManyAsCan": {
+                                    "kind": "Constant",
+                                    "args": 1
                                   }
-                                }
+                                },
+                                "constraints": []
                               }
-                            ]
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967295,
+                            "operation": {
+                              "kind": "Move",
+                              "args": {
+                                "objects": {
+                                  "kind": "Selected",
+                                  "args": 1
+                                },
+                                "destination": {
+                                  "Battlefield": {
+                                    "controller": {
+                                      "Player": {
+                                        "kind": "AbilityController"
+                                      }
+                                    },
+                                    "arrival": {
+                                      "controller": null,
+                                      "tapped": false,
+                                      "counters": [],
+                                      "states": []
+                                    }
+                                  }
+                                },
+                                "qualifiers": []
+                              }
+                            }
                           }
                         }
                       ]
@@ -563,19 +506,8 @@
                   "kind": "AllOf",
                   "args": [
                     {
-                      "kind": "AllOf",
-                      "args": [
-                        {
-                          "kind": "Not",
-                          "args": {
-                            "kind": "Token"
-                          }
-                        },
-                        {
-                          "kind": "CardType",
-                          "args": "Creature"
-                        }
-                      ]
+                      "kind": "CardType",
+                      "args": "Creature"
                     },
                     {
                       "kind": "OwnedBy",
@@ -584,6 +516,12 @@
                         "args": {
                           "kind": "AbilityController"
                         }
+                      }
+                    },
+                    {
+                      "kind": "Not",
+                      "args": {
+                        "kind": "Token"
                       }
                     }
                   ]
@@ -606,7 +544,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Move",
                       "args": {
@@ -687,29 +625,17 @@
                         "cost": {
                           "parts": [
                             {
-                              "Choice": [
+                              "Mana": [
                                 {
-                                  "parts": [
-                                    {
-                                      "Mana": [
-                                        {
-                                          "Generic": 3
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                },
-                                {
-                                  "parts": [
-                                    {
-                                      "Life": {
-                                        "kind": "Constant",
-                                        "args": 2
-                                      }
-                                    }
-                                  ]
+                                  "Generic": 3
                                 }
                               ]
+                            },
+                            {
+                              "Life": {
+                                "kind": "Constant",
+                                "args": 2
+                              }
                             }
                           ]
                         },
@@ -728,77 +654,70 @@
                     "then": {
                       "instructions": [
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 1,
-                                  "operation": {
-                                    "kind": "ChooseObjects",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "objects": {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Shared": "Exile"
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "ExiledWith",
-                                            "args": {
-                                              "kind": "Source"
-                                            }
-                                          }
-                                        }
-                                      },
-                                      "count": {
-                                        "AsManyAsCan": {
-                                          "kind": "Constant",
-                                          "args": 1
-                                        }
-                                      },
-                                      "constraints": []
+                            "result": 1,
+                            "operation": {
+                              "kind": "ChooseObjects",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "objects": {
+                                  "kind": "Zone",
+                                  "args": {
+                                    "scope": {
+                                      "Shared": "Exile"
+                                    },
+                                    "kind": "Card",
+                                    "filter": {
+                                      "kind": "ExiledWith",
+                                      "args": {
+                                        "kind": "Source"
+                                      }
                                     }
                                   }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 2,
-                                  "operation": {
-                                    "kind": "Move",
-                                    "args": {
-                                      "objects": {
-                                        "kind": "Selected",
-                                        "args": 1
-                                      },
-                                      "destination": {
-                                        "Battlefield": {
-                                          "controller": {
-                                            "Player": {
-                                              "kind": "AbilityController"
-                                            }
-                                          },
-                                          "arrival": {
-                                            "controller": null,
-                                            "tapped": false,
-                                            "counters": [],
-                                            "states": []
-                                          }
-                                        }
-                                      },
-                                      "qualifiers": []
-                                    }
+                                },
+                                "count": {
+                                  "AsManyAsCan": {
+                                    "kind": "Constant",
+                                    "args": 1
                                   }
-                                }
+                                },
+                                "constraints": []
                               }
-                            ]
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967295,
+                            "operation": {
+                              "kind": "Move",
+                              "args": {
+                                "objects": {
+                                  "kind": "Selected",
+                                  "args": 1
+                                },
+                                "destination": {
+                                  "Battlefield": {
+                                    "controller": {
+                                      "Player": {
+                                        "kind": "AbilityController"
+                                      }
+                                    },
+                                    "arrival": {
+                                      "controller": null,
+                                      "tapped": false,
+                                      "counters": [],
+                                      "states": []
+                                    }
+                                  }
+                                },
+                                "qualifiers": []
+                              }
+                            }
                           }
                         }
                       ]

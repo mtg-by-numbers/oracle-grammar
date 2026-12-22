@@ -175,7 +175,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 0,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "Mill",
                               "args": {
@@ -198,168 +198,132 @@
                   }
                 },
                 {
-                  "kind": "Optional",
+                  "kind": "Effect",
                   "args": {
-                    "decider": {
-                      "kind": "AbilityController"
-                    },
-                    "body": {
-                      "instructions": [
-                        {
-                          "kind": "Group",
+                    "result": 0,
+                    "operation": {
+                      "kind": "ChooseObjects",
+                      "args": {
+                        "player": {
+                          "kind": "AbilityController"
+                        },
+                        "objects": {
+                          "kind": "Zone",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 1,
-                                  "operation": {
-                                    "kind": "ChooseObjects",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "objects": {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Players": {
-                                              "zone": "Graveyard",
-                                              "players": {
-                                                "kind": "One",
-                                                "args": {
-                                                  "kind": "AbilityController"
-                                                }
-                                              }
-                                            }
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "CardType",
-                                            "args": "Creature"
-                                          }
-                                        }
-                                      },
-                                      "count": {
-                                        "Exactly": {
-                                          "kind": "Constant",
-                                          "args": 1
-                                        }
-                                      },
-                                      "constraints": []
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 2,
-                                  "operation": {
-                                    "kind": "Move",
-                                    "args": {
-                                      "objects": {
-                                        "kind": "Selected",
-                                        "args": 1
-                                      },
-                                      "destination": {
-                                        "OwnersHand": {
-                                          "counters": [],
-                                          "states": []
-                                        }
-                                      },
-                                      "qualifiers": []
-                                    }
+                            "scope": {
+                              "Players": {
+                                "zone": "Graveyard",
+                                "players": {
+                                  "kind": "One",
+                                  "args": {
+                                    "kind": "AbilityController"
                                   }
                                 }
                               }
-                            ]
+                            },
+                            "kind": "Card",
+                            "filter": {
+                              "kind": "CardType",
+                              "args": "Creature"
+                            }
                           }
-                        }
-                      ]
+                        },
+                        "count": {
+                          "UpTo": {
+                            "kind": "Constant",
+                            "args": 1
+                          }
+                        },
+                        "constraints": []
+                      }
                     }
                   }
                 },
                 {
-                  "kind": "Optional",
+                  "kind": "Effect",
                   "args": {
-                    "decider": {
-                      "kind": "AbilityController"
-                    },
-                    "body": {
-                      "instructions": [
-                        {
-                          "kind": "Group",
+                    "result": 1,
+                    "operation": {
+                      "kind": "ChooseObjects",
+                      "args": {
+                        "player": {
+                          "kind": "AbilityController"
+                        },
+                        "objects": {
+                          "kind": "Zone",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 3,
-                                  "operation": {
-                                    "kind": "ChooseObjects",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "objects": {
-                                        "kind": "Zone",
-                                        "args": {
-                                          "scope": {
-                                            "Players": {
-                                              "zone": "Graveyard",
-                                              "players": {
-                                                "kind": "One",
-                                                "args": {
-                                                  "kind": "AbilityController"
-                                                }
-                                              }
-                                            }
-                                          },
-                                          "kind": "Card",
-                                          "filter": {
-                                            "kind": "CardType",
-                                            "args": "Land"
-                                          }
-                                        }
-                                      },
-                                      "count": {
-                                        "Exactly": {
-                                          "kind": "Constant",
-                                          "args": 1
-                                        }
-                                      },
-                                      "constraints": []
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 4,
-                                  "operation": {
-                                    "kind": "Move",
-                                    "args": {
-                                      "objects": {
-                                        "kind": "Selected",
-                                        "args": 3
-                                      },
-                                      "destination": {
-                                        "OwnersHand": {
-                                          "counters": [],
-                                          "states": []
-                                        }
-                                      },
-                                      "qualifiers": []
-                                    }
+                            "scope": {
+                              "Players": {
+                                "zone": "Graveyard",
+                                "players": {
+                                  "kind": "One",
+                                  "args": {
+                                    "kind": "AbilityController"
                                   }
                                 }
                               }
-                            ]
+                            },
+                            "kind": "Card",
+                            "filter": {
+                              "kind": "AllOf",
+                              "args": [
+                                {
+                                  "kind": "CardType",
+                                  "args": "Land"
+                                },
+                                {
+                                  "kind": "Not",
+                                  "args": {
+                                    "kind": "InSet",
+                                    "args": {
+                                      "kind": "Selected",
+                                      "args": 0
+                                    }
+                                  }
+                                }
+                              ]
+                            }
                           }
-                        }
-                      ]
+                        },
+                        "count": {
+                          "UpTo": {
+                            "kind": "Constant",
+                            "args": 1
+                          }
+                        },
+                        "constraints": []
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
+                    "result": 4294967294,
+                    "operation": {
+                      "kind": "Move",
+                      "args": {
+                        "objects": {
+                          "kind": "Union",
+                          "args": [
+                            {
+                              "kind": "Selected",
+                              "args": 0
+                            },
+                            {
+                              "kind": "Selected",
+                              "args": 1
+                            }
+                          ]
+                        },
+                        "destination": {
+                          "OwnersHand": {
+                            "counters": [],
+                            "states": []
+                          }
+                        },
+                        "qualifiers": []
+                      }
                     }
                   }
                 }

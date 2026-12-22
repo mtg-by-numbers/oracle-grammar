@@ -11,6 +11,17 @@
             "event": {
               "AnyOf": [
                 {
+                  "Object": {
+                    "event": "Attacks",
+                    "objects": {
+                      "kind": "SameObject",
+                      "args": {
+                        "kind": "Source"
+                      }
+                    }
+                  }
+                },
+                {
                   "ZoneChange": {
                     "objects": {
                       "kind": "SameObject",
@@ -20,17 +31,6 @@
                     },
                     "from": null,
                     "to": "Battlefield"
-                  }
-                },
-                {
-                  "Object": {
-                    "event": "Attacks",
-                    "objects": {
-                      "kind": "SameObject",
-                      "args": {
-                        "kind": "Source"
-                      }
-                    }
                   }
                 }
               ]
@@ -55,230 +55,199 @@
                     "body": {
                       "instructions": [
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 0,
-                                  "operation": {
-                                    "kind": "PayCost",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "cost": {
-                                        "parts": [
-                                          {
-                                            "Mana": [
-                                              {
-                                                "Color": "White"
-                                              },
-                                              {
-                                                "Color": "Black"
-                                              }
-                                            ]
-                                          }
-                                        ]
-                                      },
-                                      "optional": false
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 1,
-                                  "operation": {
-                                    "kind": "PayCost",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "cost": {
-                                        "parts": [
-                                          {
-                                            "Life": {
-                                              "kind": "Constant",
-                                              "args": 2
-                                            }
-                                          }
-                                        ]
-                                      },
-                                      "optional": false
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 3,
-                                  "operation": {
-                                    "kind": "ReflexiveTrigger",
-                                    "args": {
-                                      "performed": 1,
-                                      "condition": null,
-                                      "announcement": {
-                                        "targets": [
-                                          {
-                                            "slot": 0,
-                                            "kind": {
-                                              "Object": {
-                                                "kind": "Card",
-                                                "zones": [
-                                                  "Graveyard"
-                                                ]
-                                              }
-                                            },
-                                            "count": {
-                                              "Exactly": {
-                                                "kind": "Constant",
-                                                "args": 1
-                                              }
-                                            },
-                                            "filter": {
-                                              "kind": "AllOf",
-                                              "args": [
-                                                {
-                                                  "kind": "AllOf",
-                                                  "args": [
-                                                    {
-                                                      "kind": "Not",
-                                                      "args": {
-                                                        "kind": "CardType",
-                                                        "args": "Land"
-                                                      }
-                                                    },
-                                                    {
-                                                      "kind": "AnyOf",
-                                                      "args": [
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Artifact"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Battle"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Creature"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Enchantment"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Land"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Planeswalker"
-                                                        }
-                                                      ]
-                                                    },
-                                                    {
-                                                      "kind": "Property",
-                                                      "args": {
-                                                        "property": "ManaValue",
-                                                        "test": {
-                                                          "kind": "Compare",
-                                                          "args": {
-                                                            "comparison": "LessOrEqual",
-                                                            "value": {
-                                                              "kind": "Constant",
-                                                              "args": 3
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  ]
-                                                },
-                                                {
-                                                  "kind": "InZone",
-                                                  "args": {
-                                                    "Players": {
-                                                      "zone": "Graveyard",
-                                                      "players": {
-                                                        "kind": "One",
-                                                        "args": {
-                                                          "kind": "AbilityController"
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              ]
-                                            },
-                                            "players": null,
-                                            "distribute": null,
-                                            "constraints": [],
-                                            "chooser": null
-                                          }
-                                        ],
-                                        "modes": null
-                                      },
-                                      "body": {
-                                        "instructions": [
-                                          {
-                                            "kind": "Effect",
-                                            "args": {
-                                              "result": 2,
-                                              "operation": {
-                                                "kind": "Move",
-                                                "args": {
-                                                  "objects": {
-                                                    "kind": "One",
-                                                    "args": {
-                                                      "kind": "Target",
-                                                      "args": {
-                                                        "slot": 0,
-                                                        "index": 0
-                                                      }
-                                                    }
-                                                  },
-                                                  "destination": {
-                                                    "Battlefield": {
-                                                      "controller": {
-                                                        "Player": {
-                                                          "kind": "AbilityController"
-                                                        }
-                                                      },
-                                                      "arrival": {
-                                                        "controller": null,
-                                                        "tapped": false,
-                                                        "counters": [
-                                                          [
-                                                            {
-                                                              "Named": "FinalityCounter"
-                                                            },
-                                                            {
-                                                              "kind": "Constant",
-                                                              "args": 1
-                                                            }
-                                                          ]
-                                                        ],
-                                                        "states": []
-                                                      }
-                                                    }
-                                                  },
-                                                  "qualifiers": []
-                                                }
-                                              }
-                                            }
-                                          }
-                                        ]
+                            "result": 0,
+                            "operation": {
+                              "kind": "PayCost",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "cost": {
+                                  "parts": [
+                                    {
+                                      "Mana": [
+                                        {
+                                          "Color": "White"
+                                        },
+                                        {
+                                          "Color": "Black"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "Life": {
+                                        "kind": "Constant",
+                                        "args": 2
                                       }
                                     }
-                                  }
+                                  ]
+                                },
+                                "optional": false
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "ReflexiveTrigger",
+                              "args": {
+                                "performed": 0,
+                                "condition": null,
+                                "announcement": {
+                                  "targets": [
+                                    {
+                                      "slot": 0,
+                                      "kind": {
+                                        "Object": {
+                                          "kind": "Card",
+                                          "zones": [
+                                            "Graveyard"
+                                          ]
+                                        }
+                                      },
+                                      "count": {
+                                        "Exactly": {
+                                          "kind": "Constant",
+                                          "args": 1
+                                        }
+                                      },
+                                      "filter": {
+                                        "kind": "AllOf",
+                                        "args": [
+                                          {
+                                            "kind": "AnyOf",
+                                            "args": [
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Artifact"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Battle"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Creature"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Enchantment"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Land"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Planeswalker"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Players": {
+                                                "zone": "Graveyard",
+                                                "players": {
+                                                  "kind": "One",
+                                                  "args": {
+                                                    "kind": "AbilityController"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "kind": "Not",
+                                            "args": {
+                                              "kind": "CardType",
+                                              "args": "Land"
+                                            }
+                                          },
+                                          {
+                                            "kind": "Property",
+                                            "args": {
+                                              "property": "ManaValue",
+                                              "test": {
+                                                "kind": "Compare",
+                                                "args": {
+                                                  "comparison": "LessOrEqual",
+                                                  "value": {
+                                                    "kind": "Constant",
+                                                    "args": 3
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "players": null,
+                                      "distribute": null,
+                                      "constraints": [],
+                                      "chooser": null
+                                    }
+                                  ],
+                                  "modes": null
+                                },
+                                "body": {
+                                  "instructions": [
+                                    {
+                                      "kind": "Effect",
+                                      "args": {
+                                        "result": 4294967295,
+                                        "operation": {
+                                          "kind": "Move",
+                                          "args": {
+                                            "objects": {
+                                              "kind": "One",
+                                              "args": {
+                                                "kind": "Target",
+                                                "args": {
+                                                  "slot": 0,
+                                                  "index": 0
+                                                }
+                                              }
+                                            },
+                                            "destination": {
+                                              "Battlefield": {
+                                                "controller": {
+                                                  "Player": {
+                                                    "kind": "AbilityController"
+                                                  }
+                                                },
+                                                "arrival": {
+                                                  "controller": null,
+                                                  "tapped": false,
+                                                  "counters": [
+                                                    [
+                                                      {
+                                                        "Named": "FinalityCounter"
+                                                      },
+                                                      {
+                                                        "kind": "Constant",
+                                                        "args": 1
+                                                      }
+                                                    ]
+                                                  ],
+                                                  "states": []
+                                                }
+                                              }
+                                            },
+                                            "qualifiers": []
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
                                 }
                               }
-                            ]
+                            }
                           }
                         }
                       ]
@@ -303,6 +272,17 @@
             "event": {
               "AnyOf": [
                 {
+                  "Object": {
+                    "event": "Attacks",
+                    "objects": {
+                      "kind": "SameObject",
+                      "args": {
+                        "kind": "Source"
+                      }
+                    }
+                  }
+                },
+                {
                   "ZoneChange": {
                     "objects": {
                       "kind": "SameObject",
@@ -312,17 +292,6 @@
                     },
                     "from": null,
                     "to": "Battlefield"
-                  }
-                },
-                {
-                  "Object": {
-                    "event": "Attacks",
-                    "objects": {
-                      "kind": "SameObject",
-                      "args": {
-                        "kind": "Source"
-                      }
-                    }
                   }
                 }
               ]
@@ -347,230 +316,199 @@
                     "body": {
                       "instructions": [
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 0,
-                                  "operation": {
-                                    "kind": "PayCost",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "cost": {
-                                        "parts": [
-                                          {
-                                            "Mana": [
-                                              {
-                                                "Color": "White"
-                                              },
-                                              {
-                                                "Color": "Black"
-                                              }
-                                            ]
-                                          }
-                                        ]
-                                      },
-                                      "optional": false
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 1,
-                                  "operation": {
-                                    "kind": "PayCost",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "cost": {
-                                        "parts": [
-                                          {
-                                            "Life": {
-                                              "kind": "Constant",
-                                              "args": 4
-                                            }
-                                          }
-                                        ]
-                                      },
-                                      "optional": false
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 3,
-                                  "operation": {
-                                    "kind": "ReflexiveTrigger",
-                                    "args": {
-                                      "performed": 1,
-                                      "condition": null,
-                                      "announcement": {
-                                        "targets": [
-                                          {
-                                            "slot": 0,
-                                            "kind": {
-                                              "Object": {
-                                                "kind": "Card",
-                                                "zones": [
-                                                  "Graveyard"
-                                                ]
-                                              }
-                                            },
-                                            "count": {
-                                              "Exactly": {
-                                                "kind": "Constant",
-                                                "args": 1
-                                              }
-                                            },
-                                            "filter": {
-                                              "kind": "AllOf",
-                                              "args": [
-                                                {
-                                                  "kind": "AllOf",
-                                                  "args": [
-                                                    {
-                                                      "kind": "Not",
-                                                      "args": {
-                                                        "kind": "CardType",
-                                                        "args": "Land"
-                                                      }
-                                                    },
-                                                    {
-                                                      "kind": "AnyOf",
-                                                      "args": [
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Artifact"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Battle"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Creature"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Enchantment"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Land"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Planeswalker"
-                                                        }
-                                                      ]
-                                                    },
-                                                    {
-                                                      "kind": "Property",
-                                                      "args": {
-                                                        "property": "ManaValue",
-                                                        "test": {
-                                                          "kind": "Compare",
-                                                          "args": {
-                                                            "comparison": "LessOrEqual",
-                                                            "value": {
-                                                              "kind": "Constant",
-                                                              "args": 3
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  ]
-                                                },
-                                                {
-                                                  "kind": "InZone",
-                                                  "args": {
-                                                    "Players": {
-                                                      "zone": "Graveyard",
-                                                      "players": {
-                                                        "kind": "One",
-                                                        "args": {
-                                                          "kind": "AbilityController"
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              ]
-                                            },
-                                            "players": null,
-                                            "distribute": null,
-                                            "constraints": [],
-                                            "chooser": null
-                                          }
-                                        ],
-                                        "modes": null
-                                      },
-                                      "body": {
-                                        "instructions": [
-                                          {
-                                            "kind": "Effect",
-                                            "args": {
-                                              "result": 2,
-                                              "operation": {
-                                                "kind": "Move",
-                                                "args": {
-                                                  "objects": {
-                                                    "kind": "One",
-                                                    "args": {
-                                                      "kind": "Target",
-                                                      "args": {
-                                                        "slot": 0,
-                                                        "index": 0
-                                                      }
-                                                    }
-                                                  },
-                                                  "destination": {
-                                                    "Battlefield": {
-                                                      "controller": {
-                                                        "Player": {
-                                                          "kind": "AbilityController"
-                                                        }
-                                                      },
-                                                      "arrival": {
-                                                        "controller": null,
-                                                        "tapped": false,
-                                                        "counters": [
-                                                          [
-                                                            {
-                                                              "Named": "FinalityCounter"
-                                                            },
-                                                            {
-                                                              "kind": "Constant",
-                                                              "args": 1
-                                                            }
-                                                          ]
-                                                        ],
-                                                        "states": []
-                                                      }
-                                                    }
-                                                  },
-                                                  "qualifiers": []
-                                                }
-                                              }
-                                            }
-                                          }
-                                        ]
+                            "result": 0,
+                            "operation": {
+                              "kind": "PayCost",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "cost": {
+                                  "parts": [
+                                    {
+                                      "Mana": [
+                                        {
+                                          "Color": "White"
+                                        },
+                                        {
+                                          "Color": "Black"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "Life": {
+                                        "kind": "Constant",
+                                        "args": 4
                                       }
                                     }
-                                  }
+                                  ]
+                                },
+                                "optional": false
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "ReflexiveTrigger",
+                              "args": {
+                                "performed": 0,
+                                "condition": null,
+                                "announcement": {
+                                  "targets": [
+                                    {
+                                      "slot": 0,
+                                      "kind": {
+                                        "Object": {
+                                          "kind": "Card",
+                                          "zones": [
+                                            "Graveyard"
+                                          ]
+                                        }
+                                      },
+                                      "count": {
+                                        "Exactly": {
+                                          "kind": "Constant",
+                                          "args": 1
+                                        }
+                                      },
+                                      "filter": {
+                                        "kind": "AllOf",
+                                        "args": [
+                                          {
+                                            "kind": "AnyOf",
+                                            "args": [
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Artifact"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Battle"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Creature"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Enchantment"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Land"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Planeswalker"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Players": {
+                                                "zone": "Graveyard",
+                                                "players": {
+                                                  "kind": "One",
+                                                  "args": {
+                                                    "kind": "AbilityController"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "kind": "Not",
+                                            "args": {
+                                              "kind": "CardType",
+                                              "args": "Land"
+                                            }
+                                          },
+                                          {
+                                            "kind": "Property",
+                                            "args": {
+                                              "property": "ManaValue",
+                                              "test": {
+                                                "kind": "Compare",
+                                                "args": {
+                                                  "comparison": "LessOrEqual",
+                                                  "value": {
+                                                    "kind": "Constant",
+                                                    "args": 3
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "players": null,
+                                      "distribute": null,
+                                      "constraints": [],
+                                      "chooser": null
+                                    }
+                                  ],
+                                  "modes": null
+                                },
+                                "body": {
+                                  "instructions": [
+                                    {
+                                      "kind": "Effect",
+                                      "args": {
+                                        "result": 4294967295,
+                                        "operation": {
+                                          "kind": "Move",
+                                          "args": {
+                                            "objects": {
+                                              "kind": "One",
+                                              "args": {
+                                                "kind": "Target",
+                                                "args": {
+                                                  "slot": 0,
+                                                  "index": 0
+                                                }
+                                              }
+                                            },
+                                            "destination": {
+                                              "Battlefield": {
+                                                "controller": {
+                                                  "Player": {
+                                                    "kind": "AbilityController"
+                                                  }
+                                                },
+                                                "arrival": {
+                                                  "controller": null,
+                                                  "tapped": false,
+                                                  "counters": [
+                                                    [
+                                                      {
+                                                        "Named": "FinalityCounter"
+                                                      },
+                                                      {
+                                                        "kind": "Constant",
+                                                        "args": 1
+                                                      }
+                                                    ]
+                                                  ],
+                                                  "states": []
+                                                }
+                                              }
+                                            },
+                                            "qualifiers": []
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
                                 }
                               }
-                            ]
+                            }
                           }
                         }
                       ]
@@ -595,6 +533,17 @@
             "event": {
               "AnyOf": [
                 {
+                  "Object": {
+                    "event": "Attacks",
+                    "objects": {
+                      "kind": "SameObject",
+                      "args": {
+                        "kind": "Source"
+                      }
+                    }
+                  }
+                },
+                {
                   "ZoneChange": {
                     "objects": {
                       "kind": "SameObject",
@@ -604,17 +553,6 @@
                     },
                     "from": null,
                     "to": "Battlefield"
-                  }
-                },
-                {
-                  "Object": {
-                    "event": "Attacks",
-                    "objects": {
-                      "kind": "SameObject",
-                      "args": {
-                        "kind": "Source"
-                      }
-                    }
                   }
                 }
               ]
@@ -639,230 +577,199 @@
                     "body": {
                       "instructions": [
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 0,
-                                  "operation": {
-                                    "kind": "PayCost",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "cost": {
-                                        "parts": [
-                                          {
-                                            "Mana": [
-                                              {
-                                                "Color": "White"
-                                              },
-                                              {
-                                                "Color": "Black"
-                                              }
-                                            ]
-                                          }
-                                        ]
-                                      },
-                                      "optional": false
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 1,
-                                  "operation": {
-                                    "kind": "PayCost",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "cost": {
-                                        "parts": [
-                                          {
-                                            "Life": {
-                                              "kind": "Constant",
-                                              "args": 2
-                                            }
-                                          }
-                                        ]
-                                      },
-                                      "optional": false
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 3,
-                                  "operation": {
-                                    "kind": "ReflexiveTrigger",
-                                    "args": {
-                                      "performed": 1,
-                                      "condition": null,
-                                      "announcement": {
-                                        "targets": [
-                                          {
-                                            "slot": 0,
-                                            "kind": {
-                                              "Object": {
-                                                "kind": "Card",
-                                                "zones": [
-                                                  "Graveyard"
-                                                ]
-                                              }
-                                            },
-                                            "count": {
-                                              "Exactly": {
-                                                "kind": "Constant",
-                                                "args": 1
-                                              }
-                                            },
-                                            "filter": {
-                                              "kind": "AllOf",
-                                              "args": [
-                                                {
-                                                  "kind": "AllOf",
-                                                  "args": [
-                                                    {
-                                                      "kind": "Not",
-                                                      "args": {
-                                                        "kind": "CardType",
-                                                        "args": "Land"
-                                                      }
-                                                    },
-                                                    {
-                                                      "kind": "AnyOf",
-                                                      "args": [
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Artifact"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Battle"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Creature"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Enchantment"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Land"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Planeswalker"
-                                                        }
-                                                      ]
-                                                    },
-                                                    {
-                                                      "kind": "Property",
-                                                      "args": {
-                                                        "property": "ManaValue",
-                                                        "test": {
-                                                          "kind": "Compare",
-                                                          "args": {
-                                                            "comparison": "LessOrEqual",
-                                                            "value": {
-                                                              "kind": "Constant",
-                                                              "args": 5
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  ]
-                                                },
-                                                {
-                                                  "kind": "InZone",
-                                                  "args": {
-                                                    "Players": {
-                                                      "zone": "Graveyard",
-                                                      "players": {
-                                                        "kind": "One",
-                                                        "args": {
-                                                          "kind": "AbilityController"
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              ]
-                                            },
-                                            "players": null,
-                                            "distribute": null,
-                                            "constraints": [],
-                                            "chooser": null
-                                          }
-                                        ],
-                                        "modes": null
-                                      },
-                                      "body": {
-                                        "instructions": [
-                                          {
-                                            "kind": "Effect",
-                                            "args": {
-                                              "result": 2,
-                                              "operation": {
-                                                "kind": "Move",
-                                                "args": {
-                                                  "objects": {
-                                                    "kind": "One",
-                                                    "args": {
-                                                      "kind": "Target",
-                                                      "args": {
-                                                        "slot": 0,
-                                                        "index": 0
-                                                      }
-                                                    }
-                                                  },
-                                                  "destination": {
-                                                    "Battlefield": {
-                                                      "controller": {
-                                                        "Player": {
-                                                          "kind": "AbilityController"
-                                                        }
-                                                      },
-                                                      "arrival": {
-                                                        "controller": null,
-                                                        "tapped": false,
-                                                        "counters": [
-                                                          [
-                                                            {
-                                                              "Named": "FinalityCounter"
-                                                            },
-                                                            {
-                                                              "kind": "Constant",
-                                                              "args": 1
-                                                            }
-                                                          ]
-                                                        ],
-                                                        "states": []
-                                                      }
-                                                    }
-                                                  },
-                                                  "qualifiers": []
-                                                }
-                                              }
-                                            }
-                                          }
-                                        ]
+                            "result": 0,
+                            "operation": {
+                              "kind": "PayCost",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "cost": {
+                                  "parts": [
+                                    {
+                                      "Mana": [
+                                        {
+                                          "Color": "White"
+                                        },
+                                        {
+                                          "Color": "Black"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "Life": {
+                                        "kind": "Constant",
+                                        "args": 2
                                       }
                                     }
-                                  }
+                                  ]
+                                },
+                                "optional": false
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "ReflexiveTrigger",
+                              "args": {
+                                "performed": 0,
+                                "condition": null,
+                                "announcement": {
+                                  "targets": [
+                                    {
+                                      "slot": 0,
+                                      "kind": {
+                                        "Object": {
+                                          "kind": "Card",
+                                          "zones": [
+                                            "Graveyard"
+                                          ]
+                                        }
+                                      },
+                                      "count": {
+                                        "Exactly": {
+                                          "kind": "Constant",
+                                          "args": 1
+                                        }
+                                      },
+                                      "filter": {
+                                        "kind": "AllOf",
+                                        "args": [
+                                          {
+                                            "kind": "AnyOf",
+                                            "args": [
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Artifact"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Battle"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Creature"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Enchantment"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Land"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Planeswalker"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Players": {
+                                                "zone": "Graveyard",
+                                                "players": {
+                                                  "kind": "One",
+                                                  "args": {
+                                                    "kind": "AbilityController"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "kind": "Not",
+                                            "args": {
+                                              "kind": "CardType",
+                                              "args": "Land"
+                                            }
+                                          },
+                                          {
+                                            "kind": "Property",
+                                            "args": {
+                                              "property": "ManaValue",
+                                              "test": {
+                                                "kind": "Compare",
+                                                "args": {
+                                                  "comparison": "LessOrEqual",
+                                                  "value": {
+                                                    "kind": "Constant",
+                                                    "args": 5
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "players": null,
+                                      "distribute": null,
+                                      "constraints": [],
+                                      "chooser": null
+                                    }
+                                  ],
+                                  "modes": null
+                                },
+                                "body": {
+                                  "instructions": [
+                                    {
+                                      "kind": "Effect",
+                                      "args": {
+                                        "result": 4294967295,
+                                        "operation": {
+                                          "kind": "Move",
+                                          "args": {
+                                            "objects": {
+                                              "kind": "One",
+                                              "args": {
+                                                "kind": "Target",
+                                                "args": {
+                                                  "slot": 0,
+                                                  "index": 0
+                                                }
+                                              }
+                                            },
+                                            "destination": {
+                                              "Battlefield": {
+                                                "controller": {
+                                                  "Player": {
+                                                    "kind": "AbilityController"
+                                                  }
+                                                },
+                                                "arrival": {
+                                                  "controller": null,
+                                                  "tapped": false,
+                                                  "counters": [
+                                                    [
+                                                      {
+                                                        "Named": "FinalityCounter"
+                                                      },
+                                                      {
+                                                        "kind": "Constant",
+                                                        "args": 1
+                                                      }
+                                                    ]
+                                                  ],
+                                                  "states": []
+                                                }
+                                              }
+                                            },
+                                            "qualifiers": []
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
                                 }
                               }
-                            ]
+                            }
                           }
                         }
                       ]
@@ -887,6 +794,17 @@
             "event": {
               "AnyOf": [
                 {
+                  "Object": {
+                    "event": "Attacks",
+                    "objects": {
+                      "kind": "SameObject",
+                      "args": {
+                        "kind": "Source"
+                      }
+                    }
+                  }
+                },
+                {
                   "ZoneChange": {
                     "objects": {
                       "kind": "SameObject",
@@ -896,17 +814,6 @@
                     },
                     "from": null,
                     "to": "Battlefield"
-                  }
-                },
-                {
-                  "Object": {
-                    "event": "Attacks",
-                    "objects": {
-                      "kind": "SameObject",
-                      "args": {
-                        "kind": "Source"
-                      }
-                    }
                   }
                 }
               ]
@@ -931,230 +838,199 @@
                     "body": {
                       "instructions": [
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 0,
-                                  "operation": {
-                                    "kind": "PayCost",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "cost": {
-                                        "parts": [
-                                          {
-                                            "Mana": [
-                                              {
-                                                "Color": "Red"
-                                              },
-                                              {
-                                                "Color": "Black"
-                                              }
-                                            ]
-                                          }
-                                        ]
-                                      },
-                                      "optional": false
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 1,
-                                  "operation": {
-                                    "kind": "PayCost",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "cost": {
-                                        "parts": [
-                                          {
-                                            "Life": {
-                                              "kind": "Constant",
-                                              "args": 2
-                                            }
-                                          }
-                                        ]
-                                      },
-                                      "optional": false
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 3,
-                                  "operation": {
-                                    "kind": "ReflexiveTrigger",
-                                    "args": {
-                                      "performed": 1,
-                                      "condition": null,
-                                      "announcement": {
-                                        "targets": [
-                                          {
-                                            "slot": 0,
-                                            "kind": {
-                                              "Object": {
-                                                "kind": "Card",
-                                                "zones": [
-                                                  "Graveyard"
-                                                ]
-                                              }
-                                            },
-                                            "count": {
-                                              "Exactly": {
-                                                "kind": "Constant",
-                                                "args": 1
-                                              }
-                                            },
-                                            "filter": {
-                                              "kind": "AllOf",
-                                              "args": [
-                                                {
-                                                  "kind": "AllOf",
-                                                  "args": [
-                                                    {
-                                                      "kind": "Not",
-                                                      "args": {
-                                                        "kind": "CardType",
-                                                        "args": "Land"
-                                                      }
-                                                    },
-                                                    {
-                                                      "kind": "AnyOf",
-                                                      "args": [
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Artifact"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Battle"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Creature"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Enchantment"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Land"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Planeswalker"
-                                                        }
-                                                      ]
-                                                    },
-                                                    {
-                                                      "kind": "Property",
-                                                      "args": {
-                                                        "property": "ManaValue",
-                                                        "test": {
-                                                          "kind": "Compare",
-                                                          "args": {
-                                                            "comparison": "LessOrEqual",
-                                                            "value": {
-                                                              "kind": "Constant",
-                                                              "args": 3
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  ]
-                                                },
-                                                {
-                                                  "kind": "InZone",
-                                                  "args": {
-                                                    "Players": {
-                                                      "zone": "Graveyard",
-                                                      "players": {
-                                                        "kind": "One",
-                                                        "args": {
-                                                          "kind": "AbilityController"
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              ]
-                                            },
-                                            "players": null,
-                                            "distribute": null,
-                                            "constraints": [],
-                                            "chooser": null
-                                          }
-                                        ],
-                                        "modes": null
-                                      },
-                                      "body": {
-                                        "instructions": [
-                                          {
-                                            "kind": "Effect",
-                                            "args": {
-                                              "result": 2,
-                                              "operation": {
-                                                "kind": "Move",
-                                                "args": {
-                                                  "objects": {
-                                                    "kind": "One",
-                                                    "args": {
-                                                      "kind": "Target",
-                                                      "args": {
-                                                        "slot": 0,
-                                                        "index": 0
-                                                      }
-                                                    }
-                                                  },
-                                                  "destination": {
-                                                    "Battlefield": {
-                                                      "controller": {
-                                                        "Player": {
-                                                          "kind": "AbilityController"
-                                                        }
-                                                      },
-                                                      "arrival": {
-                                                        "controller": null,
-                                                        "tapped": false,
-                                                        "counters": [
-                                                          [
-                                                            {
-                                                              "Named": "FinalityCounter"
-                                                            },
-                                                            {
-                                                              "kind": "Constant",
-                                                              "args": 1
-                                                            }
-                                                          ]
-                                                        ],
-                                                        "states": []
-                                                      }
-                                                    }
-                                                  },
-                                                  "qualifiers": []
-                                                }
-                                              }
-                                            }
-                                          }
-                                        ]
+                            "result": 0,
+                            "operation": {
+                              "kind": "PayCost",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "cost": {
+                                  "parts": [
+                                    {
+                                      "Mana": [
+                                        {
+                                          "Color": "Red"
+                                        },
+                                        {
+                                          "Color": "Black"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "Life": {
+                                        "kind": "Constant",
+                                        "args": 2
                                       }
                                     }
-                                  }
+                                  ]
+                                },
+                                "optional": false
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "ReflexiveTrigger",
+                              "args": {
+                                "performed": 0,
+                                "condition": null,
+                                "announcement": {
+                                  "targets": [
+                                    {
+                                      "slot": 0,
+                                      "kind": {
+                                        "Object": {
+                                          "kind": "Card",
+                                          "zones": [
+                                            "Graveyard"
+                                          ]
+                                        }
+                                      },
+                                      "count": {
+                                        "Exactly": {
+                                          "kind": "Constant",
+                                          "args": 1
+                                        }
+                                      },
+                                      "filter": {
+                                        "kind": "AllOf",
+                                        "args": [
+                                          {
+                                            "kind": "AnyOf",
+                                            "args": [
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Artifact"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Battle"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Creature"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Enchantment"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Land"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Planeswalker"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Players": {
+                                                "zone": "Graveyard",
+                                                "players": {
+                                                  "kind": "One",
+                                                  "args": {
+                                                    "kind": "AbilityController"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "kind": "Not",
+                                            "args": {
+                                              "kind": "CardType",
+                                              "args": "Land"
+                                            }
+                                          },
+                                          {
+                                            "kind": "Property",
+                                            "args": {
+                                              "property": "ManaValue",
+                                              "test": {
+                                                "kind": "Compare",
+                                                "args": {
+                                                  "comparison": "LessOrEqual",
+                                                  "value": {
+                                                    "kind": "Constant",
+                                                    "args": 3
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "players": null,
+                                      "distribute": null,
+                                      "constraints": [],
+                                      "chooser": null
+                                    }
+                                  ],
+                                  "modes": null
+                                },
+                                "body": {
+                                  "instructions": [
+                                    {
+                                      "kind": "Effect",
+                                      "args": {
+                                        "result": 4294967295,
+                                        "operation": {
+                                          "kind": "Move",
+                                          "args": {
+                                            "objects": {
+                                              "kind": "One",
+                                              "args": {
+                                                "kind": "Target",
+                                                "args": {
+                                                  "slot": 0,
+                                                  "index": 0
+                                                }
+                                              }
+                                            },
+                                            "destination": {
+                                              "Battlefield": {
+                                                "controller": {
+                                                  "Player": {
+                                                    "kind": "AbilityController"
+                                                  }
+                                                },
+                                                "arrival": {
+                                                  "controller": null,
+                                                  "tapped": false,
+                                                  "counters": [
+                                                    [
+                                                      {
+                                                        "Named": "FinalityCounter"
+                                                      },
+                                                      {
+                                                        "kind": "Constant",
+                                                        "args": 1
+                                                      }
+                                                    ]
+                                                  ],
+                                                  "states": []
+                                                }
+                                              }
+                                            },
+                                            "qualifiers": []
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
                                 }
                               }
-                            ]
+                            }
                           }
                         }
                       ]
@@ -1260,7 +1136,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "GainLife",
                       "args": {
@@ -1288,6 +1164,17 @@
             "event": {
               "AnyOf": [
                 {
+                  "Object": {
+                    "event": "Attacks",
+                    "objects": {
+                      "kind": "SameObject",
+                      "args": {
+                        "kind": "Source"
+                      }
+                    }
+                  }
+                },
+                {
                   "ZoneChange": {
                     "objects": {
                       "kind": "SameObject",
@@ -1297,17 +1184,6 @@
                     },
                     "from": null,
                     "to": "Battlefield"
-                  }
-                },
-                {
-                  "Object": {
-                    "event": "Attacks",
-                    "objects": {
-                      "kind": "SameObject",
-                      "args": {
-                        "kind": "Source"
-                      }
-                    }
                   }
                 }
               ]
@@ -1332,230 +1208,199 @@
                     "body": {
                       "instructions": [
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 0,
-                                  "operation": {
-                                    "kind": "PayCost",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "cost": {
-                                        "parts": [
-                                          {
-                                            "Mana": [
-                                              {
-                                                "Color": "White"
-                                              },
-                                              {
-                                                "Color": "Black"
-                                              }
-                                            ]
-                                          }
-                                        ]
-                                      },
-                                      "optional": false
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 1,
-                                  "operation": {
-                                    "kind": "PayCost",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "cost": {
-                                        "parts": [
-                                          {
-                                            "Life": {
-                                              "kind": "Constant",
-                                              "args": 4
-                                            }
-                                          }
-                                        ]
-                                      },
-                                      "optional": false
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 3,
-                                  "operation": {
-                                    "kind": "ReflexiveTrigger",
-                                    "args": {
-                                      "performed": 1,
-                                      "condition": null,
-                                      "announcement": {
-                                        "targets": [
-                                          {
-                                            "slot": 0,
-                                            "kind": {
-                                              "Object": {
-                                                "kind": "Card",
-                                                "zones": [
-                                                  "Graveyard"
-                                                ]
-                                              }
-                                            },
-                                            "count": {
-                                              "Exactly": {
-                                                "kind": "Constant",
-                                                "args": 1
-                                              }
-                                            },
-                                            "filter": {
-                                              "kind": "AllOf",
-                                              "args": [
-                                                {
-                                                  "kind": "AllOf",
-                                                  "args": [
-                                                    {
-                                                      "kind": "Not",
-                                                      "args": {
-                                                        "kind": "CardType",
-                                                        "args": "Land"
-                                                      }
-                                                    },
-                                                    {
-                                                      "kind": "AnyOf",
-                                                      "args": [
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Artifact"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Battle"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Creature"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Enchantment"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Land"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Planeswalker"
-                                                        }
-                                                      ]
-                                                    },
-                                                    {
-                                                      "kind": "Property",
-                                                      "args": {
-                                                        "property": "ManaValue",
-                                                        "test": {
-                                                          "kind": "Compare",
-                                                          "args": {
-                                                            "comparison": "LessOrEqual",
-                                                            "value": {
-                                                              "kind": "Constant",
-                                                              "args": 3
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  ]
-                                                },
-                                                {
-                                                  "kind": "InZone",
-                                                  "args": {
-                                                    "Players": {
-                                                      "zone": "Graveyard",
-                                                      "players": {
-                                                        "kind": "One",
-                                                        "args": {
-                                                          "kind": "AbilityController"
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              ]
-                                            },
-                                            "players": null,
-                                            "distribute": null,
-                                            "constraints": [],
-                                            "chooser": null
-                                          }
-                                        ],
-                                        "modes": null
-                                      },
-                                      "body": {
-                                        "instructions": [
-                                          {
-                                            "kind": "Effect",
-                                            "args": {
-                                              "result": 2,
-                                              "operation": {
-                                                "kind": "Move",
-                                                "args": {
-                                                  "objects": {
-                                                    "kind": "One",
-                                                    "args": {
-                                                      "kind": "Target",
-                                                      "args": {
-                                                        "slot": 0,
-                                                        "index": 0
-                                                      }
-                                                    }
-                                                  },
-                                                  "destination": {
-                                                    "Battlefield": {
-                                                      "controller": {
-                                                        "Player": {
-                                                          "kind": "AbilityController"
-                                                        }
-                                                      },
-                                                      "arrival": {
-                                                        "controller": null,
-                                                        "tapped": false,
-                                                        "counters": [
-                                                          [
-                                                            {
-                                                              "Named": "FinalityCounter"
-                                                            },
-                                                            {
-                                                              "kind": "Constant",
-                                                              "args": 1
-                                                            }
-                                                          ]
-                                                        ],
-                                                        "states": []
-                                                      }
-                                                    }
-                                                  },
-                                                  "qualifiers": []
-                                                }
-                                              }
-                                            }
-                                          }
-                                        ]
+                            "result": 0,
+                            "operation": {
+                              "kind": "PayCost",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "cost": {
+                                  "parts": [
+                                    {
+                                      "Mana": [
+                                        {
+                                          "Color": "White"
+                                        },
+                                        {
+                                          "Color": "Black"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "Life": {
+                                        "kind": "Constant",
+                                        "args": 4
                                       }
                                     }
-                                  }
+                                  ]
+                                },
+                                "optional": false
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "ReflexiveTrigger",
+                              "args": {
+                                "performed": 0,
+                                "condition": null,
+                                "announcement": {
+                                  "targets": [
+                                    {
+                                      "slot": 0,
+                                      "kind": {
+                                        "Object": {
+                                          "kind": "Card",
+                                          "zones": [
+                                            "Graveyard"
+                                          ]
+                                        }
+                                      },
+                                      "count": {
+                                        "Exactly": {
+                                          "kind": "Constant",
+                                          "args": 1
+                                        }
+                                      },
+                                      "filter": {
+                                        "kind": "AllOf",
+                                        "args": [
+                                          {
+                                            "kind": "AnyOf",
+                                            "args": [
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Artifact"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Battle"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Creature"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Enchantment"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Land"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Planeswalker"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Players": {
+                                                "zone": "Graveyard",
+                                                "players": {
+                                                  "kind": "One",
+                                                  "args": {
+                                                    "kind": "AbilityController"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "kind": "Not",
+                                            "args": {
+                                              "kind": "CardType",
+                                              "args": "Land"
+                                            }
+                                          },
+                                          {
+                                            "kind": "Property",
+                                            "args": {
+                                              "property": "ManaValue",
+                                              "test": {
+                                                "kind": "Compare",
+                                                "args": {
+                                                  "comparison": "LessOrEqual",
+                                                  "value": {
+                                                    "kind": "Constant",
+                                                    "args": 3
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "players": null,
+                                      "distribute": null,
+                                      "constraints": [],
+                                      "chooser": null
+                                    }
+                                  ],
+                                  "modes": null
+                                },
+                                "body": {
+                                  "instructions": [
+                                    {
+                                      "kind": "Effect",
+                                      "args": {
+                                        "result": 4294967295,
+                                        "operation": {
+                                          "kind": "Move",
+                                          "args": {
+                                            "objects": {
+                                              "kind": "One",
+                                              "args": {
+                                                "kind": "Target",
+                                                "args": {
+                                                  "slot": 0,
+                                                  "index": 0
+                                                }
+                                              }
+                                            },
+                                            "destination": {
+                                              "Battlefield": {
+                                                "controller": {
+                                                  "Player": {
+                                                    "kind": "AbilityController"
+                                                  }
+                                                },
+                                                "arrival": {
+                                                  "controller": null,
+                                                  "tapped": false,
+                                                  "counters": [
+                                                    [
+                                                      {
+                                                        "Named": "FinalityCounter"
+                                                      },
+                                                      {
+                                                        "kind": "Constant",
+                                                        "args": 1
+                                                      }
+                                                    ]
+                                                  ],
+                                                  "states": []
+                                                }
+                                              }
+                                            },
+                                            "qualifiers": []
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
                                 }
                               }
-                            ]
+                            }
                           }
                         }
                       ]
@@ -1658,7 +1503,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "GainLife",
                       "args": {
@@ -1686,6 +1531,17 @@
             "event": {
               "AnyOf": [
                 {
+                  "Object": {
+                    "event": "Attacks",
+                    "objects": {
+                      "kind": "SameObject",
+                      "args": {
+                        "kind": "Source"
+                      }
+                    }
+                  }
+                },
+                {
                   "ZoneChange": {
                     "objects": {
                       "kind": "SameObject",
@@ -1695,17 +1551,6 @@
                     },
                     "from": null,
                     "to": "Battlefield"
-                  }
-                },
-                {
-                  "Object": {
-                    "event": "Attacks",
-                    "objects": {
-                      "kind": "SameObject",
-                      "args": {
-                        "kind": "Source"
-                      }
-                    }
                   }
                 }
               ]
@@ -1730,230 +1575,199 @@
                     "body": {
                       "instructions": [
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 0,
-                                  "operation": {
-                                    "kind": "PayCost",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "cost": {
-                                        "parts": [
-                                          {
-                                            "Mana": [
-                                              {
-                                                "Color": "White"
-                                              },
-                                              {
-                                                "Color": "Black"
-                                              }
-                                            ]
-                                          }
-                                        ]
-                                      },
-                                      "optional": false
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 1,
-                                  "operation": {
-                                    "kind": "PayCost",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "cost": {
-                                        "parts": [
-                                          {
-                                            "Life": {
-                                              "kind": "Constant",
-                                              "args": 2
-                                            }
-                                          }
-                                        ]
-                                      },
-                                      "optional": false
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 3,
-                                  "operation": {
-                                    "kind": "ReflexiveTrigger",
-                                    "args": {
-                                      "performed": 1,
-                                      "condition": null,
-                                      "announcement": {
-                                        "targets": [
-                                          {
-                                            "slot": 0,
-                                            "kind": {
-                                              "Object": {
-                                                "kind": "Card",
-                                                "zones": [
-                                                  "Graveyard"
-                                                ]
-                                              }
-                                            },
-                                            "count": {
-                                              "Exactly": {
-                                                "kind": "Constant",
-                                                "args": 1
-                                              }
-                                            },
-                                            "filter": {
-                                              "kind": "AllOf",
-                                              "args": [
-                                                {
-                                                  "kind": "AllOf",
-                                                  "args": [
-                                                    {
-                                                      "kind": "Not",
-                                                      "args": {
-                                                        "kind": "CardType",
-                                                        "args": "Land"
-                                                      }
-                                                    },
-                                                    {
-                                                      "kind": "AnyOf",
-                                                      "args": [
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Artifact"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Battle"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Creature"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Enchantment"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Land"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Planeswalker"
-                                                        }
-                                                      ]
-                                                    },
-                                                    {
-                                                      "kind": "Property",
-                                                      "args": {
-                                                        "property": "ManaValue",
-                                                        "test": {
-                                                          "kind": "Compare",
-                                                          "args": {
-                                                            "comparison": "LessOrEqual",
-                                                            "value": {
-                                                              "kind": "Constant",
-                                                              "args": 5
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  ]
-                                                },
-                                                {
-                                                  "kind": "InZone",
-                                                  "args": {
-                                                    "Players": {
-                                                      "zone": "Graveyard",
-                                                      "players": {
-                                                        "kind": "One",
-                                                        "args": {
-                                                          "kind": "AbilityController"
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              ]
-                                            },
-                                            "players": null,
-                                            "distribute": null,
-                                            "constraints": [],
-                                            "chooser": null
-                                          }
-                                        ],
-                                        "modes": null
-                                      },
-                                      "body": {
-                                        "instructions": [
-                                          {
-                                            "kind": "Effect",
-                                            "args": {
-                                              "result": 2,
-                                              "operation": {
-                                                "kind": "Move",
-                                                "args": {
-                                                  "objects": {
-                                                    "kind": "One",
-                                                    "args": {
-                                                      "kind": "Target",
-                                                      "args": {
-                                                        "slot": 0,
-                                                        "index": 0
-                                                      }
-                                                    }
-                                                  },
-                                                  "destination": {
-                                                    "Battlefield": {
-                                                      "controller": {
-                                                        "Player": {
-                                                          "kind": "AbilityController"
-                                                        }
-                                                      },
-                                                      "arrival": {
-                                                        "controller": null,
-                                                        "tapped": false,
-                                                        "counters": [
-                                                          [
-                                                            {
-                                                              "Named": "FinalityCounter"
-                                                            },
-                                                            {
-                                                              "kind": "Constant",
-                                                              "args": 1
-                                                            }
-                                                          ]
-                                                        ],
-                                                        "states": []
-                                                      }
-                                                    }
-                                                  },
-                                                  "qualifiers": []
-                                                }
-                                              }
-                                            }
-                                          }
-                                        ]
+                            "result": 0,
+                            "operation": {
+                              "kind": "PayCost",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "cost": {
+                                  "parts": [
+                                    {
+                                      "Mana": [
+                                        {
+                                          "Color": "White"
+                                        },
+                                        {
+                                          "Color": "Black"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "Life": {
+                                        "kind": "Constant",
+                                        "args": 2
                                       }
                                     }
-                                  }
+                                  ]
+                                },
+                                "optional": false
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "ReflexiveTrigger",
+                              "args": {
+                                "performed": 0,
+                                "condition": null,
+                                "announcement": {
+                                  "targets": [
+                                    {
+                                      "slot": 0,
+                                      "kind": {
+                                        "Object": {
+                                          "kind": "Card",
+                                          "zones": [
+                                            "Graveyard"
+                                          ]
+                                        }
+                                      },
+                                      "count": {
+                                        "Exactly": {
+                                          "kind": "Constant",
+                                          "args": 1
+                                        }
+                                      },
+                                      "filter": {
+                                        "kind": "AllOf",
+                                        "args": [
+                                          {
+                                            "kind": "AnyOf",
+                                            "args": [
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Artifact"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Battle"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Creature"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Enchantment"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Land"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Planeswalker"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Players": {
+                                                "zone": "Graveyard",
+                                                "players": {
+                                                  "kind": "One",
+                                                  "args": {
+                                                    "kind": "AbilityController"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "kind": "Not",
+                                            "args": {
+                                              "kind": "CardType",
+                                              "args": "Land"
+                                            }
+                                          },
+                                          {
+                                            "kind": "Property",
+                                            "args": {
+                                              "property": "ManaValue",
+                                              "test": {
+                                                "kind": "Compare",
+                                                "args": {
+                                                  "comparison": "LessOrEqual",
+                                                  "value": {
+                                                    "kind": "Constant",
+                                                    "args": 5
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "players": null,
+                                      "distribute": null,
+                                      "constraints": [],
+                                      "chooser": null
+                                    }
+                                  ],
+                                  "modes": null
+                                },
+                                "body": {
+                                  "instructions": [
+                                    {
+                                      "kind": "Effect",
+                                      "args": {
+                                        "result": 4294967295,
+                                        "operation": {
+                                          "kind": "Move",
+                                          "args": {
+                                            "objects": {
+                                              "kind": "One",
+                                              "args": {
+                                                "kind": "Target",
+                                                "args": {
+                                                  "slot": 0,
+                                                  "index": 0
+                                                }
+                                              }
+                                            },
+                                            "destination": {
+                                              "Battlefield": {
+                                                "controller": {
+                                                  "Player": {
+                                                    "kind": "AbilityController"
+                                                  }
+                                                },
+                                                "arrival": {
+                                                  "controller": null,
+                                                  "tapped": false,
+                                                  "counters": [
+                                                    [
+                                                      {
+                                                        "Named": "FinalityCounter"
+                                                      },
+                                                      {
+                                                        "kind": "Constant",
+                                                        "args": 1
+                                                      }
+                                                    ]
+                                                  ],
+                                                  "states": []
+                                                }
+                                              }
+                                            },
+                                            "qualifiers": []
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
                                 }
                               }
-                            ]
+                            }
                           }
                         }
                       ]
@@ -2056,7 +1870,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "GainLife",
                       "args": {
@@ -2084,6 +1898,17 @@
             "event": {
               "AnyOf": [
                 {
+                  "Object": {
+                    "event": "Attacks",
+                    "objects": {
+                      "kind": "SameObject",
+                      "args": {
+                        "kind": "Source"
+                      }
+                    }
+                  }
+                },
+                {
                   "ZoneChange": {
                     "objects": {
                       "kind": "SameObject",
@@ -2093,17 +1918,6 @@
                     },
                     "from": null,
                     "to": "Battlefield"
-                  }
-                },
-                {
-                  "Object": {
-                    "event": "Attacks",
-                    "objects": {
-                      "kind": "SameObject",
-                      "args": {
-                        "kind": "Source"
-                      }
-                    }
                   }
                 }
               ]
@@ -2128,230 +1942,199 @@
                     "body": {
                       "instructions": [
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 0,
-                                  "operation": {
-                                    "kind": "PayCost",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "cost": {
-                                        "parts": [
-                                          {
-                                            "Mana": [
-                                              {
-                                                "Color": "Red"
-                                              },
-                                              {
-                                                "Color": "Black"
-                                              }
-                                            ]
-                                          }
-                                        ]
-                                      },
-                                      "optional": false
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 1,
-                                  "operation": {
-                                    "kind": "PayCost",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "cost": {
-                                        "parts": [
-                                          {
-                                            "Life": {
-                                              "kind": "Constant",
-                                              "args": 2
-                                            }
-                                          }
-                                        ]
-                                      },
-                                      "optional": false
-                                    }
-                                  }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 3,
-                                  "operation": {
-                                    "kind": "ReflexiveTrigger",
-                                    "args": {
-                                      "performed": 1,
-                                      "condition": null,
-                                      "announcement": {
-                                        "targets": [
-                                          {
-                                            "slot": 0,
-                                            "kind": {
-                                              "Object": {
-                                                "kind": "Card",
-                                                "zones": [
-                                                  "Graveyard"
-                                                ]
-                                              }
-                                            },
-                                            "count": {
-                                              "Exactly": {
-                                                "kind": "Constant",
-                                                "args": 1
-                                              }
-                                            },
-                                            "filter": {
-                                              "kind": "AllOf",
-                                              "args": [
-                                                {
-                                                  "kind": "AllOf",
-                                                  "args": [
-                                                    {
-                                                      "kind": "Not",
-                                                      "args": {
-                                                        "kind": "CardType",
-                                                        "args": "Land"
-                                                      }
-                                                    },
-                                                    {
-                                                      "kind": "AnyOf",
-                                                      "args": [
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Artifact"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Battle"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Creature"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Enchantment"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Land"
-                                                        },
-                                                        {
-                                                          "kind": "CardType",
-                                                          "args": "Planeswalker"
-                                                        }
-                                                      ]
-                                                    },
-                                                    {
-                                                      "kind": "Property",
-                                                      "args": {
-                                                        "property": "ManaValue",
-                                                        "test": {
-                                                          "kind": "Compare",
-                                                          "args": {
-                                                            "comparison": "LessOrEqual",
-                                                            "value": {
-                                                              "kind": "Constant",
-                                                              "args": 3
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  ]
-                                                },
-                                                {
-                                                  "kind": "InZone",
-                                                  "args": {
-                                                    "Players": {
-                                                      "zone": "Graveyard",
-                                                      "players": {
-                                                        "kind": "One",
-                                                        "args": {
-                                                          "kind": "AbilityController"
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              ]
-                                            },
-                                            "players": null,
-                                            "distribute": null,
-                                            "constraints": [],
-                                            "chooser": null
-                                          }
-                                        ],
-                                        "modes": null
-                                      },
-                                      "body": {
-                                        "instructions": [
-                                          {
-                                            "kind": "Effect",
-                                            "args": {
-                                              "result": 2,
-                                              "operation": {
-                                                "kind": "Move",
-                                                "args": {
-                                                  "objects": {
-                                                    "kind": "One",
-                                                    "args": {
-                                                      "kind": "Target",
-                                                      "args": {
-                                                        "slot": 0,
-                                                        "index": 0
-                                                      }
-                                                    }
-                                                  },
-                                                  "destination": {
-                                                    "Battlefield": {
-                                                      "controller": {
-                                                        "Player": {
-                                                          "kind": "AbilityController"
-                                                        }
-                                                      },
-                                                      "arrival": {
-                                                        "controller": null,
-                                                        "tapped": false,
-                                                        "counters": [
-                                                          [
-                                                            {
-                                                              "Named": "FinalityCounter"
-                                                            },
-                                                            {
-                                                              "kind": "Constant",
-                                                              "args": 1
-                                                            }
-                                                          ]
-                                                        ],
-                                                        "states": []
-                                                      }
-                                                    }
-                                                  },
-                                                  "qualifiers": []
-                                                }
-                                              }
-                                            }
-                                          }
-                                        ]
+                            "result": 0,
+                            "operation": {
+                              "kind": "PayCost",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "cost": {
+                                  "parts": [
+                                    {
+                                      "Mana": [
+                                        {
+                                          "Color": "Red"
+                                        },
+                                        {
+                                          "Color": "Black"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "Life": {
+                                        "kind": "Constant",
+                                        "args": 2
                                       }
                                     }
-                                  }
+                                  ]
+                                },
+                                "optional": false
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "ReflexiveTrigger",
+                              "args": {
+                                "performed": 0,
+                                "condition": null,
+                                "announcement": {
+                                  "targets": [
+                                    {
+                                      "slot": 0,
+                                      "kind": {
+                                        "Object": {
+                                          "kind": "Card",
+                                          "zones": [
+                                            "Graveyard"
+                                          ]
+                                        }
+                                      },
+                                      "count": {
+                                        "Exactly": {
+                                          "kind": "Constant",
+                                          "args": 1
+                                        }
+                                      },
+                                      "filter": {
+                                        "kind": "AllOf",
+                                        "args": [
+                                          {
+                                            "kind": "AnyOf",
+                                            "args": [
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Artifact"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Battle"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Creature"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Enchantment"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Land"
+                                              },
+                                              {
+                                                "kind": "CardType",
+                                                "args": "Planeswalker"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Players": {
+                                                "zone": "Graveyard",
+                                                "players": {
+                                                  "kind": "One",
+                                                  "args": {
+                                                    "kind": "AbilityController"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          {
+                                            "kind": "Not",
+                                            "args": {
+                                              "kind": "CardType",
+                                              "args": "Land"
+                                            }
+                                          },
+                                          {
+                                            "kind": "Property",
+                                            "args": {
+                                              "property": "ManaValue",
+                                              "test": {
+                                                "kind": "Compare",
+                                                "args": {
+                                                  "comparison": "LessOrEqual",
+                                                  "value": {
+                                                    "kind": "Constant",
+                                                    "args": 3
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      },
+                                      "players": null,
+                                      "distribute": null,
+                                      "constraints": [],
+                                      "chooser": null
+                                    }
+                                  ],
+                                  "modes": null
+                                },
+                                "body": {
+                                  "instructions": [
+                                    {
+                                      "kind": "Effect",
+                                      "args": {
+                                        "result": 4294967295,
+                                        "operation": {
+                                          "kind": "Move",
+                                          "args": {
+                                            "objects": {
+                                              "kind": "One",
+                                              "args": {
+                                                "kind": "Target",
+                                                "args": {
+                                                  "slot": 0,
+                                                  "index": 0
+                                                }
+                                              }
+                                            },
+                                            "destination": {
+                                              "Battlefield": {
+                                                "controller": {
+                                                  "Player": {
+                                                    "kind": "AbilityController"
+                                                  }
+                                                },
+                                                "arrival": {
+                                                  "controller": null,
+                                                  "tapped": false,
+                                                  "counters": [
+                                                    [
+                                                      {
+                                                        "Named": "FinalityCounter"
+                                                      },
+                                                      {
+                                                        "kind": "Constant",
+                                                        "args": 1
+                                                      }
+                                                    ]
+                                                  ],
+                                                  "states": []
+                                                }
+                                              }
+                                            },
+                                            "qualifiers": []
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
                                 }
                               }
-                            ]
+                            }
                           }
                         }
                       ]

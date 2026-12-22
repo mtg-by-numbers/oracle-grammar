@@ -2086,12 +2086,10 @@ graveyard_return_alternative ::= "a" filter_phrase "card" "or" "a" filter_phrase
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$graveyard_return_alternative}, count:Exactly(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
 graveyard_return_single ::= "return" graveyard_return_alternative "from" "your" "graveyard" "to" "your" "hand"
 
-/* One optional selection can be paired with another independent selection. */
-/* @sem Instruction::Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$filter_phrase}, count:Exactly($value)}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}]}} */
-graveyard_optional_selection ::= "up" "to" value filter_phrase "card"
-
-/* @sem Instruction::[$graveyard_optional_selection, $graveyard_optional_selection_2] */
-graveyard_return_pair ::= "return" graveyard_optional_selection "and" graveyard_optional_selection "from" "your" "graveyard" "to" "your" "hand"
+/* Both optional choices happen before either card leaves the graveyard;
+   excluding the first selection prevents choosing a dual-type card twice. */
+/* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$filter_phrase}, count:UpTo($value)}}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:@and($filter_phrase_2, ObjectFilter::Not(ObjectFilter::InSet(Selected(@prior))))}, count:UpTo($value_2)}}, Effect{result:@next, operation:Move{objects:Union([Selected(@back(3)), Selected(@prior)]), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
+graveyard_return_pair ::= "return" "up" "to" value filter_phrase "card" "and" "up" "to" value filter_phrase "card" "from" "your" "graveyard" "to" "your" "hand"
 
 /* @sem PlayerRef::OneOf(OpponentsOf(AbilityController)) */
 graveyard_return_opponent_choice ::= "of" "an" "opponent's" "choice"
@@ -2497,10 +2495,6 @@ simultaneous_third_pair ::= simultaneous_third_action "and" simultaneous_third_a
 
 /* @sem Operation::$simultaneous_third_pair */
 simultaneous_event_player ::= "that" "player" "simultaneously" simultaneous_third_pair
-
-/* The named player chooses the survivors from the specified population. */
-/* @sem Operation::SacrificeAllBut{players:@subject, objects:$affected, keep:$value} */
-sacrifice_choose_keep_third ::= "chooses" "up" "to" value affected "they" "control" "," "then" "sacrifices" "the" "rest"
 
 /* @sem Operation::SacrificeAllBut{players:@subject, objects:$affected, keep:ChosenNumber} */
 sacrifice_keep_chosen_third ::= "sacrifices" "all" "but" "that" "many" affected "of" "their" "choice"
@@ -6263,8 +6257,10 @@ instructions_random_graveyard_card_entry ::= "choose" "a" random_card_one "at" "
 /* @sem Vec<Instruction>::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$filter_phrase}, count:Exactly(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
 return_own_graveyard_kind ::= filter_phrase
 
-/* @sem %sequence($return_own_graveyard_kind, $return_own_graveyard_kind_2) */
-clause_return_two_graveyard_kinds ::= "return" "a" return_own_graveyard_kind "card" "and" "a" return_own_graveyard_kind "card" "from" "your" "graveyard" "to" "your" "hand"
+/* Both cards are chosen before either leaves the graveyard; excluding the
+   first selection prevents choosing a dual-type card twice. */
+/* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:$filter_phrase}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:@and($filter_phrase_2, ObjectFilter::Not(ObjectFilter::InSet(Selected(@prior))))}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:Union([Selected(@back(3)), Selected(@prior)]), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
+clause_return_two_graveyard_kinds ::= "return" "a" filter_phrase "card" "and" "a" filter_phrase "card" "from" "your" "graveyard" "to" "your" "hand"
 
 /* @sem %sequence($return_own_graveyard_kind, $return_more_graveyard_kinds) */
 clause_return_repeated_graveyard_kinds ::= "return" "a" return_own_graveyard_kind "card" "from" "your" "graveyard" "to" "your" "hand" "," "then" "do" "the" "same" "for" return_more_graveyard_kinds
@@ -10475,7 +10471,7 @@ random_exile_copy_many ::= count_plural "tapped" "tokens" "that" "are" "copies"
 /* @sem Operation::ChooseObjects{player:Bound(0), objects:Matching{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@agree($filter_plural, $filter_phrase)}, filter:ControlledBy(One(Bound(0)))}, count:AsManyAsCan(Constant(5)), constraints:[OneForEach([Subtype(Plains), Subtype(Island), Subtype(Swamp), Subtype(Mountain), Subtype(Forest)])]} */
 bound_choose_controlled_basic_types ::= "chooses" "from" "the" filter_plural "they" "control" "a" filter_phrase "of" "each" "basic" "land" "type"
 
-bound_choose_controlled ::= bound_choose_controlled_one | bound_choose_controlled_basic_types | bound_choose_controlled_many | bound_choose_controlled_party
+bound_choose_controlled ::= bound_choose_controlled_one | bound_choose_controlled_basic_types | bound_choose_controlled_many | bound_choose_controlled_up_to | bound_choose_controlled_party
 
 /* The host of an attachment event is its other participant. */
 /* @sem %effect_program($attachment_host_state_action) */
@@ -10513,6 +10509,9 @@ clause_delayed_next_upkeep ::= may_body "at" "the" "beginning" "of" "the" "next"
 /* A counted choice uses the same controller-bound battlefield population. */
 /* @sem Operation::ChooseObjects{player:Bound(0), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plural, ControlledBy(One(Bound(0)))])}, count:AsManyAsCan($value)} */
 bound_choose_controlled_many ::= "chooses" value filter_plural "they" "control"
+
+/* @sem Operation::ChooseObjects{player:Bound(0), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plural, ControlledBy(One(Bound(0)))])}, count:UpTo($value)} */
+bound_choose_controlled_up_to ::= "chooses" "up" "to" value filter_plural "they" "control"
 
 /* The choice receipt supplies the unselected objects to the shared sacrifice. */
 /* @sem Instruction::[ForEachPlayer{players:$players_singular, binding:0, body:_{instructions:[Effect{result:@next, operation:$bound_choose_controlled_many}]}}, Effect{result:@next, operation:@sacrificed_result(Operation::Sacrifice{players:$players_singular, objects:$choice_unselected_remainder})}] */
@@ -14221,7 +14220,7 @@ clause_each_personal_card_entry ::= players_singular bound_personal_card_entry
 mill_graveyard_life_sequence ::= "mill" card_count "." players_singular "loses" milled_graveyard_life_amount
 
 /* This amount is used only with the scoped mill producer above. */
-/* @sem Expr::Multiply([$value, CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$filter_phrase})]) */
+/* @sem Expr::Multiply([$value, CountObjects(Matching{objects:TransitionWhere{result:@marked, phase:After, to:Graveyard}, filter:$filter_phrase})]) */
 milled_graveyard_life_amount ::= value "life" "for" "each" filter_phrase "card" "put" "into" "your" "graveyard" "this" "way"
 
 /* @sem %spell($mill_graveyard_life_sequence) */
@@ -14515,7 +14514,7 @@ shared_counter_fight_spell ::= shared_counter_then_fight "."
 receipt_x_counter_placement ::= "put" "X" counter_kind "counters" "on" affected
 
 /* The arrival receipt belongs to this mill and its player, not an arbitrary prior action. */
-/* @sem Instruction::[Effect{result:@next, operation:Mill{players:$players_singular, amount:$card_count}}, Effect{result:@next, operation:Draw{players:One(AbilityController), amount:CountObjects(Matching{objects:Transition{result:@prior, phase:After}, filter:$filter_phrase})}}] */
+/* @sem Instruction::[Effect{result:@next, operation:Mill{players:$players_singular, amount:$card_count}}, Effect{result:@next, operation:Draw{players:One(AbilityController), amount:CountObjects(Matching{objects:TransitionWhere{result:@prior, phase:After, to:Graveyard}, filter:$filter_phrase})}}] */
 instructions_mill_filtered_draw ::= players_singular "mills" card_count choice_exile_join "you" "draw" "a" "card" "for" "each" filter_phrase "card" "put" "into" "their" "graveyard" "this" "way"
 
 /* The conditional continuation consumes the receipt of this particular return. */
@@ -19432,7 +19431,7 @@ defender_tap_property_difference_program ::= "tap" "target" "creature" "defendin
 
 /* A destroy action and its graveyard-arrival test share the same receipt. The
    condition stays inside this producer scope, including during inverse printing. */
-/* @sem Instruction::[Effect{result:@next, operation:Destroy{objects:One($target_object), regeneration:true}}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@prior, phase:After}, filter:$filter_phrase}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:$destroy_arrival_conditional_body, otherwise:Program{}}] */
+/* @sem Instruction::[Effect{result:@next, operation:Destroy{objects:One($target_object), regeneration:true}}, If{condition:Compare{left:CountObjects(Matching{objects:TransitionWhere{result:@prior, phase:After, to:Graveyard}, filter:$filter_phrase}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:$destroy_arrival_conditional_body, otherwise:Program{}}] */
 destroy_filtered_graveyard_conditional ::= "destroy" target_object "." "if" "a" filter_phrase "card" "is" "put" "into" "a" "graveyard" "this" "way" "," destroy_arrival_conditional_body
 
 destroy_arrival_conditional_body ::= destroy_arrival_return_delayed | then_condition_program
@@ -20445,7 +20444,7 @@ conditional_optional_owned_move ::= "return" target_permanent "to" "its" "owner'
 
 /* Keep the optional destruction and the graveyard receipt together, so the
    continuation cannot consume an unrelated action's result. */
-/* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:Destroy{objects:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:UpTo($number_words), filter:$adjective_nontype})), regeneration:true}}]}}, ForEachObject{objects:Transition{result:@last_result, phase:Before}, binding:0, body:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(ControllerOf(Bound(0))), tokens:[TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:$singular_counted_token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}}] */
+/* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:Destroy{objects:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:UpTo($number_words), filter:$adjective_nontype})), regeneration:true}}]}}, ForEachObject{objects:TransitionWhere{result:@last_result, phase:Before, from:Battlefield, to:Graveyard}, binding:0, body:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(ControllerOf(Bound(0))), tokens:[TokenSpec{amount:Constant(1), words:CreatingEffect, recipe:$singular_counted_token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}}] */
 optional_destroy_graveyard_controller_tokens ::= "you" "may" "destroy" "up" "to" number_words "target" adjective_nontype "permanents" "." "for" "each" "permanent" "put" "into" "a" "graveyard" "this" "way" "," "its" "controller" "creates" "a" singular_counted_token_recipe
 
 /* @sem %trigger_instructions($event_clause, $optional_destroy_graveyard_controller_tokens) */
@@ -21619,8 +21618,8 @@ spell_destroy_target_property_creation ::= program_destroy_target_property_creat
 /* @sem Instruction::[Effect{result:@next, operation:Move{objects:$affected, destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[AttachedTo($event_controller_opponent_creature_target)]}}, qualifiers:[]}}] */
 instructions_event_controller_return_attached ::= event_controller_opponent_creature_target "." "return" affected "from" "its" "owner's" "graveyard" "to" "the" "battlefield" "attached" "to" "that" "creature"
 
-/* Both payments and the callback share the option and the last payment receipt. */
-/* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:Cost{parts:[Mana($mana_symbols)]}, optional:false}}, Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[Life($number)]}, optional:false}}, Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, announcement:@announcement, body:$reflexive_callback_program})}]}}] */
+/* One combined payment and its reflexive callback share the enclosing option and payment receipt. */
+/* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[Mana($mana_symbols), Life($number)]}, optional:false}}, Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, announcement:@announcement, body:$reflexive_callback_program})}]}}] */
 instructions_may_mana_life_callback ::= "you" "may" "pay" mana_symbols "and" number "life" "." "when" "you" "do" "," reflexive_callback_program
 
 /* The historical damage source and the object whose controller may pay are the same bound object. */

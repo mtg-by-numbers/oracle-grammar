@@ -40,11 +40,79 @@
             "body": {
               "instructions": [
                 {
+                  "kind": "ForEachPlayer",
+                  "args": {
+                    "players": {
+                      "kind": "One",
+                      "args": {
+                        "kind": "EventSubject"
+                      }
+                    },
+                    "binding": 0,
+                    "starting_with": null,
+                    "in_chosen_direction": false,
+                    "body": {
+                      "instructions": [
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 0,
+                            "operation": {
+                              "kind": "ChooseObjects",
+                              "args": {
+                                "player": {
+                                  "kind": "Bound",
+                                  "args": 0
+                                },
+                                "objects": {
+                                  "kind": "Zone",
+                                  "args": {
+                                    "scope": {
+                                      "Shared": "Battlefield"
+                                    },
+                                    "kind": "Permanent",
+                                    "filter": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Creature"
+                                        },
+                                        {
+                                          "kind": "ControlledBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "Bound",
+                                              "args": 0
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "count": {
+                                  "UpTo": {
+                                    "kind": "Constant",
+                                    "args": 2
+                                  }
+                                },
+                                "constraints": []
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
-                      "kind": "SacrificeAllBut",
+                      "kind": "Sacrifice",
                       "args": {
                         "players": {
                           "kind": "One",
@@ -53,22 +121,10 @@
                           }
                         },
                         "objects": {
-                          "kind": "Zone",
-                          "args": {
-                            "scope": {
-                              "Shared": "Battlefield"
-                            },
-                            "kind": "Permanent",
-                            "filter": {
-                              "kind": "CardType",
-                              "args": "Creature"
-                            }
-                          }
+                          "kind": "Unselected",
+                          "args": 0
                         },
-                        "keep": {
-                          "kind": "Constant",
-                          "args": 2
-                        }
+                        "choose": null
                       }
                     }
                   }
@@ -239,11 +295,79 @@
             "body": {
               "instructions": [
                 {
+                  "kind": "ForEachPlayer",
+                  "args": {
+                    "players": {
+                      "kind": "One",
+                      "args": {
+                        "kind": "EventSubject"
+                      }
+                    },
+                    "binding": 0,
+                    "starting_with": null,
+                    "in_chosen_direction": false,
+                    "body": {
+                      "instructions": [
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 0,
+                            "operation": {
+                              "kind": "ChooseObjects",
+                              "args": {
+                                "player": {
+                                  "kind": "Bound",
+                                  "args": 0
+                                },
+                                "objects": {
+                                  "kind": "Zone",
+                                  "args": {
+                                    "scope": {
+                                      "Shared": "Battlefield"
+                                    },
+                                    "kind": "Permanent",
+                                    "filter": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Creature"
+                                        },
+                                        {
+                                          "kind": "ControlledBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "Bound",
+                                              "args": 0
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "count": {
+                                  "UpTo": {
+                                    "kind": "Constant",
+                                    "args": 3
+                                  }
+                                },
+                                "constraints": []
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
-                      "kind": "SacrificeAllBut",
+                      "kind": "Sacrifice",
                       "args": {
                         "players": {
                           "kind": "One",
@@ -252,22 +376,10 @@
                           }
                         },
                         "objects": {
-                          "kind": "Zone",
-                          "args": {
-                            "scope": {
-                              "Shared": "Battlefield"
-                            },
-                            "kind": "Permanent",
-                            "filter": {
-                              "kind": "CardType",
-                              "args": "Creature"
-                            }
-                          }
+                          "kind": "Unselected",
+                          "args": 0
                         },
-                        "keep": {
-                          "kind": "Constant",
-                          "args": 3
-                        }
+                        "choose": null
                       }
                     }
                   }
@@ -319,11 +431,79 @@
             "body": {
               "instructions": [
                 {
+                  "kind": "ForEachPlayer",
+                  "args": {
+                    "players": {
+                      "kind": "One",
+                      "args": {
+                        "kind": "EventSubject"
+                      }
+                    },
+                    "binding": 0,
+                    "starting_with": null,
+                    "in_chosen_direction": false,
+                    "body": {
+                      "instructions": [
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 0,
+                            "operation": {
+                              "kind": "ChooseObjects",
+                              "args": {
+                                "player": {
+                                  "kind": "Bound",
+                                  "args": 0
+                                },
+                                "objects": {
+                                  "kind": "Zone",
+                                  "args": {
+                                    "scope": {
+                                      "Shared": "Battlefield"
+                                    },
+                                    "kind": "Permanent",
+                                    "filter": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Artifact"
+                                        },
+                                        {
+                                          "kind": "ControlledBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "Bound",
+                                              "args": 0
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "count": {
+                                  "UpTo": {
+                                    "kind": "Constant",
+                                    "args": 2
+                                  }
+                                },
+                                "constraints": []
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
-                      "kind": "SacrificeAllBut",
+                      "kind": "Sacrifice",
                       "args": {
                         "players": {
                           "kind": "One",
@@ -332,22 +512,10 @@
                           }
                         },
                         "objects": {
-                          "kind": "Zone",
-                          "args": {
-                            "scope": {
-                              "Shared": "Battlefield"
-                            },
-                            "kind": "Permanent",
-                            "filter": {
-                              "kind": "CardType",
-                              "args": "Artifact"
-                            }
-                          }
+                          "kind": "Unselected",
+                          "args": 0
                         },
-                        "keep": {
-                          "kind": "Constant",
-                          "args": 2
-                        }
+                        "choose": null
                       }
                     }
                   }
@@ -428,11 +596,79 @@
             "body": {
               "instructions": [
                 {
+                  "kind": "ForEachPlayer",
+                  "args": {
+                    "players": {
+                      "kind": "One",
+                      "args": {
+                        "kind": "EventSubject"
+                      }
+                    },
+                    "binding": 0,
+                    "starting_with": null,
+                    "in_chosen_direction": false,
+                    "body": {
+                      "instructions": [
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 0,
+                            "operation": {
+                              "kind": "ChooseObjects",
+                              "args": {
+                                "player": {
+                                  "kind": "Bound",
+                                  "args": 0
+                                },
+                                "objects": {
+                                  "kind": "Zone",
+                                  "args": {
+                                    "scope": {
+                                      "Shared": "Battlefield"
+                                    },
+                                    "kind": "Permanent",
+                                    "filter": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Creature"
+                                        },
+                                        {
+                                          "kind": "ControlledBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "Bound",
+                                              "args": 0
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "count": {
+                                  "UpTo": {
+                                    "kind": "Constant",
+                                    "args": 3
+                                  }
+                                },
+                                "constraints": []
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
-                      "kind": "SacrificeAllBut",
+                      "kind": "Sacrifice",
                       "args": {
                         "players": {
                           "kind": "One",
@@ -441,22 +677,10 @@
                           }
                         },
                         "objects": {
-                          "kind": "Zone",
-                          "args": {
-                            "scope": {
-                              "Shared": "Battlefield"
-                            },
-                            "kind": "Permanent",
-                            "filter": {
-                              "kind": "CardType",
-                              "args": "Creature"
-                            }
-                          }
+                          "kind": "Unselected",
+                          "args": 0
                         },
-                        "keep": {
-                          "kind": "Constant",
-                          "args": 3
-                        }
+                        "choose": null
                       }
                     }
                   }
@@ -534,11 +758,79 @@
             "body": {
               "instructions": [
                 {
+                  "kind": "ForEachPlayer",
+                  "args": {
+                    "players": {
+                      "kind": "One",
+                      "args": {
+                        "kind": "EventSubject"
+                      }
+                    },
+                    "binding": 0,
+                    "starting_with": null,
+                    "in_chosen_direction": false,
+                    "body": {
+                      "instructions": [
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 0,
+                            "operation": {
+                              "kind": "ChooseObjects",
+                              "args": {
+                                "player": {
+                                  "kind": "Bound",
+                                  "args": 0
+                                },
+                                "objects": {
+                                  "kind": "Zone",
+                                  "args": {
+                                    "scope": {
+                                      "Shared": "Battlefield"
+                                    },
+                                    "kind": "Permanent",
+                                    "filter": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Artifact"
+                                        },
+                                        {
+                                          "kind": "ControlledBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "Bound",
+                                              "args": 0
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "count": {
+                                  "UpTo": {
+                                    "kind": "Constant",
+                                    "args": 2
+                                  }
+                                },
+                                "constraints": []
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
-                      "kind": "SacrificeAllBut",
+                      "kind": "Sacrifice",
                       "args": {
                         "players": {
                           "kind": "One",
@@ -547,22 +839,10 @@
                           }
                         },
                         "objects": {
-                          "kind": "Zone",
-                          "args": {
-                            "scope": {
-                              "Shared": "Battlefield"
-                            },
-                            "kind": "Permanent",
-                            "filter": {
-                              "kind": "CardType",
-                              "args": "Artifact"
-                            }
-                          }
+                          "kind": "Unselected",
+                          "args": 0
                         },
-                        "keep": {
-                          "kind": "Constant",
-                          "args": 2
-                        }
+                        "choose": null
                       }
                     }
                   }

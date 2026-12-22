@@ -7071,7 +7071,7 @@ triggered_entry_death_creature ::= entry_death_other_creature_clause "," program
 triggered_entry_death_creature_comparison ::= entry_death_other_creature_clause "," "if" event_creature_stat_comparison "," program_sentence
 
 /* The trailing origin qualifies both alternatives, retaining their independent filters. */
-/* @sem EventSpec::@either_event(EventSpec::Player{event:PlaysLandNotFromHand, players:$land_play_you, objects:$played_land_filter}, EventSpec::Spell{event:Cast, players:$land_play_you, spells:@and($spell_post_base, ObjectFilter::Not(ObjectFilter::Cast{from:Players{zone:Hand, players:All}}))}) */
+/* @sem EventSpec::@either_event(EventSpec::Player{event:PlaysLandNotFromHand, players:$land_play_you, objects:$played_land_filter}, EventSpec::Spell{event:Cast, players:$land_play_you, spells:@and($spell_post_base, ObjectFilter::Not(ObjectFilter::Cast{from:Players{zone:Hand, players:One(CasterOf(Candidate))}}))}) */
 event_filtered_land_or_spell_outside_hand ::= land_play_you played_land_filter "or" "cast" spell_post_base "from" "anywhere" "other" "than" "your" "hand"
 
 /* Two independently triggered abilities share one event-independent sentence. */

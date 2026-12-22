@@ -102,10 +102,12 @@
                             "kind": "Matching",
                             "args": {
                               "objects": {
-                                "kind": "Transition",
+                                "kind": "TransitionWhere",
                                 "args": {
                                   "result": 0,
-                                  "phase": "After"
+                                  "phase": "After",
+                                  "from": null,
+                                  "to": "Graveyard"
                                 }
                               },
                               "filter": {
@@ -132,7 +134,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "Sacrifice",
                               "args": {
@@ -154,78 +156,73 @@
                           }
                         },
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 2,
-                                  "operation": {
-                                    "kind": "ChooseObjects",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "objects": {
-                                        "kind": "Matching",
-                                        "args": {
-                                          "objects": {
-                                            "kind": "Transition",
-                                            "args": {
-                                              "result": 0,
-                                              "phase": "After"
-                                            }
-                                          },
-                                          "filter": {
-                                            "kind": "CardType",
-                                            "args": "Creature"
-                                          }
-                                        }
-                                      },
-                                      "count": {
-                                        "AsManyAsCan": {
-                                          "kind": "Constant",
-                                          "args": 1
-                                        }
-                                      },
-                                      "constraints": []
+                            "result": 1,
+                            "operation": {
+                              "kind": "ChooseObjects",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "objects": {
+                                  "kind": "Matching",
+                                  "args": {
+                                    "objects": {
+                                      "kind": "TransitionWhere",
+                                      "args": {
+                                        "result": 0,
+                                        "phase": "After",
+                                        "from": null,
+                                        "to": "Graveyard"
+                                      }
+                                    },
+                                    "filter": {
+                                      "kind": "CardType",
+                                      "args": "Creature"
                                     }
                                   }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 3,
-                                  "operation": {
-                                    "kind": "Move",
-                                    "args": {
-                                      "objects": {
-                                        "kind": "Selected",
-                                        "args": 2
-                                      },
-                                      "destination": {
-                                        "Battlefield": {
-                                          "controller": {
-                                            "Player": {
-                                              "kind": "AbilityController"
-                                            }
-                                          },
-                                          "arrival": {
-                                            "controller": null,
-                                            "tapped": false,
-                                            "counters": [],
-                                            "states": []
-                                          }
-                                        }
-                                      },
-                                      "qualifiers": []
-                                    }
+                                },
+                                "count": {
+                                  "AsManyAsCan": {
+                                    "kind": "Constant",
+                                    "args": 1
                                   }
-                                }
+                                },
+                                "constraints": []
                               }
-                            ]
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "Move",
+                              "args": {
+                                "objects": {
+                                  "kind": "Selected",
+                                  "args": 1
+                                },
+                                "destination": {
+                                  "Battlefield": {
+                                    "controller": {
+                                      "Player": {
+                                        "kind": "AbilityController"
+                                      }
+                                    },
+                                    "arrival": {
+                                      "controller": null,
+                                      "tapped": false,
+                                      "counters": [],
+                                      "states": []
+                                    }
+                                  }
+                                },
+                                "qualifiers": []
+                              }
+                            }
                           }
                         }
                       ]
@@ -344,10 +341,12 @@
                             "kind": "Matching",
                             "args": {
                               "objects": {
-                                "kind": "Transition",
+                                "kind": "TransitionWhere",
                                 "args": {
                                   "result": 0,
-                                  "phase": "After"
+                                  "phase": "After",
+                                  "from": null,
+                                  "to": "Graveyard"
                                 }
                               },
                               "filter": {
@@ -374,7 +373,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "Sacrifice",
                               "args": {
@@ -396,78 +395,73 @@
                           }
                         },
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 2,
-                                  "operation": {
-                                    "kind": "ChooseObjects",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "objects": {
-                                        "kind": "Matching",
-                                        "args": {
-                                          "objects": {
-                                            "kind": "Transition",
-                                            "args": {
-                                              "result": 0,
-                                              "phase": "After"
-                                            }
-                                          },
-                                          "filter": {
-                                            "kind": "CardType",
-                                            "args": "Creature"
-                                          }
-                                        }
-                                      },
-                                      "count": {
-                                        "AsManyAsCan": {
-                                          "kind": "Constant",
-                                          "args": 1
-                                        }
-                                      },
-                                      "constraints": []
+                            "result": 1,
+                            "operation": {
+                              "kind": "ChooseObjects",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "objects": {
+                                  "kind": "Matching",
+                                  "args": {
+                                    "objects": {
+                                      "kind": "TransitionWhere",
+                                      "args": {
+                                        "result": 0,
+                                        "phase": "After",
+                                        "from": null,
+                                        "to": "Graveyard"
+                                      }
+                                    },
+                                    "filter": {
+                                      "kind": "CardType",
+                                      "args": "Creature"
                                     }
                                   }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 3,
-                                  "operation": {
-                                    "kind": "Move",
-                                    "args": {
-                                      "objects": {
-                                        "kind": "Selected",
-                                        "args": 2
-                                      },
-                                      "destination": {
-                                        "Battlefield": {
-                                          "controller": {
-                                            "Player": {
-                                              "kind": "AbilityController"
-                                            }
-                                          },
-                                          "arrival": {
-                                            "controller": null,
-                                            "tapped": false,
-                                            "counters": [],
-                                            "states": []
-                                          }
-                                        }
-                                      },
-                                      "qualifiers": []
-                                    }
+                                },
+                                "count": {
+                                  "AsManyAsCan": {
+                                    "kind": "Constant",
+                                    "args": 1
                                   }
-                                }
+                                },
+                                "constraints": []
                               }
-                            ]
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "Move",
+                              "args": {
+                                "objects": {
+                                  "kind": "Selected",
+                                  "args": 1
+                                },
+                                "destination": {
+                                  "Battlefield": {
+                                    "controller": {
+                                      "Player": {
+                                        "kind": "AbilityController"
+                                      }
+                                    },
+                                    "arrival": {
+                                      "controller": null,
+                                      "tapped": false,
+                                      "counters": [],
+                                      "states": []
+                                    }
+                                  }
+                                },
+                                "qualifiers": []
+                              }
+                            }
                           }
                         }
                       ]
@@ -585,10 +579,12 @@
                             "kind": "Matching",
                             "args": {
                               "objects": {
-                                "kind": "Transition",
+                                "kind": "TransitionWhere",
                                 "args": {
                                   "result": 0,
-                                  "phase": "After"
+                                  "phase": "After",
+                                  "from": null,
+                                  "to": "Graveyard"
                                 }
                               },
                               "filter": {
@@ -615,7 +611,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "Sacrifice",
                               "args": {
@@ -637,78 +633,73 @@
                           }
                         },
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 2,
-                                  "operation": {
-                                    "kind": "ChooseObjects",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "objects": {
-                                        "kind": "Matching",
-                                        "args": {
-                                          "objects": {
-                                            "kind": "Transition",
-                                            "args": {
-                                              "result": 0,
-                                              "phase": "After"
-                                            }
-                                          },
-                                          "filter": {
-                                            "kind": "CardType",
-                                            "args": "Creature"
-                                          }
-                                        }
-                                      },
-                                      "count": {
-                                        "AsManyAsCan": {
-                                          "kind": "Constant",
-                                          "args": 1
-                                        }
-                                      },
-                                      "constraints": []
+                            "result": 1,
+                            "operation": {
+                              "kind": "ChooseObjects",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "objects": {
+                                  "kind": "Matching",
+                                  "args": {
+                                    "objects": {
+                                      "kind": "TransitionWhere",
+                                      "args": {
+                                        "result": 0,
+                                        "phase": "After",
+                                        "from": null,
+                                        "to": "Graveyard"
+                                      }
+                                    },
+                                    "filter": {
+                                      "kind": "CardType",
+                                      "args": "Creature"
                                     }
                                   }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 3,
-                                  "operation": {
-                                    "kind": "Move",
-                                    "args": {
-                                      "objects": {
-                                        "kind": "Selected",
-                                        "args": 2
-                                      },
-                                      "destination": {
-                                        "Battlefield": {
-                                          "controller": {
-                                            "Player": {
-                                              "kind": "AbilityController"
-                                            }
-                                          },
-                                          "arrival": {
-                                            "controller": null,
-                                            "tapped": false,
-                                            "counters": [],
-                                            "states": []
-                                          }
-                                        }
-                                      },
-                                      "qualifiers": []
-                                    }
+                                },
+                                "count": {
+                                  "AsManyAsCan": {
+                                    "kind": "Constant",
+                                    "args": 1
                                   }
-                                }
+                                },
+                                "constraints": []
                               }
-                            ]
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "Move",
+                              "args": {
+                                "objects": {
+                                  "kind": "Selected",
+                                  "args": 1
+                                },
+                                "destination": {
+                                  "Battlefield": {
+                                    "controller": {
+                                      "Player": {
+                                        "kind": "AbilityController"
+                                      }
+                                    },
+                                    "arrival": {
+                                      "controller": null,
+                                      "tapped": false,
+                                      "counters": [],
+                                      "states": []
+                                    }
+                                  }
+                                },
+                                "qualifiers": []
+                              }
+                            }
                           }
                         }
                       ]
@@ -847,10 +838,12 @@
                             "kind": "Matching",
                             "args": {
                               "objects": {
-                                "kind": "Transition",
+                                "kind": "TransitionWhere",
                                 "args": {
                                   "result": 0,
-                                  "phase": "After"
+                                  "phase": "After",
+                                  "from": null,
+                                  "to": "Graveyard"
                                 }
                               },
                               "filter": {
@@ -877,7 +870,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "Sacrifice",
                               "args": {
@@ -899,78 +892,73 @@
                           }
                         },
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 2,
-                                  "operation": {
-                                    "kind": "ChooseObjects",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "objects": {
-                                        "kind": "Matching",
-                                        "args": {
-                                          "objects": {
-                                            "kind": "Transition",
-                                            "args": {
-                                              "result": 0,
-                                              "phase": "After"
-                                            }
-                                          },
-                                          "filter": {
-                                            "kind": "CardType",
-                                            "args": "Creature"
-                                          }
-                                        }
-                                      },
-                                      "count": {
-                                        "AsManyAsCan": {
-                                          "kind": "Constant",
-                                          "args": 1
-                                        }
-                                      },
-                                      "constraints": []
+                            "result": 1,
+                            "operation": {
+                              "kind": "ChooseObjects",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "objects": {
+                                  "kind": "Matching",
+                                  "args": {
+                                    "objects": {
+                                      "kind": "TransitionWhere",
+                                      "args": {
+                                        "result": 0,
+                                        "phase": "After",
+                                        "from": null,
+                                        "to": "Graveyard"
+                                      }
+                                    },
+                                    "filter": {
+                                      "kind": "CardType",
+                                      "args": "Creature"
                                     }
                                   }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 3,
-                                  "operation": {
-                                    "kind": "Move",
-                                    "args": {
-                                      "objects": {
-                                        "kind": "Selected",
-                                        "args": 2
-                                      },
-                                      "destination": {
-                                        "Battlefield": {
-                                          "controller": {
-                                            "Player": {
-                                              "kind": "AbilityController"
-                                            }
-                                          },
-                                          "arrival": {
-                                            "controller": null,
-                                            "tapped": false,
-                                            "counters": [],
-                                            "states": []
-                                          }
-                                        }
-                                      },
-                                      "qualifiers": []
-                                    }
+                                },
+                                "count": {
+                                  "AsManyAsCan": {
+                                    "kind": "Constant",
+                                    "args": 1
                                   }
-                                }
+                                },
+                                "constraints": []
                               }
-                            ]
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "Move",
+                              "args": {
+                                "objects": {
+                                  "kind": "Selected",
+                                  "args": 1
+                                },
+                                "destination": {
+                                  "Battlefield": {
+                                    "controller": {
+                                      "Player": {
+                                        "kind": "AbilityController"
+                                      }
+                                    },
+                                    "arrival": {
+                                      "controller": null,
+                                      "tapped": false,
+                                      "counters": [],
+                                      "states": []
+                                    }
+                                  }
+                                },
+                                "qualifiers": []
+                              }
+                            }
                           }
                         }
                       ]
@@ -1107,10 +1095,12 @@
                             "kind": "Matching",
                             "args": {
                               "objects": {
-                                "kind": "Transition",
+                                "kind": "TransitionWhere",
                                 "args": {
                                   "result": 0,
-                                  "phase": "After"
+                                  "phase": "After",
+                                  "from": null,
+                                  "to": "Graveyard"
                                 }
                               },
                               "filter": {
@@ -1137,7 +1127,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "Sacrifice",
                               "args": {
@@ -1159,78 +1149,73 @@
                           }
                         },
                         {
-                          "kind": "Group",
+                          "kind": "Effect",
                           "args": {
-                            "instructions": [
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 2,
-                                  "operation": {
-                                    "kind": "ChooseObjects",
-                                    "args": {
-                                      "player": {
-                                        "kind": "AbilityController"
-                                      },
-                                      "objects": {
-                                        "kind": "Matching",
-                                        "args": {
-                                          "objects": {
-                                            "kind": "Transition",
-                                            "args": {
-                                              "result": 0,
-                                              "phase": "After"
-                                            }
-                                          },
-                                          "filter": {
-                                            "kind": "CardType",
-                                            "args": "Creature"
-                                          }
-                                        }
-                                      },
-                                      "count": {
-                                        "AsManyAsCan": {
-                                          "kind": "Constant",
-                                          "args": 1
-                                        }
-                                      },
-                                      "constraints": []
+                            "result": 1,
+                            "operation": {
+                              "kind": "ChooseObjects",
+                              "args": {
+                                "player": {
+                                  "kind": "AbilityController"
+                                },
+                                "objects": {
+                                  "kind": "Matching",
+                                  "args": {
+                                    "objects": {
+                                      "kind": "TransitionWhere",
+                                      "args": {
+                                        "result": 0,
+                                        "phase": "After",
+                                        "from": null,
+                                        "to": "Graveyard"
+                                      }
+                                    },
+                                    "filter": {
+                                      "kind": "CardType",
+                                      "args": "Creature"
                                     }
                                   }
-                                }
-                              },
-                              {
-                                "kind": "Effect",
-                                "args": {
-                                  "result": 3,
-                                  "operation": {
-                                    "kind": "Move",
-                                    "args": {
-                                      "objects": {
-                                        "kind": "Selected",
-                                        "args": 2
-                                      },
-                                      "destination": {
-                                        "Battlefield": {
-                                          "controller": {
-                                            "Player": {
-                                              "kind": "AbilityController"
-                                            }
-                                          },
-                                          "arrival": {
-                                            "controller": null,
-                                            "tapped": false,
-                                            "counters": [],
-                                            "states": []
-                                          }
-                                        }
-                                      },
-                                      "qualifiers": []
-                                    }
+                                },
+                                "count": {
+                                  "AsManyAsCan": {
+                                    "kind": "Constant",
+                                    "args": 1
                                   }
-                                }
+                                },
+                                "constraints": []
                               }
-                            ]
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "Move",
+                              "args": {
+                                "objects": {
+                                  "kind": "Selected",
+                                  "args": 1
+                                },
+                                "destination": {
+                                  "Battlefield": {
+                                    "controller": {
+                                      "Player": {
+                                        "kind": "AbilityController"
+                                      }
+                                    },
+                                    "arrival": {
+                                      "controller": null,
+                                      "tapped": false,
+                                      "counters": [],
+                                      "states": []
+                                    }
+                                  }
+                                },
+                                "qualifiers": []
+                              }
+                            }
                           }
                         }
                       ]

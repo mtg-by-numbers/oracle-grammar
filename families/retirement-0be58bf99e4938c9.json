@@ -465,7 +465,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "CreateContinuousEffect",
                       "args": {
@@ -484,36 +484,34 @@
                           {
                             "kind": "PlayerRule",
                             "args": {
-                              "PlayPermissionWith": {
-                                "permission": {
-                                  "PlayPermission": {
-                                    "cards": {
-                                      "kind": "Zone",
-                                      "args": {
-                                        "scope": {
-                                          "Players": {
-                                            "zone": "Graveyard",
-                                            "players": {
-                                              "kind": "One",
-                                              "args": {
-                                                "kind": "AbilityController"
-                                              }
-                                            }
+                              "PlayPermission": {
+                                "cards": {
+                                  "kind": "Zone",
+                                  "args": {
+                                    "scope": {
+                                      "Players": {
+                                        "zone": "Graveyard",
+                                        "players": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "AbilityController"
                                           }
-                                        },
-                                        "kind": "Card",
-                                        "filter": {
-                                          "kind": "Any"
                                         }
                                       }
                                     },
-                                    "from": "Graveyard",
-                                    "action": "CastSpell",
+                                    "kind": "Card",
                                     "filter": {
-                                      "kind": "CardType",
-                                      "args": "Creature"
+                                      "kind": "Any"
                                     }
                                   }
+                                },
+                                "origins": [
+                                  "Graveyard"
+                                ],
+                                "action": "CastSpell",
+                                "filter": {
+                                  "kind": "CardType",
+                                  "args": "Creature"
                                 },
                                 "terms": {
                                   "limit": {
@@ -528,8 +526,11 @@
                                   "flash": false,
                                   "may_look": false,
                                   "then": null,
-                                  "face_down": null
-                                }
+                                  "face_down": null,
+                                  "cast_filter": null
+                                },
+                                "cast_effects": null,
+                                "counter_payment": null
                               }
                             }
                           }
@@ -548,16 +549,14 @@
           "kind": "Triggered",
           "args": {
             "event": {
-              "ZoneChange": {
+              "Player": {
+                "event": "EntersUnderControl",
+                "players": {
+                  "kind": "All"
+                },
                 "objects": {
                   "kind": "AllOf",
                   "args": [
-                    {
-                      "kind": "Not",
-                      "args": {
-                        "kind": "Token"
-                      }
-                    },
                     {
                       "kind": "CardType",
                       "args": "Creature"
@@ -570,11 +569,15 @@
                           "kind": "AbilityController"
                         }
                       }
+                    },
+                    {
+                      "kind": "Not",
+                      "args": {
+                        "kind": "Token"
+                      }
                     }
                   ]
-                },
-                "from": null,
-                "to": "Battlefield"
+                }
               }
             },
             "intervening_if": {
@@ -588,12 +591,20 @@
                   "args": {
                     "kind": "Cast",
                     "args": {
-                      "by": null,
+                      "by": {
+                        "kind": "One",
+                        "args": {
+                          "kind": "AbilityController"
+                        }
+                      },
                       "from": {
                         "Players": {
                           "zone": "Hand",
                           "players": {
-                            "kind": "All"
+                            "kind": "One",
+                            "args": {
+                              "kind": "AbilityController"
+                            }
                           }
                         }
                       }
@@ -615,7 +626,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "CreateContinuousEffect",
                       "args": {
@@ -730,7 +741,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "CreateContinuousEffect",
                       "args": {
@@ -749,36 +760,34 @@
                           {
                             "kind": "PlayerRule",
                             "args": {
-                              "PlayPermissionWith": {
-                                "permission": {
-                                  "PlayPermission": {
-                                    "cards": {
-                                      "kind": "Zone",
-                                      "args": {
-                                        "scope": {
-                                          "Players": {
-                                            "zone": "Graveyard",
-                                            "players": {
-                                              "kind": "One",
-                                              "args": {
-                                                "kind": "AbilityController"
-                                              }
-                                            }
+                              "PlayPermission": {
+                                "cards": {
+                                  "kind": "Zone",
+                                  "args": {
+                                    "scope": {
+                                      "Players": {
+                                        "zone": "Graveyard",
+                                        "players": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "AbilityController"
                                           }
-                                        },
-                                        "kind": "Card",
-                                        "filter": {
-                                          "kind": "Any"
                                         }
                                       }
                                     },
-                                    "from": "Graveyard",
-                                    "action": "CastSpell",
+                                    "kind": "Card",
                                     "filter": {
-                                      "kind": "CardType",
-                                      "args": "Battle"
+                                      "kind": "Any"
                                     }
                                   }
+                                },
+                                "origins": [
+                                  "Graveyard"
+                                ],
+                                "action": "CastSpell",
+                                "filter": {
+                                  "kind": "CardType",
+                                  "args": "Battle"
                                 },
                                 "terms": {
                                   "limit": {
@@ -793,8 +802,11 @@
                                   "flash": false,
                                   "may_look": false,
                                   "then": null,
-                                  "face_down": null
-                                }
+                                  "face_down": null,
+                                  "cast_filter": null
+                                },
+                                "cast_effects": null,
+                                "counter_payment": null
                               }
                             }
                           }
@@ -813,16 +825,14 @@
           "kind": "Triggered",
           "args": {
             "event": {
-              "ZoneChange": {
+              "Player": {
+                "event": "EntersUnderControl",
+                "players": {
+                  "kind": "All"
+                },
                 "objects": {
                   "kind": "AllOf",
                   "args": [
-                    {
-                      "kind": "Not",
-                      "args": {
-                        "kind": "Token"
-                      }
-                    },
                     {
                       "kind": "CardType",
                       "args": "Creature"
@@ -835,11 +845,15 @@
                           "kind": "AbilityController"
                         }
                       }
+                    },
+                    {
+                      "kind": "Not",
+                      "args": {
+                        "kind": "Token"
+                      }
                     }
                   ]
-                },
-                "from": null,
-                "to": "Battlefield"
+                }
               }
             },
             "intervening_if": {
@@ -853,12 +867,20 @@
                   "args": {
                     "kind": "Cast",
                     "args": {
-                      "by": null,
+                      "by": {
+                        "kind": "One",
+                        "args": {
+                          "kind": "AbilityController"
+                        }
+                      },
                       "from": {
                         "Players": {
                           "zone": "Hand",
                           "players": {
-                            "kind": "All"
+                            "kind": "One",
+                            "args": {
+                              "kind": "AbilityController"
+                            }
                           }
                         }
                       }
@@ -880,7 +902,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "CreateContinuousEffect",
                       "args": {

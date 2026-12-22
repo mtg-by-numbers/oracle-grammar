@@ -655,3 +655,364 @@ fn leading_and_departure_exiled_this_way_counts_keep_exile_zone() {
     assert_eq!(delayed_counts.len(), 1, "{dragonhawk}");
     assert_eq!(delayed_counts[0]["args"]["zone"], "Exile");
 }
+
+#[test]
+fn graveyard_this_way_receipts_filter_graveyard_arrivals() {
+    for (name, type_line, mana_cost, text) in [
+        (
+            "Coerced Confession",
+            "Sorcery",
+            "{4}{U/B}",
+            "Target player mills four cards. You draw a card for each creature card put into their graveyard this way.",
+        ),
+        (
+            "Patient Rebuilding",
+            "Enchantment",
+            "{3}{U}{U}",
+            "At the beginning of your upkeep, target opponent mills three cards, then you draw a card for each land card put into their graveyard this way.",
+        ),
+        (
+            "Liliana's Indignation",
+            "Sorcery",
+            "{X}{B}",
+            "Mill X cards. Target player loses 2 life for each creature card put into your graveyard this way.",
+        ),
+        (
+            "Come Back Wrong",
+            "Sorcery",
+            "{2}{B}",
+            "Destroy target creature. If a creature card is put into a graveyard this way, return it to the battlefield under your control. Sacrifice it at the beginning of your next end step.",
+        ),
+        (
+            "Dread Summons",
+            "Sorcery",
+            "{X}{B}{B}",
+            "Each player mills X cards. For each creature card put into a graveyard this way, you create a tapped 2/2 black Zombie creature token.",
+        ),
+        (
+            "Stitcher Geralf",
+            "Legendary Creature — Human Wizard",
+            "{3}{U}{U}",
+            "{2}{U}, {T}: Each player mills three cards. Exile up to two creature cards put into graveyards this way. Create an X/X blue Zombie creature token, where X is the total power of the cards exiled this way.",
+        ),
+        (
+            "Song of Blood",
+            "Sorcery",
+            "{1}{R}",
+            "Mill four cards. Whenever a creature attacks this turn, it gets +1/+0 until end of turn for each creature card put into your graveyard this way.",
+        ),
+        (
+            "Helm of Obedience",
+            "Artifact",
+            "{4}",
+            "{X}, {T}: Target opponent mills a card, then repeats this process until a creature card or X cards have been put into their graveyard this way, whichever comes first. If one or more creature cards were put into that graveyard this way, sacrifice this artifact and put one of them onto the battlefield under your control. X can't be 0.",
+        ),
+        (
+            "Discerning Taste",
+            "Sorcery",
+            "{2}{B}",
+            "Look at the top four cards of your library. Put one of them into your hand and the rest into your graveyard. You gain life equal to the greatest power among creature cards put into your graveyard this way.",
+        ),
+    ] {
+        let abilities = read(name, type_line, mana_cost, text);
+        let transitions = found(&abilities, "TransitionWhere");
+        assert!(!transitions.is_empty(), "{name}: {abilities}");
+        assert!(
+            transitions
+                .iter()
+                .all(|t| t["phase"] == "After" && t["to"] == "Graveyard"),
+            "{name}: {transitions:?}"
+        );
+    }
+    for (name, type_line, mana_cost, text) in [
+        (
+            "Terastodon",
+            "Creature — Elephant",
+            "{6}{G}{G}",
+            "When this creature enters, you may destroy up to three target noncreature permanents. For each permanent put into a graveyard this way, its controller creates a 3/3 green Elephant creature token.",
+        ),
+        (
+            "Builder's Bane",
+            "Sorcery",
+            "{X}{X}{R}",
+            "Destroy X target artifacts. Builder's Bane deals damage to each player equal to the number of artifacts they controlled that were put into a graveyard this way.",
+        ),
+    ] {
+        let abilities = read(name, type_line, mana_cost, text);
+        let transitions = found(&abilities, "TransitionWhere");
+        assert_eq!(transitions.len(), 1, "{name}: {abilities}");
+        assert_eq!(transitions[0]["phase"], "Before", "{name}");
+        assert_eq!(transitions[0]["from"], "Battlefield", "{name}");
+        assert_eq!(transitions[0]["to"], "Graveyard", "{name}");
+    }
+    let mill_control = read(
+        "Mill control",
+        "Sorcery",
+        "{1}{B}",
+        "Mill four cards. You gain 1 life for each creature card milled this way.",
+    );
+    assert!(found(&mill_control, "TransitionWhere").is_empty());
+    assert_eq!(found(&mill_control, "Transition").len(), 1);
+}
+
+#[test]
+fn negative_and_outside_hand_casts_restrict_to_caster_hand() {
+    let controller = node!({"kind": "One", "args": {"kind": "AbilityController"}});
+    let caster =
+        node!({"kind": "One", "args": {"kind": "CasterOf", "args": {"kind": "Candidate"}}});
+    for (name, type_line, mana_cost, text) in [
+        (
+            "Phage the Untouchable",
+            "Legendary Creature — Avatar Minion",
+            "{3}{B}{B}{B}{B}",
+            "When Phage enters, if you didn't cast it from your hand, you lose the game.",
+        ),
+        (
+            "Epochrasite",
+            "Artifact Creature — Construct",
+            "{2}",
+            "This creature enters with three +1/+1 counters on it if you didn't cast it from your hand.",
+        ),
+        (
+            "Chainer, Nightmare Adept",
+            "Legendary Creature — Human Minion",
+            "{2}{B}{R}",
+            "Whenever a nontoken creature you control enters, if you didn't cast it from your hand, it gains haste until your next turn.",
+        ),
+        (
+            "Iname as One",
+            "Legendary Creature — Spirit",
+            "{8}{B}{B}{G}{G}",
+            "When Iname as One enters, if you cast it from your hand, you may search your library for a Spirit permanent card, put it onto the battlefield, then shuffle.",
+        ),
+    ] {
+        let abilities = read(name, type_line, mana_cost, text);
+        let casts: Vec<_> = found(&abilities, "Cast")
+            .into_iter()
+            .filter(|cast| cast.is_object() && !cast["from"].is_null())
+            .collect();
+        assert_eq!(casts.len(), 1, "{name}: {abilities}");
+        assert_eq!(casts[0]["by"], controller, "{name}: {}", casts[0]);
+        assert_eq!(
+            casts[0]["from"]["Players"]["players"], controller,
+            "{name}: {}",
+            casts[0]
+        );
+    }
+    for (name, type_line, mana_cost, text) in [
+        (
+            "Shadow of the Goblin",
+            "Enchantment",
+            "{1}{R}",
+            "Whenever you play a land or cast a spell from anywhere other than your hand, this enchantment deals 1 damage to each opponent.",
+        ),
+        (
+            "Spider-Man 2099",
+            "Legendary Creature — Spider Human Hero",
+            "{U}{R}",
+            "At the beginning of your end step, if you've played a land or cast a spell this turn from anywhere other than your hand, Spider-Man 2099 deals damage equal to his power to any target.",
+        ),
+        (
+            "Origin control",
+            "Enchantment",
+            "{2}{U}",
+            "Whenever you cast a spell from anywhere other than your hand, draw a card.",
+        ),
+    ] {
+        let abilities = read(name, type_line, mana_cost, text);
+        let casts: Vec<_> = found(&abilities, "Cast")
+            .into_iter()
+            .filter(|cast| cast.is_object() && !cast["from"].is_null())
+            .collect();
+        assert_eq!(casts.len(), 1, "{name}: {abilities}");
+        assert!(casts[0]["by"].is_null(), "{name}: {}", casts[0]);
+        assert_eq!(
+            casts[0]["from"]["Players"]["players"], caster,
+            "{name}: {}",
+            casts[0]
+        );
+    }
+}
+
+#[test]
+fn two_chosen_graveyard_returns_share_one_joint_move() {
+    for (name, text, count_key, optionals) in [
+        (
+            "Sudden Reclamation",
+            "Mill four cards, then return a creature card and a land card from your graveyard to your hand.",
+            "AsManyAsCan",
+            0,
+        ),
+        (
+            "Druidic Ritual",
+            "You may mill three cards. Then return up to one creature card and up to one land card from your graveyard to your hand.",
+            "UpTo",
+            1,
+        ),
+    ] {
+        let abilities = read(name, "Sorcery", "{2}{G}", text);
+        let choices = found(&abilities, "ChooseObjects");
+        assert_eq!(choices.len(), 2, "{name}: {abilities}");
+        assert_eq!(choices[0]["count"][count_key]["args"], 1, "{name}");
+        assert_eq!(choices[1]["count"][count_key]["args"], 1, "{name}");
+        assert_eq!(
+            found(&choices[1]["objects"]["args"]["filter"], "Selected"),
+            vec![&node!(0)],
+            "{name}: second choice must exclude first selection"
+        );
+        let moves = found(&abilities, "Move");
+        assert_eq!(moves.len(), 1, "{name}: {abilities}");
+        assert_eq!(
+            moves[0]["objects"],
+            node!({"kind": "Union", "args": [{"kind": "Selected", "args": 0}, {"kind": "Selected", "args": 1}]}),
+            "{name}"
+        );
+        assert_eq!(found(&abilities, "Optional").len(), optionals, "{name}");
+    }
+    let retrieve = read(
+        "Retrieve",
+        "Sorcery",
+        "{2}{G}",
+        "Return up to one target creature card and up to one target noncreature permanent card from your graveyard to your hand. Exile Retrieve.",
+    );
+    assert_eq!(found(&retrieve, "Move").len(), 2);
+    let collapse = read(
+        "Structural Collapse",
+        "Sorcery",
+        "{5}{R}",
+        "Target player sacrifices an artifact and a land of their choice. Structural Collapse deals 2 damage to that player.",
+    );
+    assert_eq!(found(&collapse, "Together").len(), 1);
+}
+
+#[test]
+fn up_to_hand_and_sacrifice_keep_use_up_to_counts() {
+    let up_to_two = node!({"UpTo": {"kind": "Constant", "args": 2}});
+    let as_many_two = node!({"AsManyAsCan": {"kind": "Constant", "args": 2}});
+    let up_to_one = node!({"UpTo": {"kind": "Constant", "args": 1}});
+    for (name, type_line, mana_cost, text, expected) in [
+        (
+            "The Mana Rig",
+            "Legendary Artifact",
+            "{3}",
+            "{X}{X}{X}, {T}: Look at the top X cards of your library. Put up to two of them into your hand and the rest on the bottom of your library in a random order.",
+            &up_to_two,
+        ),
+        (
+            "Thassa's Intervention",
+            "Instant",
+            "{X}{U}{U}",
+            "Choose one —\n• Look at the top X cards of your library. Put up to two of them into your hand and the rest on the bottom of your library in a random order.\n• Counter target spell unless its controller pays twice {X}.",
+            &up_to_two,
+        ),
+        (
+            "Thassa's Intervention mode",
+            "Instant",
+            "{X}{U}{U}",
+            "Look at the top X cards of your library. Put up to two of them into your hand and the rest on the bottom of your library in a random order.",
+            &up_to_two,
+        ),
+        (
+            "Thassa's Oracle",
+            "Creature — Merfolk Wizard",
+            "{U}{U}",
+            "When this creature enters, look at the top X cards of your library, where X is your devotion to blue. Put up to one of them on top of your library and the rest on the bottom of your library in a random order.",
+            &up_to_one,
+        ),
+        (
+            "Dig Through Time",
+            "Instant",
+            "{6}{U}{U}",
+            "Look at the top seven cards of your library. Put two of them into your hand and the rest on the bottom of your library in any order.",
+            &as_many_two,
+        ),
+    ] {
+        let abilities = read(name, type_line, mana_cost, text);
+        let choices = found(&abilities, "ChooseObjects");
+        assert_eq!(choices.len(), 1, "{name}: {abilities}");
+        assert_eq!(&choices[0]["count"], expected, "{name}: {}", choices[0]);
+    }
+    for (name, type_line, mana_cost, text) in [
+        (
+            "Archfiend of Depravity",
+            "Creature — Demon",
+            "{3}{B}{B}",
+            "Flying\nAt the beginning of each opponent's end step, that player chooses up to two creatures they control, then sacrifices the rest.",
+        ),
+        (
+            "Covetous Elegy",
+            "Sorcery",
+            "{4}{W}{B}",
+            "Each player chooses up to two creatures they control, then sacrifices the rest. Then you create a tapped Treasure token for each creature your opponents control.",
+        ),
+    ] {
+        let abilities = read(name, type_line, mana_cost, text);
+        assert!(found(&abilities, "SacrificeAllBut").is_empty(), "{name}");
+        let choices = found(&abilities, "ChooseObjects");
+        assert_eq!(choices.len(), 1, "{name}: {abilities}");
+        assert_eq!(choices[0]["count"], up_to_two, "{name}");
+        assert_eq!(found(&abilities, "Unselected"), vec![&node!(0)], "{name}");
+    }
+    let firebombers = read(
+        "Keldon Firebombers",
+        "Creature — Human Soldier",
+        "{3}{R}{R}",
+        "When this creature enters, each player sacrifices all lands they control except for three.",
+    );
+    assert_eq!(found(&firebombers, "SacrificeAllBut").len(), 1);
+    let razia = read(
+        "Razia's Purification",
+        "Sorcery",
+        "{4}{R}{W}",
+        "Each player chooses three permanents they control, then sacrifices the rest.",
+    );
+    assert_eq!(
+        found(&razia, "ChooseObjects")[0]["count"],
+        node!({"AsManyAsCan": {"kind": "Constant", "args": 3}})
+    );
+}
+
+#[test]
+fn mana_and_life_payments_keep_one_combined_cost() {
+    for (name, type_line, mana_cost, text, expected_parts) in [
+        (
+            "Purgatory",
+            "Enchantment",
+            "{2}{W}{B}",
+            "At the beginning of your upkeep, you may pay {4} and 2 life. If you do, return a card exiled with this enchantment to the battlefield.",
+            vec!["Mana", "Life"],
+        ),
+        (
+            "Zoraline, Cosmos Caller",
+            "Legendary Creature — Bat Cleric",
+            "{1}{W}{B}",
+            "Whenever Zoraline enters or attacks, you may pay {W}{B} and 2 life. When you do, return target nonland permanent card with mana value 3 or less from your graveyard to the battlefield with a finality counter on it.",
+            vec!["Mana", "Life"],
+        ),
+        (
+            "Miara, Thorn of the Glade",
+            "Legendary Creature — Elf Scout",
+            "{1}{B}",
+            "Whenever Miara or another Elf you control dies, you may pay {1} and 1 life. If you do, draw a card.",
+            vec!["Mana", "Life"],
+        ),
+        (
+            "Emberwilde Djinn",
+            "Creature — Djinn",
+            "{2}{R}{R}",
+            "At the beginning of each player's upkeep, that player may pay {R}{R} or 2 life. If the player does, they gain control of this creature.",
+            vec!["Choice"],
+        ),
+    ] {
+        let abilities = read(name, type_line, mana_cost, text);
+        let payments = found(&abilities, "PayCost");
+        assert_eq!(payments.len(), 1, "{name}: {abilities}");
+        let parts: Vec<_> = payments[0]["cost"]["parts"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|part| part.as_object().unwrap().keys().next().unwrap().as_str())
+            .collect();
+        assert_eq!(parts, expected_parts, "{name}: {}", payments[0]);
+    }
+}
