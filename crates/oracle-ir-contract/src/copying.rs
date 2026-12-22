@@ -52,7 +52,11 @@ fn word<T: FromTree>(operand: &Operand, family: &str) -> Result<T> {
     crate::value::from_value(node!(form)).map_err(|e| e.to_string())
 }
 fn words<T: FromTree>(operands: &[Operand], family: &str) -> Result<Vec<T>> {
-    operands.iter().map(|o| word(o, family)).collect()
+    let mut out = Vec::with_capacity(operands.len());
+    for operand in operands {
+        out.push(word(operand, family)?);
+    }
+    Ok(out)
 }
 fn child(path: &str, i: usize) -> String {
     format!("{path}/args/operands/{i}")
@@ -155,19 +159,18 @@ impl Conversion {
             return Err("ability pattern requires CheckHasable source vocabulary".into());
         }
         Ok(match (form, args) {
-            ("And", list) => AbilityPattern::All(
-                list.iter()
-                    .enumerate()
-                    .map(|(i, o)| {
-                        self.pattern(
-                            o,
-                            &child(source, i),
-                            &format!("{target}/args/{i}"),
-                            depth + 1,
-                        )
-                    })
-                    .collect::<Result<_>>()?,
-            ),
+            ("And", list) => {
+                let mut patterns = Vec::with_capacity(list.len());
+                for (i, o) in list.iter().enumerate() {
+                    patterns.push(self.pattern(
+                        o,
+                        &child(source, i),
+                        &format!("{target}/args/{i}"),
+                        depth + 1,
+                    )?);
+                }
+                AbilityPattern::All(patterns)
+            }
             ("ThisAbility", []) => AbilityPattern::Current,
             ("OtherThanThisAbility", []) => AbilityPattern::OtherThanCurrent,
             ("StickerAbility", []) => AbilityPattern::Sticker,
@@ -336,21 +339,20 @@ impl Conversion {
                 &format!("{at}/args"),
             )?),
             ("HasNoManaCost", []) => CopyException::RemoveManaCost,
-            ("AddAbility", list) => CopyException::AddAbilities(
-                list.iter()
-                    .enumerate()
-                    .map(|(i, o)| {
-                        let Operand::Ability(a) = o else {
-                            return Err("copy-granted rule is not a typed ability".into());
-                        };
-                        self.keep(
-                            format!("{}/args", child(source, i)),
-                            format!("{at}/args/{i}"),
-                        );
-                        Ok((**a).clone())
-                    })
-                    .collect::<Result<_>>()?,
-            ),
+            ("AddAbility", list) => {
+                let mut abilities = Vec::with_capacity(list.len());
+                for (i, o) in list.iter().enumerate() {
+                    let Operand::Ability(a) = o else {
+                        return Err("copy-granted rule is not a typed ability".into());
+                    };
+                    self.keep(
+                        format!("{}/args", child(source, i)),
+                        format!("{at}/args/{i}"),
+                    );
+                    abilities.push((**a).clone());
+                }
+                CopyException::AddAbilities(abilities)
+            }
             ("AddAbilityVariable", [Operand::Vocabulary { family, form }])
                 if family == "AbilityVariable" && form == "ThisAbility" =>
             {
@@ -392,20 +394,18 @@ impl Conversion {
                     format!("{}/args", child(source, 0)),
                     format!("{at}/args/objects"),
                 );
+                let mut parsed_kinds = Vec::with_capacity(kinds.len());
+                for (i, o) in kinds.iter().enumerate() {
+                    parsed_kinds.push(self.pattern(
+                        o,
+                        &format!("{}/args/{i}", child(source, 1)),
+                        &format!("{at}/args/kinds/{i}"),
+                        depth + 1,
+                    )?);
+                }
                 CopyException::AddAbilitiesFrom {
                     objects: objects.clone(),
-                    kinds: kinds
-                        .iter()
-                        .enumerate()
-                        .map(|(i, o)| {
-                            self.pattern(
-                                o,
-                                &format!("{}/args/{i}", child(source, 1)),
-                                &format!("{at}/args/kinds/{i}"),
-                                depth + 1,
-                            )
-                        })
-                        .collect::<Result<_>>()?,
+                    kinds: parsed_kinds,
                 }
             }
             ("IfPermanentSpell", list) if family == "SpellEffect" => {

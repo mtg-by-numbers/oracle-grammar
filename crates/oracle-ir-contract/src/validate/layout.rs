@@ -54,7 +54,10 @@ pub(super) fn record(card: &UnifiedCard) -> Result {
             card.layout
         ));
     }
-    let names: BTreeSet<_> = card.data.iter().map(|field| field.name.as_str()).collect();
+    let mut names = BTreeSet::new();
+    for field in &card.data {
+        names.insert(field.name.as_str());
+    }
     if names.len() != card.data.len() || names != fields.iter().copied().collect() {
         return Err(format!(
             "layout {} requires exactly metadata fields {fields:?}",

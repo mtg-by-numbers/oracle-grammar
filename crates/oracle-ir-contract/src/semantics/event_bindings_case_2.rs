@@ -211,16 +211,14 @@ pub(super) fn reduce_card_layer(form: &str, operands: &[Operand]) -> Option<Chan
 
 /// `cost`, paid `times` times over.
 pub(super) fn repeated_cost(cost: &Cost, times: Expr) -> Cost {
-    Cost {
-        parts: cost
-            .parts
-            .iter()
-            .map(|part| CostPart::Repeated {
-                part: Box::new(part.clone()),
-                times: times.clone(),
-            })
-            .collect(),
+    let mut parts = Vec::with_capacity(cost.parts.len());
+    for part in &cost.parts {
+        parts.push(CostPart::Repeated {
+            part: Box::new(part.clone()),
+            times: times.clone(),
+        });
     }
+    Cost { parts }
 }
 
 /// One or more cost symbols a row left as terms, scaled.
@@ -229,30 +227,29 @@ pub(super) fn reduction_terms(operand: &Operand, factor: &Expr) -> Option<Vec<Ma
         Operand::List(items) => items.as_slice(),
         single => std::slice::from_ref(single),
     };
-    items
-        .iter()
-        .map(|item| {
-            let (form, operands): (&str, &[Operand]) = match item {
-                Operand::Term { form, operands, .. } => (form, operands),
-                Operand::Vocabulary { form, .. } => (form, &[]),
-                _ => return None,
-            };
-            let (color, amount) = match (form, operands) {
-                ("CostReduceGeneric", [Operand::Integer(n)]) if *n >= 0 => (None, *n),
-                ("CostReduceX", []) => (None, 1),
-                ("CostReduceW", []) => (Some(ManaColor::White), 1),
-                ("CostReduceU", []) => (Some(ManaColor::Blue), 1),
-                ("CostReduceB", []) => (Some(ManaColor::Black), 1),
-                ("CostReduceR", []) => (Some(ManaColor::Red), 1),
-                ("CostReduceG", []) => (Some(ManaColor::Green), 1),
-                _ => return None,
-            };
-            Some(ManaReduction {
-                color,
-                amount: Expr::multiply(Expr::Constant(amount), factor.clone()),
-            })
-        })
-        .collect()
+    let mut out = Vec::with_capacity(items.len());
+    for item in items {
+        let (form, operands): (&str, &[Operand]) = match item {
+            Operand::Term { form, operands, .. } => (form, operands),
+            Operand::Vocabulary { form, .. } => (form, &[]),
+            _ => return None,
+        };
+        let (color, amount) = match (form, operands) {
+            ("CostReduceGeneric", [Operand::Integer(n)]) if *n >= 0 => (None, *n),
+            ("CostReduceX", []) => (None, 1),
+            ("CostReduceW", []) => (Some(ManaColor::White), 1),
+            ("CostReduceU", []) => (Some(ManaColor::Blue), 1),
+            ("CostReduceB", []) => (Some(ManaColor::Black), 1),
+            ("CostReduceR", []) => (Some(ManaColor::Red), 1),
+            ("CostReduceG", []) => (Some(ManaColor::Green), 1),
+            _ => return None,
+        };
+        out.push(ManaReduction {
+            color,
+            amount: Expr::multiply(Expr::Constant(amount), factor.clone()),
+        });
+    }
+    Some(out)
 }
 
 pub(super) fn reduced_cost(operand: &Operand, factor: &Expr) -> Option<SpellCostModifier> {
@@ -520,7 +517,10 @@ pub(super) fn card_term(operand: &Operand) -> Option<ObjectFilter> {
             Some(ObjectFilter::Subtype(vocabulary_value(operands.first()?)?))
         }
         Operand::Term { form, operands, .. } if form == "And" || form == "Or" => {
-            let filters = operands.iter().map(card_term).collect::<Option<Vec<_>>>()?;
+            let mut filters = Vec::with_capacity(operands.len());
+            for operand in operands {
+                filters.push(card_term(operand)?);
+            }
             Some(if form == "And" {
                 ObjectFilter::AllOf(filters)
             } else {

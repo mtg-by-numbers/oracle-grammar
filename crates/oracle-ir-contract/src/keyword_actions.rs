@@ -1240,17 +1240,26 @@ pub fn operation(
             actor: actor.clone(),
             action,
         },
-        Err(_) => Operation::Primitive {
-            actor: actor.clone(),
-            name: format!("InvalidKeyword::{kind:?}"),
-            operands: object
-                .into_iter()
-                .chain(other)
-                .map(Operand::Object)
-                .chain(amount.map(Operand::Number))
-                .chain(subtype.map(Operand::Text))
-                .collect(),
-        },
+        Err(_) => {
+            let mut operands = Vec::new();
+            if let Some(object) = object {
+                operands.push(Operand::Object(object));
+            }
+            if let Some(other) = other {
+                operands.push(Operand::Object(other));
+            }
+            if let Some(amount) = amount {
+                operands.push(Operand::Number(amount));
+            }
+            if let Some(subtype) = subtype {
+                operands.push(Operand::Text(subtype));
+            }
+            Operation::Primitive {
+                actor: actor.clone(),
+                name: format!("InvalidKeyword::{kind:?}"),
+                operands,
+            }
+        }
     }
 }
 /// Decode a historical action on a set without changing its batch boundary.
@@ -1349,13 +1358,17 @@ pub fn each_operation(
             action,
             objects,
         },
-        Err(_) => Operation::Primitive {
-            actor: actor.clone(),
-            name: format!("InvalidSetKeyword::{kind:?}"),
-            operands: std::iter::once(Operand::Objects(objects))
-                .chain(until.map(Operand::Duration))
-                .collect(),
-        },
+        Err(_) => {
+            let mut operands = vec![Operand::Objects(objects)];
+            if let Some(until) = until {
+                operands.push(Operand::Duration(until));
+            }
+            Operation::Primitive {
+                actor: actor.clone(),
+                name: format!("InvalidSetKeyword::{kind:?}"),
+                operands,
+            }
+        }
     }
 }
 

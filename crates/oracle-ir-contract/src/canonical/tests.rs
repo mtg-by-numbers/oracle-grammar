@@ -54,14 +54,13 @@ fn unread_definitions_have_distinct_deterministic_ids_and_remain_valid() {
     let Ability::Spell { body, .. } = &first[0] else {
         panic!()
     };
-    let ids: Vec<_> = body
-        .instructions
-        .iter()
-        .map(|instruction| match instruction {
-            Instruction::Effect { result, .. } => result.0,
+    let mut ids = Vec::with_capacity(body.instructions.len());
+    for instruction in &body.instructions {
+        match instruction {
+            Instruction::Effect { result, .. } => ids.push(result.0),
             _ => unreachable!(),
-        })
-        .collect();
+        }
+    }
     assert_eq!(ids, vec![u32::MAX, u32::MAX - 1]);
     assert_eq!(
         crate::value::to_value(normalized(&first[0])).unwrap(),

@@ -1468,9 +1468,8 @@ pub fn semantic_card(card: &Card) -> Result<Card, String> {
     let colors = &mut compared.characteristics.color_indicator;
     colors.sort_by_key(|color| color.clone() as u8);
     colors.dedup();
-    compared.abilities = crate::intrinsic::nonintrinsic_printed_abilities(card)
-        .cloned()
-        .collect();
+    compared.abilities =
+        Vec::from_iter(crate::intrinsic::nonintrinsic_printed_abilities(card).cloned());
     let mut abilities = crate::value::to_value(&compared.abilities).map_err(|e| e.to_string())?;
     semantic_abilities(&mut abilities)?;
     compared.abilities = crate::value::from_value(abilities).map_err(|e| e.to_string())?;

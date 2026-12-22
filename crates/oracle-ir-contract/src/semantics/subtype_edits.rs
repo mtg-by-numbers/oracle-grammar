@@ -12,10 +12,13 @@ fn literal<T: oracle_ir::tree::FromTree>(value: &Operand, domain: &str) -> Optio
 
 pub(crate) fn land_replacement(value: &Operand) -> Option<SubtypeEdit> {
     let types: Vec<LandType> = match value {
-        Operand::List(list) if !list.is_empty() => list
-            .iter()
-            .map(|item| literal(item, "LandType"))
-            .collect::<Option<_>>()?,
+        Operand::List(list) if !list.is_empty() => {
+            let mut out = Vec::with_capacity(list.len());
+            for item in list {
+                out.push(literal(item, "LandType")?);
+            }
+            out
+        }
         single => vec![literal(single, "LandType")?],
     };
     Some(SubtypeEdit::Replace(SubtypeReplacement::Land(types)))

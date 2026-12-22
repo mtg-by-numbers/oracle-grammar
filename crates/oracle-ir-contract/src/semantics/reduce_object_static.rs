@@ -210,10 +210,16 @@ pub(super) fn settable_color(operand: &Operand, mode: ChangeMode) -> Option<Chan
             mode,
             colors: vec![],
         }),
-        ("SimpleColorList", colors) => Some(Change::Colors {
-            mode,
-            colors: colors.iter().map(color_form).collect::<Option<_>>()?,
-        }),
+        ("SimpleColorList", colors) => {
+            let mut parsed = Vec::with_capacity(colors.len());
+            for color in colors {
+                parsed.push(color_form(color)?);
+            }
+            Some(Change::Colors {
+                mode,
+                colors: parsed,
+            })
+        }
         _ => None,
     }
 }

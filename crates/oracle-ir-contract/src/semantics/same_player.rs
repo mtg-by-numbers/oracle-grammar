@@ -515,13 +515,14 @@ pub fn reduce_rule(name: String, operands: Vec<Operand>) -> RuleChange {
 }
 
 pub(super) fn ability_list(operands: &[Operand]) -> Option<Vec<Ability>> {
-    operands
-        .iter()
-        .map(|operand| match operand {
-            Operand::Ability(ability) => Some((**ability).clone()),
-            _ => None,
-        })
-        .collect()
+    let mut out = Vec::with_capacity(operands.len());
+    for operand in operands {
+        let Operand::Ability(ability) = operand else {
+            return None;
+        };
+        out.push((**ability).clone());
+    }
+    Some(out)
 }
 
 /// What a reviewed row says its body can name.

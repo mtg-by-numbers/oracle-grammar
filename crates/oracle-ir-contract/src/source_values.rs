@@ -108,27 +108,26 @@ pub fn face_down(
 
 /// Permanent rules on an arrival use the ordinary typed rule vocabulary.
 pub fn rules(values: &[Operand]) -> Result<Vec<Change>> {
-    values
-        .iter()
-        .map(|value| {
-            let Operand::Term {
-                family,
-                form,
-                operands,
-            } = value
-            else {
-                return Err("entry rule requires PermanentRule source form".into());
-            };
-            if family != "PermanentRule" {
-                return Err("entry rule requires PermanentRule source family".into());
-            }
-            let rule = crate::semantics::reduce_rule(format!("{family}::{form}"), operands.clone());
-            if matches!(rule, RuleChange::Primitive { .. }) {
-                return Err(format!("unsupported typed entry rule {form}"));
-            }
-            Ok(Change::Rule(rule))
-        })
-        .collect()
+    let mut out = Vec::with_capacity(values.len());
+    for value in values {
+        let Operand::Term {
+            family,
+            form,
+            operands,
+        } = value
+        else {
+            return Err("entry rule requires PermanentRule source form".into());
+        };
+        if family != "PermanentRule" {
+            return Err("entry rule requires PermanentRule source family".into());
+        }
+        let rule = crate::semantics::reduce_rule(format!("{family}::{form}"), operands.clone());
+        if matches!(rule, RuleChange::Primitive { .. }) {
+            return Err(format!("unsupported typed entry rule {form}"));
+        }
+        out.push(Change::Rule(rule));
+    }
+    Ok(out)
 }
 
 pub fn requires_typed_payload(row: &str) -> bool {

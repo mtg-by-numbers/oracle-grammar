@@ -1138,15 +1138,12 @@ pub fn first_invalid(card: &Card) -> Option<(usize, String)> {
 }
 
 fn first_invalid_abilities(abilities: &[Ability]) -> Option<(usize, String)> {
-    let casting_costs = abilities
-        .iter()
-        .enumerate()
-        .filter_map(|(i, ability)| {
-            crate::cost_history::casting_cost(ability)
-                .cloned()
-                .map(|cost| (i as u32, cost))
-        })
-        .collect();
+    let mut casting_costs = BTreeMap::new();
+    for (i, ability) in abilities.iter().enumerate() {
+        if let Some(cost) = crate::cost_history::casting_cost(ability) {
+            casting_costs.insert(i as u32, cost.clone());
+        }
+    }
     abilities.iter().enumerate().find_map(|(i, ability)| {
         validate_ability_in(ability, None, &casting_costs)
             .err()

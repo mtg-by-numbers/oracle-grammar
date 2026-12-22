@@ -129,7 +129,8 @@ pub fn literal(production: &ManaProduction) -> Option<ManaProduction> {
     }
     let mut totals = [0; 6];
     gather(production, &mut totals, 0, &mut 32_768)?;
-    let mut parts: Vec<_> = [
+    let mut parts = Vec::new();
+    for (color, n) in [
         ManaColor::White,
         ManaColor::Blue,
         ManaColor::Black,
@@ -139,12 +140,14 @@ pub fn literal(production: &ManaProduction) -> Option<ManaProduction> {
     ]
     .into_iter()
     .zip(totals)
-    .filter(|(_, n)| *n > 0)
-    .map(|(color, n)| ManaProduction::Amount {
-        color,
-        amount: Expr::Constant(n),
-    })
-    .collect();
+    {
+        if n > 0 {
+            parts.push(ManaProduction::Amount {
+                color,
+                amount: Expr::Constant(n),
+            });
+        }
+    }
     if parts.len() == 1 {
         parts.pop()
     } else {

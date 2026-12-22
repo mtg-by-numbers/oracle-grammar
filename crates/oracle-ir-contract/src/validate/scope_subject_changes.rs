@@ -627,10 +627,12 @@ impl<'a> Scope<'a> {
                     selections,
                     destination,
                 } => {
+                    let mut moved = Vec::with_capacity(selections.len());
+                    for selection in selections {
+                        moved.push(selection.objects.clone());
+                    }
                     self.operation(&Operation::Move {
-                        objects: ObjectSet::Union(
-                            selections.iter().map(|s| s.objects.clone()).collect(),
-                        ),
+                        objects: ObjectSet::Union(moved),
                         destination: destination.clone(),
                         qualifiers: vec![],
                     })?;
