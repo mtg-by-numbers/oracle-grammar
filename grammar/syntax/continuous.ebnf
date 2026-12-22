@@ -3026,8 +3026,13 @@ first_spell_effect ::= gained_spell_effect | first_spell_effect_assist
 /* @sem Ability::Conditional{condition:PlayerIsActive(AbilityController), then:[Static(_{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(KeywordCost{keyword:$first_activation_keyword, cards:Any, change:Alternate($kicker_operand_generic), first_each_turn:true})]})]} */
 first_activation_alternative ::= "you" "may" "pay" kicker_operand_generic "rather" "than" "pay" "the" first_activation_keyword "you" "activate" "during" "each" "of" "your" "turns" "."
 
+first_activation_keyword ::= first_activation_equip | first_activation_power_up
+
 /* @sem CostedKeyword::Equip */
-first_activation_keyword ::= "equip" "cost" "of" "the" "first" "equip" "ability"
+first_activation_equip ::= "equip" "cost" "of" "the" "first" "equip" "ability"
+
+/* @sem CostedKeyword::PowerUp */
+first_activation_power_up ::= "power-up" "cost" "of" "the" "first" "power-up" "ability"
 
 /* A spell's cost can repeat a cost part for a quantity tied to that spell.
    The two subject shapes keep singular and plural agreement independent. */
@@ -6587,7 +6592,7 @@ outside_play_lands_qualified ::= quality "lands"
 outside_play_lands ::= plural_land | outside_play_lands_qualified
 
 /* A spell's ordinal, target population and colored reduction are independent. */
-/* @sem Ability::Static(_{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(SpellCost{spells:$targeted_ordered_spell, modifier:Reduce{reductions:$colored_cost_reductions}})]}) */
+/* @sem Ability::Conditional{condition:PlayerIsActive(AbilityController), then:[Static(_{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(SpellCost{spells:$targeted_ordered_spell, modifier:Reduce{reductions:$colored_cost_reductions}})]})]} */
 static_targeted_ordered_colored_cost ::= targeted_ordered_spell "costs" colored_cost_reductions "less" "to" "cast" "." "this" "effect" "reduces" "only" "the" "amount" "of" "colored" "mana" "you" "pay" "."
 
 /* @sem ObjectFilter::NthCast{ordinal:$cast_order, spells:TargetsAny(Objects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_phrase})), by:One(AbilityController), scope:Turn} */

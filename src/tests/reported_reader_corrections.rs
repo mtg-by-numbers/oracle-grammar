@@ -442,3 +442,44 @@ fn once_during_each_of_your_turns_keeps_the_turn_window() {
         );
     }
 }
+
+#[test]
+fn during_each_of_your_turns_cost_rules_keep_player_is_active() {
+    let active = node!({"kind": "PlayerIsActive", "args": {"kind": "AbilityController"}});
+    let advancing = read(
+        "Advancing the Spirit",
+        "Enchantment",
+        "{2}{G}",
+        "When this enchantment enters, draw a card.\nYou may pay {0} rather than pay the power-up cost of the first power-up ability you activate during each of your turns.",
+    );
+    let [conditional] = found(&advancing, "Conditional")[..] else {
+        panic!("one conditional on Advancing the Spirit: {advancing}");
+    };
+    assert_eq!(conditional["condition"], active);
+    let [keyword_cost] = found(conditional, "KeywordCost")[..] else {
+        panic!("one keyword cost on Advancing the Spirit: {advancing}");
+    };
+    assert_eq!(keyword_cost["keyword"], "PowerUp");
+    assert_eq!(keyword_cost["first_each_turn"], true);
+
+    let head = read(
+        "Head of the Class",
+        "Creature — Kithkin Cleric",
+        "{W}{B}",
+        "The first spell you cast during each of your turns that targets a creature costs {W}{B} less to cast. This effect reduces only the amount of colored mana you pay.\nRepartee — Whenever you cast an instant or sorcery spell that targets a creature, this creature perpetually gets +1/+1.",
+    );
+    let [conditional] = found(&head, "Conditional")[..] else {
+        panic!("one conditional on Head of the Class: {head}");
+    };
+    assert_eq!(conditional["condition"], active);
+    assert_eq!(found(conditional, "SpellCost").len(), 1);
+
+    let bruenor = read(
+        "Bruenor Battlehammer",
+        "Legendary Creature — Dwarf Warrior",
+        "{2}{R}{W}",
+        "You may pay {0} rather than pay the equip cost of the first equip ability you activate each turn.",
+    );
+    assert!(found(&bruenor, "Conditional").is_empty(), "{bruenor}");
+    assert_eq!(found(&bruenor, "KeywordCost").len(), 1);
+}

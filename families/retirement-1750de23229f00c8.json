@@ -9,82 +9,96 @@
       ],
       "expected": [
         {
-          "kind": "Static",
+          "kind": "Conditional",
           "args": {
-            "kind": "Ordinary",
-            "affected": {
-              "Players": {
-                "kind": "One",
-                "args": {
-                  "kind": "AbilityController"
-                }
+            "condition": {
+              "kind": "PlayerIsActive",
+              "args": {
+                "kind": "AbilityController"
               }
             },
-            "changes": [
+            "then": [
               {
-                "kind": "PlayerRule",
+                "kind": "Static",
                 "args": {
-                  "SpellCost": {
-                    "spells": {
-                      "kind": "NthCast",
+                  "kind": "Ordinary",
+                  "affected": {
+                    "Players": {
+                      "kind": "One",
                       "args": {
-                        "ordinal": {
-                          "kind": "Constant",
-                          "args": 1
-                        },
-                        "spells": {
-                          "kind": "TargetsAny",
-                          "args": {
-                            "kind": "Objects",
-                            "args": {
-                              "kind": "Zone",
-                              "args": {
-                                "scope": {
-                                  "Shared": "Battlefield"
-                                },
-                                "kind": "Permanent",
-                                "filter": {
-                                  "kind": "CardType",
-                                  "args": "Creature"
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "by": {
-                          "kind": "One",
-                          "args": {
-                            "kind": "AbilityController"
-                          }
-                        },
-                        "scope": "Turn"
-                      }
-                    },
-                    "modifier": {
-                      "Reduce": {
-                        "reductions": [
-                          {
-                            "color": "White",
-                            "amount": {
-                              "kind": "Constant",
-                              "args": 1
-                            }
-                          },
-                          {
-                            "color": "Black",
-                            "amount": {
-                              "kind": "Constant",
-                              "args": 1
-                            }
-                          }
-                        ],
-                        "spill_into_generic": false
+                        "kind": "AbilityController"
                       }
                     }
-                  }
+                  },
+                  "changes": [
+                    {
+                      "kind": "PlayerRule",
+                      "args": {
+                        "SpellCost": {
+                          "spells": {
+                            "kind": "NthCast",
+                            "args": {
+                              "ordinal": {
+                                "kind": "Constant",
+                                "args": 1
+                              },
+                              "spells": {
+                                "kind": "TargetsAny",
+                                "args": {
+                                  "kind": "Objects",
+                                  "args": {
+                                    "kind": "Zone",
+                                    "args": {
+                                      "scope": {
+                                        "Shared": "Battlefield"
+                                      },
+                                      "kind": "Permanent",
+                                      "filter": {
+                                        "kind": "CardType",
+                                        "args": "Creature"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "by": {
+                                "kind": "One",
+                                "args": {
+                                  "kind": "AbilityController"
+                                }
+                              },
+                              "scope": "Turn"
+                            }
+                          },
+                          "modifier": {
+                            "Reduce": {
+                              "reductions": [
+                                {
+                                  "color": "White",
+                                  "amount": {
+                                    "kind": "Constant",
+                                    "args": 1
+                                  }
+                                },
+                                {
+                                  "color": "Black",
+                                  "amount": {
+                                    "kind": "Constant",
+                                    "args": 1
+                                  }
+                                }
+                              ],
+                              "spill_into_generic": false
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
                 }
               }
-            ]
+            ],
+            "otherwise": []
           }
         }
       ],
@@ -291,82 +305,96 @@
       },
       "expected": [
         {
-          "kind": "Static",
+          "kind": "Conditional",
           "args": {
-            "kind": "Ordinary",
-            "affected": {
-              "Players": {
-                "kind": "One",
-                "args": {
-                  "kind": "AbilityController"
-                }
+            "condition": {
+              "kind": "PlayerIsActive",
+              "args": {
+                "kind": "AbilityController"
               }
             },
-            "changes": [
+            "then": [
               {
-                "kind": "PlayerRule",
+                "kind": "Static",
                 "args": {
-                  "SpellCost": {
-                    "spells": {
-                      "kind": "NthCast",
+                  "kind": "Ordinary",
+                  "affected": {
+                    "Players": {
+                      "kind": "One",
                       "args": {
-                        "ordinal": {
-                          "kind": "Constant",
-                          "args": 1
-                        },
-                        "spells": {
-                          "kind": "TargetsAny",
-                          "args": {
-                            "kind": "Objects",
-                            "args": {
-                              "kind": "Zone",
-                              "args": {
-                                "scope": {
-                                  "Shared": "Battlefield"
-                                },
-                                "kind": "Permanent",
-                                "filter": {
-                                  "kind": "CardType",
-                                  "args": "Artifact"
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "by": {
-                          "kind": "One",
-                          "args": {
-                            "kind": "AbilityController"
-                          }
-                        },
-                        "scope": "Turn"
-                      }
-                    },
-                    "modifier": {
-                      "Reduce": {
-                        "reductions": [
-                          {
-                            "color": "White",
-                            "amount": {
-                              "kind": "Constant",
-                              "args": 1
-                            }
-                          },
-                          {
-                            "color": "Black",
-                            "amount": {
-                              "kind": "Constant",
-                              "args": 1
-                            }
-                          }
-                        ],
-                        "spill_into_generic": false
+                        "kind": "AbilityController"
                       }
                     }
-                  }
+                  },
+                  "changes": [
+                    {
+                      "kind": "PlayerRule",
+                      "args": {
+                        "SpellCost": {
+                          "spells": {
+                            "kind": "NthCast",
+                            "args": {
+                              "ordinal": {
+                                "kind": "Constant",
+                                "args": 1
+                              },
+                              "spells": {
+                                "kind": "TargetsAny",
+                                "args": {
+                                  "kind": "Objects",
+                                  "args": {
+                                    "kind": "Zone",
+                                    "args": {
+                                      "scope": {
+                                        "Shared": "Battlefield"
+                                      },
+                                      "kind": "Permanent",
+                                      "filter": {
+                                        "kind": "CardType",
+                                        "args": "Artifact"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "by": {
+                                "kind": "One",
+                                "args": {
+                                  "kind": "AbilityController"
+                                }
+                              },
+                              "scope": "Turn"
+                            }
+                          },
+                          "modifier": {
+                            "Reduce": {
+                              "reductions": [
+                                {
+                                  "color": "White",
+                                  "amount": {
+                                    "kind": "Constant",
+                                    "args": 1
+                                  }
+                                },
+                                {
+                                  "color": "Black",
+                                  "amount": {
+                                    "kind": "Constant",
+                                    "args": 1
+                                  }
+                                }
+                              ],
+                              "spill_into_generic": false
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
                 }
               }
-            ]
+            ],
+            "otherwise": []
           }
         },
         {
@@ -856,82 +884,96 @@
       },
       "expected": [
         {
-          "kind": "Static",
+          "kind": "Conditional",
           "args": {
-            "kind": "Ordinary",
-            "affected": {
-              "Players": {
-                "kind": "One",
-                "args": {
-                  "kind": "AbilityController"
-                }
+            "condition": {
+              "kind": "PlayerIsActive",
+              "args": {
+                "kind": "AbilityController"
               }
             },
-            "changes": [
+            "then": [
               {
-                "kind": "PlayerRule",
+                "kind": "Static",
                 "args": {
-                  "SpellCost": {
-                    "spells": {
-                      "kind": "NthCast",
+                  "kind": "Ordinary",
+                  "affected": {
+                    "Players": {
+                      "kind": "One",
                       "args": {
-                        "ordinal": {
-                          "kind": "Constant",
-                          "args": 1
-                        },
-                        "spells": {
-                          "kind": "TargetsAny",
-                          "args": {
-                            "kind": "Objects",
-                            "args": {
-                              "kind": "Zone",
-                              "args": {
-                                "scope": {
-                                  "Shared": "Battlefield"
-                                },
-                                "kind": "Permanent",
-                                "filter": {
-                                  "kind": "CardType",
-                                  "args": "Creature"
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "by": {
-                          "kind": "One",
-                          "args": {
-                            "kind": "AbilityController"
-                          }
-                        },
-                        "scope": "Turn"
-                      }
-                    },
-                    "modifier": {
-                      "Reduce": {
-                        "reductions": [
-                          {
-                            "color": "Red",
-                            "amount": {
-                              "kind": "Constant",
-                              "args": 1
-                            }
-                          },
-                          {
-                            "color": "Black",
-                            "amount": {
-                              "kind": "Constant",
-                              "args": 1
-                            }
-                          }
-                        ],
-                        "spill_into_generic": false
+                        "kind": "AbilityController"
                       }
                     }
-                  }
+                  },
+                  "changes": [
+                    {
+                      "kind": "PlayerRule",
+                      "args": {
+                        "SpellCost": {
+                          "spells": {
+                            "kind": "NthCast",
+                            "args": {
+                              "ordinal": {
+                                "kind": "Constant",
+                                "args": 1
+                              },
+                              "spells": {
+                                "kind": "TargetsAny",
+                                "args": {
+                                  "kind": "Objects",
+                                  "args": {
+                                    "kind": "Zone",
+                                    "args": {
+                                      "scope": {
+                                        "Shared": "Battlefield"
+                                      },
+                                      "kind": "Permanent",
+                                      "filter": {
+                                        "kind": "CardType",
+                                        "args": "Creature"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "by": {
+                                "kind": "One",
+                                "args": {
+                                  "kind": "AbilityController"
+                                }
+                              },
+                              "scope": "Turn"
+                            }
+                          },
+                          "modifier": {
+                            "Reduce": {
+                              "reductions": [
+                                {
+                                  "color": "Red",
+                                  "amount": {
+                                    "kind": "Constant",
+                                    "args": 1
+                                  }
+                                },
+                                {
+                                  "color": "Black",
+                                  "amount": {
+                                    "kind": "Constant",
+                                    "args": 1
+                                  }
+                                }
+                              ],
+                              "spill_into_generic": false
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
                 }
               }
-            ]
+            ],
+            "otherwise": []
           }
         },
         {

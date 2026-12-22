@@ -703,7 +703,7 @@ cast_exile_graveyard_other ::= "exiling" value "other" "cards" "from" "your" "gr
 /* @sem Ability::Static(_{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(KeywordCost{keyword:$first_keyword_cost_subject, cards:Any, change:Alternate($kicker_operand_generic), first_each_turn:true})]}) */
 static_first_keyword_alternate ::= "you" "may" "pay" kicker_operand_generic "rather" "than" "pay" "the" first_keyword_cost_subject "."
 
-first_keyword_cost_subject ::= first_equip_cost_subject | first_unearth_cost_subject | first_cycling_cost_subject | first_power_up_cost_subject
+first_keyword_cost_subject ::= first_equip_cost_subject | first_unearth_cost_subject | first_cycling_cost_subject
 
 /* @sem CostedKeyword::Equip */
 first_equip_cost_subject ::= "equip" "cost" "of" "the" "first" "equip" "ability" "you" "activate" "each" "turn"
@@ -713,9 +713,6 @@ first_unearth_cost_subject ::= "unearth" "cost" "of" "the" "first" "unearth" "ab
 
 /* @sem CostedKeyword::Cycling */
 first_cycling_cost_subject ::= "cycling" "cost" "of" "the" "first" "card" "you" "cycle" "each" "turn"
-
-/* @sem CostedKeyword::PowerUp */
-first_power_up_cost_subject ::= "power-up" "cost" "of" "the" "first" "power-up" "ability" "you" "activate" "during" "each" "of" "your" "turns"
 
 /* @sem Ability::Static(_{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(KeywordCost{keyword:Echo, cards:$filter_plural, change:Alternate(Cost($cost))})]}) */
 static_echo_alternate ::= "you" "may" "pay" cost "rather" "than" "pay" "the" "echo" "cost" "for" filter_plural "."

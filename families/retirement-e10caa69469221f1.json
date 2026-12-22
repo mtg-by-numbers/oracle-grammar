@@ -6,47 +6,61 @@
       "text": "You may pay {0} rather than pay the power-up cost of the first power-up ability you activate during each of your turns.",
       "expected": [
         {
-          "kind": "Static",
+          "kind": "Conditional",
           "args": {
-            "kind": "Ordinary",
-            "affected": {
-              "Players": {
-                "kind": "One",
-                "args": {
-                  "kind": "AbilityController"
-                }
+            "condition": {
+              "kind": "PlayerIsActive",
+              "args": {
+                "kind": "AbilityController"
               }
             },
-            "changes": [
+            "then": [
               {
-                "kind": "PlayerRule",
+                "kind": "Static",
                 "args": {
-                  "KeywordCost": {
-                    "keyword": "PowerUp",
-                    "cards": {
-                      "kind": "Any"
-                    },
-                    "change": {
-                      "Alternate": {
-                        "kind": "Term",
-                        "args": {
-                          "family": "ManaSymbol",
-                          "form": "ManaCostGeneric",
-                          "operands": [
-                            {
-                              "kind": "Integer",
-                              "args": 0
+                  "kind": "Ordinary",
+                  "affected": {
+                    "Players": {
+                      "kind": "One",
+                      "args": {
+                        "kind": "AbilityController"
+                      }
+                    }
+                  },
+                  "changes": [
+                    {
+                      "kind": "PlayerRule",
+                      "args": {
+                        "KeywordCost": {
+                          "keyword": "PowerUp",
+                          "cards": {
+                            "kind": "Any"
+                          },
+                          "change": {
+                            "Alternate": {
+                              "kind": "Term",
+                              "args": {
+                                "family": "ManaSymbol",
+                                "form": "ManaCostGeneric",
+                                "operands": [
+                                  {
+                                    "kind": "Integer",
+                                    "args": 0
+                                  }
+                                ]
+                              }
                             }
-                          ]
+                          },
+                          "per": null,
+                          "first_each_turn": true
                         }
                       }
-                    },
-                    "per": null,
-                    "first_each_turn": true
-                  }
+                    }
+                  ]
                 }
               }
-            ]
+            ],
+            "otherwise": []
           }
         }
       ],
@@ -416,47 +430,61 @@
           }
         },
         {
-          "kind": "Static",
+          "kind": "Conditional",
           "args": {
-            "kind": "Ordinary",
-            "affected": {
-              "Players": {
-                "kind": "One",
-                "args": {
-                  "kind": "AbilityController"
-                }
+            "condition": {
+              "kind": "PlayerIsActive",
+              "args": {
+                "kind": "AbilityController"
               }
             },
-            "changes": [
+            "then": [
               {
-                "kind": "PlayerRule",
+                "kind": "Static",
                 "args": {
-                  "KeywordCost": {
-                    "keyword": "PowerUp",
-                    "cards": {
-                      "kind": "Any"
-                    },
-                    "change": {
-                      "Alternate": {
-                        "kind": "Term",
-                        "args": {
-                          "family": "ManaSymbol",
-                          "form": "ManaCostGeneric",
-                          "operands": [
-                            {
-                              "kind": "Integer",
-                              "args": 2
+                  "kind": "Ordinary",
+                  "affected": {
+                    "Players": {
+                      "kind": "One",
+                      "args": {
+                        "kind": "AbilityController"
+                      }
+                    }
+                  },
+                  "changes": [
+                    {
+                      "kind": "PlayerRule",
+                      "args": {
+                        "KeywordCost": {
+                          "keyword": "PowerUp",
+                          "cards": {
+                            "kind": "Any"
+                          },
+                          "change": {
+                            "Alternate": {
+                              "kind": "Term",
+                              "args": {
+                                "family": "ManaSymbol",
+                                "form": "ManaCostGeneric",
+                                "operands": [
+                                  {
+                                    "kind": "Integer",
+                                    "args": 2
+                                  }
+                                ]
+                              }
                             }
-                          ]
+                          },
+                          "per": null,
+                          "first_each_turn": true
                         }
                       }
-                    },
-                    "per": null,
-                    "first_each_turn": true
-                  }
+                    }
+                  ]
                 }
               }
-            ]
+            ],
+            "otherwise": []
           }
         }
       ],
