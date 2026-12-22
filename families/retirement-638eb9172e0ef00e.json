@@ -651,10 +651,21 @@
                             "amount": {
                               "kind": "CountObjects",
                               "args": {
-                                "kind": "Transition",
+                                "kind": "Matching",
                                 "args": {
-                                  "result": 0,
-                                  "phase": "After"
+                                  "objects": {
+                                    "kind": "Transition",
+                                    "args": {
+                                      "result": 0,
+                                      "phase": "After"
+                                    }
+                                  },
+                                  "filter": {
+                                    "kind": "InZone",
+                                    "args": {
+                                      "Shared": "Exile"
+                                    }
+                                  }
                                 }
                               }
                             },
@@ -1080,10 +1091,21 @@
                             "amount": {
                               "kind": "CountObjects",
                               "args": {
-                                "kind": "Transition",
+                                "kind": "Matching",
                                 "args": {
-                                  "result": 0,
-                                  "phase": "After"
+                                  "objects": {
+                                    "kind": "Transition",
+                                    "args": {
+                                      "result": 0,
+                                      "phase": "After"
+                                    }
+                                  },
+                                  "filter": {
+                                    "kind": "InZone",
+                                    "args": {
+                                      "Shared": "Exile"
+                                    }
+                                  }
                                 }
                               }
                             },

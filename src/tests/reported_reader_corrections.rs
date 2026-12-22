@@ -295,17 +295,90 @@ fn own_chosen_land_types_define_the_land() {
 
 #[test]
 fn cards_exiled_this_way_count_the_exiled_cards() {
-    let abilities = read(
-        "Exile Ledger",
-        "Sorcery",
-        "{2}{G}",
-        "Exile target player's graveyard. You gain 1 life for each card exiled this way.",
+    let expected = node!({
+        "kind": "Matching",
+        "args": {
+            "objects": {"kind": "Transition", "args": {"result": 0, "phase": "After"}},
+            "filter": {"kind": "InZone", "args": {"Shared": "Exile"}}
+        }
+    });
+    for (name, type_line, mana_cost, text) in [
+        (
+            "Exile Ledger",
+            "Sorcery",
+            "{2}{G}",
+            "Exile target player's graveyard. You gain 1 life for each card exiled this way.",
+        ),
+        (
+            "Crypt Incursion",
+            "Instant",
+            "{2}{B}",
+            "Exile all creature cards from target player's graveyard. You gain 3 life for each card exiled this way.",
+        ),
+        (
+            "Honor the Fallen",
+            "Instant",
+            "{1}{W}",
+            "Exile all creature cards from all graveyards. You gain 1 life for each card exiled this way.",
+        ),
+        (
+            "Necromancer's Covenant",
+            "Enchantment",
+            "{3}{W}{B}{B}",
+            "When this enchantment enters, exile all creature cards from target player's graveyard, then create a 2/2 black Zombie creature token for each card exiled this way.\nZombies you control have lifelink.",
+        ),
+    ] {
+        let abilities = read(name, type_line, mana_cost, text);
+        let [count] = found(&abilities, "CountObjects")[..] else {
+            panic!("one count for {name}: {abilities}");
+        };
+        assert_eq!(count, &expected, "{name}");
+        if name == "Crypt Incursion" {
+            let [gain] = found(&abilities, "GainLife")[..] else {
+                panic!("one life gain for {name}: {abilities}");
+            };
+            assert_eq!(
+                gain["amount"],
+                node!({"kind": "Multiply", "args": [
+                    {"kind": "Constant", "args": 3},
+                    {"kind": "CountObjects", "args": expected.clone()}
+                ]})
+            );
+        }
+        if name == "Necromancer's Covenant" {
+            let [recipe] = found(&abilities, "Defined")[..] else {
+                panic!("one token for {name}: {abilities}");
+            };
+            assert_eq!(recipe["colors"], node!(["Black"]));
+            assert_eq!(recipe["subtypes"], node!(["Zombie"]));
+            assert_eq!(
+                recipe["power_toughness"],
+                node!([{"kind": "Constant", "args": 2}, {"kind": "Constant", "args": 2}])
+            );
+        }
+    }
+    let filtered = read(
+        "Grey Host Reinforcements",
+        "Creature — Spirit",
+        "{2}{W}",
+        "Flying, ward {3}\nWhen this creature enters, exile target player's graveyard. Put a number of +1/+1 counters on this creature equal to the number of creature cards exiled this way.",
     );
-    let [count] = found(&abilities, "CountObjects")[..] else {
-        panic!("one count: {abilities}");
+    let [count] = found(&filtered, "CountObjects")[..] else {
+        panic!("one filtered count: {filtered}");
     };
-    assert_eq!(count["kind"], "Transition");
-    assert_eq!(count["args"]["phase"], "After");
+    assert_eq!(
+        count,
+        &node!({
+            "kind": "Matching",
+            "args": {
+                "objects": {"kind": "Transition", "args": {"result": 0, "phase": "After"}},
+                "filter": {"kind": "AllOf", "args": [
+                    {"kind": "CardType", "args": "Creature"},
+                    {"kind": "InZone", "args": {"Shared": "Exile"}}
+                ]}
+            }
+        })
+    );
 }
 
 #[test]
