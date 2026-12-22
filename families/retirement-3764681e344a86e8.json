@@ -167,10 +167,12 @@
                             "amount": {
                               "kind": "CountObjects",
                               "args": {
-                                "kind": "Transition",
+                                "kind": "TransitionWhere",
                                 "args": {
                                   "result": 1,
-                                  "phase": "Before"
+                                  "phase": "Before",
+                                  "from": "Battlefield",
+                                  "to": "Exile"
                                 }
                               }
                             },
@@ -390,10 +392,12 @@
                             "amount": {
                               "kind": "CountObjects",
                               "args": {
-                                "kind": "Transition",
+                                "kind": "TransitionWhere",
                                 "args": {
                                   "result": 1,
-                                  "phase": "Before"
+                                  "phase": "Before",
+                                  "from": "Battlefield",
+                                  "to": "Exile"
                                 }
                               }
                             },
@@ -613,10 +617,12 @@
                             "amount": {
                               "kind": "CountObjects",
                               "args": {
-                                "kind": "Transition",
+                                "kind": "TransitionWhere",
                                 "args": {
                                   "result": 1,
-                                  "phase": "Before"
+                                  "phase": "Before",
+                                  "from": "Battlefield",
+                                  "to": "Exile"
                                 }
                               }
                             },
@@ -868,10 +874,12 @@
                             "amount": {
                               "kind": "CountObjects",
                               "args": {
-                                "kind": "Transition",
+                                "kind": "TransitionWhere",
                                 "args": {
                                   "result": 1,
-                                  "phase": "Before"
+                                  "phase": "Before",
+                                  "from": "Battlefield",
+                                  "to": "Exile"
                                 }
                               }
                             },
@@ -1121,10 +1129,12 @@
                             "amount": {
                               "kind": "CountObjects",
                               "args": {
-                                "kind": "Transition",
+                                "kind": "TransitionWhere",
                                 "args": {
                                   "result": 1,
-                                  "phase": "Before"
+                                  "phase": "Before",
+                                  "from": "Battlefield",
+                                  "to": "Exile"
                                 }
                               }
                             },

@@ -189,7 +189,18 @@
                                               }
                                             },
                                             "filter": {
-                                              "kind": "Any"
+                                              "kind": "AllOf",
+                                              "args": [
+                                                {
+                                                  "kind": "Any"
+                                                },
+                                                {
+                                                  "kind": "InZone",
+                                                  "args": {
+                                                    "Shared": "Exile"
+                                                  }
+                                                }
+                                              ]
                                             }
                                           }
                                         }
@@ -207,7 +218,18 @@
                                               }
                                             },
                                             "filter": {
-                                              "kind": "Any"
+                                              "kind": "AllOf",
+                                              "args": [
+                                                {
+                                                  "kind": "Any"
+                                                },
+                                                {
+                                                  "kind": "InZone",
+                                                  "args": {
+                                                    "Shared": "Exile"
+                                                  }
+                                                }
+                                              ]
                                             }
                                           }
                                         }
@@ -699,7 +721,18 @@
                                               }
                                             },
                                             "filter": {
-                                              "kind": "Any"
+                                              "kind": "AllOf",
+                                              "args": [
+                                                {
+                                                  "kind": "Any"
+                                                },
+                                                {
+                                                  "kind": "InZone",
+                                                  "args": {
+                                                    "Shared": "Exile"
+                                                  }
+                                                }
+                                              ]
                                             }
                                           }
                                         }
@@ -717,7 +750,18 @@
                                               }
                                             },
                                             "filter": {
-                                              "kind": "Any"
+                                              "kind": "AllOf",
+                                              "args": [
+                                                {
+                                                  "kind": "Any"
+                                                },
+                                                {
+                                                  "kind": "InZone",
+                                                  "args": {
+                                                    "Shared": "Exile"
+                                                  }
+                                                }
+                                              ]
                                             }
                                           }
                                         }
@@ -964,7 +1008,18 @@
                                               }
                                             },
                                             "filter": {
-                                              "kind": "Any"
+                                              "kind": "AllOf",
+                                              "args": [
+                                                {
+                                                  "kind": "Any"
+                                                },
+                                                {
+                                                  "kind": "InZone",
+                                                  "args": {
+                                                    "Shared": "Exile"
+                                                  }
+                                                }
+                                              ]
                                             }
                                           }
                                         }
@@ -982,7 +1037,18 @@
                                               }
                                             },
                                             "filter": {
-                                              "kind": "Any"
+                                              "kind": "AllOf",
+                                              "args": [
+                                                {
+                                                  "kind": "Any"
+                                                },
+                                                {
+                                                  "kind": "InZone",
+                                                  "args": {
+                                                    "Shared": "Exile"
+                                                  }
+                                                }
+                                              ]
                                             }
                                           }
                                         }

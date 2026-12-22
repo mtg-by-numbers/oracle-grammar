@@ -142,15 +142,26 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "AnyOf",
+                                    "kind": "AllOf",
                                     "args": [
                                       {
-                                        "kind": "CardType",
-                                        "args": "Artifact"
+                                        "kind": "AnyOf",
+                                        "args": [
+                                          {
+                                            "kind": "CardType",
+                                            "args": "Artifact"
+                                          },
+                                          {
+                                            "kind": "CardType",
+                                            "args": "Land"
+                                          }
+                                        ]
                                       },
                                       {
-                                        "kind": "CardType",
-                                        "args": "Land"
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
                                       }
                                     ]
                                   }
@@ -316,10 +327,30 @@
                             "amount": {
                               "kind": "CountObjects",
                               "args": {
-                                "kind": "Transition",
+                                "kind": "Matching",
                                 "args": {
-                                  "result": 0,
-                                  "phase": "Before"
+                                  "objects": {
+                                    "kind": "Transition",
+                                    "args": {
+                                      "result": 0,
+                                      "phase": "After"
+                                    }
+                                  },
+                                  "filter": {
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "CardType",
+                                        "args": "Creature"
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
+                                  }
                                 }
                               }
                             },
@@ -566,8 +597,19 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "Chosen",
-                                    "args": "Color"
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "Chosen",
+                                        "args": "Color"
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }
@@ -798,15 +840,26 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "AnyOf",
+                                    "kind": "AllOf",
                                     "args": [
                                       {
-                                        "kind": "CardType",
-                                        "args": "Artifact"
+                                        "kind": "AnyOf",
+                                        "args": [
+                                          {
+                                            "kind": "CardType",
+                                            "args": "Artifact"
+                                          },
+                                          {
+                                            "kind": "CardType",
+                                            "args": "Land"
+                                          }
+                                        ]
                                       },
                                       {
-                                        "kind": "CardType",
-                                        "args": "Land"
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
                                       }
                                     ]
                                   }
@@ -991,10 +1044,30 @@
                             "amount": {
                               "kind": "CountObjects",
                               "args": {
-                                "kind": "Transition",
+                                "kind": "Matching",
                                 "args": {
-                                  "result": 0,
-                                  "phase": "Before"
+                                  "objects": {
+                                    "kind": "Transition",
+                                    "args": {
+                                      "result": 0,
+                                      "phase": "After"
+                                    }
+                                  },
+                                  "filter": {
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "CardType",
+                                        "args": "Creature"
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
+                                  }
                                 }
                               }
                             },
@@ -1282,8 +1355,19 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "Chosen",
-                                    "args": "Color"
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "Chosen",
+                                        "args": "Color"
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }
@@ -1508,15 +1592,26 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "AnyOf",
+                                    "kind": "AllOf",
                                     "args": [
                                       {
-                                        "kind": "CardType",
-                                        "args": "Creature"
+                                        "kind": "AnyOf",
+                                        "args": [
+                                          {
+                                            "kind": "CardType",
+                                            "args": "Creature"
+                                          },
+                                          {
+                                            "kind": "CardType",
+                                            "args": "Land"
+                                          }
+                                        ]
                                       },
                                       {
-                                        "kind": "CardType",
-                                        "args": "Land"
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
                                       }
                                     ]
                                   }

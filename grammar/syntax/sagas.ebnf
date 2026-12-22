@@ -244,7 +244,7 @@ chapter_exile_copy_cards ::= "exile" "any" "number" "of" "target" "instant" "," 
 chapter_each_choose_destroy ::= "starting" "with" "you" "," "each" "player" "chooses" "a" filter_phrase "." "destroy" "each" filter_phrase "chosen" "this" "way"
 
 /* The receipt and its exile destination are scoped together for inverse printing. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:Move{objects:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Graveyard]}), count:UpTo($number), filter:Any})), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:CountObjects(Matching{objects:Transition{result:@prior, phase:After}, filter:$noun})}}]} */
+/* @sem Program::Program{instructions:[Effect{result:@next, operation:Move{objects:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Graveyard]}), count:UpTo($number), filter:Any})), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:CountObjects(Matching{objects:Transition{result:@prior, phase:After}, filter:@and($noun, ObjectFilter::InZone(Shared(Exile)))})}}]} */
 chapter_exile_targets_gain_per_type ::= "exile" "up" "to" number "target" "cards" "from" "graveyards" "." "for" "each" noun "card" "exiled" "this" "way" "," "you" "gain" "1" "life"
 
 /* Domain counts the distinct basic land types in the controlled population;

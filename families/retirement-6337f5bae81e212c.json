@@ -179,10 +179,21 @@
                                     "kind": "Aggregate",
                                     "args": {
                                       "objects": {
-                                        "kind": "Transition",
+                                        "kind": "Matching",
                                         "args": {
-                                          "result": 2,
-                                          "phase": "After"
+                                          "objects": {
+                                            "kind": "Transition",
+                                            "args": {
+                                              "result": 2,
+                                              "phase": "After"
+                                            }
+                                          },
+                                          "filter": {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Shared": "Exile"
+                                            }
+                                          }
                                         }
                                       },
                                       "property": "Power",
@@ -193,10 +204,21 @@
                                     "kind": "Aggregate",
                                     "args": {
                                       "objects": {
-                                        "kind": "Transition",
+                                        "kind": "Matching",
                                         "args": {
-                                          "result": 2,
-                                          "phase": "After"
+                                          "objects": {
+                                            "kind": "Transition",
+                                            "args": {
+                                              "result": 2,
+                                              "phase": "After"
+                                            }
+                                          },
+                                          "filter": {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Shared": "Exile"
+                                            }
+                                          }
                                         }
                                       },
                                       "property": "Power",
@@ -398,10 +420,21 @@
                                     "kind": "Aggregate",
                                     "args": {
                                       "objects": {
-                                        "kind": "Transition",
+                                        "kind": "Matching",
                                         "args": {
-                                          "result": 2,
-                                          "phase": "After"
+                                          "objects": {
+                                            "kind": "Transition",
+                                            "args": {
+                                              "result": 2,
+                                              "phase": "After"
+                                            }
+                                          },
+                                          "filter": {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Shared": "Exile"
+                                            }
+                                          }
                                         }
                                       },
                                       "property": "Power",
@@ -412,10 +445,21 @@
                                     "kind": "Aggregate",
                                     "args": {
                                       "objects": {
-                                        "kind": "Transition",
+                                        "kind": "Matching",
                                         "args": {
-                                          "result": 2,
-                                          "phase": "After"
+                                          "objects": {
+                                            "kind": "Transition",
+                                            "args": {
+                                              "result": 2,
+                                              "phase": "After"
+                                            }
+                                          },
+                                          "filter": {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Shared": "Exile"
+                                            }
+                                          }
                                         }
                                       },
                                       "property": "Power",
@@ -617,10 +661,21 @@
                                     "kind": "Aggregate",
                                     "args": {
                                       "objects": {
-                                        "kind": "Transition",
+                                        "kind": "Matching",
                                         "args": {
-                                          "result": 2,
-                                          "phase": "After"
+                                          "objects": {
+                                            "kind": "Transition",
+                                            "args": {
+                                              "result": 2,
+                                              "phase": "After"
+                                            }
+                                          },
+                                          "filter": {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Shared": "Exile"
+                                            }
+                                          }
                                         }
                                       },
                                       "property": "Power",
@@ -631,10 +686,21 @@
                                     "kind": "Aggregate",
                                     "args": {
                                       "objects": {
-                                        "kind": "Transition",
+                                        "kind": "Matching",
                                         "args": {
-                                          "result": 2,
-                                          "phase": "After"
+                                          "objects": {
+                                            "kind": "Transition",
+                                            "args": {
+                                              "result": 2,
+                                              "phase": "After"
+                                            }
+                                          },
+                                          "filter": {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Shared": "Exile"
+                                            }
+                                          }
                                         }
                                       },
                                       "property": "Power",
@@ -869,10 +935,21 @@
                                     "kind": "Aggregate",
                                     "args": {
                                       "objects": {
-                                        "kind": "Transition",
+                                        "kind": "Matching",
                                         "args": {
-                                          "result": 2,
-                                          "phase": "After"
+                                          "objects": {
+                                            "kind": "Transition",
+                                            "args": {
+                                              "result": 2,
+                                              "phase": "After"
+                                            }
+                                          },
+                                          "filter": {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Shared": "Exile"
+                                            }
+                                          }
                                         }
                                       },
                                       "property": "Power",
@@ -883,10 +960,21 @@
                                     "kind": "Aggregate",
                                     "args": {
                                       "objects": {
-                                        "kind": "Transition",
+                                        "kind": "Matching",
                                         "args": {
-                                          "result": 2,
-                                          "phase": "After"
+                                          "objects": {
+                                            "kind": "Transition",
+                                            "args": {
+                                              "result": 2,
+                                              "phase": "After"
+                                            }
+                                          },
+                                          "filter": {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Shared": "Exile"
+                                            }
+                                          }
                                         }
                                       },
                                       "property": "Power",
@@ -1115,10 +1203,21 @@
                                     "kind": "Aggregate",
                                     "args": {
                                       "objects": {
-                                        "kind": "Transition",
+                                        "kind": "Matching",
                                         "args": {
-                                          "result": 2,
-                                          "phase": "After"
+                                          "objects": {
+                                            "kind": "Transition",
+                                            "args": {
+                                              "result": 2,
+                                              "phase": "After"
+                                            }
+                                          },
+                                          "filter": {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Shared": "Exile"
+                                            }
+                                          }
                                         }
                                       },
                                       "property": "Power",
@@ -1129,10 +1228,21 @@
                                     "kind": "Aggregate",
                                     "args": {
                                       "objects": {
-                                        "kind": "Transition",
+                                        "kind": "Matching",
                                         "args": {
-                                          "result": 2,
-                                          "phase": "After"
+                                          "objects": {
+                                            "kind": "Transition",
+                                            "args": {
+                                              "result": 2,
+                                              "phase": "After"
+                                            }
+                                          },
+                                          "filter": {
+                                            "kind": "InZone",
+                                            "args": {
+                                              "Shared": "Exile"
+                                            }
+                                          }
                                         }
                                       },
                                       "property": "Power",

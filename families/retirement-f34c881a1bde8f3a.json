@@ -189,10 +189,21 @@
                                                             {
                                                               "kind": "CountObjects",
                                                               "args": {
-                                                                "kind": "Transition",
+                                                                "kind": "Matching",
                                                                 "args": {
-                                                                  "result": 1,
-                                                                  "phase": "Before"
+                                                                  "objects": {
+                                                                    "kind": "Transition",
+                                                                    "args": {
+                                                                      "result": 1,
+                                                                      "phase": "After"
+                                                                    }
+                                                                  },
+                                                                  "filter": {
+                                                                    "kind": "InZone",
+                                                                    "args": {
+                                                                      "Shared": "Exile"
+                                                                    }
+                                                                  }
                                                                 }
                                                               }
                                                             }
@@ -208,10 +219,21 @@
                                                             {
                                                               "kind": "CountObjects",
                                                               "args": {
-                                                                "kind": "Transition",
+                                                                "kind": "Matching",
                                                                 "args": {
-                                                                  "result": 1,
-                                                                  "phase": "Before"
+                                                                  "objects": {
+                                                                    "kind": "Transition",
+                                                                    "args": {
+                                                                      "result": 1,
+                                                                      "phase": "After"
+                                                                    }
+                                                                  },
+                                                                  "filter": {
+                                                                    "kind": "InZone",
+                                                                    "args": {
+                                                                      "Shared": "Exile"
+                                                                    }
+                                                                  }
                                                                 }
                                                               }
                                                             }
@@ -435,10 +457,21 @@
                                                             {
                                                               "kind": "CountObjects",
                                                               "args": {
-                                                                "kind": "Transition",
+                                                                "kind": "Matching",
                                                                 "args": {
-                                                                  "result": 1,
-                                                                  "phase": "Before"
+                                                                  "objects": {
+                                                                    "kind": "Transition",
+                                                                    "args": {
+                                                                      "result": 1,
+                                                                      "phase": "After"
+                                                                    }
+                                                                  },
+                                                                  "filter": {
+                                                                    "kind": "InZone",
+                                                                    "args": {
+                                                                      "Shared": "Exile"
+                                                                    }
+                                                                  }
                                                                 }
                                                               }
                                                             }
@@ -454,10 +487,21 @@
                                                             {
                                                               "kind": "CountObjects",
                                                               "args": {
-                                                                "kind": "Transition",
+                                                                "kind": "Matching",
                                                                 "args": {
-                                                                  "result": 1,
-                                                                  "phase": "Before"
+                                                                  "objects": {
+                                                                    "kind": "Transition",
+                                                                    "args": {
+                                                                      "result": 1,
+                                                                      "phase": "After"
+                                                                    }
+                                                                  },
+                                                                  "filter": {
+                                                                    "kind": "InZone",
+                                                                    "args": {
+                                                                      "Shared": "Exile"
+                                                                    }
+                                                                  }
                                                                 }
                                                               }
                                                             }
@@ -681,10 +725,21 @@
                                                             {
                                                               "kind": "CountObjects",
                                                               "args": {
-                                                                "kind": "Transition",
+                                                                "kind": "Matching",
                                                                 "args": {
-                                                                  "result": 1,
-                                                                  "phase": "Before"
+                                                                  "objects": {
+                                                                    "kind": "Transition",
+                                                                    "args": {
+                                                                      "result": 1,
+                                                                      "phase": "After"
+                                                                    }
+                                                                  },
+                                                                  "filter": {
+                                                                    "kind": "InZone",
+                                                                    "args": {
+                                                                      "Shared": "Exile"
+                                                                    }
+                                                                  }
                                                                 }
                                                               }
                                                             }
@@ -700,10 +755,21 @@
                                                             {
                                                               "kind": "CountObjects",
                                                               "args": {
-                                                                "kind": "Transition",
+                                                                "kind": "Matching",
                                                                 "args": {
-                                                                  "result": 1,
-                                                                  "phase": "Before"
+                                                                  "objects": {
+                                                                    "kind": "Transition",
+                                                                    "args": {
+                                                                      "result": 1,
+                                                                      "phase": "After"
+                                                                    }
+                                                                  },
+                                                                  "filter": {
+                                                                    "kind": "InZone",
+                                                                    "args": {
+                                                                      "Shared": "Exile"
+                                                                    }
+                                                                  }
                                                                 }
                                                               }
                                                             }
@@ -959,10 +1025,21 @@
                                                             {
                                                               "kind": "CountObjects",
                                                               "args": {
-                                                                "kind": "Transition",
+                                                                "kind": "Matching",
                                                                 "args": {
-                                                                  "result": 1,
-                                                                  "phase": "Before"
+                                                                  "objects": {
+                                                                    "kind": "Transition",
+                                                                    "args": {
+                                                                      "result": 1,
+                                                                      "phase": "After"
+                                                                    }
+                                                                  },
+                                                                  "filter": {
+                                                                    "kind": "InZone",
+                                                                    "args": {
+                                                                      "Shared": "Exile"
+                                                                    }
+                                                                  }
                                                                 }
                                                               }
                                                             }
@@ -978,10 +1055,21 @@
                                                             {
                                                               "kind": "CountObjects",
                                                               "args": {
-                                                                "kind": "Transition",
+                                                                "kind": "Matching",
                                                                 "args": {
-                                                                  "result": 1,
-                                                                  "phase": "Before"
+                                                                  "objects": {
+                                                                    "kind": "Transition",
+                                                                    "args": {
+                                                                      "result": 1,
+                                                                      "phase": "After"
+                                                                    }
+                                                                  },
+                                                                  "filter": {
+                                                                    "kind": "InZone",
+                                                                    "args": {
+                                                                      "Shared": "Exile"
+                                                                    }
+                                                                  }
                                                                 }
                                                               }
                                                             }
@@ -1231,10 +1319,21 @@
                                                             {
                                                               "kind": "CountObjects",
                                                               "args": {
-                                                                "kind": "Transition",
+                                                                "kind": "Matching",
                                                                 "args": {
-                                                                  "result": 1,
-                                                                  "phase": "Before"
+                                                                  "objects": {
+                                                                    "kind": "Transition",
+                                                                    "args": {
+                                                                      "result": 1,
+                                                                      "phase": "After"
+                                                                    }
+                                                                  },
+                                                                  "filter": {
+                                                                    "kind": "InZone",
+                                                                    "args": {
+                                                                      "Shared": "Exile"
+                                                                    }
+                                                                  }
                                                                 }
                                                               }
                                                             }
@@ -1250,10 +1349,21 @@
                                                             {
                                                               "kind": "CountObjects",
                                                               "args": {
-                                                                "kind": "Transition",
+                                                                "kind": "Matching",
                                                                 "args": {
-                                                                  "result": 1,
-                                                                  "phase": "Before"
+                                                                  "objects": {
+                                                                    "kind": "Transition",
+                                                                    "args": {
+                                                                      "result": 1,
+                                                                      "phase": "After"
+                                                                    }
+                                                                  },
+                                                                  "filter": {
+                                                                    "kind": "InZone",
+                                                                    "args": {
+                                                                      "Shared": "Exile"
+                                                                    }
+                                                                  }
                                                                 }
                                                               }
                                                             }

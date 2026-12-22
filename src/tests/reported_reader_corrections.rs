@@ -483,3 +483,175 @@ fn during_each_of_your_turns_cost_rules_keep_player_is_active() {
     assert!(found(&bruenor, "Conditional").is_empty(), "{bruenor}");
     assert_eq!(found(&bruenor, "KeywordCost").len(), 1);
 }
+
+#[test]
+fn filtered_and_trailing_exiled_this_way_counts_keep_exile_zone() {
+    let exile = node!({"kind": "InZone", "args": {"Shared": "Exile"}});
+    for (name, type_line, mana_cost, text, expected_counts) in [
+        (
+            "Malanthrope",
+            "Creature — Tyranid",
+            "{1}{B}{G}",
+            "Flying\nScavenge the Dead — When this creature enters, exile target player's graveyard. Put a +1/+1 counter on this creature for each creature card exiled this way.",
+            1,
+        ),
+        (
+            "Tymaret, Chosen from Death",
+            "Legendary Enchantment Creature — Demigod",
+            "{B}{B}",
+            "{1}{B}: Exile up to two target cards from graveyards. You gain 1 life for each creature card exiled this way.",
+            1,
+        ),
+        (
+            "Froghemoth",
+            "Creature — Frog Horror",
+            "{3}{G}{G}",
+            "Whenever this creature deals combat damage to a player, exile up to that many target cards from their graveyard. Put a +1/+1 counter on this creature for each creature card exiled this way. You gain 1 life for each noncreature card exiled this way.",
+            2,
+        ),
+        (
+            "Pako, Arcane Retriever",
+            "Legendary Creature — Elemental Dog",
+            "{3}{R}{G}",
+            "Whenever Pako attacks, exile the top card of each player's library and put a fetch counter on each of them. Put a +1/+1 counter on Pako for each noncreature card exiled this way.",
+            1,
+        ),
+        (
+            "Waste Management",
+            "Instant",
+            "{1}{B}",
+            "Kicker {2}{B}\nExile up to two target cards from a single graveyard. If this spell was kicked, instead exile target player's graveyard. Create a 2/2 black Rogue creature token for each creature card exiled this way.",
+            2,
+        ),
+        (
+            "Trench Gorger",
+            "Creature — Leviathan",
+            "{6}{U}{U}",
+            "When this creature enters, you may search your library for any number of land cards, exile them, then shuffle. If you do, this creature has base power and base toughness each equal to the number of cards exiled this way.",
+            2,
+        ),
+        (
+            "Rally the Horde",
+            "Sorcery",
+            "{5}{R}",
+            "Exile the top card of your library. Exile the top card of your library. Exile the top card of your library. If the last card exiled isn't a land card, repeat this process. Create a 1/1 red Warrior creature token for each nonland card exiled this way.",
+            1,
+        ),
+    ] {
+        let abilities = read(name, type_line, mana_cost, text);
+        let counts = found(&abilities, "CountObjects");
+        assert_eq!(counts.len(), expected_counts, "{name}: {abilities}");
+        for count in counts {
+            assert_eq!(count["kind"], "Matching", "{name}: {count}");
+            assert!(
+                found(&count["args"]["filter"], "InZone").contains(&&exile["args"]),
+                "{name}: missing Exile zone filter in {count}"
+            );
+        }
+    }
+}
+
+#[test]
+fn leading_and_departure_exiled_this_way_counts_keep_exile_zone() {
+    let exile = node!({"Shared": "Exile"});
+    for (name, type_line, mana_cost, text) in [
+        (
+            "Release to Memory",
+            "Instant",
+            "{2}{W}",
+            "Exile target opponent's graveyard. For each creature card exiled this way, create a 1/1 colorless Spirit creature token.",
+        ),
+        (
+            "Graveyard Glutton",
+            "Creature — Zombie",
+            "{3}{B}{B}",
+            "Whenever this creature enters or attacks, exile up to two target cards from graveyards. For each creature card exiled this way, each opponent loses 1 life and you gain 1 life.",
+        ),
+        (
+            "Culmination of Studies",
+            "Sorcery",
+            "{X}{U}{R}",
+            "Exile the top X cards of your library. For each land card exiled this way, create a Treasure token. For each blue card exiled this way, draw a card. For each red card exiled this way, Culmination of Studies deals 1 damage to each opponent.",
+        ),
+        (
+            "Midnight Ritual",
+            "Sorcery",
+            "{X}{2}{B}",
+            "Exile X target creature cards from your graveyard. For each creature card exiled this way, create a 2/2 black Zombie creature token.",
+        ),
+        (
+            "Suffer the Past",
+            "Instant",
+            "{X}{B}",
+            "Exile X target cards from target player's graveyard. For each card exiled this way, that player loses 1 life and you gain 1 life.",
+        ),
+        (
+            "Specter of Mortality",
+            "Creature — Specter",
+            "{3}{B}{B}",
+            "Flying\nWhen this creature enters, you may exile one or more creature cards from your graveyard. When you do, each other creature gets -X/-X until end of turn, where X is the number of cards exiled this way.",
+        ),
+        (
+            "Siren's Ruse",
+            "Instant",
+            "{1}{U}",
+            "Exile target creature you control, then return that card to the battlefield under its owner's control. If a Pirate was exiled this way, draw a card.",
+        ),
+    ] {
+        let abilities = read(name, type_line, mana_cost, text);
+        let counts = found(&abilities, "CountObjects");
+        assert!(!counts.is_empty(), "{name}: {abilities}");
+        for count in counts {
+            assert!(
+                found(count, "InZone").contains(&&exile),
+                "{name}: missing Exile zone filter in {count}"
+            );
+        }
+    }
+    for (name, type_line, mana_cost, text) in [
+        (
+            "Hour of Need",
+            "Instant",
+            "{2}{U}",
+            "Exile any number of target creatures. For each creature exiled this way, its controller creates a 4/4 blue Sphinx creature token with flying.",
+        ),
+        (
+            "Martyr's Cry",
+            "Sorcery",
+            "{W}{W}",
+            "Exile all white creatures. For each creature exiled this way, its controller draws a card.",
+        ),
+        (
+            "Sunfall",
+            "Sorcery",
+            "{3}{W}{W}",
+            "Exile all creatures. Incubate X, where X is the number of creatures exiled this way. (Create an Incubator token with X +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)",
+        ),
+        (
+            "Abdel Adrian, Gorion's Ward",
+            "Legendary Creature — Human Warrior",
+            "{4}{W}",
+            "When Abdel Adrian enters, exile any number of other nonland permanents you control until Abdel Adrian leaves the battlefield. Create a 1/1 white Soldier creature token for each permanent exiled this way.",
+        ),
+    ] {
+        let abilities = read(name, type_line, mana_cost, text);
+        let transitions = found(&abilities, "TransitionWhere");
+        assert!(!transitions.is_empty(), "{name}: {abilities}");
+        for transition in transitions {
+            assert_eq!(transition["from"], "Battlefield", "{name}: {transition}");
+            assert_eq!(transition["to"], "Exile", "{name}: {transition}");
+        }
+    }
+    let dragonhawk = read(
+        "Dragonhawk, Fate's Tempest",
+        "Legendary Creature — Bird Dragon",
+        "{3}{R}{R}",
+        "Flying\nWhenever Dragonhawk enters or attacks, exile the top X cards of your library, where X is the number of creatures you control with power 4 or greater. You may play those cards until your next end step. At the beginning of your next end step, Dragonhawk deals 2 damage to each opponent for each of those cards that are still exiled.",
+    );
+    let delayed_counts: Vec<_> = found(&dragonhawk, "CountObjects")
+        .into_iter()
+        .filter(|count| count["kind"] == "InZone")
+        .collect();
+    assert_eq!(delayed_counts.len(), 1, "{dragonhawk}");
+    assert_eq!(delayed_counts[0]["args"]["zone"], "Exile");
+}

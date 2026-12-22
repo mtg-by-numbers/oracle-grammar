@@ -130,11 +130,22 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "Not",
-                                    "args": {
-                                      "kind": "CardType",
-                                      "args": "Creature"
-                                    }
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "Not",
+                                        "args": {
+                                          "kind": "CardType",
+                                          "args": "Creature"
+                                        }
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }
@@ -283,11 +294,22 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "Not",
-                                    "args": {
-                                      "kind": "CardType",
-                                      "args": "Land"
-                                    }
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "Not",
+                                        "args": {
+                                          "kind": "CardType",
+                                          "args": "Land"
+                                        }
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }
@@ -436,11 +458,22 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "Not",
-                                    "args": {
-                                      "kind": "CardType",
-                                      "args": "Creature"
-                                    }
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "Not",
+                                        "args": {
+                                          "kind": "CardType",
+                                          "args": "Creature"
+                                        }
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }
@@ -635,11 +668,22 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "Not",
-                                    "args": {
-                                      "kind": "CardType",
-                                      "args": "Land"
-                                    }
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "Not",
+                                        "args": {
+                                          "kind": "CardType",
+                                          "args": "Land"
+                                        }
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }
@@ -831,11 +875,22 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "Not",
-                                    "args": {
-                                      "kind": "CardType",
-                                      "args": "Creature"
-                                    }
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "Not",
+                                        "args": {
+                                          "kind": "CardType",
+                                          "args": "Creature"
+                                        }
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }

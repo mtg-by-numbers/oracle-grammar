@@ -2992,8 +2992,19 @@
                                 }
                               },
                               "filter": {
-                                "kind": "CardType",
-                                "args": "Sorcery"
+                                "kind": "AllOf",
+                                "args": [
+                                  {
+                                    "kind": "CardType",
+                                    "args": "Sorcery"
+                                  },
+                                  {
+                                    "kind": "InZone",
+                                    "args": {
+                                      "Shared": "Exile"
+                                    }
+                                  }
+                                ]
                               }
                             }
                           }

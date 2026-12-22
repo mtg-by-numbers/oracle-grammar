@@ -1231,7 +1231,7 @@ untap_and_remove_from_combat ::= untap_objects "and" remove_from_combat_action
 instructions_exile_passive_card ::= "exile" target_card "." passive_exiled_card_trigger
 
 /* Keep the callback's lexical origin at When, after the parent's target. */
-/* @sem Instruction::Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@prior, condition:Compare{left:CountObjects(Matching{objects:Transition{result:@prior, phase:After}, filter:$card_filter}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, announcement:@announcement, body:$reflexive_callback_program})} */
+/* @sem Instruction::Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@prior, condition:Compare{left:CountObjects(Matching{objects:Transition{result:@prior, phase:After}, filter:@and($card_filter, ObjectFilter::InZone(Shared(Exile)))}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, announcement:@announcement, body:$reflexive_callback_program})} */
 passive_exiled_card_trigger ::= "when" ("a" | "an") card_filter "card" "is" "exiled" "this" "way" "," reflexive_callback_program
 
 /* One-or-more cards is a single callback for this mill action, not one
@@ -4618,7 +4618,7 @@ instructions_opponent_sacrifice_named_tokens ::= "each" "opponent" "sacrifices" 
 
 /* A hand exile and its draw share the producer's receipt; the permission
    remains restricted to the recorded exile arrivals. */
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:$exile_all_hand_cards}, Effect{result:@next, operation:Draw{players:One(AbilityController), amount:CountObjects(Transition{result:@marked, phase:Before})}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:Zone{scope:Shared(Exile), kind:Card, filter:InSet(Transition{result:@marked, phase:After})}, origins:CardPlayOrigins([Exile]), action:Either, filter:Any})], duration:$duration, evaluation:LiveObjects}}]} */
+/* @sem Program::Program{instructions:[Effect{result:@mark, operation:$exile_all_hand_cards}, Effect{result:@next, operation:Draw{players:One(AbilityController), amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:InZone(Shared(Exile))})}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:Zone{scope:Shared(Exile), kind:Card, filter:InSet(Transition{result:@marked, phase:After})}, origins:CardPlayOrigins([Exile]), action:Either, filter:Any})], duration:$duration, evaluation:LiveObjects}}]} */
 hand_exile_draw_play_program ::= exile_all_hand_cards "," "then" "draw" "that" "many" "cards" "." duration "," "you" "may" "play" "cards" "exiled" "this" "way" "."
 
 /* The visible cards and duration refer to this face-down exile's arrival. */
@@ -9408,7 +9408,7 @@ conjure_named_death_graveyard ::= "conjure" "a" "card" "named" referenced_card_n
 
 /* The count is tied to this exact battlefield-to-exile producer, and both
    mentions describe the same population. */
-/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@agree($filter_plural, $filter_plural_2)}, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:KeywordAction::Incubate{amount:CountObjects(Transition{result:@marked, phase:Before})}}}] */
+/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@agree($filter_plural, $filter_plural_2)}, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:KeywordAction::Incubate{amount:CountObjects(TransitionWhere{result:@marked, phase:Before, from:Battlefield, to:Exile})}}}] */
 instructions_exile_incubate_count ::= "exile" "all" filter_plural "." "incubate" "X" "," "where" "X" "is" "the" "number" "of" filter_plural "exiled" "this" "way"
 
 /* The maximum recipients equals the three counters being distributed. */
@@ -10032,7 +10032,7 @@ cast_boon_changes ::= cast_boon_pump_and_keyword | cast_boon_pump_only | cast_bo
 
 /* The reflexive quantity and its target belong to this exact exile producer.
    The shared program permits different events, card counts, filters and counters. */
-/* @sem Program::Program{instructions:[ForEachPlayer{players:All, binding:0, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:Bound(0), objects:Zone{scope:Players{zone:Graveyard, players:One(Bound(0))}, kind:Card, filter:Any}, count:AsManyAsCan($card_count), constraints:[]}}, Effect{result:@mark, operation:Move{objects:Selected(@prior), destination:Exile{visibility:FaceUp, arrival:ExileArrival{}}, qualifiers:[]}}]}}, Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$adjective_nontype}), test:Compare{comparison:Greater, value:Constant(0)}}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One($target_object)), kind:$counter_kind, amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$adjective_nontype})}]}}]}})}]} */
+/* @sem Program::Program{instructions:[ForEachPlayer{players:All, binding:0, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:Bound(0), objects:Zone{scope:Players{zone:Graveyard, players:One(Bound(0))}, kind:Card, filter:Any}, count:AsManyAsCan($card_count), constraints:[]}}, Effect{result:@mark, operation:Move{objects:Selected(@prior), destination:Exile{visibility:FaceUp, arrival:ExileArrival{}}, qualifiers:[]}}]}}, Effect{result:@next, operation:@reflexive(Operation::ReflexiveTrigger{performed:@marked, condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:@and($adjective_nontype, ObjectFilter::InZone(Shared(Exile)))}), test:Compare{comparison:Greater, value:Constant(0)}}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One($target_object)), kind:$counter_kind, amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:@and($adjective_nontype, ObjectFilter::InZone(Shared(Exile)))})}]}}]}})}]} */
 each_graveyard_exile_reflexive_program ::= "each" "player" "exiles" card_count "from" "their" "graveyard" "." "when" "one" "or" "more" adjective_nontype "cards" "are" "exiled" "this" "way" "," "put" "that" "many" counter_kind "counters" "on" target_object "."
 
 /* Damage is assigned to the per-opponent target announcement, not a resolving player loop. */
@@ -11997,14 +11997,14 @@ exile_count_token_single ::= noun "card"
 
 exile_count_token_filter ::= exile_count_token_chosen | exile_count_token_filtered | exile_count_token_single
 
-/* @sem Instruction::[Effect{result:@mark, operation:$exile_count_token_producer}, Effect{result:@next, operation:@created_result(Operation::CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$exile_count_token_filter}), words:CreatingEffect, recipe:$token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}})}] */
+/* @sem Instruction::[Effect{result:@mark, operation:$exile_count_token_producer}, Effect{result:@next, operation:@created_result(Operation::CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:@and($exile_count_token_filter, ObjectFilter::InZone(Shared(Exile)))}), words:CreatingEffect, recipe:$token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}})}] */
 clause_exile_count_tokens ::= exile_count_token_producer "." "for" "each" exile_count_token_filter "exiled" "this" "way" "," "create" "a" token_recipe
 
 /* The target declaration itself proves that every departure is a creature card. */
 /* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:$graveyard_plural_count, filter:@and(ObjectFilter::CardType(Creature), $graveyard_scope)})) */
 exile_creature_graveyard_targets ::= graveyard_plural_count "target" "creature" "cards" graveyard_scope
 
-/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:$exile_creature_graveyard_targets, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:@created_result(Operation::CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:CountObjects(Transition{result:@marked, phase:Before}), words:CreatingEffect, recipe:$token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}})}] */
+/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:$exile_creature_graveyard_targets, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:@created_result(Operation::CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:AllOf([CardType(Creature), InZone(Shared(Exile))])}), words:CreatingEffect, recipe:$token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}})}] */
 clause_exile_creature_count_tokens ::= "exile" exile_creature_graveyard_targets "." "for" "each" "creature" "card" "exiled" "this" "way" "," "create" "a" token_recipe
 
 /* Payment and its failure branch share the same result. */
@@ -12090,7 +12090,7 @@ clause_target_action_same_name ::= spared_destroy "if" other_permanent_same_targ
 
 /* A controller's token count is tied to this exact exile producer, including
    its destination. The before receipt retains each object's former controller. */
-/* @sem Ability::Spell{announcement:@announcement, body:Program{instructions:[Effect{result:@mark, operation:Move{objects:$objects_targets_plain, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, ForEachPlayer{players:Matching{binding:0, condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:Before}, filter:ControlledBy(One(Bound(0)))}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}}, binding:0, body:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(Bound(0)), tokens:[TokenSpec{amount:CountObjects(Matching{objects:Transition{result:@marked, phase:Before}, filter:AllOf([$filter_phrase, ControlledBy(One(Bound(0)))])}), words:CreatingEffect, recipe:$token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}}]}} */
+/* @sem Ability::Spell{announcement:@announcement, body:Program{instructions:[Effect{result:@mark, operation:Move{objects:$objects_targets_plain, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, ForEachPlayer{players:Matching{binding:0, condition:Compare{left:CountObjects(Matching{objects:TransitionWhere{result:@marked, phase:Before, from:Battlefield, to:Exile}, filter:ControlledBy(One(Bound(0)))}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}}, binding:0, body:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(Bound(0)), tokens:[TokenSpec{amount:CountObjects(Matching{objects:TransitionWhere{result:@marked, phase:Before, from:Battlefield, to:Exile}, filter:AllOf([$filter_phrase, ControlledBy(One(Bound(0)))])}), words:CreatingEffect, recipe:$token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}}]}} */
 spell_exile_targets_controller_tokens ::= "exile" objects_targets_plain "." "for" "each" filter_phrase "exiled" "this" "way" "," "its" "controller" "creates" "a" token_recipe "."
 
 /* A bounded hand selection and its battlefield arrival share the chosen receipt. */
@@ -12639,7 +12639,7 @@ linked_other_graveyard ::= "to" "its" "owner's" "graveyard"
 linked_other_hand ::= "to" "its" "owner's" "hand"
 
 /* Keep the exile producer and both uses of its receipt in one scope. */
-/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:LibraryTops(All), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(Transition{result:@marked, phase:After}), kind:$counter_kind, amount:Constant(1)}]}}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects($affected), kind:$counter_kind_2, amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$adjective_nontype})}]}}] */
+/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:LibraryTops(All), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(Transition{result:@marked, phase:After}), kind:$counter_kind, amount:Constant(1)}]}}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects($affected), kind:$counter_kind_2, amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:@and($adjective_nontype, ObjectFilter::InZone(Shared(Exile)))})}]}}] */
 instructions_exile_each_library_counter_count ::= "exile" "the" "top" "card" "of" "each" "player's" "library" "and" "put" "a" counter_kind "counter" "on" "each" "of" "them" "." "put" "a" counter_kind "counter" "on" affected "for" "each" adjective_nontype "card" "exiled" "this" "way"
 
 /* The second chooser is the controller of the first announced target; the
@@ -14820,7 +14820,7 @@ revealed_target_single ::= reveal_opponent_random_single | reveal_player_random_
 instructions_reveal_spell_exile_permission ::= revealed_target_single "." "if" "it's" "an" spell_instant_or_sorcery "card" "," "exile" "it" "." "you" "may" revealed_it_free_cast "for" "as" "long" "as" "it" "remains" "exiled" "." "at" "the" "beginning" "of" "the" "next" "end" "step" "," "if" "you" "haven't" "cast" "it" "," "return" "it" "to" "its" "owner's" "hand"
 
 /* The producer and both counts share one explicitly exiled result. */
-/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:$exile_counted_graveyard_targets, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One($object_ref)), kind:$counter_kind, amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$noun})}]}}, Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$adjective_nontype})}}] */
+/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:$exile_counted_graveyard_targets, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One($object_ref)), kind:$counter_kind, amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:@and($noun, ObjectFilter::InZone(Shared(Exile)))})}]}}, Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:@and($adjective_nontype, ObjectFilter::InZone(Shared(Exile)))})}}] */
 instructions_exile_filtered_counts ::= "exile" exile_counted_graveyard_targets "." "put" "a" counter_kind "counter" "on" object_ref "for" "each" noun "card" "exiled" "this" "way" "." "you" "gain" "1" "life" "for" "each" adjective_nontype "card" "exiled" "this" "way"
 
 /* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Graveyard]}), count:UpTo($exile_count_limit), filter:InZone(Players{zone:Graveyard, players:One(EventSubject)})})) */
@@ -16222,13 +16222,13 @@ opponent_chosen_damage ::= "for" "each" "opponent" "," "choose" opponent_choice_
 /* These consumers are used only within the library-exile receipt scope below. */
 exile_receipt_filter ::= filter_phrase | adjective_nontype | adjective_color
 
-/* @sem Instruction::Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$exile_receipt_filter}), words:Rules, recipe:$token_named_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}} */
+/* @sem Instruction::Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:@and($exile_receipt_filter, ObjectFilter::InZone(Shared(Exile)))}), words:Rules, recipe:$token_named_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}} */
 exile_receipt_named_token ::= "for" "each" exile_receipt_filter "card" "exiled" "this" "way" "," "create" "a" token_named_recipe "token"
 
-/* @sem Instruction::Effect{result:@next, operation:Draw{players:One(AbilityController), amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$exile_receipt_filter})}} */
+/* @sem Instruction::Effect{result:@next, operation:Draw{players:One(AbilityController), amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:@and($exile_receipt_filter, ObjectFilter::InZone(Shared(Exile)))})}} */
 exile_receipt_draw ::= "for" "each" exile_receipt_filter "card" "exiled" "this" "way" "," "draw" "a" "card"
 
-/* @sem Instruction::Effect{result:@next, operation:DealDamage{source:Source, recipients:Players(OpponentsOf(AbilityController)), amount:Multiply([$number, CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$exile_receipt_filter})]), preventable:true, additional:[]}} */
+/* @sem Instruction::Effect{result:@next, operation:DealDamage{source:Source, recipients:Players(OpponentsOf(AbilityController)), amount:Multiply([$number, CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:@and($exile_receipt_filter, ObjectFilter::InZone(Shared(Exile)))})]), preventable:true, additional:[]}} */
 exile_receipt_opponent_damage ::= "for" "each" exile_receipt_filter "card" "exiled" "this" "way" "," SELF_NAME "deals" number "damage" "to" "each" "opponent"
 
 exile_receipt_consumer ::= exile_receipt_named_token | exile_receipt_draw | exile_receipt_opponent_damage
@@ -17109,7 +17109,7 @@ optional_hand_entry_attacked_opponent ::= "you" "may" "put" attack_entry_hand_ch
 player_loses_life_unless_cost ::= players_singular "loses" value "life" "unless" "they" cost
 
 /* The controller is read from the departure receipt of this adjacent exile. */
-/* @sem Instruction::ForEachPlayer{players:All, binding:0, body:Program{instructions:[Effect{result:@next, operation:Draw{players:One(Bound(0)), amount:CountObjects(Matching{objects:Transition{result:@prior, phase:Before}, filter:AllOf([$filter_phrase, ControlledBy(One(Bound(0)))])})}}]}} */
+/* @sem Instruction::ForEachPlayer{players:All, binding:0, body:Program{instructions:[Effect{result:@next, operation:Draw{players:One(Bound(0)), amount:CountObjects(Matching{objects:TransitionWhere{result:@prior, phase:Before, from:Battlefield, to:Exile}, filter:AllOf([$filter_phrase, ControlledBy(One(Bound(0)))])})}}]}} */
 exiled_each_controller_draws ::= "for" "each" filter_phrase "exiled" "this" "way" "," "its" "controller" "draws" "a" "card"
 
 /* Scope the receipt consumer to its actual face-up exile producer. */
@@ -17688,7 +17688,7 @@ clause_defender_loss_owned_counter_exile ::= defending_player "loses" "1" "life"
 
 /* The counted arrivals are produced by this exact exile action. */
 /* @prefer always */
-/* @sem Instruction::[Effect{result:@next, operation:$exile_target_players_graveyard}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects($affected), kind:$counter_kind, amount:CountObjects(Matching{objects:Transition{result:@prior, phase:After}, filter:$filter_phrase})}]}}] */
+/* @sem Instruction::[Effect{result:@next, operation:$exile_target_players_graveyard}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects($affected), kind:$counter_kind, amount:CountObjects(Matching{objects:Transition{result:@prior, phase:After}, filter:@and($filter_phrase, ObjectFilter::InZone(Shared(Exile)))})}]}}] */
 instructions_graveyard_exile_filtered_counters ::= exile_target_players_graveyard "." "put" "a" counter_kind "counter" "on" affected "for" "each" filter_phrase "card" "exiled" "this" "way"
 
 /* The event player and the amount compose independently for counter placement. */
@@ -17715,7 +17715,7 @@ controlled_pile_count ::= controlled_pile_count_words | value
 controlled_pile_count_words ::= count_plural
 
 /* The conditional receipt is scoped to the preceding face-up exile move. */
-/* @sem Condition::Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$filter_phrase}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}} */
+/* @sem Condition::Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:@and($filter_phrase, ObjectFilter::InZone(Shared(Exile)))}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}} */
 exile_single_graveyard_receipt_condition ::= "at" "least" "one" filter_phrase "card" "was" "exiled" "this" "way"
 
 /* @sem Vec<Instruction>::[Effect{result:@mark, operation:$exile_single_graveyard_targets}, If{condition:$exile_single_graveyard_receipt_condition, then:Program{instructions:$instructions}, otherwise:Program{}}] */
@@ -17743,7 +17743,7 @@ payment_exile_hand_alternatives ::= "exile" counter_amount filter_phrase "card" 
 /* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:UpTo($count_plural), filter:Any})) */
 exile_graveyard_up_to_plural_targets ::= "up" "to" count_plural "target" "cards" "from" "graveyards"
 
-/* @sem Vec<Instruction>::[Effect{result:@next, operation:LoseLife{players:$players_singular, amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$filter_phrase})}}, Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$filter_phrase})}}] */
+/* @sem Vec<Instruction>::[Effect{result:@next, operation:LoseLife{players:$players_singular, amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:@and($filter_phrase, ObjectFilter::InZone(Shared(Exile)))})}}, Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:@and($filter_phrase, ObjectFilter::InZone(Shared(Exile)))})}}] */
 exile_receipt_filtered_drain ::= "for" "each" filter_phrase "card" "exiled" "this" "way" "," players_singular "loses" "1" "life" "and" "you" "gain" "1" "life"
 
 /* @sem Program::Program{instructions:[Effect{result:@mark, operation:Move{objects:$exile_graveyard_up_to_plural_targets, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, ...$exile_receipt_filtered_drain]} */
@@ -18380,7 +18380,7 @@ clause_reveal_hand_cast_free ::= player_ref "reveals" "their" "hand" "." "you" "
 
 /* Each player creates their own token and puts counters on it equal to the total
    stat of permanents they controlled that were exiled by the preceding wipe. */
-/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@agree($filter_plural, $filter_plural_2)}, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, ForEachPlayer{players:All, binding:0, body:Program{instructions:[Effect{result:@next, operation:@created_result(Operation::CreateTokens{players:One(Bound(0)), tokens:$token_groups, entry:BattlefieldArrival{tapped:false, counters:[], states:[]}})}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(Created(@prior)), kind:$counter_kind, amount:Aggregate{objects:Matching{objects:Transition{result:@marked, phase:Before}, filter:AllOf([$filter_plural_2, ControlledBy(One(Bound(0)))])}, property:$creature_stat, aggregation:Sum}}]}}]}}] */
+/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:@agree($filter_plural, $filter_plural_2)}, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, ForEachPlayer{players:All, binding:0, body:Program{instructions:[Effect{result:@next, operation:@created_result(Operation::CreateTokens{players:One(Bound(0)), tokens:$token_groups, entry:BattlefieldArrival{tapped:false, counters:[], states:[]}})}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(Created(@prior)), kind:$counter_kind, amount:Aggregate{objects:Matching{objects:TransitionWhere{result:@marked, phase:Before, from:Battlefield, to:Exile}, filter:AllOf([$filter_plural_2, ControlledBy(One(Bound(0)))])}, property:$creature_stat, aggregation:Sum}}]}}]}}] */
 instructions_exile_all_each_token_exiled_stat ::= "exile" "all" filter_plural "." "each" "player" "creates" token_groups "and" "puts" "a" "number" "of" counter_kind "counters" "on" "it" "equal" "to" "the" "total" creature_stat "of" filter_plural "they" "controlled" "that" "were" "exiled" "this" "way"
 
 /* A coin flip whose win and loss outcomes each register a reflexive trigger. */
@@ -18429,7 +18429,7 @@ exile_stack_population_face_down ::= "exile" exile_stack_population "face" "down
 exile_stack_population ::= receipt_counter_spells | stack_all_spells
 
 /* Bind the measured subset to this specific face-up graveyard exile. */
-/* @sem Instruction::[Effect{result:@next, operation:Move{objects:$exile_cast_return_population, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[_{amount:Aggregate{objects:Matching{objects:Transition{result:@prior, phase:After}, filter:$filter_phrase}, property:$stat, aggregation:Maximum}, words:CreatingEffect, recipe:$token_recipe_plain}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}] */
+/* @sem Instruction::[Effect{result:@next, operation:Move{objects:$exile_cast_return_population, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[_{amount:Aggregate{objects:Matching{objects:Transition{result:@prior, phase:After}, filter:@and($filter_phrase, ObjectFilter::InZone(Shared(Exile)))}, property:$stat, aggregation:Maximum}, words:CreatingEffect, recipe:$token_recipe_plain}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}] */
 shared_exile_graveyards_token_maximum ::= "exile" exile_cast_return_population "," "then" "create" "X" token_recipe_plain "," "where" "X" "is" "the" "greatest" stat "among" filter_phrase "cards" "exiled" "this" "way"
 
 /* Each choice retains the independently expressed actor in its program. */
@@ -19040,13 +19040,13 @@ each_type_graveyard_owner ::= each_type_defender_graveyard | zone_your
 each_type_defender_graveyard ::= "defending" "player's"
 
 /* @prefer always */
-/* @sem Instruction::[...$each_type_graveyard_exile, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects($affected), kind:$counter_kind, amount:CountObjects(Transition{result:@prior, phase:Before})}]}}] */
+/* @sem Instruction::[...$each_type_graveyard_exile, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects($affected), kind:$counter_kind, amount:CountObjects(Matching{objects:Transition{result:@prior, phase:After}, filter:InZone(Shared(Exile))})}]}}] */
 instructions_each_type_exile_counters ::= each_type_graveyard_exile "." "put" "a" counter_kind "counter" "on" affected "for" "each" "card" "exiled" "this" "way"
 
 /* Each opponent chooses a controlled permanent and a random library card,
    exiles both, and takes damage equal to their total mana value. */
 /* @prefer always */
-/* @sem Instruction::[ForEachPlayer{players:OpponentsOf(AbilityController), binding:0, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:Bound(0), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plain, ControlledBy(One(Bound(0)))])}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:ChooseObjects{player:Bound(0), objects:Zone(_{scope:Players{zone:Library, players:One(Bound(0))}, kind:Card, filter:$card_filter}), count:AsManyAsCan(Constant(1)), constraints:[AtRandom]}}, Effect{result:@next, operation:Move{objects:Union([Selected(@back(3)), Selected(@prior)]), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:DealDamage{source:$self_ref_named, recipients:Players(One(Bound(0))), amount:Aggregate{objects:Transition{result:@prior, phase:After}, property:ManaValue, aggregation:Sum}, preventable:true, additional:[]}}]}}] */
+/* @sem Instruction::[ForEachPlayer{players:OpponentsOf(AbilityController), binding:0, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:Bound(0), objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plain, ControlledBy(One(Bound(0)))])}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:ChooseObjects{player:Bound(0), objects:Zone(_{scope:Players{zone:Library, players:One(Bound(0))}, kind:Card, filter:$card_filter}), count:AsManyAsCan(Constant(1)), constraints:[AtRandom]}}, Effect{result:@next, operation:Move{objects:Union([Selected(@back(3)), Selected(@prior)]), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:DealDamage{source:$self_ref_named, recipients:Players(One(Bound(0))), amount:Aggregate{objects:Matching{objects:Transition{result:@prior, phase:After}, filter:InZone(Shared(Exile))}, property:ManaValue, aggregation:Sum}, preventable:true, additional:[]}}]}}] */
 clause_each_opponent_exile_perm_random_library_damage_each ::= "each" "opponent" "exiles" ("a" | "an") filter_plain "they" "control" "and" "a" "random" card_filter "card" "from" "their" "library" "," "then" self_ref_named "deals" "damage" "to" "them" "equal" "to" "the" "total" "mana" "value" "of" "the" "cards" "exiled" "this" "way"
 
 /* The return and the measurement share the same target and hand destination. */
@@ -19072,7 +19072,7 @@ spell_destroy_graveyard_count_damage ::= instructions_destroy_graveyard_count_da
 /* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Graveyard]}), count:AnyNumber, filter:Any})) */
 exile_any_target_graveyard_cards ::= "any" "number" "of" "target" "cards" "from" "your" "graveyard"
 
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:Move{objects:$exile_any_target_graveyard_cards, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:AddMana{players:One(AbilityController), mana:Repeat{amount:CountObjects(Transition{result:@marked, phase:Before}), production:$mana_production, choice:Once}}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:Transition{result:@marked, phase:After}, origins:CardPlayOrigins([Exile]), action:Either, filter:Any})], duration:$this_duration, evaluation:LiveObjects}}]} */
+/* @sem Program::Program{instructions:[Effect{result:@mark, operation:Move{objects:$exile_any_target_graveyard_cards, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:AddMana{players:One(AbilityController), mana:Repeat{amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:InZone(Shared(Exile))}), production:$mana_production, choice:Once}}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:Transition{result:@marked, phase:After}, origins:CardPlayOrigins([Exile]), action:Either, filter:Any})], duration:$this_duration, evaluation:LiveObjects}}]} */
 program_exile_graveyard_mana_play ::= "exile" exile_any_target_graveyard_cards "." "add" mana_production "for" "each" "card" "exiled" "this" "way" "." "you" "may" "play" "those" "cards" this_duration
 
 /* @sem %loyalty_program($loyalty_heading, $program_exile_graveyard_mana_play) */
@@ -19105,7 +19105,7 @@ death_receipt_target_controller_damage ::= self_explicit_ref "deals" "damage" "e
 instructions_destroy_death_receipt_damage ::= destroy_death_receipt_target "." "if" "that" "creature" "dies" "this" "way" "," death_receipt_target_controller_damage
 
 /* The producer and counted controller receipt share the same exile instruction. */
-/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:$plural_target_count_any, filter:Any})), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, ForEachPlayer{players:All, binding:0, body:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(Bound(0)), tokens:[TokenSpec{amount:CountObjects(Matching{objects:Transition{result:@marked, phase:Before}, filter:ControlledBy(One(Bound(0)))}), words:CreatingEffect, recipe:$singular_counted_token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}}] */
+/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:$plural_target_count_any, filter:Any})), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, ForEachPlayer{players:All, binding:0, body:Program{instructions:[Effect{result:@next, operation:CreateTokens{players:One(Bound(0)), tokens:[TokenSpec{amount:CountObjects(Matching{objects:TransitionWhere{result:@marked, phase:Before, from:Battlefield, to:Exile}, filter:ControlledBy(One(Bound(0)))}), words:CreatingEffect, recipe:$singular_counted_token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}}] */
 clause_exile_permanent_controllers_tokens ::= "exile" plural_target_count_any "target" "permanents" "." "for" "each" "permanent" "exiled" "this" "way" "," "its" "controller" "creates" "a" singular_counted_token_recipe
 
 /* The whole-hand reveal, payment limit, and discard choice share one player
@@ -19217,7 +19217,7 @@ countered_permanent_destroy ::= "if" "a" "permanent's" "ability" "is" "countered
 graveyard_each_matching_exile ::= "for" "each" "graveyard" "with" counter_a card_filter "card" "in" "it" "," "exile" "target" card_filter "card" "from" "that" "graveyard"
 
 /* The condition and random choice consume this exact exile producer. */
-/* @sem Instruction::[Effect{result:@mark, operation:$random_copy_exile_producer}, If{condition:Compare{left:CountObjects(Transition{result:@marked, phase:After}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:$number}}, then:Program{instructions:$random_exile_copy_cast}, otherwise:Program{}}] */
+/* @sem Instruction::[Effect{result:@mark, operation:$random_copy_exile_producer}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:InZone(Shared(Exile))}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:$number}}, then:Program{instructions:$random_exile_copy_cast}, otherwise:Program{}}] */
 instructions_graveyard_exile_threshold ::= random_copy_exile_producer "." "if" number "or" "more" "cards" "are" "exiled" "this" "way" "," random_exile_copy_cast
 
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Transition{result:@marked, phase:After}, zone:Exile}, count:AsManyAsCan(Constant(1)), constraints:[AtRandom]}}, Effect{result:@next, operation:CopyCards{actor:One(AbilityController), objects:One(Result{result:@prior, phase:After, index:0}), times:Constant(1)}}, $copy_cast_free] */
@@ -19269,7 +19269,7 @@ graveyard_exile_choice_producer ::= "exile" "one" "or" "more" filter_phrase "car
 /* @sem %reflexive_program($graveyard_exile_counted_pump) */
 graveyard_exile_counted_callback ::= "when" "you" "do" "," graveyard_exile_counted_pump
 
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected)), changes:[Pump{power:Multiply(Constant(-1), CountObjects(Transition{result:@reflexive_performed, phase:Before})), toughness:Multiply(Constant(-1), CountObjects(Transition{result:@reflexive_performed, phase:Before}))}], duration:$duration, evaluation:Snapshot}}]} */
+/* @sem Program::Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected)), changes:[Pump{power:Multiply(Constant(-1), CountObjects(Matching{objects:Transition{result:@reflexive_performed, phase:After}, filter:InZone(Shared(Exile))})), toughness:Multiply(Constant(-1), CountObjects(Matching{objects:Transition{result:@reflexive_performed, phase:After}, filter:InZone(Shared(Exile))}))}], duration:$duration, evaluation:Snapshot}}]} */
 graveyard_exile_counted_pump ::= affected "gets" "-" "X" "/" "-" "X" duration "," "where" "X" "is" "the" "number" "of" "cards" "exiled" "this" "way"
 
 /* Counted targets in your graveyard retain their owner-hand destination. */
@@ -19306,7 +19306,7 @@ payment_have_player_control_self_end_turn ::= "have" player_ref "gain" "control"
 program_offer_otherwise_convert_it ::= clause_offer_otherwise_convert_it
 
 /* Count the departure receipt of this exact exile choice, across its return instruction. */
-/* @sem Instruction::[...$exile_any_number_affected, ...$return_marked_exile_until_leaves, Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:CountObjects(Transition{result:@marked, phase:Before}), words:CreatingEffect, recipe:$token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}] */
+/* @sem Instruction::[...$exile_any_number_affected, ...$return_marked_exile_until_leaves, Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[TokenSpec{amount:CountObjects(TransitionWhere{result:@marked, phase:Before, from:Battlefield, to:Exile}), words:CreatingEffect, recipe:$token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}] */
 clause_exile_choice_until_count_tokens ::= exile_any_number_affected return_marked_exile_until_leaves "." "create" "a" token_recipe "for" "each" "permanent" "exiled" "this" "way"
 
 /* @sem Instruction::[Effect{result:@next, operation:ReturnAfter{objects:Transition{result:@marked, phase:After}, duration:WhileOnBattlefield($object_ref)}}] */
@@ -20316,7 +20316,7 @@ player_controlled_exile_population ::= "all" filter_plural "they" "control"
 player_exiles_controlled_population ::= players_singular "exiles" player_controlled_exile_population
 
 /* Bind the repeated filter to the preceding exile producer for inverse printing. */
-/* @sem Instruction::[ForEachPlayer{players:$players_singular, binding:0, body:Program{instructions:[Effect{result:@mark, operation:Move{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([@agree($filter_plural, $filter_plural_2), ControlledBy(One(Bound(0)))])}, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}]}}, Effect{result:@next, operation:@created_result(Operation::CreateTokens{players:$players_singular, tokens:[TokenSpec{amount:CountObjects(Transition{result:@marked, phase:Before}), words:CreatingEffect, recipe:$paid_mana_plural_token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}})}] */
+/* @sem Instruction::[ForEachPlayer{players:$players_singular, binding:0, body:Program{instructions:[Effect{result:@mark, operation:Move{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([@agree($filter_plural, $filter_plural_2), ControlledBy(One(Bound(0)))])}, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}]}}, Effect{result:@next, operation:@created_result(Operation::CreateTokens{players:$players_singular, tokens:[TokenSpec{amount:CountObjects(TransitionWhere{result:@marked, phase:Before, from:Battlefield, to:Exile}), words:CreatingEffect, recipe:$paid_mana_plural_token_recipe}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}})}] */
 player_exiles_population_creates_receipt ::= players_singular "exiles" "all" filter_plural "they" "control" "and" "creates" "X" paid_mana_plural_token_recipe "," "where" "X" "is" "the" "total" "power" "of" "the" filter_plural "they" "exiled" "this" "way"
 
 /* @sem %sequence($player_exiles_population_creates_receipt, $instructions) */
@@ -23447,7 +23447,7 @@ untap_first_plural_group ::= "untap" untap_up_to_many_targets_h3 "and" untap_opt
 untap_second_plural_group ::= "untap" optional_battlefield_target "and" untap_up_to_many_targets_h3
 
 /* Flicker a target permanent and test the type of the card exiled by that exact move. */
-/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:One($target_object), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:Move{objects:InZone{objects:Transition{result:@marked, phase:After}, zone:Exile}, destination:Battlefield{controller:Owner, arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$filter_phrase}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:$instructions}, otherwise:Program{}}] */
+/* @sem Instruction::[Effect{result:@mark, operation:Move{objects:One($target_object), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:Move{objects:InZone{objects:Transition{result:@marked, phase:After}, zone:Exile}, destination:Battlefield{controller:Owner, arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:@and($filter_phrase, ObjectFilter::InZone(Shared(Exile)))}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:$instructions}, otherwise:Program{}}] */
 instructions_exile_return_exiled_type_check_h3 ::= "exile" target_object "," "then" "return" "that" "card" "to" "the" "battlefield" "under" "its" "owner's" "control" "." "if" "a" filter_phrase "was" "exiled" "this" "way" "," instructions
 
 /* Reveal-and-retarget resolution where ties leave targets unchanged. */

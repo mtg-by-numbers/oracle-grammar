@@ -344,7 +344,7 @@ instructions_drain ::= clause_lose_life "and" clause_you_life
 
 /* Both life changes use the performed exile count, including after an earlier
    instruction. The quantified tail is one clause, so its gain cannot escape. */
-/* @sem Instruction::[Effect{result:@mark, operation:$exile_objects}, Effect{result:@next, operation:LoseLife{players:One($that_player), amount:@times($number, Expr::CountObjects(Transition{result:@marked, phase:Before}))}}, Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:@times($number_2, Expr::CountObjects(Transition{result:@marked, phase:Before}))}}] */
+/* @sem Instruction::[Effect{result:@mark, operation:$exile_objects}, Effect{result:@next, operation:LoseLife{players:One($that_player), amount:@times($number, Expr::CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:InZone(Shared(Exile))}))}}, Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:@times($number_2, Expr::CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:InZone(Shared(Exile))}))}}] */
 instructions_exile_counted_drain ::= exile_objects "." "for" "each" "card" "exiled" "this" "way" "," that_player "loses" number "life" "and" "you" "gain" number "life"
 
 /* At most one card is exiled, so a card of a kind was exiled exactly when the
@@ -2111,7 +2111,7 @@ casting_sacrifice_mana_value ::= "the" "sacrificed" "creature's" "mana" "value"
 /* @sem Instruction::[Effect{result:@mark, operation:Mill{players:One(AbilityController), amount:$card_count}}, Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$filter_phrase})}}] */
 shared_mill_life ::= "mill" card_count "." "you" "gain" "1" "life" "for" "each" filter_phrase "card" "milled" "this" "way"
 
-/* @sem Instruction::[Effect{result:@mark, operation:$exile_objects}, Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$filter_phrase})}}] */
+/* @sem Instruction::[Effect{result:@mark, operation:$exile_objects}, Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:@and($filter_phrase, ObjectFilter::InZone(Shared(Exile)))})}}] */
 shared_exile_life ::= exile_objects "." "you" "gain" "1" "life" "for" "each" filter_phrase "card" "exiled" "this" "way"
 
 /* @sem Instruction::[ForEachPlayer{players:All, binding:0, body:Program{instructions:[Effect{result:@mark, operation:DrawUpTo{players:One(Bound(0)), amount:$value}}]}}, Effect{result:@next, operation:GainLife{players:All, amount:Multiply([$value_3, Subtract([$value_2, CountObjects(MovedBy{result:@marked, phase:After, player:Acting})])])}}] */

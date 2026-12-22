@@ -95,8 +95,19 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "CardType",
-                                    "args": "Land"
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "CardType",
+                                        "args": "Land"
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }
@@ -265,8 +276,19 @@
                                 }
                               },
                               "filter": {
-                                "kind": "Color",
-                                "args": "Blue"
+                                "kind": "AllOf",
+                                "args": [
+                                  {
+                                    "kind": "Color",
+                                    "args": "Blue"
+                                  },
+                                  {
+                                    "kind": "InZone",
+                                    "args": {
+                                      "Shared": "Exile"
+                                    }
+                                  }
+                                ]
                               }
                             }
                           }
@@ -314,8 +336,19 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "Color",
-                                    "args": "Red"
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "Color",
+                                        "args": "Red"
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }
@@ -429,8 +462,19 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "CardType",
-                                    "args": "Land"
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "CardType",
+                                        "args": "Land"
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }
@@ -599,8 +643,19 @@
                                 }
                               },
                               "filter": {
-                                "kind": "Color",
-                                "args": "Green"
+                                "kind": "AllOf",
+                                "args": [
+                                  {
+                                    "kind": "Color",
+                                    "args": "Green"
+                                  },
+                                  {
+                                    "kind": "InZone",
+                                    "args": {
+                                      "Shared": "Exile"
+                                    }
+                                  }
+                                ]
                               }
                             }
                           }
@@ -648,8 +703,19 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "Color",
-                                    "args": "Red"
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "Color",
+                                        "args": "Red"
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }
@@ -763,8 +829,19 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "CardType",
-                                    "args": "Land"
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "CardType",
+                                        "args": "Land"
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }
@@ -933,8 +1010,19 @@
                                 }
                               },
                               "filter": {
-                                "kind": "Color",
-                                "args": "Blue"
+                                "kind": "AllOf",
+                                "args": [
+                                  {
+                                    "kind": "Color",
+                                    "args": "Blue"
+                                  },
+                                  {
+                                    "kind": "InZone",
+                                    "args": {
+                                      "Shared": "Exile"
+                                    }
+                                  }
+                                ]
                               }
                             }
                           }
@@ -982,8 +1070,19 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "Color",
-                                    "args": "Red"
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "Color",
+                                        "args": "Red"
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }
@@ -1122,8 +1221,19 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "CardType",
-                                    "args": "Land"
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "CardType",
+                                        "args": "Land"
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }
@@ -1292,8 +1402,19 @@
                                 }
                               },
                               "filter": {
-                                "kind": "Color",
-                                "args": "Green"
+                                "kind": "AllOf",
+                                "args": [
+                                  {
+                                    "kind": "Color",
+                                    "args": "Green"
+                                  },
+                                  {
+                                    "kind": "InZone",
+                                    "args": {
+                                      "Shared": "Exile"
+                                    }
+                                  }
+                                ]
                               }
                             }
                           }
@@ -1341,8 +1462,19 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "Color",
-                                    "args": "Red"
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "Color",
+                                        "args": "Red"
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }
@@ -1475,8 +1607,19 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "CardType",
-                                    "args": "Land"
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "CardType",
+                                        "args": "Land"
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }
@@ -1645,8 +1788,19 @@
                                 }
                               },
                               "filter": {
-                                "kind": "Color",
-                                "args": "Blue"
+                                "kind": "AllOf",
+                                "args": [
+                                  {
+                                    "kind": "Color",
+                                    "args": "Blue"
+                                  },
+                                  {
+                                    "kind": "InZone",
+                                    "args": {
+                                      "Shared": "Exile"
+                                    }
+                                  }
+                                ]
                               }
                             }
                           }
@@ -1694,8 +1848,19 @@
                                     }
                                   },
                                   "filter": {
-                                    "kind": "Color",
-                                    "args": "Red"
+                                    "kind": "AllOf",
+                                    "args": [
+                                      {
+                                        "kind": "Color",
+                                        "args": "Red"
+                                      },
+                                      {
+                                        "kind": "InZone",
+                                        "args": {
+                                          "Shared": "Exile"
+                                        }
+                                      }
+                                    ]
                                   }
                                 }
                               }

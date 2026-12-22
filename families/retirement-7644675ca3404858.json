@@ -120,10 +120,12 @@
                                         "kind": "Matching",
                                         "args": {
                                           "objects": {
-                                            "kind": "Transition",
+                                            "kind": "TransitionWhere",
                                             "args": {
                                               "result": 0,
-                                              "phase": "Before"
+                                              "phase": "Before",
+                                              "from": "Battlefield",
+                                              "to": "Exile"
                                             }
                                           },
                                           "filter": {
@@ -313,10 +315,12 @@
                                         "kind": "Matching",
                                         "args": {
                                           "objects": {
-                                            "kind": "Transition",
+                                            "kind": "TransitionWhere",
                                             "args": {
                                               "result": 0,
-                                              "phase": "Before"
+                                              "phase": "Before",
+                                              "from": "Battlefield",
+                                              "to": "Exile"
                                             }
                                           },
                                           "filter": {
@@ -506,10 +510,12 @@
                                         "kind": "Matching",
                                         "args": {
                                           "objects": {
-                                            "kind": "Transition",
+                                            "kind": "TransitionWhere",
                                             "args": {
                                               "result": 0,
-                                              "phase": "Before"
+                                              "phase": "Before",
+                                              "from": "Battlefield",
+                                              "to": "Exile"
                                             }
                                           },
                                           "filter": {
@@ -931,10 +937,12 @@
                                         "kind": "Matching",
                                         "args": {
                                           "objects": {
-                                            "kind": "Transition",
+                                            "kind": "TransitionWhere",
                                             "args": {
                                               "result": 0,
-                                              "phase": "Before"
+                                              "phase": "Before",
+                                              "from": "Battlefield",
+                                              "to": "Exile"
                                             }
                                           },
                                           "filter": {
@@ -1353,10 +1361,12 @@
                                         "kind": "Matching",
                                         "args": {
                                           "objects": {
-                                            "kind": "Transition",
+                                            "kind": "TransitionWhere",
                                             "args": {
                                               "result": 0,
-                                              "phase": "Before"
+                                              "phase": "Before",
+                                              "from": "Battlefield",
+                                              "to": "Exile"
                                             }
                                           },
                                           "filter": {

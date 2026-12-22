@@ -324,10 +324,21 @@
                                                             "kind": "Aggregate",
                                                             "args": {
                                                               "objects": {
-                                                                "kind": "Transition",
+                                                                "kind": "Matching",
                                                                 "args": {
-                                                                  "result": 3,
-                                                                  "phase": "After"
+                                                                  "objects": {
+                                                                    "kind": "Transition",
+                                                                    "args": {
+                                                                      "result": 3,
+                                                                      "phase": "After"
+                                                                    }
+                                                                  },
+                                                                  "filter": {
+                                                                    "kind": "InZone",
+                                                                    "args": {
+                                                                      "Shared": "Exile"
+                                                                    }
+                                                                  }
                                                                 }
                                                               },
                                                               "property": "ManaValue",
@@ -688,10 +699,21 @@
                                                             "kind": "Aggregate",
                                                             "args": {
                                                               "objects": {
-                                                                "kind": "Transition",
+                                                                "kind": "Matching",
                                                                 "args": {
-                                                                  "result": 3,
-                                                                  "phase": "After"
+                                                                  "objects": {
+                                                                    "kind": "Transition",
+                                                                    "args": {
+                                                                      "result": 3,
+                                                                      "phase": "After"
+                                                                    }
+                                                                  },
+                                                                  "filter": {
+                                                                    "kind": "InZone",
+                                                                    "args": {
+                                                                      "Shared": "Exile"
+                                                                    }
+                                                                  }
                                                                 }
                                                               },
                                                               "property": "ManaValue",
@@ -1052,10 +1074,21 @@
                                                             "kind": "Aggregate",
                                                             "args": {
                                                               "objects": {
-                                                                "kind": "Transition",
+                                                                "kind": "Matching",
                                                                 "args": {
-                                                                  "result": 3,
-                                                                  "phase": "After"
+                                                                  "objects": {
+                                                                    "kind": "Transition",
+                                                                    "args": {
+                                                                      "result": 3,
+                                                                      "phase": "After"
+                                                                    }
+                                                                  },
+                                                                  "filter": {
+                                                                    "kind": "InZone",
+                                                                    "args": {
+                                                                      "Shared": "Exile"
+                                                                    }
+                                                                  }
                                                                 }
                                                               },
                                                               "property": "ManaValue",
@@ -1421,10 +1454,21 @@
                                                             "kind": "Aggregate",
                                                             "args": {
                                                               "objects": {
-                                                                "kind": "Transition",
+                                                                "kind": "Matching",
                                                                 "args": {
-                                                                  "result": 3,
-                                                                  "phase": "After"
+                                                                  "objects": {
+                                                                    "kind": "Transition",
+                                                                    "args": {
+                                                                      "result": 3,
+                                                                      "phase": "After"
+                                                                    }
+                                                                  },
+                                                                  "filter": {
+                                                                    "kind": "InZone",
+                                                                    "args": {
+                                                                      "Shared": "Exile"
+                                                                    }
+                                                                  }
                                                                 }
                                                               },
                                                               "property": "ManaValue",
@@ -1786,10 +1830,21 @@
                                                             "kind": "Aggregate",
                                                             "args": {
                                                               "objects": {
-                                                                "kind": "Transition",
+                                                                "kind": "Matching",
                                                                 "args": {
-                                                                  "result": 3,
-                                                                  "phase": "After"
+                                                                  "objects": {
+                                                                    "kind": "Transition",
+                                                                    "args": {
+                                                                      "result": 3,
+                                                                      "phase": "After"
+                                                                    }
+                                                                  },
+                                                                  "filter": {
+                                                                    "kind": "InZone",
+                                                                    "args": {
+                                                                      "Shared": "Exile"
+                                                                    }
+                                                                  }
                                                                 }
                                                               },
                                                               "property": "ManaValue",
