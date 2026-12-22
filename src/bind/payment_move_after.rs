@@ -25,12 +25,12 @@ fn same(objects: &ObjectSet, reference: &Value) -> Result<bool, String> {
 
 fn output(cost: Cost, payment: u32, reference: &Value) -> Result<Option<ObjectRef>, String> {
     let mut found = None;
-    let mut components: Vec<_> = crate::model::cost_history::components(&cost)
-        .into_iter()
-        .filter_map(|(_, path)| {
-            crate::model::cost_history::component(&cost, &path).map(|part| (part, path))
-        })
-        .collect();
+    let mut components = Vec::new();
+    for (_, path) in crate::model::cost_history::components(&cost) {
+        if let Some(part) = crate::model::cost_history::component(&cost, &path) {
+            components.push((part, path));
+        }
+    }
     // PlayerAction exile has an instruction result, not a cost-history entry.
     for (index, mut part) in cost.parts.iter().enumerate() {
         while let CostPart::Constrained { part: inner, .. } = part {

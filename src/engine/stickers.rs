@@ -17,12 +17,14 @@ impl Engine {
     ) -> Result<super::rule_usage::RuleUsage<'_>, Refusal> {
         use super::rule_usage::{Usage, match_readings};
         use crate::tokens::Names;
-        let parsed = self
-            .parse_sticker_sheet(name, text)?
-            .iter()
-            .map(crate::model::value::to_value)
-            .collect::<Result<Vec<_>, _>>()
-            .map_err(|why| Refusal::Binding(why.to_string()))?;
+        let sheets = self.parse_sticker_sheet(name, text)?;
+        let mut parsed = Vec::with_capacity(sheets.len());
+        for sheet in &sheets {
+            parsed.push(
+                crate::model::value::to_value(sheet)
+                    .map_err(|why| Refusal::Binding(why.to_string()))?,
+            );
+        }
         match_readings(&parsed, expected)?;
         let mut usage = Usage::default();
         for line in text.split('\n') {
@@ -92,32 +94,30 @@ impl Engine {
             if selections.len().saturating_mul(options.len()) > self.reading_limit {
                 return Err(Refusal::Limit("sticker sheet reading limit".into()));
             }
-            selections = selections
-                .into_iter()
-                .flat_map(|stickers| {
-                    options.iter().map(move |option| {
-                        let mut next = stickers.clone();
-                        next.push(option.clone());
-                        next
-                    })
-                })
-                .collect();
+            let mut next_selections = Vec::with_capacity(selections.len() * options.len());
+            for stickers in selections {
+                for option in &options {
+                    let mut next = stickers.clone();
+                    next.push(option.clone());
+                    next_selections.push(next);
+                }
+            }
+            selections = next_selections;
         }
-        selections
-            .into_iter()
-            .map(|stickers| {
-                let card = ir::UnifiedCard {
-                    schema_version: ir::SCHEMA_VERSION,
-                    layout: ir::Layout::StickerSheet,
-                    faces: Vec::new(),
-                    data: vec![ir::Field {
-                        name: "Stickers".into(),
-                        value: ir::Operand::Stickers(stickers),
-                    }],
-                };
-                canonical::unified(&card).map_err(Refusal::Binding)
-            })
-            .collect()
+        let mut cards = Vec::with_capacity(selections.len());
+        for stickers in selections {
+            let card = ir::UnifiedCard {
+                schema_version: ir::SCHEMA_VERSION,
+                layout: ir::Layout::StickerSheet,
+                faces: Vec::new(),
+                data: vec![ir::Field {
+                    name: "Stickers".into(),
+                    value: ir::Operand::Stickers(stickers),
+                }],
+            };
+            cards.push(canonical::unified(&card).map_err(Refusal::Binding)?);
+        }
+        Ok(cards)
     }
 
     fn read_sticker(&self, tickets: u32, text: &str) -> Result<Vec<ir::Sticker>, Refusal> {

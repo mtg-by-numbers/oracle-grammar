@@ -97,11 +97,11 @@ fn set_readings(row: &mut Value, readings: Vec<Value>) -> Result<(), (&'static s
 }
 
 fn sticker_readings(engine: &Engine, face: &SourceFace) -> Result<Vec<Value>, Refusal> {
-    let mut readings: Vec<_> = engine
-        .parse_sticker_sheet(&face.name, &face.text)?
-        .into_iter()
-        .map(|card| node!({"card":card, "notes":[]}))
-        .collect();
+    let sheets = engine.parse_sticker_sheet(&face.name, &face.text)?;
+    let mut readings = Vec::with_capacity(sheets.len());
+    for card in sheets {
+        readings.push(node!({"card":card, "notes":[]}));
+    }
     readings.sort_by_cached_key(Value::to_string);
     readings.dedup();
     Ok(readings)

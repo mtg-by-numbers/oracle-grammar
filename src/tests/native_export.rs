@@ -286,7 +286,10 @@ fn native_export_validates_and_keeps_refusals_explicit() {
         unsupported,
     ])
     .unwrap();
-    let rows: Vec<_> = faces.iter().map(|f| outcome(engine, f)).collect();
+    let mut rows = Vec::with_capacity(faces.len());
+    for face in &faces {
+        rows.push(outcome(engine, face));
+    }
     assert_eq!(rows[0]["status"], "unique", "{}", rows[0]);
     let card: ir::Card = crate::model::value::from_value(&rows[0]["readings"][0]["card"]).unwrap();
     validate::card(&card).unwrap();
@@ -1109,10 +1112,10 @@ fn vengeance_faces_preserve_the_life_loss_amount_and_casting_reminder() {
         ]
     });
     let faces = scryfall(std::slice::from_ref(&record)).unwrap();
-    let rows = faces
-        .iter()
-        .map(|face| outcome(engine, face))
-        .collect::<Vec<_>>();
+    let mut rows = Vec::with_capacity(faces.len());
+    for face in &faces {
+        rows.push(outcome(engine, face));
+    }
     for (face, row) in faces.iter().zip(&rows) {
         assert_eq!(row["status"], "unique", "{row}");
         let reading = CardReading {
@@ -1286,18 +1289,17 @@ fn standard_dungeons_preserve_all_rooms_links_and_entry_rules() {
         let row = outcome(engine, face);
         assert_eq!(row["status"], "unique", "{}: {row}", face.name);
         let card: ir::Card = crate::model::value::from_value(&row["readings"][0]["card"]).unwrap();
-        let rooms: Vec<_> = card
-            .abilities
-            .iter()
-            .filter_map(|ability| match ability {
-                ir::Ability::DungeonRoom {
-                    name,
-                    body,
-                    leads_to,
-                } => Some((name, body, leads_to)),
-                _ => None,
-            })
-            .collect();
+        let mut rooms = Vec::new();
+        for ability in &card.abilities {
+            if let ir::Ability::DungeonRoom {
+                name,
+                body,
+                leads_to,
+            } = ability
+            {
+                rooms.push((name, body, leads_to));
+            }
+        }
         assert_eq!(rooms.len(), room_count, "{}", face.name);
         for ((name, body, leads_to), line) in rooms
             .iter()

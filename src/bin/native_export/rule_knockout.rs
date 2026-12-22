@@ -154,10 +154,12 @@ pub(super) fn write(
             serde_json::from_str::<Value>(&line).map_err(|e| e.to_string())
         })
         .collect::<Result<Vec<_>, String>>()?;
-    let faces = corpus::parallel(&rows, |row| face(engine, row, &off))?
-        .into_iter()
-        .filter_map(Result::transpose)
-        .collect::<Result<Vec<_>, String>>()?;
+    let mut faces = Vec::new();
+    for item in corpus::parallel(&rows, |row| face(engine, row, &off))? {
+        if let Some(face) = item? {
+            faces.push(face);
+        }
+    }
     let mut spread: BTreeMap<String, usize> = off.iter().map(|rule| (rule.clone(), 0)).collect();
     for rule in faces.iter().flat_map(|face| &face.uses) {
         *spread.entry(rule.clone()).or_default() += 1;

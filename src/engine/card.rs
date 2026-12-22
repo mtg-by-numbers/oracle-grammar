@@ -859,10 +859,12 @@ impl Engine {
                 }
             }
         }
-        Ok(Self::native_surfaces(&reading.abilities, written)?
-            .into_iter()
-            .map(|abilities| node!({"notes":notes,"assist_limit":assist_limit,"no_mana_cost":no_mana_cost,"monocolored_hybrid":monocolored_hybrid,"transmute_mana_value":transmute_mana_value,"deck_identity_color":deck_identity_color,"counted_power_example":counted_power_example,"compleated_symbol":compleated,"prowl_types":prowl,"amplify_types":amplify,"copy_token_types":copy_token,"land_mana":land_mana,"retains_artifact_type":retains_artifact_type,"layout_reminder":layout_reminder,"transforms_from":transforms_from,"meld_with":meld_with,"station":false,"station_explicit":false,"station_declaration":null,"abilities":abilities}))
-            .collect())
+        let native = Self::native_surfaces(&reading.abilities, written)?;
+        let mut surfaces = Vec::with_capacity(native.len());
+        for abilities in native {
+            surfaces.push(node!({"notes":notes,"assist_limit":assist_limit,"no_mana_cost":no_mana_cost,"monocolored_hybrid":monocolored_hybrid,"transmute_mana_value":transmute_mana_value,"deck_identity_color":deck_identity_color,"counted_power_example":counted_power_example,"compleated_symbol":compleated,"prowl_types":prowl,"amplify_types":amplify,"copy_token_types":copy_token,"land_mana":land_mana,"retains_artifact_type":retains_artifact_type,"layout_reminder":layout_reminder,"transforms_from":transforms_from,"meld_with":meld_with,"station":false,"station_explicit":false,"station_declaration":null,"abilities":abilities}));
+        }
+        Ok(surfaces)
     }
     /// A card's surfaces, with the views only a `written` text asks for when it does.
     fn card_surfaces(
