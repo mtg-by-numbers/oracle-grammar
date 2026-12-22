@@ -9,6 +9,10 @@
 use super::{Judged, Options, Score};
 use oracle_ir_grammar::engine::Engine;
 use oracle_ir_grammar::model::value::{Value, node};
+pub(super) use oracle_ir_grammar::print_reuse::Packed;
+use oracle_ir_grammar::print_reuse::pack::{
+    core_ids, pack_ids as pack, toggle_ids as toggle, unpack_ids as unpack,
+};
 use oracle_ir_grammar::print_reuse::{Changes, Saved};
 use oracle_ir_grammar::print_trace;
 use rustc_hash::FxHashMap as HashMap;
@@ -96,136 +100,6 @@ struct Line {
     depth: usize,
     score: Score,
     stuck: Option<String>,
-}
-
-const ALPHABET: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-const SYMBOLS: [u8; 256] = {
-    let mut table = [u8::MAX; 256];
-    let mut at = 0;
-    while at < 64 {
-        table[ALPHABET[at] as usize] = at as u8;
-        at += 1;
-    }
-    table
-};
-
-/// Sorted ids as base64 of their LEB128 gaps.
-fn pack(ids: &[u32]) -> String {
-    let mut bytes = Vec::with_capacity(ids.len() + 8);
-    let mut previous = 0u32;
-    for (index, id) in ids.iter().enumerate() {
-        let mut gap = if index == 0 { *id } else { id - previous - 1 };
-        previous = *id;
-        loop {
-            let low = (gap & 0x7f) as u8;
-            gap >>= 7;
-            bytes.push(if gap == 0 { low } else { low | 0x80 });
-            if gap == 0 {
-                break;
-            }
-        }
-    }
-    let mut text = String::with_capacity(bytes.len() * 4 / 3 + 4);
-    for chunk in bytes.chunks(3) {
-        let word = chunk
-            .iter()
-            .enumerate()
-            .fold(0u32, |w, (i, b)| w | u32::from(*b) << (16 - 8 * i));
-        for at in 0..=chunk.len() {
-            text.push(char::from(
-                ALPHABET[(word >> (18 - 6 * at)) as usize & 0x3f],
-            ));
-        }
-    }
-    text
-}
-
-fn unpack(text: &str) -> Result<Vec<u32>, String> {
-    let mut bytes = Vec::with_capacity(text.len() * 3 / 4);
-    for chunk in text.as_bytes().chunks(4) {
-        let mut word = 0u32;
-        for (at, symbol) in chunk.iter().enumerate() {
-            let value = SYMBOLS[usize::from(*symbol)];
-            if value == u8::MAX {
-                return Err("bad trace encoding".into());
-            }
-            word |= u32::from(value) << (18 - 6 * at);
-        }
-        bytes.extend((0..chunk.len().saturating_sub(1)).map(|i| (word >> (16 - 8 * i)) as u8));
-    }
-    let mut ids = Vec::new();
-    let (mut gap, mut shift, mut previous) = (0u32, 0u32, None::<u32>);
-    for byte in bytes {
-        gap |= u32::from(byte & 0x7f)
-            .checked_shl(shift)
-            .ok_or("bad trace gap")?;
-        shift += 7;
-        if byte & 0x80 == 0 {
-            let id = match previous {
-                None => gap,
-                Some(before) => before
-                    .checked_add(gap)
-                    .and_then(|v| v.checked_add(1))
-                    .ok_or("bad trace id")?,
-            };
-            ids.push(id);
-            previous = Some(id);
-            (gap, shift) = (0, 0);
-        }
-    }
-    Ok(ids)
-}
-
-/// The ids in exactly one of two sorted lists.
-fn toggle(a: &[u32], b: &[u32]) -> Vec<u32> {
-    let (mut i, mut j, mut out) = (0, 0, Vec::new());
-    while i < a.len() || j < b.len() {
-        match (a.get(i), b.get(j)) {
-            (Some(x), Some(y)) if x == y => (i, j) = (i + 1, j + 1),
-            (Some(x), Some(y)) if x < y => {
-                out.push(*x);
-                i += 1;
-            }
-            (Some(_), Some(y)) | (None, Some(y)) => {
-                out.push(*y);
-                j += 1;
-            }
-            (Some(x), None) => {
-                out.push(*x);
-                i += 1;
-            }
-            (None, None) => break,
-        }
-    }
-    out
-}
-
-/// One card's trace, held packed while the population prints.
-#[derive(Debug, Default)]
-pub(super) struct Packed {
-    rules: String,
-    prefixes: String,
-    features: String,
-    words: String,
-    pairs: String,
-    vocabulary: String,
-    steps: u64,
-    depth: usize,
-}
-
-impl Packed {
-    pub(super) fn new(saved: &Saved) -> Self {
-        Self {
-            rules: pack(&saved.rules),
-            prefixes: pack(&saved.prefixes),
-            features: pack(&saved.features),
-            words: pack(&saved.words),
-            pairs: pack(&saved.pairs),
-            vocabulary: pack(&saved.vocabulary),
-            steps: saved.steps,
-            depth: saved.depth,
-        }
-    }
 }
 
 impl Line {
@@ -566,18 +440,12 @@ pub(super) fn write_traces(
     cards: &[(String, String, Packed, Score, Option<String>)],
 ) -> Result<(), String> {
     let mut out = std::io::BufWriter::new(std::fs::File::create(path).map_err(|e| e.to_string())?);
-    let mut counts: HashMap<u32, usize> = HashMap::default();
-    for (_, _, packed, _, _) in cards {
-        for id in unpack(&packed.rules)? {
-            *counts.entry(id).or_default() += 1;
-        }
-    }
-    let mut core: Vec<u32> = counts
-        .into_iter()
-        .filter(|(_, count)| count * 2 >= cards.len())
-        .map(|(id, _)| id)
-        .collect();
-    core.sort_unstable();
+    let core = core_ids(
+        cards
+            .iter()
+            .map(|(_, _, packed, _, _)| packed.rules.as_str()),
+        cards.len(),
+    )?;
     let header = Header {
         format: FORMAT,
         fingerprint: engine.grammar.fingerprint.clone(),

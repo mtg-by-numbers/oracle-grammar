@@ -23,7 +23,7 @@ fn mixed_mode_uses_each_case_override_and_reports_actual_coverage() {
     let engine = fixture_engine();
     let off_seeded = engine.rule_set(|name| name.starts_with("m_") || name.starts_with("t_"));
     let off_none = RuleSet::default();
-    let mut family: Family = crate::model::value::from_value(node!({
+    let mut family: Family = oracle_ir_grammar::model::value::from_value_serde(&node!({
         "family":"mixed",
         "cases":[
             {"name":"Example", "text":"Reusablemodephrase."},

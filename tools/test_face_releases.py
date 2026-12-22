@@ -186,6 +186,33 @@ class FaceReleaseTests(unittest.TestCase):
         self.assertEqual(manifest['source_oracle']['sha256'], releases.digest(source))
         self.assertEqual(manifest['source_oracle']['encoding'], 'jsonl-gzip')
 
+    def test_source_cache_reuses_verified_bytes_and_rejects_corruption(self):
+        import shutil
+        source = self.root/'upstream.gz'
+        source.write_bytes(b'pinned oracle bytes')
+        checksum = releases.digest(source)
+        spec = {**self.source, 'sha256': checksum}
+        cache_dir = self.root/'cache'
+        dest1 = self.root/'dest1.gz'
+        dest2 = self.root/'dest2.gz'
+        fetches = []
+
+        def fake_fetch(url, path, expected):
+            fetches.append(url)
+            self.assertEqual(expected, checksum)
+            shutil.copyfile(source, path)
+
+        with patch.object(releases, 'fetch', side_effect=fake_fetch):
+            faces.acquire_source(spec, dest1, cache_dir)
+            faces.acquire_source(spec, dest2, cache_dir)
+        self.assertEqual(len(fetches), 1)
+        self.assertEqual(dest1.read_bytes(), source.read_bytes())
+        self.assertEqual(dest2.read_bytes(), source.read_bytes())
+
+        (cache_dir/checksum).write_bytes(b'corrupted bytes')
+        with self.assertRaisesRegex(ValueError, 'cached Oracle source checksum mismatch'):
+            faces.acquire_source(spec, self.root/'dest3.gz', cache_dir)
+
 
 if __name__ == '__main__':
     unittest.main()

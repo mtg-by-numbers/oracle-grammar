@@ -174,13 +174,50 @@ def run(action, args, stdout=None):
         subprocess.run([str(WORK/binary), *args, *overrides], cwd=ROOT, env=environment,
                        check=True, stdout=stdout)
         return
-    if args:
-        raise ValueError('families takes no arguments')
+    if args not in ([], ['--fresh']):
+        raise ValueError('families takes no arguments other than --fresh')
+    fresh = '--fresh' in args
     families = [*json.loads((ROOT/'tests/families.json').read_text()), '--compositional']
     environment['ORACLE_GRAMMAR_THREADS'] = str(threads())
-    with receipt('families', {'helpers': manifest['binaries']}):
-        subprocess.run([str(WORK/binary), *families, *overrides], cwd=ROOT, env=environment,
-                       check=True, stdout=stdout)
+    prev_receipt = WORK/'family-passes.jsonl'
+    prev_grammar = WORK/'family-grammar'
+    next_receipt = WORK/f'family-passes.{os.getpid()}.next'
+    if next_receipt.exists():
+        next_receipt.unlink()
+    reuse_args = [f'--record-results={next_receipt}', '--record-traces']
+    if (not fresh and 'ORACLE_GRAMMAR_DIR' not in os.environ
+            and prev_receipt.is_file() and prev_grammar.is_dir()):
+        reuse_args = [f'--reuse-results={prev_receipt}', f'--reuse-grammar={prev_grammar}',
+                      *reuse_args]
+    before = tree()
+    try:
+        with receipt('families', {'helpers': manifest['binaries']}):
+            subprocess.run([str(WORK/binary), *families, *overrides, *reuse_args], cwd=ROOT,
+                           env=environment, check=True, stdout=stdout)
+        if before is not None and tree() == before and next_receipt.is_file():
+            save_family_baseline(next_receipt, prev_receipt, prev_grammar)
+    finally:
+        if next_receipt.exists():
+            next_receipt.unlink()
+
+
+def save_family_baseline(next_receipt, prev_receipt, prev_grammar):
+    """Persist the latest traced family receipt and grammar snapshot atomically."""
+    WORK.mkdir(parents=True, exist_ok=True)
+    with (WORK/'receipts.lock').open('a') as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX)
+        staged = WORK/f'family-grammar.{os.getpid()}.next'
+        old = WORK/f'family-grammar.{os.getpid()}.old'
+        for path in (staged, old):
+            if path.exists():
+                shutil.rmtree(path)
+        shutil.copytree(ROOT/'grammar', staged)
+        if prev_grammar.exists():
+            prev_grammar.rename(old)
+        staged.rename(prev_grammar)
+        next_receipt.replace(prev_receipt)
+        if old.exists():
+            shutil.rmtree(old)
 
 
 def threads():
@@ -193,16 +230,23 @@ def threads():
     return int(value)
 
 
-def tree(root=None):
-    """Digest of every checked-out file a library test or family can read; None outside git."""
-    root = ROOT if root is None else root
+def git_files(root):
     try:
         listed = subprocess.run(['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'],
                                 cwd=root, capture_output=True, check=True).stdout.decode()
     except (OSError, subprocess.CalledProcessError, UnicodeDecodeError):
         return None
+    return sorted(set(listed.split('\0')) - {''})
+
+
+def tree(root=None):
+    """Digest of every checked-out file a library test or family can read; None outside git."""
+    root = ROOT if root is None else root
+    names = git_files(root)
+    if names is None:
+        return None
     digest = hashlib.sha256()
-    for name in sorted(set(listed.split('\0')) - {''}):
+    for name in names:
         if name.endswith('.md') or (name.startswith(NOT_GATE_INPUTS) and name not in GATE_TOOLS):
             continue
         path = root/name
@@ -210,6 +254,51 @@ def tree(root=None):
             data = path.read_bytes()
             digest.update(f'{name}\0{len(data)}\0'.encode()+data)
     return digest.hexdigest()
+
+
+def clippy_inputs(root=None):
+    """Compiled inputs plus the inventory of embedded text/fixture paths."""
+    root = ROOT if root is None else root
+    names = git_files(root)
+    if names is None:
+        return None
+    try:
+        compiled = source(root)
+    except OSError:
+        return None
+    digest = hashlib.sha256()
+    digest.update(compiled.encode()+b'\0')
+    for name in names:
+        if name.startswith(('grammar/', 'families/', 'tests/fixtures/')) and (root/name).is_file():
+            digest.update(name.encode()+b'\0')
+    return digest.hexdigest()
+
+
+def tools_inputs(root=None):
+    """Python tool sources, compiled inputs read by dev/pin tests, and interpreter version."""
+    root = ROOT if root is None else root
+    names = git_files(root)
+    if names is None:
+        return None
+    try:
+        compiled = source(root)
+    except OSError:
+        return None
+    digest = hashlib.sha256()
+    digest.update(sys.version.encode()+b'\0'+compiled.encode()+b'\0')
+    for name in names:
+        if name.startswith('tools/') and (root/name).is_file():
+            data = (root/name).read_bytes()
+            digest.update(f'{name}\0{len(data)}\0'.encode()+data)
+    return digest.hexdigest()
+
+
+def gate_digest(gate, root=None):
+    if gate == 'clippy':
+        return clippy_inputs(root)
+    if gate == 'tools':
+        return tools_inputs(root)
+    return tree(root)
 
 
 def receipt_key(gate, digest, extra):
@@ -230,16 +319,12 @@ def receipts():
 
 def passed(gate, extra):
     """Whether `gate` already passed on exactly the current files and compiler."""
-    digest = tree()
+    digest = gate_digest(gate)
     return digest is not None and receipts().get(gate) == receipt_key(gate, digest, extra)
 
 
-@contextmanager
-def receipt(gate, extra):
-    """Record that `gate` passed, unless its inputs changed while it ran."""
-    before = tree()
-    yield
-    if before is None or tree() != before:
+def record_receipt(gate, before, extra):
+    if before is None or gate_digest(gate) != before:
         print(f'{gate}: files changed while it ran, so no receipt was recorded', file=sys.stderr)
         return
     # Standalone `test` need not have run a helper build to create this directory.
@@ -252,6 +337,14 @@ def receipt(gate, extra):
         pending = WORK/'receipts.json.next'
         pending.write_text(json.dumps(current, indent=2, sort_keys=True)+'\n')
         pending.replace(WORK/'receipts.json')
+
+
+@contextmanager
+def receipt(gate, extra):
+    """Record that `gate` passed, unless its inputs changed while it ran."""
+    before = gate_digest(gate)
+    yield
+    record_receipt(gate, before, extra)
 
 
 def test(args):
@@ -305,9 +398,27 @@ def check(force=False):
     # one's incremental setting would change the helpers' recorded compiler identity.
     environment = {**os.environ, 'ORACLE_GRAMMAR_THREADS': str(threads())}
     tool = [sys.executable, str(ROOT/'tools/dev.py')]
-    fast = [Gate(name, command) for name, command in FAST_GATES]
-    clippy = {**build_environment(), 'ORACLE_GRAMMAR_THREADS': environment['ORACLE_GRAMMAR_THREADS']}
-    results = [Gate('clippy', CLIPPY, clippy).wait()]
+    results = []
+    fast = []
+    tools_before = None
+    for name, command in FAST_GATES:
+        if name == 'tools' and not force and passed('tools', {}):
+            results.append(('tools', 'reused', 0.0))
+        else:
+            if name == 'tools':
+                tools_before = gate_digest('tools')
+            fast.append(Gate(name, command))
+    if not force and passed('clippy', {}):
+        results.append(('clippy', 'reused', 0.0))
+    else:
+        clippy_before = gate_digest('clippy')
+        clippy = {**build_environment(),
+                  'ORACLE_GRAMMAR_THREADS': environment['ORACLE_GRAMMAR_THREADS']}
+        clippy.setdefault('CARGO_PROFILE_DEV_DEBUG', '0')
+        clippy_result = Gate('clippy', CLIPPY, clippy).wait()
+        results.append(clippy_result)
+        if clippy_result[1] == 'passed':
+            record_receipt('clippy', clippy_before, {})
     built = Gate('build', [*tool, 'build'], environment).wait()
     results.append(built)
     slow = []
@@ -316,14 +427,19 @@ def check(force=False):
         if not force and passed('families', {'helpers': helpers}):
             results.append(('families', 'reused', 0.0))
         else:
-            slow.append(Gate('families', [*tool, 'families'], environment))
+            family_cmd = [*tool, 'families', '--fresh'] if force else [*tool, 'families']
+            slow.append(Gate('families', family_cmd, environment))
     else:
         results.append(('families', 'skipped', 0.0))
     if not force and passed('test', {}):
         results.append(('test', 'reused', 0.0))
     else:
         slow.append(Gate('test', [*tool, 'test'], environment))
-    results += [gate.wait() for gate in [*fast, *slow]]
+    for gate in [*fast, *slow]:
+        outcome = gate.wait()
+        results.append(outcome)
+        if outcome[0] == 'tools' and outcome[1] == 'passed':
+            record_receipt('tools', tools_before, {})
     order = [name for name, _ in FAST_GATES] + ['clippy', 'build', 'families', 'test']
     failed = []
     for name, status, seconds in sorted(results, key=lambda result: order.index(result[0])):

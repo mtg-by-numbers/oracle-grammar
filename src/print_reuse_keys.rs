@@ -51,21 +51,27 @@ impl Changes<'_> {
         self.new.key(rule)
     }
 
+    /// Translate consulted rule ids into the new grammar, joining rules the change
+    /// introduced so the next comparison checks them too.
+    pub fn renumber_rules(&self, rules: &[RuleId]) -> Option<Vec<RuleId>> {
+        let mut out = Vec::with_capacity(rules.len() + self.fresh.len());
+        for rule in rules {
+            let key = self.old.keys.get(*rule as usize)?;
+            out.extend(self.new.id(key));
+        }
+        out.extend(&self.fresh);
+        out.sort_unstable();
+        out.dedup();
+        Some(out)
+    }
+
     /// The trace in the new grammar's ids, for a card whose row carries over. A removed
     /// rule cannot be consulted any more. The rules the change introduced join, so the
     /// trace holds every rule a fresh print may consult and the next comparison checks
     /// them too; their checks ask what a value needs to fit them, so this costs little.
     pub fn renumber(&self, saved: &Saved) -> Option<Saved> {
-        let mut rules = Vec::with_capacity(saved.rules.len() + self.fresh.len());
-        for rule in &saved.rules {
-            let key = self.old.keys.get(*rule as usize)?;
-            rules.extend(self.new.id(key));
-        }
-        rules.extend(&self.fresh);
-        rules.sort_unstable();
-        rules.dedup();
         Some(Saved {
-            rules,
+            rules: self.renumber_rules(&saved.rules)?,
             ..saved.clone()
         })
     }

@@ -4,6 +4,7 @@ import gzip
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 
@@ -132,12 +133,43 @@ def standard_faces(record):
     return record
 
 
+def acquire_source(source_spec, destination, cache=None):
+    """Fetch the pinned Oracle source, optionally reusing a SHA-256-verified local cache."""
+    checksum = releases.sha(source_spec['sha256'])
+    if cache is None:
+        releases.fetch(source_spec['url'], destination, checksum)
+        return
+    cache = Path(cache)
+    if cache.is_file():
+        if releases.digest(cache) != checksum:
+            raise ValueError('cached Oracle source checksum mismatch')
+        shutil.copyfile(cache, destination)
+        return
+    cache.mkdir(parents=True, exist_ok=True)
+    cached = cache/checksum
+    if cached.is_file():
+        if releases.digest(cached) != checksum:
+            raise ValueError('cached Oracle source checksum mismatch')
+        shutil.copyfile(cached, destination)
+        return
+    with tempfile.NamedTemporaryFile(prefix='.fetch-', dir=cache, delete=False) as handle:
+        pending = Path(handle.name)
+    pending.unlink()
+    try:
+        releases.fetch(source_spec['url'], pending, checksum)
+        pending.replace(cached)
+    finally:
+        if pending.exists():
+            pending.unlink()
+    shutil.copyfile(cached, destination)
+
+
 def export_bundle(out, spec, meta, binaries, *, checkout=releases.ROOT, exporter=None,
-                  print_quality=False, prior_print_bundle=None):
+                  print_quality=False, prior_print_bundle=None, source_cache=None):
     with tempfile.TemporaryDirectory() as directory:
         directory = Path(directory)
         source = directory/'oracle.source'
-        releases.fetch(spec['source']['url'], source, spec['source']['sha256'])
+        acquire_source(spec['source'], source, source_cache)
         selected = records(source, spec['source'])
         expected = sum(len(r.get('card_faces', [r])) for r in selected)
         input_path, output_path = directory/'selected.json', directory/'outcomes.jsonl'

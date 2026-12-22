@@ -59,17 +59,52 @@ schema. The receipt is usable after the final success record is written. An
 edited case or changed evaluator triggers fresh checks. Omit `--record-traces`
 for compact receipts when comparing identical checkers and grammars.
 
-For a syntax change, add `--shadow-reuse --reuse-grammar=OLD_CHECKOUT/grammar`
-to the second invocation and supply the old run's traced receipt. Shadow mode
-runs every case again, compares the predicted passes against the fresh readings
-and verified default text, and reports disagreements on stderr. It can measure
-the grammar screen across a schema change because all cases still run. Release
-publication continues to run its full family gate.
+For a syntax change, add `--reuse-grammar=OLD_CHECKOUT/grammar` to the second
+invocation and supply the old run's traced receipt. `family-check` compares the
+two grammars via `Changes::between`, reuses every case the diff cannot reach
+(carrying its renumbered trace into `--record-results`), and runs every affected
+or edited case fresh. Add `--shadow-reuse` to audit the screen by running every
+case again and reporting any disagreements on stderr; shadow mode can also
+measure the grammar screen across a schema or evaluator change because all cases
+still run.
 
-Both preparation commands accept `--record-family-results PATH`. A retry can use
-`--reuse-family-results PATH` with that trusted receipt. The checker verifies
-the executable, schema, grammar, and fixture identities before reusing passes
-and runs any case whose inputs changed.
+Both preparation commands accept `--record-family-results PATH`,
+`--record-family-traces`, `--reuse-family-results PATH`,
+`--reuse-family-grammar DIR`, and `--verified-same-evaluator`. CI release
+workflows continue to run a full family gate with no reuse flags.
+
+### Fast local releases for small syntax changes
+
+For local patch releases that change only syntax rules and family fixtures
+(leaving Rust code, model crates, lexical tables, schema and toolchain
+unchanged), use `tools/releases.py fast`:
+
+```sh
+python3 tools/releases.py fast --tag grammar-v0.25.3
+python3 tools/releases.py fast --tag grammar-v0.25.3 --repo OWNER/REPO --publish
+```
+
+`fast` reuses four verified local caches under `.cache/`:
+
+1. A persistent clean producer clone (`.cache/release-producer`) synced to the
+   exact release commit while sharing `CARGO_TARGET_DIR` (avoiding cold model
+   rebuilds) and using parallel Cargo jobs (`--jobs`, default up to 8).
+2. A SHA-256-verified Oracle source cache (`.cache/oracle-source/<sha256>`) so
+   the pinned Scryfall snapshot is downloaded once.
+3. Verified per-release family evidence (`.cache/release-evidence/<tag>/`),
+   recording the traced family receipt, grammar snapshot, and an evaluator
+   digest covering every Rust source, model crate, `Cargo.lock` dependency,
+   lexical/print table, schema version, and toolchain version (ignoring only
+   syntax files and `oracle-ir-grammar`'s package version). When the current
+   release matches a prior evidence directory's evaluator digest, `prepare`
+   passes `--reuse-family-results`, `--reuse-family-grammar`, and
+   `--verified-same-evaluator` to skip provably unaffected family cases and
+   records updated carried+fresh traces for the next release. Any Rust, model,
+   lexical, dependency, schema, or toolchain change automatically falls back to
+   a full family gate.
+4. `tools/dev.py check` likewise caches `clippy` and `tools` receipts across
+   syntax-only and family-only edits and reuses traced family passes across
+   syntax changes via `.cache/dev/family-passes.jsonl`.
 
 For the first registry publication, authenticate with `cargo login` locally:
 

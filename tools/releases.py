@@ -267,13 +267,20 @@ def code_metadata(tag):
     return meta
 
 
-def check_families(binaries, *, reuse_results=None, record_results=None):
+def check_families(binaries, *, reuse_results=None, reuse_grammar=None, record_results=None,
+                   record_traces=False, verified_same_evaluator=False):
     families = json.loads((ROOT/'tests/families.json').read_text())
     family_check = [str(binaries/'family-check'), *families, '--compositional']
     if reuse_results is not None:
         family_check.append(f'--reuse-results={Path(reuse_results).resolve()}')
+    if reuse_grammar is not None:
+        family_check.append(f'--reuse-grammar={Path(reuse_grammar).resolve()}')
+    if verified_same_evaluator:
+        family_check.append('--verified-same-evaluator')
     if record_results is not None:
         family_check.append(f'--record-results={Path(record_results).resolve()}')
+    if record_traces:
+        family_check.append('--record-traces')
     subprocess.run(family_check, cwd=ROOT, env=environment(), check=True)
 
 
@@ -294,18 +301,19 @@ def code_bundle(out, tag, meta, binaries, archives, staging):
                  'build': {'locked': True, 'features': CODE_FEATURES}})
 
 
-def code(out, tag, reuse_results=None, record_results=None):
+def code(out, tag, **family_options):
     meta = code_metadata(tag)
     environment()
     with tempfile.TemporaryDirectory() as directory:
         staging = Path(directory)
         archives = package_archives(meta, staging)
         binaries = build()
-        check_families(binaries, reuse_results=reuse_results, record_results=record_results)
+        check_families(binaries, **family_options)
         code_bundle(out, tag, meta, binaries, archives, staging)
 
 
-def prepare(out, faces_out, tag, *, print_quality=False, prior_print_bundle=None, **family_options):
+def prepare(out, faces_out, tag, *, print_quality=False, prior_print_bundle=None,
+            source_cache=None, **family_options):
     from face_releases import export_bundle, specification
     meta = code_metadata(tag)
     spec = specification(grammar_tag=tag, meta=meta)
@@ -313,8 +321,10 @@ def prepare(out, faces_out, tag, *, print_quality=False, prior_print_bundle=None
     with tempfile.TemporaryDirectory() as directory, ThreadPoolExecutor(max_workers=1) as pool:
         staging = Path(directory)
         archives = pool.submit(package_archives, meta, staging)
-        export_bundle(faces_out, spec, meta, binaries, print_quality=print_quality,
-                      prior_print_bundle=prior_print_bundle)
+        export_kwargs = {'print_quality': print_quality, 'prior_print_bundle': prior_print_bundle}
+        if source_cache is not None:
+            export_kwargs['source_cache'] = source_cache
+        export_bundle(faces_out, spec, meta, binaries, **export_kwargs)
         check_families(binaries, **family_options)
         code_bundle(out, tag, meta, binaries, archives.result(), staging)
 
@@ -659,14 +669,34 @@ def main():
     for command in ('code', 'prepare'):
         p = subs.add_parser(command); p.add_argument('--out', required=True); p.add_argument('--tag', required=True)
         p.add_argument('--reuse-family-results', help='trusted local family receipt for matching inputs')
-        p.add_argument('--record-family-results', help='write a receipt for subsequent identical checks')
+        p.add_argument('--reuse-family-grammar', help='grammar directory matching the prior traced receipt')
+        p.add_argument('--verified-same-evaluator', action='store_true',
+                       help='allow cross-grammar reuse after verifying evaluator, schema and toolchain match')
+        p.add_argument('--record-family-results', help='write a receipt for subsequent checks')
+        p.add_argument('--record-family-traces', action='store_true',
+                       help='include print/parse traces in the recorded family receipt')
         if command == 'prepare':
             p.add_argument('--faces-out', required=True)
+            p.add_argument('--source-cache', help='SHA-256-verified local file or cache directory for Oracle source')
             print_options(p)
+    p = subs.add_parser('fast')
+    p.add_argument('--tag', required=True)
+    p.add_argument('--out-root', help='directory where code/ and faces/ bundles are written')
+    p.add_argument('--producer', help='persistent clean producer clone path')
+    p.add_argument('--evidence-dir', help='directory storing verified per-release family evidence')
+    p.add_argument('--reuse-evidence', help='explicit prior release evidence directory to reuse')
+    p.add_argument('--source-cache', help='SHA-256-verified local Oracle source file or cache directory')
+    p.add_argument('--jobs', type=int, help='Cargo build parallelism (CARGO_BUILD_JOBS)')
+    p.add_argument('--threads', type=int, help='export and family-check thread budget (ORACLE_GRAMMAR_THREADS)')
+    p.add_argument('--repo', help='GitHub OWNER/REPO for --publish')
+    p.add_argument('--publish', action='store_true', help='publish crates and both GitHub releases after verify')
+    print_options(p)
     p = subs.add_parser('face-tag-route'); p.add_argument('--tag', required=True)
     p = subs.add_parser('faces-code'); p.add_argument('--tag', required=True); p.add_argument('--out', required=True)
+    p.add_argument('--source-cache', help='SHA-256-verified local file or cache directory for Oracle source')
     print_options(p)
     p = subs.add_parser('faces-tag'); p.add_argument('--tag', required=True); p.add_argument('--out', required=True)
+    p.add_argument('--source-cache', help='SHA-256-verified local file or cache directory for Oracle source')
     print_options(p)
     p = subs.add_parser('faces'); p.add_argument('--source', required=True); p.add_argument('--source-manifest', required=True)
     p.add_argument('--out', required=True); p.add_argument('--revision', type=int, default=1)
@@ -683,11 +713,30 @@ def main():
     p.add_argument('--root', type=Path, required=True, help='exact tagged producer checkout')
     args = parser.parse_args()
     quality = {k: getattr(args, k) for k in ('print_quality', 'prior_print_bundle') if hasattr(args, k)}
+    if getattr(args, 'source_cache', None) is not None and args.command in ('faces-code', 'faces-tag'):
+        quality['source_cache'] = args.source_cache
+    family_options = {}
+    if args.command in ('code', 'prepare'):
+        family_options = {
+            'reuse_results': args.reuse_family_results,
+            'reuse_grammar': args.reuse_family_grammar,
+            'record_results': args.record_family_results,
+            'record_traces': args.record_family_traces,
+            'verified_same_evaluator': args.verified_same_evaluator,
+        }
     if args.command == 'code':
-        code(args.out, args.tag, reuse_results=args.reuse_family_results, record_results=args.record_family_results)
+        code(args.out, args.tag, **family_options)
     elif args.command == 'prepare':
-        prepare(args.out, args.faces_out, args.tag,
-                reuse_results=args.reuse_family_results, record_results=args.record_family_results, **quality)
+        prepare(args.out, args.faces_out, args.tag, source_cache=args.source_cache,
+                **family_options, **quality)
+    elif args.command == 'fast':
+        from release_fast import fast_release
+        fast_release(
+            args.tag, out_root=args.out_root, producer_dir=args.producer,
+            evidence_root=args.evidence_dir, reuse_evidence=args.reuse_evidence,
+            source_cache=args.source_cache, jobs=args.jobs, threads=args.threads,
+            repo=args.repo, publish=args.publish, **quality,
+        )
     elif args.command == 'face-tag-route':
         from face_releases import pushed_tag_route
         print(pushed_tag_route(args.tag))

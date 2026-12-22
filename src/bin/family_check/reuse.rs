@@ -1,8 +1,10 @@
-//! Case-level receipts for identical inputs and shadow checks for syntax changes.
+//! Case-level receipts for identical inputs and traced cross-grammar reuse.
 use super::{Case, MAX_TOTAL_CASES};
+use oracle_ir_grammar::corpus;
 use oracle_ir_grammar::engine::Engine;
 use oracle_ir_grammar::model::ir::SCHEMA_VERSION;
-use oracle_ir_grammar::print_reuse::{Changes, Saved};
+use oracle_ir_grammar::print_reuse::pack::{core_ids, pack_ids, unpack_ids};
+use oracle_ir_grammar::print_reuse::{Changes, Packed, Saved};
 use oracle_ir_grammar::print_trace;
 use rustc_hash::FxHashMap;
 use serde::{Deserialize, Serialize};
@@ -10,9 +12,9 @@ use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 use std::fs::{File, OpenOptions};
 use std::io::{BufRead, BufReader, BufWriter, Read, Write};
-use std::sync::Mutex;
+use std::path::Path;
 
-const FORMAT: u32 = 1;
+const FORMAT: u32 = 2;
 const MAX_LINE: usize = 1024 * 1024;
 const MAX_RECEIPT: u64 = 2 * 1024 * 1024 * 1024;
 
@@ -42,6 +44,7 @@ pub(super) struct Options<'a> {
     pub record: Option<&'a str>,
     traces: bool,
     shadow: bool,
+    verified_same_evaluator: bool,
 }
 
 impl<'a> Options<'a> {
@@ -58,16 +61,19 @@ impl<'a> Options<'a> {
                 options.traces = true;
             } else if arg == "--shadow-reuse" {
                 options.shadow = true;
+            } else if arg == "--verified-same-evaluator" {
+                options.verified_same_evaluator = true;
             }
         }
         if options.traces && options.record.is_none() {
             return Err("--record-traces requires --record-results".into());
         }
-        if (options.shadow && options.previous.is_none())
-            || (options.previous_grammar.is_some() && !options.shadow)
-        {
+        if (options.shadow || options.previous_grammar.is_some()) && options.previous.is_none() {
+            return Err("--shadow-reuse and --reuse-grammar require --reuse-results".into());
+        }
+        if options.verified_same_evaluator && options.previous_grammar.is_none() {
             return Err(
-                "use --shadow-reuse with --reuse-results and optionally --reuse-grammar".into(),
+                "--verified-same-evaluator requires --reuse-results and --reuse-grammar".into(),
             );
         }
         Ok(options)
@@ -82,13 +88,15 @@ fn set_path<'a>(slot: &mut Option<&'a str>, path: &'a str) -> Result<(), String>
 }
 
 pub(super) fn accepts(arg: &str) -> bool {
-    matches!(arg, "--record-traces" | "--shadow-reuse")
-        || ["--reuse-results=", "--reuse-grammar=", "--record-results="]
-            .iter()
-            .any(|prefix| arg.starts_with(prefix))
+    matches!(
+        arg,
+        "--record-traces" | "--shadow-reuse" | "--verified-same-evaluator"
+    ) || ["--reuse-results=", "--reuse-grammar=", "--record-results="]
+        .iter()
+        .any(|prefix| arg.starts_with(prefix))
 }
 
-#[derive(Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Identity {
     schema: u32,
@@ -116,24 +124,34 @@ impl Identity {
     }
 }
 
-#[derive(Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Pass {
     readings: usize,
     observation: Hash,
-    trace: Option<Saved>,
+    trace: Option<Packed>,
 }
 
 #[derive(Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 enum Entry {
-    Header { format: u32, input: Identity },
-    Passed { key: Hash, pass: Pass },
-    Complete { passed: usize },
+    Header {
+        format: u32,
+        input: Identity,
+        core: String,
+    },
+    Passed {
+        key: Hash,
+        pass: Pass,
+    },
+    Complete {
+        passed: usize,
+    },
 }
 
 struct Receipt {
     input: Identity,
+    core: Vec<u32>,
     passes: FxHashMap<Hash, Pass>,
 }
 
@@ -152,10 +170,12 @@ impl Receipt {
         let Some(Entry::Header {
             format: FORMAT,
             input,
+            core,
         }) = read_entry(&mut reader, &mut line)?
         else {
             return Err("unrecognized family receipt header".into());
         };
+        let core = unpack_ids(&core)?;
         let mut passes: FxHashMap<Hash, Pass> = FxHashMap::default();
         for index in 0..=MAX_TOTAL_CASES {
             match read_entry(&mut reader, &mut line)? {
@@ -174,7 +194,11 @@ impl Receipt {
                     {
                         return Err("trailing data or byte limit in family receipt".into());
                     }
-                    return Ok(Self { input, passes });
+                    return Ok(Self {
+                        input,
+                        core,
+                        passes,
+                    });
                 }
                 _ => return Err("incomplete or invalid family receipt".into()),
             }
@@ -206,7 +230,7 @@ struct Recorder {
 }
 
 impl Recorder {
-    fn create(path: &str, input: Identity) -> Result<Self, String> {
+    fn create(path: &str, input: Identity, core: String) -> Result<Self, String> {
         let file = OpenOptions::new()
             .write(true)
             .create_new(true)
@@ -219,6 +243,7 @@ impl Recorder {
         recorder.write(&Entry::Header {
             format: FORMAT,
             input,
+            core,
         })?;
         Ok(recorder)
     }
@@ -248,15 +273,17 @@ enum Decision {
 pub(super) struct Checked {
     pub result: Result<usize, String>,
     decision: Decision,
+    recorded: Option<(Hash, Pass)>,
 }
 
 pub(super) struct Reuse<'a> {
+    input: Option<Identity>,
     previous: Option<Receipt>,
     changes: Option<Changes<'a>>,
     exact: bool,
     shadow: bool,
     traces: bool,
-    recorder: Option<Mutex<Recorder>>,
+    record_path: Option<String>,
     unavailable: Option<&'static str>,
 }
 
@@ -266,6 +293,11 @@ impl<'a> Reuse<'a> {
         engine: &'a Engine,
         old: Option<&'a Engine>,
     ) -> Result<Self, String> {
+        if let Some(path) = options.record
+            && Path::new(path).exists()
+        {
+            return Err(format!("{path}: receipt path already exists"));
+        }
         let input = (options.record.is_some() || options.previous.is_some())
             .then(|| Identity::of(engine))
             .transpose()?;
@@ -277,19 +309,20 @@ impl<'a> Reuse<'a> {
             if old.is_some_and(|old| old.grammar.input_sha256 != Some(previous.input.grammar)) {
                 return Err("--reuse-grammar differs from the receipt".into());
             }
-            exact = previous.input == *input;
-            if previous.input.schema != input.schema
-                || previous.input.executable != input.executable
-            {
+            let same_schema = previous.input.schema == input.schema;
+            let same_evaluator = previous.input.executable == input.executable
+                || (options.verified_same_evaluator && old.is_some());
+            let same_grammar = previous.input.grammar == input.grammar;
+            exact = same_schema && same_evaluator && same_grammar;
+            if !same_schema || !same_evaluator {
                 unavailable = Some("evaluator or schema changed");
-            } else if !exact {
+            } else if !same_grammar && old.is_none() {
                 unavailable = Some("grammar changed");
             }
-            // A cross-version shadow run measures the grammar screen even when
-            // an evaluator change independently blocks reuse. Every case still
-            // runs in the new evaluator.
+            // Cross-grammar reuse proves unaffected passes through the grammar screen.
+            // In shadow mode every case still runs even across evaluator/schema changes.
             if let Some(old) = old
-                && previous.input.grammar != input.grammar
+                && !same_grammar
             {
                 changes = Some(Changes::between(
                     &old.grammar,
@@ -298,17 +331,14 @@ impl<'a> Reuse<'a> {
                 ));
             }
         }
-        let recorder = match (options.record, input) {
-            (Some(path), Some(input)) => Some(Mutex::new(Recorder::create(path, input)?)),
-            _ => None,
-        };
         Ok(Self {
+            input,
             previous,
             changes,
             exact,
             shadow: options.shadow,
             traces: options.traces,
-            recorder,
+            record_path: options.record.map(str::to_string),
             unavailable,
         })
     }
@@ -319,12 +349,13 @@ impl<'a> Reuse<'a> {
         mode: bool,
         run: impl FnOnce(&mut Observation) -> Result<usize, String>,
     ) -> Checked {
-        let Some(key) = (self.previous.is_some() || self.recorder.is_some())
+        let Some(key) = (self.previous.is_some() || self.record_path.is_some())
             .then(|| serde_json::to_vec(&(case, mode)).map(|data| Sha256::digest(&data).into()))
         else {
             return Checked {
                 result: run(&mut Observation::default()),
                 decision: Decision::Fresh,
+                recorded: None,
             };
         };
         match key {
@@ -332,8 +363,53 @@ impl<'a> Reuse<'a> {
             Err(error) => Checked {
                 result: Err(error.to_string()),
                 decision: Decision::Fresh,
+                recorded: None,
             },
         }
+    }
+
+    fn can_reuse(&self) -> bool {
+        self.previous.is_some() && !self.shadow && self.unavailable.is_none()
+    }
+
+    fn reusable_pass(&self, pass: &Pass, old_core: &[u32]) -> Result<Pass, &'static str> {
+        if self.exact {
+            let trace = if self.traces {
+                let packed = pass.trace.as_ref().ok_or("missing trace")?;
+                let raw = packed.toggle_rules(old_core).map_err(|_| "corrupt trace")?;
+                Some(raw)
+            } else {
+                None
+            };
+            return Ok(Pass {
+                readings: pass.readings,
+                observation: pass.observation,
+                trace,
+            });
+        }
+        let packed = pass.trace.as_ref().ok_or("missing trace")?;
+        let saved = packed.to_saved(old_core).map_err(|_| "corrupt trace")?;
+        let changes = self.changes.as_ref().ok_or("grammar changed")?;
+        if let Some(why) = changes.verdict(&saved) {
+            return Err(why);
+        }
+        let trace = if self.traces {
+            let rules = changes
+                .renumber_rules(&saved.rules)
+                .ok_or("corrupt trace")?;
+            let carried = packed.with_rules(&rules);
+            if carried.encoded_len() > MAX_LINE / 2 {
+                return Err("trace size limit");
+            }
+            Some(carried)
+        } else {
+            None
+        };
+        Ok(Pass {
+            readings: pass.readings,
+            observation: pass.observation,
+            trace,
+        })
     }
 
     fn check_key(
@@ -341,36 +417,41 @@ impl<'a> Reuse<'a> {
         key: Hash,
         run: impl FnOnce(&mut Observation) -> Result<usize, String>,
     ) -> Checked {
+        let old_core = self
+            .previous
+            .as_ref()
+            .map_or(&[][..], |receipt| receipt.core.as_slice());
         let previous = self
             .previous
             .as_ref()
             .and_then(|receipt| receipt.passes.get(&key));
-        let verdict = self.verdict(previous).and_then(|()| {
-            if self.exact
-                && !self.shadow
-                && self.traces
-                && previous.is_some_and(|pass| pass.trace.is_none())
+        let verdict = if self.can_reuse() {
+            match previous
+                .ok_or("new or edited case")
+                .and_then(|pass| self.reusable_pass(pass, old_core))
             {
-                Err("missing trace")
-            } else {
-                Ok(())
+                Ok(carried) => {
+                    let readings = carried.readings;
+                    let recorded = self.record_path.is_some().then_some((key, carried));
+                    return Checked {
+                        result: Ok(readings),
+                        decision: Decision::Reused,
+                        recorded,
+                    };
+                }
+                Err(reason) => Err(reason),
             }
-        });
-        if let (Ok(()), Some(pass)) = (verdict, previous)
-            && self.exact
-            && !self.shadow
-        {
-            let result = self.save(key, pass).map(|()| pass.readings);
-            return Checked {
-                result,
-                decision: Decision::Reused,
-            };
-        }
-        let observe = self.recorder.is_some() || verdict.is_ok();
+        } else {
+            self.verdict(previous, old_core)
+        };
+        let observe = self.record_path.is_some() || verdict.is_ok();
         let mut observation = Observation(observe.then(Sha256::new));
         let (result, trace) = if self.traces {
             let (result, trace) = print_trace::record(|| run(&mut observation));
-            (result, result_trace(trace))
+            let packed = result_trace(trace)
+                .map(|saved| Packed::from_saved(&saved))
+                .filter(|packed| packed.encoded_len() <= MAX_LINE / 2);
+            (result, packed)
         } else {
             (run(&mut observation), None)
         };
@@ -386,25 +467,27 @@ impl<'a> Reuse<'a> {
             (Err(reason), _) if self.previous.is_some() => Decision::Rerun(reason),
             _ => Decision::Fresh,
         };
-        let result = result.and_then(|readings| {
-            if let Some(observation) = observation {
-                self.save(
-                    key,
-                    &Pass {
-                        readings,
-                        observation,
-                        trace,
-                    },
-                )?;
-            }
-            Ok(readings)
-        });
-        Checked { result, decision }
+        let recorded = match (&result, observation) {
+            (Ok(readings), Some(observation)) if self.record_path.is_some() => Some((
+                key,
+                Pass {
+                    readings: *readings,
+                    observation,
+                    trace,
+                },
+            )),
+            _ => None,
+        };
+        Checked {
+            result,
+            decision,
+            recorded,
+        }
     }
 
-    fn verdict(&self, pass: Option<&Pass>) -> Result<(), &'static str> {
+    fn verdict(&self, pass: Option<&Pass>, old_core: &[u32]) -> Result<(), &'static str> {
         if let Some(reason) = self.unavailable
-            && self.changes.is_none()
+            && (!self.shadow || self.changes.is_none())
         {
             return Err(reason);
         }
@@ -412,28 +495,10 @@ impl<'a> Reuse<'a> {
         if self.exact {
             return Ok(());
         }
-        let trace = pass.trace.as_ref().ok_or("missing trace")?;
+        let packed = pass.trace.as_ref().ok_or("missing trace")?;
+        let saved = packed.to_saved(old_core).map_err(|_| "corrupt trace")?;
         let changes = self.changes.as_ref().ok_or("grammar changed")?;
-        changes.verdict(trace).map_or(Ok(()), Err)
-    }
-
-    fn save(&self, key: Hash, pass: &Pass) -> Result<(), String> {
-        if let Some(recorder) = &self.recorder {
-            let mut recorder = recorder.lock().map_err(|e| e.to_string())?;
-            // Keep large individual traces out of an otherwise reusable receipt.
-            let trace = pass
-                .trace
-                .as_ref()
-                .filter(|trace| self.traces && trace_size(trace) <= MAX_LINE / 12)
-                .cloned();
-            let pass = Pass {
-                readings: pass.readings,
-                observation: pass.observation,
-                trace,
-            };
-            recorder.write(&Entry::Passed { key, pass })?;
-        }
-        Ok(())
+        changes.verdict(&saved).map_or(Ok(()), Err)
     }
 
     pub(super) fn finish(&self, checked: &[Checked], cases: &[&Case]) -> Result<(), String> {
@@ -464,13 +529,9 @@ impl<'a> Reuse<'a> {
         }
         if checked.iter().all(|row| row.result.is_ok())
             && contradicted.is_empty()
-            && let Some(recorder) = &self.recorder
+            && let (Some(path), Some(input)) = (&self.record_path, &self.input)
         {
-            let mut recorder = recorder.lock().map_err(|error| error.to_string())?;
-            recorder.write(&Entry::Complete {
-                passed: checked.len(),
-            })?;
-            recorder.stream.flush().map_err(|error| error.to_string())?;
+            write_records(path, input.clone(), checked)?;
         }
         if contradicted.is_empty() {
             Ok(())
@@ -480,17 +541,49 @@ impl<'a> Reuse<'a> {
     }
 }
 
-fn result_trace(trace: print_trace::Trace) -> Option<Saved> {
-    (!trace.words.is_empty()).then(|| Saved::from_trace(&trace))
+fn write_records(path: &str, input: Identity, checked: &[Checked]) -> Result<(), String> {
+    let records: Vec<&(Hash, Pass)> = checked
+        .iter()
+        .filter_map(|row| row.recorded.as_ref())
+        .collect();
+    let traced = records
+        .iter()
+        .filter(|(_, pass)| pass.trace.is_some())
+        .count();
+    let core = core_ids(
+        records
+            .iter()
+            .filter_map(|(_, pass)| pass.trace.as_ref().map(|trace| trace.rules.as_str())),
+        traced,
+    )?;
+    let prepared: Vec<Result<(Hash, Pass), String>> = corpus::parallel(&records, |(key, pass)| {
+        let trace = pass
+            .trace
+            .as_ref()
+            .map(|trace| trace.toggle_rules(&core))
+            .transpose()?;
+        Ok((
+            *key,
+            Pass {
+                readings: pass.readings,
+                observation: pass.observation,
+                trace,
+            },
+        ))
+    })?;
+    let mut recorder = Recorder::create(path, input, pack_ids(&core))?;
+    for entry in prepared {
+        let (key, pass) = entry?;
+        recorder.write(&Entry::Passed { key, pass })?;
+    }
+    recorder.write(&Entry::Complete {
+        passed: records.len(),
+    })?;
+    recorder.stream.flush().map_err(|error| error.to_string())
 }
 
-fn trace_size(trace: &Saved) -> usize {
-    trace.rules.len()
-        + trace.prefixes.len()
-        + trace.features.len()
-        + trace.words.len()
-        + trace.pairs.len()
-        + trace.vocabulary.len()
+fn result_trace(trace: print_trace::Trace) -> Option<Saved> {
+    (!trace.words.is_empty()).then(|| Saved::from_trace(&trace))
 }
 
 #[cfg(test)]

@@ -700,8 +700,11 @@ impl<'a> Changes<'a> {
 mod fits;
 #[path = "print_reuse_keys.rs"]
 mod keys;
+#[path = "print_reuse_pack.rs"]
+pub mod pack;
 #[path = "print_reuse_reads.rs"]
 mod reads;
+pub use pack::Packed;
 pub(crate) use reads::Needs;
 use reads::required_words;
 

@@ -306,5 +306,69 @@ class ReceiptTests(unittest.TestCase):
         self.assertIn('test', launched)
         self.assertIn('families', launched)
 
+    def test_clippy_and_tools_receipts_survive_grammar_and_family_edits(self):
+        for name in ('Cargo.toml', 'Cargo.lock', 'pins/model.json', '.cargo/config.toml',
+                     'rust-toolchain.toml', 'clippy.toml', 'grammar/lexical.ebnf',
+                     'grammar/print-model.txt', 'grammar/print-weights.txt',
+                     'tools/pin.py', 'families/sample.json'):
+            self.edit(name)
+        subprocess.run(['git', 'add', '.'], cwd=self.root, check=True)
+        with dev.receipt('clippy', {}), dev.receipt('tools', {}):
+            pass
+        self.assertTrue(dev.passed('clippy', {}))
+        self.assertTrue(dev.passed('tools', {}))
+        # Editing existing syntax or family files keeps clippy and tools valid.
+        self.edit('grammar/syntax/card.ebnf')
+        self.edit('families/sample.json')
+        self.assertTrue(dev.passed('clippy', {}))
+        self.assertTrue(dev.passed('tools', {}))
+        # Editing another tool invalidates tools but not clippy.
+        self.edit('tools/corpus.py')
+        self.assertTrue(dev.passed('clippy', {}))
+        self.assertFalse(dev.passed('tools', {}))
+        # Adding a new embedded fixture path invalidates clippy.
+        self.edit('families/new.json')
+        self.assertFalse(dev.passed('clippy', {}))
+        with dev.receipt('clippy', {}), dev.receipt('tools', {}):
+            pass
+        # Editing Rust sources invalidates both.
+        self.edit('src/lib.rs')
+        self.assertFalse(dev.passed('clippy', {}))
+        self.assertFalse(dev.passed('tools', {}))
+
+    def test_families_run_passes_traced_reuse_flags_and_persists_baseline(self):
+        (self.root/'tests/families.json').write_text(json.dumps(['families/one.json']))
+        (self.root/'src/engine.rs').write_text('')
+        (self.root/'grammar/syntax').mkdir(parents=True, exist_ok=True)
+        (self.root/'grammar/syntax/card.ebnf').write_text('card ::= "a"\n')
+        (self.work/'family-passes.jsonl').write_text('prior')
+        (self.work/'family-grammar').mkdir()
+        commands = []
+        real_run = subprocess.run
+
+        def fake_run(command, **kwargs):
+            if command[0] == 'git':
+                return real_run(command, **kwargs)
+            commands.append(command)
+            for arg in command:
+                if arg.startswith('--record-results='):
+                    Path(arg.split('=', 1)[1]).write_text('new-receipt\n')
+            return subprocess.CompletedProcess(command, 0)
+
+        with patch.object(dev, 'ready', return_value={'binaries': {'family-check': 'h'}}), \
+             patch.object(dev.subprocess, 'run', side_effect=fake_run):
+            dev.run('families', [])
+        self.assertIn(f'--reuse-results={self.work/"family-passes.jsonl"}', commands[0])
+        self.assertIn(f'--reuse-grammar={self.work/"family-grammar"}', commands[0])
+        self.assertIn('--record-traces', commands[0])
+        self.assertEqual((self.work/'family-passes.jsonl').read_text(), 'new-receipt\n')
+        self.assertEqual((self.work/'family-grammar/syntax/card.ebnf').read_text(), 'card ::= "a"\n')
+        commands.clear()
+        with patch.object(dev, 'ready', return_value={'binaries': {'family-check': 'h'}}), \
+             patch.object(dev.subprocess, 'run', side_effect=fake_run):
+            dev.run('families', ['--fresh'])
+        self.assertFalse(any(arg.startswith('--reuse-results=') for arg in commands[0]))
+        self.assertIn('--record-traces', commands[0])
+
 if __name__ == '__main__':
     unittest.main()
