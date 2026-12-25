@@ -44,10 +44,21 @@ pub(super) fn bind(
         "that_opponent" => {
             super::controller_role::reference(root, path, introduced, scope, prior_targets)
         }
-        "that_player_literal" => {
+        "that_player" | "that_player_literal" => {
+            let before = prior_targets.before(path, scope);
+            // With no player to stand for, "that player" stays unread.
+            if (marker == "that_player" || !before.players.is_empty())
+                && super::payments::controller_draw(root, path).is_none()
+                && player(root, path, introduced, scope.target_base)?.is_none()
+                && let Some(opponent) = super::controller_role::over_implied_player(before)
+            {
+                return Ok(opponent);
+            }
+            if marker == "that_player" {
+                return reference(root, path, introduced, scope, prior_targets);
+            }
             super::controller_role::literal_reference(root, path, introduced, scope, prior_targets)
         }
-        "that_player" => reference(root, path, introduced, scope, prior_targets),
         _ => Err("unknown player reference marker".into()),
     }
 }

@@ -483,7 +483,51 @@ fn matching_population(
         .is_some_and(|filter| sharing_target(filter, target, 0, budget))
 }
 
+/// An instant or sorcery is never one of the permanents its own text names, so
+/// "other" cannot leave the spell out. It leaves out the one permanent targeted before.
+fn spell_target(
+    root: &Value,
+    path: &[Step],
+    domain: &Value,
+    budget: &Cell<usize>,
+) -> Option<Value> {
+    if root["kind"] != "Spell" || !owning_spell(root, path) || !permanent_query(root, path) {
+        return None;
+    }
+    let owner = own(root, path)?;
+    let mut found = None;
+    for spec in owner["announcement"]["targets"].as_array()? {
+        let reference = node!({"kind":"Target","args":{"slot":spec["slot"],"index":0}});
+        if let Some(reference) = target(&reference, owner, domain, budget)
+            && found.replace(reference).is_some()
+        {
+            return None;
+        }
+    }
+    found
+}
+
+/// The nearest object query around this reference is over battlefield permanents.
+fn permanent_query(root: &Value, path: &[Step]) -> bool {
+    (0..path.len())
+        .rev()
+        .filter_map(|depth| at(root, &path[..depth]))
+        .find(|value| value["kind"] == "Zone")
+        .is_some_and(|zone| {
+            zone["args"]["kind"] == "Permanent" && zone["args"]["scope"]["Shared"] == "Battlefield"
+        })
+}
+
 fn anchor(root: &Value, path: &[Step], domain: &Value, budget: &Cell<usize>) -> Option<Value> {
+    acted_anchor(root, path, domain, budget).or_else(|| spell_target(root, path, domain, budget))
+}
+
+fn acted_anchor(
+    root: &Value,
+    path: &[Step],
+    domain: &Value,
+    budget: &Cell<usize>,
+) -> Option<Value> {
     if !spend(budget) {
         return None;
     }

@@ -138,11 +138,27 @@ fn split_delayed_self_return(head: &[Value], tail: &[Value]) -> bool {
         && moved["args"]["$sym"] == "self"
 }
 
+/// `Until end of turn, this creature gets +1/+0 and creatures you control gain trample`:
+/// the fronted duration governs both changes, so the second one is not indefinite.
+fn drops_leading_duration(head: &[Value], tail: &[Value]) -> bool {
+    let (Some(led), Some(next)) = (head.last(), tail.first()) else {
+        return false;
+    };
+    let led = &led["args"]["operation"];
+    let next = &next["args"]["operation"];
+    led["$sym"] == "independent_sentence"
+        && led["args"][0]["kind"] == "CreateContinuousEffect"
+        && led["args"][0]["args"]["duration"] != "Indefinite"
+        && next["kind"] == "CreateContinuousEffect"
+        && next["args"]["duration"] == "Indefinite"
+}
+
 /// `Then if it has no counters on it, sacrifice it and you gain 4 life`: a condition
 /// governs to the end of its sentence, so `and` never ends it.
 fn forbidden_join(head: &[Value], tail: &[Value]) -> bool {
     split_optional(head, tail)
         || split_delayed_self_return(head, tail)
+        || drops_leading_duration(head, tail)
         || head.last().is_some_and(|last| last["kind"] == "If")
 }
 
@@ -159,7 +175,9 @@ pub(crate) fn sequence(head: &Value, tail: &Value) -> Result<Value, String> {
         return Err("instruction-list semantic work bound".into());
     }
     if forbidden_join(head, tail) {
-        return Err("and does not end an optional action or a condition early".into());
+        return Err(
+            "and does not end an optional action, a condition or a leading duration early".into(),
+        );
     }
     Ok(Value::Array(head.iter().chain(tail).cloned().collect()))
 }

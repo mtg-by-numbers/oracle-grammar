@@ -996,6 +996,7 @@ mod vizier_surface;
 mod payment_batches;
 mod reported_reader_corrections;
 mod reported_target_domains;
+mod sentence_scope;
 mod subset_shapes;
 
 mod display_templates;

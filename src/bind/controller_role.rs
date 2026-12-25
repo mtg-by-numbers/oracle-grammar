@@ -84,6 +84,19 @@ pub(super) fn proven(filter: &Value, work: &mut usize, depth: usize) -> Result<b
     Ok(false)
 }
 
+/// After `target permanent an opponent controls`, a player pronoun names that
+/// opponent when nothing else could be meant. No player was named yet, or only
+/// the ability holder's own event implies one: its controller, whom the text calls "you".
+pub(super) fn over_implied_player(scope: &Scope) -> Option<Value> {
+    let role = scope.controller_role.as_ref()?;
+    let implied = scope.players.is_empty()
+        || scope.other_source_event
+            && scope.player()
+                == Some(node!({"kind":"ControllerOf","args":{"kind":"EventSubject"}}));
+    (implied && role.player_generation == scope.players.len())
+        .then(|| node!(PlayerRef::ControllerOf(Box::new(role.object.clone()))))
+}
+
 pub(super) fn reference(
     root: &Value,
     path: &[Step],

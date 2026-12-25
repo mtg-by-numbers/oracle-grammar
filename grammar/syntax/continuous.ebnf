@@ -1732,6 +1732,10 @@ skip_your_next_untap ::= affected ("doesn't" | "don't") "untap" "during" "your" 
 /* @sem Instruction::[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected)), changes:$change_literal_pump, duration:$duration, evaluation:Snapshot}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects($affected_2), changes:$change_literal_pump_2, duration:$duration, evaluation:Snapshot}}] */
 clause_shared_duration_changes ::= duration "," affected change_literal_pump "and" affected change_literal_pump
 
+/* A leading duration also scopes the keywords a second population gains. */
+/* @sem Instruction::[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected)), changes:$static_changes, duration:$duration, evaluation:Snapshot}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected_plural)), changes:$grants, duration:$duration, evaluation:Snapshot}}] */
+clause_shared_duration_population_grant ::= duration "," affected static_changes "and" affected_plural "gain" grants
+
 /* @sem Change::[Pump{power:$signed_literal, toughness:$signed_literal_2}] */
 change_literal_pump ::= ("gets" | "get") signed_literal "/" signed_literal
 
