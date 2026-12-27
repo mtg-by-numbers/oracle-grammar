@@ -2,10 +2,9 @@ use super::*;
 
 #[test]
 fn local_optional_exile_uses_its_receipt_instead_of_a_linked_query() {
-    let cases: Vec<Value> = serde_json::from_str(include_str!(
+    let cases: Vec<Value> = crate::test_support::shared_clauses(include_str!(
         "../../../tests/fixtures/shared-clauses-18.json"
-    ))
-    .unwrap();
+    ));
     let case = &cases[0];
     let engine = crate::test_support::engine();
     let actual = engine

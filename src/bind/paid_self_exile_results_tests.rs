@@ -35,6 +35,7 @@ fn a_valid_exported_move_property_cannot_dangle_after_conversion() {
     value["args"]["event"] = fixture()["native"][1]["args"]["event"].clone();
     value["args"]["limits"] = node!({"per_turn":null,"total":null});
     value["args"]["intervening_if"] = Value::Null;
+    value["args"]["resolution_exception"] = Value::Null;
     entry_counter(&mut value, property(24));
     let mut ordinary = value.clone();
     ret_mut(&mut ordinary)["objects"] = node!({"kind":"One","args":{"kind":"EventSubject"}});

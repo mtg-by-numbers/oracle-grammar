@@ -95,7 +95,7 @@
       "types": [
         "Creature"
       ],
-      "readings": 2,
+      "readings": 1,
       "exact": true,
       "default": true
     },
@@ -193,7 +193,7 @@
       "types": [
         "Creature"
       ],
-      "readings": 2,
+      "readings": 1,
       "exact": true,
       "default": true
     },
@@ -261,7 +261,7 @@
       "types": [
         "Creature"
       ],
-      "readings": 2,
+      "readings": 1,
       "exact": true,
       "default": true
     },
@@ -408,7 +408,7 @@
       "types": [
         "Creature"
       ],
-      "readings": 2,
+      "readings": 1,
       "exact": true,
       "default": true
     },
@@ -578,7 +578,7 @@
       "types": [
         "Sorcery"
       ],
-      "readings": 2,
+      "readings": 1,
       "exact": true,
       "default": true
     },
@@ -748,7 +748,7 @@
       "types": [
         "Sorcery"
       ],
-      "readings": 2,
+      "readings": 1,
       "exact": true,
       "default": true
     },
@@ -1051,7 +1051,7 @@
       "types": [
         "Creature"
       ],
-      "readings": 2,
+      "readings": 1,
       "exact": true,
       "default": true
     }

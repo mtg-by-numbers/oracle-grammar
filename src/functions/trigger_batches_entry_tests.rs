@@ -50,7 +50,8 @@ fn complete_archivist_and_smith_keep_the_saved_meanings() {
         let name = case["name"].as_str().unwrap();
         let text = case["text"].as_str().unwrap();
         let permitted = canonical_set(&case["permitted"]);
-        let native = canonical_abilities(&case["native_source"]["abilities"]).unwrap();
+        let native = crate::test_support::fixture_abilities(&case["native_source"]["abilities"]);
+        let native = canonical_abilities(&native).unwrap();
         let actual = engine().parse(name, text).unwrap();
         assert_eq!(actual.readings.len(), permitted.len(), "{name}");
         assert!(
@@ -102,8 +103,14 @@ fn edited_type_and_counter_amount_use_current_operands() {
     let family = owned();
     let old_case = &family["cases"][0];
     let edited_case = &family["cases"][1];
-    let old = canonical_abilities(&old_case["expected"]).unwrap();
-    let edited = canonical_abilities(&edited_case["expected"]).unwrap();
+    let old = canonical_abilities(&crate::test_support::fixture_abilities(
+        &old_case["expected"],
+    ))
+    .unwrap();
+    let edited = canonical_abilities(&crate::test_support::fixture_abilities(
+        &edited_case["expected"],
+    ))
+    .unwrap();
     assert_ne!(old, edited);
     let trail = engine()
         .trail_of("Example", &old, old_case["text"].as_str().unwrap())

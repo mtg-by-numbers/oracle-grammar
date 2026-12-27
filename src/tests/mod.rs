@@ -43,7 +43,7 @@ fn cases() -> Vec<Value> {
         include_str!("../../tests/fixtures/shared-clauses-32.json"),
     ]
     .into_iter()
-    .flat_map(|s| serde_json::from_str::<Vec<Value>>(s).unwrap())
+    .flat_map(crate::test_support::shared_clauses)
     .collect()
 }
 

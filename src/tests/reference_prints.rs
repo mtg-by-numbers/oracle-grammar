@@ -40,6 +40,7 @@ fn triggers_join_when_their_bodies_differ_only_in_how_they_name_the_source() {
         node!({"kind": "Triggered", "args": {
             "event": {"ZoneChange": {"objects": objects, "from": "Battlefield", "to": "Graveyard"}},
             "intervening_if": null, "limits": {"per_turn": null, "total": null},
+            "resolution_exception": null,
             "announcement": {"targets": [{"slot": 0, "kind": "DamageRecipient",
                 "count": {"Exactly": {"kind": "Constant", "args": 1}}, "filter": {"kind": "Any"},
                 "players": null, "distribute": null, "constraints": [], "chooser": null}], "modes": null},

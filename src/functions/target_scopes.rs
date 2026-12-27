@@ -94,9 +94,9 @@ mod tests {
 
     #[test]
     fn leading_land_target_is_announced_later_and_keeps_the_earlier_creature() {
-        let case: Vec<Value> =
-            serde_json::from_str(include_str!("../../tests/fixtures/shared-clauses-16.json"))
-                .unwrap();
+        let case: Vec<Value> = crate::test_support::shared_clauses(include_str!(
+            "../../tests/fixtures/shared-clauses-16.json"
+        ));
         let case = &case[0];
         let engine = crate::test_support::engine();
         let actual = engine

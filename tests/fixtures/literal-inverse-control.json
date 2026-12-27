@@ -86,6 +86,7 @@
           ],
           "modes": null
         },
+        "resolution_exception": null,
         "body": {
           "instructions": [
             {

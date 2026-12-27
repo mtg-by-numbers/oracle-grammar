@@ -59,7 +59,8 @@ fn complete_real_infinity_original_is_sole_native_while_harnessed() {
     let data = fixture();
     let name = data["name"].as_str().unwrap();
     let source = data["text"].as_str().unwrap();
-    let expected = canonical_abilities(&data["native_source"]["abilities"]).unwrap();
+    let native = crate::test_support::fixture_abilities(&data["native_source"]["abilities"]);
+    let expected = canonical_abilities(&native).unwrap();
     assert_eq!(expected, canonical_abilities(&data["expected"]).unwrap());
     let parsed = engine().parse(name, source).unwrap();
     assert_eq!(parsed.readings, vec![expected.clone()]);

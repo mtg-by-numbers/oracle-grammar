@@ -151,6 +151,15 @@ fn schema_200_upgrades_pile_visibility_and_preserves_play_restrictions() {
     *restricted.pointer_mut(terms).unwrap() =
         crate::value::node!({"kind":"CardType", "args":"Creature"});
     let mut old_restricted = as_200(restricted.clone());
+    let trigger = &mut old_restricted["faces"][0]["abilities"][1];
+    assert_eq!(trigger["kind"], "Triggered");
+    assert_eq!(
+        trigger["args"]
+            .as_object_mut()
+            .unwrap()
+            .remove("resolution_exception"),
+        Some(Value::Null)
+    );
     let kind = concat!(
         "/faces/0/abilities/2/args/changes/0/args/SpecialAction/body/args",
         "/instructions/0/args/operation/kind"

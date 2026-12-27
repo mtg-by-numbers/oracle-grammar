@@ -175,9 +175,9 @@ mod tests {
 
     #[test]
     fn sacrifice_defined_x_scope_uses_the_performed_count_for_later_targets() {
-        let case: Vec<Value> =
-            serde_json::from_str(include_str!("../../tests/fixtures/shared-clauses-17.json"))
-                .unwrap();
+        let case: Vec<Value> = crate::test_support::shared_clauses(include_str!(
+            "../../tests/fixtures/shared-clauses-17.json"
+        ));
         let case = &case[0];
         let engine = crate::test_support::engine();
         let actual = engine

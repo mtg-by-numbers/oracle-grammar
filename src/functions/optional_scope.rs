@@ -842,9 +842,9 @@ mod tests {
 
     #[test]
     fn phrase_gaps_compose_complete_native_cards_without_the_absorbed_choice() {
-        let cases: Vec<Value> =
-            serde_json::from_str(include_str!("../../tests/fixtures/shared-clauses-21.json"))
-                .unwrap();
+        let cases: Vec<Value> = crate::test_support::shared_clauses(include_str!(
+            "../../tests/fixtures/shared-clauses-21.json"
+        ));
         let engine = crate::test_support::engine();
         for case in cases {
             let name = case["name"].as_str().unwrap();
