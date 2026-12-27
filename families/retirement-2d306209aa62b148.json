@@ -91,7 +91,7 @@
                                 }
                               },
                               "count": {
-                                "UpTo": {
+                                "AsManyAsCan": {
                                   "kind": "Constant",
                                   "args": 12
                                 }
@@ -428,7 +428,7 @@
                                 }
                               },
                               "count": {
-                                "UpTo": {
+                                "AsManyAsCan": {
                                   "kind": "Constant",
                                   "args": 12
                                 }
@@ -765,7 +765,7 @@
                                 }
                               },
                               "count": {
-                                "UpTo": {
+                                "AsManyAsCan": {
                                   "kind": "Constant",
                                   "args": 12
                                 }
@@ -1121,7 +1121,7 @@
                                 }
                               },
                               "count": {
-                                "UpTo": {
+                                "AsManyAsCan": {
                                   "kind": "Constant",
                                   "args": 12
                                 }
@@ -1479,7 +1479,7 @@
                                 }
                               },
                               "count": {
-                                "UpTo": {
+                                "AsManyAsCan": {
                                   "kind": "Constant",
                                   "args": 12
                                 }

@@ -127,7 +127,10 @@ fn keyword_choice_counts_follow_the_list_and_keep_the_hexproof_family_slot() {
     let mut reading = compositional(text);
     let key = exact(&reading, text);
     let args = operation(&mut reading, "ChooseObjects");
-    assert_eq!(args["count"], node!({"UpTo":{"kind":"Constant","args":12}}));
+    assert_eq!(
+        args["count"],
+        node!({"AsManyAsCan":{"kind":"Constant","args":12}})
+    );
     let filters = args["constraints"][0]["OneForEach"].as_array_mut().unwrap();
     assert_eq!(filters.len(), 12);
     assert_eq!(
@@ -141,7 +144,7 @@ fn keyword_choice_counts_follow_the_list_and_keep_the_hexproof_family_slot() {
             .all(|(i, f)| i == 5 || f["kind"] == "HasKeyword")
     );
     filters.truncate(10);
-    args["count"] = node!({"UpTo":{"kind":"Constant","args":10}});
+    args["count"] = node!({"AsManyAsCan":{"kind":"Constant","args":10}});
     edited(&reading, &key);
 }
 

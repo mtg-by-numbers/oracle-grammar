@@ -2454,7 +2454,7 @@ dig_opponent_choice ::= "an" "opponent" "chooses" a_card "from" "among" "them" "
 
 /* Selection by keyword is kept separate from the disposition of the chosen
    and unchosen observed cards. Each listed keyword names one choice class. */
-/* @sem Instruction::Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:UpTo(@length($dig_keyword_class_list)), constraints:[OneForEach($dig_keyword_class_list)]}} */
+/* @sem Instruction::Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:AsManyAsCan(@length($dig_keyword_class_list)), constraints:[OneForEach($dig_keyword_class_list)]}} */
 dig_choose_keyword_classes ::= "choose" "from" "among" "them" dig_keyword_class_list
 
 /* @sem ObjectFilter::[HasKeyword($keyword_name), HasKeyword($keyword_name_2), ...$dig_keyword_before_hexproof, HasKeywordFamily(Hexproof), ...$dig_keyword_after_hexproof] */
