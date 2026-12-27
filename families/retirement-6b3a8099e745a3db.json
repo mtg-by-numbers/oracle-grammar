@@ -184,13 +184,19 @@
                       "kind": "Move",
                       "args": {
                         "objects": {
-                          "kind": "One",
+                          "kind": "InZone",
                           "args": {
-                            "kind": "Target",
-                            "args": {
-                              "slot": 0,
-                              "index": 0
-                            }
+                            "objects": {
+                              "kind": "One",
+                              "args": {
+                                "kind": "Target",
+                                "args": {
+                                  "slot": 0,
+                                  "index": 0
+                                }
+                              }
+                            },
+                            "zone": "Graveyard"
                           }
                         },
                         "destination": {
@@ -415,13 +421,19 @@
                       "kind": "Move",
                       "args": {
                         "objects": {
-                          "kind": "One",
+                          "kind": "InZone",
                           "args": {
-                            "kind": "Target",
-                            "args": {
-                              "slot": 0,
-                              "index": 0
-                            }
+                            "objects": {
+                              "kind": "One",
+                              "args": {
+                                "kind": "Target",
+                                "args": {
+                                  "slot": 0,
+                                  "index": 0
+                                }
+                              }
+                            },
+                            "zone": "Graveyard"
                           }
                         },
                         "destination": {
@@ -646,13 +658,19 @@
                       "kind": "Move",
                       "args": {
                         "objects": {
-                          "kind": "One",
+                          "kind": "InZone",
                           "args": {
-                            "kind": "Target",
-                            "args": {
-                              "slot": 0,
-                              "index": 0
-                            }
+                            "objects": {
+                              "kind": "One",
+                              "args": {
+                                "kind": "Target",
+                                "args": {
+                                  "slot": 0,
+                                  "index": 0
+                                }
+                              }
+                            },
+                            "zone": "Graveyard"
                           }
                         },
                         "destination": {
@@ -949,13 +967,19 @@
                       "kind": "Move",
                       "args": {
                         "objects": {
-                          "kind": "One",
+                          "kind": "InZone",
                           "args": {
-                            "kind": "Target",
-                            "args": {
-                              "slot": 0,
-                              "index": 0
-                            }
+                            "objects": {
+                              "kind": "One",
+                              "args": {
+                                "kind": "Target",
+                                "args": {
+                                  "slot": 0,
+                                  "index": 0
+                                }
+                              }
+                            },
+                            "zone": "Graveyard"
                           }
                         },
                         "destination": {
@@ -1202,13 +1226,19 @@
                       "kind": "Move",
                       "args": {
                         "objects": {
-                          "kind": "One",
+                          "kind": "InZone",
                           "args": {
-                            "kind": "Target",
-                            "args": {
-                              "slot": 0,
-                              "index": 0
-                            }
+                            "objects": {
+                              "kind": "One",
+                              "args": {
+                                "kind": "Target",
+                                "args": {
+                                  "slot": 0,
+                                  "index": 0
+                                }
+                              }
+                            },
+                            "zone": "Graveyard"
                           }
                         },
                         "destination": {
