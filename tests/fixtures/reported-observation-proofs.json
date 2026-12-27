@@ -8653,10 +8653,7 @@
                       "kind": "Sacrifice",
                       "args": {
                         "players": {
-                          "kind": "One",
-                          "args": {
-                            "kind": "AbilityController"
-                          }
+                          "kind": "All"
                         },
                         "objects": {
                           "kind": "Targets",

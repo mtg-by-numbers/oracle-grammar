@@ -107,12 +107,24 @@
                         },
                         "affected": {
                           "Objects": {
-                            "kind": "One",
+                            "kind": "Zone",
                             "args": {
-                              "kind": "RecipientObject",
-                              "args": {
-                                "slot": 0,
-                                "index": 0
+                              "scope": {
+                                "Shared": "Battlefield"
+                              },
+                              "kind": "Permanent",
+                              "filter": {
+                                "kind": "AllOf",
+                                "args": [
+                                  {
+                                    "kind": "CardType",
+                                    "args": "Creature"
+                                  },
+                                  {
+                                    "kind": "DamagedBy",
+                                    "args": 0
+                                  }
+                                ]
                               }
                             }
                           }
@@ -245,12 +257,24 @@
                         },
                         "affected": {
                           "Objects": {
-                            "kind": "One",
+                            "kind": "Zone",
                             "args": {
-                              "kind": "RecipientObject",
-                              "args": {
-                                "slot": 0,
-                                "index": 0
+                              "scope": {
+                                "Shared": "Battlefield"
+                              },
+                              "kind": "Permanent",
+                              "filter": {
+                                "kind": "AllOf",
+                                "args": [
+                                  {
+                                    "kind": "CardType",
+                                    "args": "Creature"
+                                  },
+                                  {
+                                    "kind": "DamagedBy",
+                                    "args": 0
+                                  }
+                                ]
                               }
                             }
                           }
@@ -383,12 +407,24 @@
                         },
                         "affected": {
                           "Objects": {
-                            "kind": "One",
+                            "kind": "Zone",
                             "args": {
-                              "kind": "RecipientObject",
-                              "args": {
-                                "slot": 0,
-                                "index": 0
+                              "scope": {
+                                "Shared": "Battlefield"
+                              },
+                              "kind": "Permanent",
+                              "filter": {
+                                "kind": "AllOf",
+                                "args": [
+                                  {
+                                    "kind": "CardType",
+                                    "args": "Creature"
+                                  },
+                                  {
+                                    "kind": "DamagedBy",
+                                    "args": 0
+                                  }
+                                ]
                               }
                             }
                           }
@@ -651,12 +687,24 @@
                         },
                         "affected": {
                           "Objects": {
-                            "kind": "One",
+                            "kind": "Zone",
                             "args": {
-                              "kind": "RecipientObject",
-                              "args": {
-                                "slot": 0,
-                                "index": 0
+                              "scope": {
+                                "Shared": "Battlefield"
+                              },
+                              "kind": "Permanent",
+                              "filter": {
+                                "kind": "AllOf",
+                                "args": [
+                                  {
+                                    "kind": "CardType",
+                                    "args": "Creature"
+                                  },
+                                  {
+                                    "kind": "DamagedBy",
+                                    "args": 0
+                                  }
+                                ]
                               }
                             }
                           }
@@ -1012,12 +1060,24 @@
                         },
                         "affected": {
                           "Objects": {
-                            "kind": "One",
+                            "kind": "Zone",
                             "args": {
-                              "kind": "RecipientObject",
-                              "args": {
-                                "slot": 0,
-                                "index": 0
+                              "scope": {
+                                "Shared": "Battlefield"
+                              },
+                              "kind": "Permanent",
+                              "filter": {
+                                "kind": "AllOf",
+                                "args": [
+                                  {
+                                    "kind": "CardType",
+                                    "args": "Creature"
+                                  },
+                                  {
+                                    "kind": "DamagedBy",
+                                    "args": 0
+                                  }
+                                ]
                               }
                             }
                           }

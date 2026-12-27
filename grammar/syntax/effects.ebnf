@@ -2453,8 +2453,8 @@ sacrifice_chosen_pile_third ::= "sacrifices" "the" "creatures" "in" "their" "cho
 deal_damage_source_other ::= self_explicit_ref "deals" number "damage" "to" "any" "other" "target"
 
 /* Keep the damage producer and its receipt in one instruction sequence. */
-/* @sem Instruction::[Effect{result:@next, operation:$population_damage}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects($damage_receipt_plural), changes:[Rule(Prohibit(Regenerate))], duration:$this_duration, evaluation:LiveObjects}}] */
-instructions_population_damage_receipt ::= population_damage "." damage_receipt_plural "can't" "be" "regenerated" this_duration
+/* @sem Instruction::[Effect{result:@next, operation:$population_damage}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects($damage_receipt_plural), changes:$rule_cant_regenerate, duration:$this_duration, evaluation:LiveObjects}}] */
+instructions_population_damage_receipt ::= population_damage "." damage_receipt_plural rule_cant_regenerate this_duration
 
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_plural, DamagedBy(@prior)])} */
 damage_receipt_plural ::= filter_plural "dealt" "damage" "this" "way"
@@ -2659,13 +2659,6 @@ instructions_damage_excess_keyword_pump ::= deal_damage "." excess_keyword_pump
 /* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(@zone_card_members($affected)), changes:[GrantKeyword($keyword_value), Pump{power:ExcessDamage{result:@prior, to:Any}, toughness:$value}], duration:$duration, evaluation:Snapshot} */
 excess_keyword_pump ::= affected "gains" keyword_value "and" "gets" "+" "X" "/" "+" value duration "," "where" "X" "is" "the" "amount" "of" "excess" "damage" "dealt" "this" "way"
 
-/* A single any-target damage instruction supplies the recipient of the following change. */
-/* @sem Instruction::[Effect{result:@next, operation:DealDamage{source:$damage_source_ref, recipients:$recipients_any_target, amount:$damage_amount, preventable:true, additional:[]}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One(RecipientObject{slot:@last_slot, index:0})), changes:$static_changes, duration:$this_duration, evaluation:LiveObjects}}] */
-single_damage_recipient_changes ::= damage_source_ref "deals" damage_amount "damage" "to" recipients_any_target "." "a" "creature" "dealt" "damage" "this" "way" static_changes this_duration
-
-/* @sem %activate_instructions($cost, $single_damage_recipient_changes) */
-activated_single_damage_recipient_changes ::= cost ":" single_damage_recipient_changes "."
-
 /* The same object leaving or untapping creates a delayed triggered program. */
 /* @sem Operation::CreateDelayedTrigger{event:$event_leaves_or_becomes_untapped, start:Immediately, body:$program} */
 delayed_leaves_or_untaps_program ::= "when" event_leaves_or_becomes_untapped "," program
@@ -2766,13 +2759,6 @@ return_chosen_type_up_to ::= "return" "up" "to" value filter_phrase "cards" "of"
 
 /* @sem Operation::Move{objects:Zone(_{scope:Players{zone:Graveyard, players:One(AbilityController)}, kind:Card, filter:AllOf([$filter_phrase, Chosen(CreatureType)])}), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]} */
 return_chosen_type_all ::= "return" "all" filter_phrase "cards" "of" "that" "type" "from" "your" "graveyard" "to" "the" "battlefield"
-
-/* The damage producer and its single announced recipient stay together. */
-/* @sem Instruction::[Effect{result:@next, operation:DealDamage{source:$damage_source_ref, recipients:$recipients_any_target, amount:$number, preventable:true, additional:[]}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One(RecipientObject{slot:@last_slot, index:0})), changes:[Rule(Prohibit(Regenerate))], duration:$this_duration, evaluation:LiveObjects}}] */
-single_target_damage_no_regeneration ::= damage_source_ref "deals" number "damage" "to" recipients_any_target "." "a" "creature" "dealt" "damage" "this" "way" "can't" "be" "regenerated" this_duration
-
-/* @sem %activate_instructions($activation_cost, $single_target_damage_no_regeneration) */
-activated_single_target_damage_no_regeneration ::= activation_cost ":" single_target_damage_no_regeneration "."
 
 /* The target and its combat state belong to the action, independent of any follow-up. */
 /* target_unblocked_attacker_becomes_blocked is shared as unblocked_attacker_becomes_blocked. */
@@ -3109,8 +3095,13 @@ delayed_combat_history_destroy ::= "at" turn_end_combat "," destroy_combat_histo
 destroy_combat_history_union ::= "destroy" combat_history_union
 
 /* The damage action and its resulting damaged population remain adjacent. */
-/* @sem Instruction::[Effect{result:@next, operation:$damage_any_target_shared}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects($damage_receipt_singular), changes:[Rule(Prohibit(Regenerate))], duration:$this_duration, evaluation:LiveObjects}}] */
-instructions_any_target_damage_receipt ::= damage_any_target_shared "." damage_receipt_singular "can't" "be" "regenerated" this_duration
+/* @sem Instruction::[Effect{result:@next, operation:$deal_damage}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects($damage_receipt_singular), changes:$damage_receipt_changes, duration:$this_duration, evaluation:LiveObjects}}] */
+instructions_singular_damage_receipt ::= deal_damage "." damage_receipt_singular damage_receipt_changes this_duration
+
+damage_receipt_changes ::= rule_cant_regenerate | static_changes
+
+/* @sem Change::[Rule(Prohibit(Regenerate))] */
+rule_cant_regenerate ::= "can't" "be" "regenerated"
 
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_phrase, DamagedBy(@prior)])} */
 damage_receipt_singular ::= "a" filter_phrase "dealt" "damage" "this" "way"
