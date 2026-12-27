@@ -343,10 +343,92 @@ fn place_sticker_vowels(instructions: &mut Vec<Value>) -> bool {
     true
 }
 
+/// In "Exile ... If ... return it ... Exile it at ...", the final pronoun
+/// names the battlefield arrival. Only the return branch can capture that
+/// result. Restore the separate sentence for printing after proving the same
+/// chain of moves in reverse.
+fn delayed_reexile(steps: &mut Vec<Value>, lower: bool) -> Option<()> {
+    let (exile, branch, outside) = match steps.as_slice() {
+        [.., exile, branch, delayed] if lower => (exile, branch, Some(delayed)),
+        [.., exile, branch] if !lower => (exile, branch, None),
+        _ => return None,
+    };
+    if branch["kind"] != "If" {
+        return None;
+    }
+    let guard = &branch["args"];
+    let first = operation(exile, "Move")?;
+    let target = &first["objects"];
+    if first["destination"].get("Exile").is_none()
+        || target["kind"] != "One"
+        || target["args"]["kind"] != "Target"
+        || guard["condition"]["kind"] != "ObjectMatches"
+        || guard["condition"]["args"]["object"] != target["args"]
+        || !guard["otherwise"]["instructions"].as_array()?.is_empty()
+    {
+        return None;
+    }
+    let (entry, delayed) = match (
+        guard["then"]["instructions"].as_array()?.as_slice(),
+        outside,
+    ) {
+        ([entry], Some(delayed)) | ([entry, delayed], None) => (entry, delayed),
+        _ => return None,
+    };
+    let exiled = exile["args"]["result"].as_u64()?;
+    let returned = entry["args"]["result"].as_u64()?;
+    let movement = operation(entry, "Move")?;
+    let cards = &movement["objects"];
+    if exiled == returned
+        || movement["destination"].get("Battlefield").is_none()
+        || cards["kind"] != "InZone"
+        || cards["args"]["zone"] != "Exile"
+        || cards["args"]["objects"] != entered(exiled)
+    {
+        return None;
+    }
+    let trigger = operation(delayed, "CreateDelayedTrigger")?;
+    let [effect] = trigger["body"]["instructions"].as_array()?.as_slice() else {
+        return None;
+    };
+    let last = operation(effect, "Move")?;
+    let (from, to) = if lower {
+        (exiled, returned)
+    } else {
+        (returned, exiled)
+    };
+    if !trigger["intervening_if"].is_null()
+        || last["destination"].get("Exile").is_none()
+        || last["objects"]["kind"] != "One"
+        || last["objects"]["args"] != entered_one(from, &node!(0))
+    {
+        return None;
+    }
+
+    let mut delayed = if lower {
+        steps.pop()?
+    } else {
+        steps.last_mut()?["args"]["then"]["instructions"]
+            .as_array_mut()?
+            .pop()?
+    };
+    let body = &mut delayed["args"]["operation"]["args"]["body"]["instructions"];
+    body[0]["args"]["operation"]["args"]["objects"]["args"] = entered_one(to, &node!(0));
+    if lower {
+        steps.last_mut()?["args"]["then"]["instructions"]
+            .as_array_mut()?
+            .push(delayed);
+    } else {
+        steps.push(delayed);
+    }
+    Some(())
+}
+
 pub(super) fn lower(ability: &mut Value) -> bool {
     let mut next = last_result(ability) + 1;
     each_list(ability, &mut |instructions| {
-        let mut changed = place_sticker_vowels(instructions);
+        let mut changed = delayed_reexile(instructions, true).is_some();
+        changed |= place_sticker_vowels(instructions);
         let mut at = 0;
         while at < instructions.len() {
             if let Some((guarded, taken)) = lowered(instructions, at) {
@@ -471,7 +553,7 @@ fn unperformed(instructions: &[Value], at: usize) -> Option<Value> {
 pub(super) fn surface(ability: &mut Value) -> bool {
     let mut next = last_result(ability) + 1;
     each_list(ability, &mut |instructions| {
-        let mut changed = false;
+        let mut changed = delayed_reexile(instructions, false).is_some();
         let mut at = 0;
         while at < instructions.len() {
             if let Some(restored) = surfaced(instructions, at, next) {

@@ -154,6 +154,11 @@ In “you may return … at the beginning of the next end step”, creating the
 delayed trigger is unconditional. Its controller chooses whether to return
 the captured card when that trigger resolves.
 
+When an exiled target returns conditionally and the next sentence exiles
+it at a later step, the return branch creates the delayed trigger. That
+trigger names the battlefield arrival of the return. The initial exile
+result still identifies the cards eligible to return.
+
 `GraveyardDirectlyAbove` tests the single card immediately above the referenced
 card in the specified graveyard. A missing neighbor fails the test.
 `GraveyardPosition` counts matching cards anywhere above the referenced card.

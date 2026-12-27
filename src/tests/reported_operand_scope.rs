@@ -1,4 +1,4 @@
-//! Choice bounds, result identity and trigger scope in reports #160–170.
+//! Choice bounds, result identity and trigger scope in reports #160–172.
 use super::reported_reader_corrections::{found, read};
 use super::{node, printed_types};
 
@@ -302,4 +302,78 @@ fn naming_a_defender_keeps_the_minimum_attacker_requirement() {
         printed_types(&a, &["Enchantment"]),
         "Each opponent must attack you or a planeswalker you control with at least one artifact each combat if able."
     );
+}
+
+#[test]
+fn the_delayed_exile_follows_the_conditional_battlefield_arrival() {
+    let name = "Vindictive Triumph";
+    let source = "Exile target creature or planeswalker. If that permanent's mana value was 3 or less, return it to the battlefield tapped under your control. Exile it at the beginning of the next end step.";
+    let mut a = read(name, "Instant", "{W}{B}{B}", source);
+    let engine = crate::test_support::engine();
+    let trail = engine.trail_of(name, &a, source).unwrap().unwrap();
+    assert_eq!(
+        engine.print_trail(name, &a, &trail).unwrap().as_deref(),
+        Some(source)
+    );
+    let steps = &mut a[0]["args"]["body"]["instructions"];
+    assert_eq!(steps.as_array().unwrap().len(), 2);
+    let branch = &steps[1]["args"]["then"]["instructions"];
+    assert_eq!(branch.as_array().unwrap().len(), 2);
+    let returned = found(&branch[0], "Move")[0];
+    assert_eq!(
+        found(returned, "Transition")[0],
+        &node!({"result":steps[0]["args"]["result"],"phase":"After"})
+    );
+    assert_eq!(
+        returned["destination"]["Battlefield"]["arrival"]["tapped"],
+        true
+    );
+    let trigger = found(&branch[1], "CreateDelayedTrigger")[0];
+    let exile = found(trigger, "Move")[0];
+    assert!(exile["destination"]["Exile"].is_object());
+    assert_eq!(
+        exile["objects"],
+        node!({"kind":"One","args":{"kind":"Result","args":{"result":branch[0]["args"]["result"],"phase":"After","index":0}}})
+    );
+    let condition = &mut steps[1]["args"]["condition"]["args"];
+    condition["filter"]["args"]["test"]["args"]["value"]["args"] = node!(4);
+    let text = printed_types(&a, &["Instant"]);
+    assert!(text.contains("4 or less"), "{text}");
+}
+
+#[test]
+fn the_aura_itself_has_umbra_armor_when_the_creature_is_unrestricted() {
+    let a = read(
+        "Dog Umbra",
+        "Enchantment — Aura",
+        "{1}{W}",
+        "Flash\nEnchant creature\nAs long as another player controls enchanted creature, it can't attack or block. Otherwise, this Aura has umbra armor. (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+    );
+    let conditional = found(&a, "Conditional")[0];
+    let creature = &conditional["then"][0]["args"];
+    let aura = &conditional["otherwise"][0]["args"];
+    assert_eq!(
+        creature["affected"]["Objects"]["args"],
+        node!({"kind":"AttachedTo","args":{"kind":"Source"}})
+    );
+    assert_eq!(
+        aura["affected"]["Objects"],
+        node!({"kind":"One","args":{"kind":"Source"}})
+    );
+    assert_eq!(found(aura, "Mechanic")[0]["mechanic"], "UmbraArmor");
+}
+
+#[test]
+fn a_delayed_draw_is_independent_of_a_conditional_return() {
+    let a = read(
+        "Return example",
+        "Instant",
+        "{W}",
+        "Exile target creature. If that permanent's mana value was 3 or less, return it to the battlefield tapped under your control. Draw a card at the beginning of the next end step.",
+    );
+    let steps = &a[0]["args"]["body"]["instructions"];
+    assert_eq!(steps.as_array().unwrap().len(), 3);
+    assert!(found(&steps[1], "CreateDelayedTrigger").is_empty());
+    assert_eq!(found(&steps[2], "CreateDelayedTrigger").len(), 1);
+    assert_eq!(found(&steps[2], "Draw").len(), 1);
 }

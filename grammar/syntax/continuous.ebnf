@@ -9445,11 +9445,11 @@ conditional_top_card_access ::= "as" "long" "as" condition_top_card_counted_a ",
 /* @sem Ability::Conditional{condition:ExistsPlayer{players:$event_player, binding:0, condition:Compare{left:CountObjects(Zone{scope:Players{zone:Battlefield, players:One(Bound(0))}, kind:Permanent, filter:SameObject($attached_ref)}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}}, then:[Static{kind:Ordinary, affected:Objects(One($attached_ref)), changes:$static_changes}], otherwise:[$conditional_static_arm]} */
 conditional_attached_control_otherwise ::= "as" "long" "as" event_player "controls" attached_ref "," "it" static_changes "." "otherwise" "," conditional_static_arm
 
-conditional_static_arm ::= static_ordinary_ability | aura_host_umbra_static
+conditional_static_arm ::= static_ordinary_ability | aura_umbra_static
 
-/* Umbra armor is represented as the protection granted to this Aura's host. */
-/* @sem Ability::Static{kind:Ordinary, affected:Objects(One(AttachedTo($umbra_aura_ref))), changes:[GrantAbility($bare_umbra_armor)]} */
-aura_host_umbra_static ::= umbra_aura_ref "has" bare_umbra_armor "."
+/* The enchanted creature is restricted in the first arm. This Aura holds umbra armor. */
+/* @sem Ability::Static{kind:Ordinary, affected:Objects(One($umbra_aura_ref)), changes:[GrantAbility($bare_umbra_armor)]} */
+aura_umbra_static ::= umbra_aura_ref "has" bare_umbra_armor "."
 
 /* @sem ObjectRef::@self */
 umbra_aura_ref ::= self_aura
