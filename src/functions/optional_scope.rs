@@ -552,6 +552,15 @@ fn independent_followup(items: &[Value]) -> bool {
 /// Explicit success clauses and one-sentence look/then-select grammar own that
 /// scope. Groups remain transparent; nested conditional programs remain local.
 fn check_sequence(items: &[Value], offer: Offer) -> Result<(), String> {
+    // In "you may [action] at [time]" the later trigger offers the action.
+    // A separate immediate action can still be offered with a delayed follow-up.
+    if matches!(offer, Offer::Action)
+        && let [only] = items
+        && only["kind"] == "Effect"
+        && only["args"]["operation"]["kind"] == "CreateDelayedTrigger"
+    {
+        return Err("the delayed action owns the optional choice".into());
+    }
     if matches!(offer, Offer::Action)
         && items.split_first().is_some_and(|(head, tail)| {
             untap_and_remove_from_combat(std::slice::from_ref(head), tail)

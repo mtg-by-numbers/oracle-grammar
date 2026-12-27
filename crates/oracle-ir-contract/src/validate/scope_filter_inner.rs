@@ -609,6 +609,7 @@ impl<'a> Scope<'a> {
             AttackDefenders::Any => Ok(()),
             AttackDefenders::Objects(f) => self.filter(f),
             AttackDefenders::Players(p)
+            | AttackDefenders::PlayersAttackedAlone(p)
             | AttackDefenders::PlayersAndPlaneswalkers(p)
             | AttackDefenders::DefendingPlayers(p) => self.players(p),
         }

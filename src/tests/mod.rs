@@ -1024,6 +1024,7 @@ mod reported_reader_corrections;
 mod reported_resolution_conditions;
 mod reported_target_domains;
 mod reported_targets_and_searches;
+mod reported_trigger_scope;
 mod subset_shapes;
 
 mod conditional_replacements;

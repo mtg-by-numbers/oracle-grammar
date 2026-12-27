@@ -46,6 +46,8 @@ pub enum Ability {
         intervening_if: Option<Condition>,
         limits: TriggerLimits,
         announcement: Announcement,
+        /// A written exception to the ordinary check on resolution.
+        resolution_exception: Option<ResolutionException>,
         body: Program,
     },
     /// A live definition: selectors and expressions are re-evaluated in layers.
@@ -470,6 +472,13 @@ pub enum ActivationGrant {
     /// Raises the per-turn allowance to this minimum. Overlapping grants take
     /// the maximum permitted count.
     AtLeastEachTurn(Expr),
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, bincode::Encode, bincode::Decode)]
+pub enum ResolutionException {
+    /// Resolve even when every chosen target is illegal (CR 608.2b).
+    /// Illegal targets remain unavailable to the resolving effects.
+    ResolveWithIllegalTargets,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize, bincode::Encode, bincode::Decode)]

@@ -105,6 +105,13 @@ pub fn abilities_from_238(source: &Value) -> Result<Value, String> {
     upgrade_abilities(source, 238)
 }
 
+/// Unversioned family and library fixtures use these frozen ability layouts.
+pub fn legacy_abilities(source: &Value) -> Result<Value, String> {
+    abilities_from_194(source)
+        .or_else(|_| abilities_from_238(source))
+        .or_else(|_| upgrade_abilities(source, 246))
+}
+
 fn upgrade_abilities(source: &Value, version: u32) -> Result<Value, String> {
     let mut value = source.clone();
     let mut walker = Walker {
@@ -224,6 +231,10 @@ impl Walker<'_> {
                         let owner = format!("{name}::{variant}");
                         let at = args_path(path, *adjacent, &variant);
                         self.fields(fields, args, &at)?;
+                        // Earlier epochs never encoded an exception to target legality.
+                        if self.version < 247 && owner == "Ability::Triggered" {
+                            args["resolution_exception"] = Value::Null;
+                        }
                         if self.version <= 239 {
                             match owner.as_str() {
                                 "Operation::AddPhases" => args["anchor"] = Value::Null,

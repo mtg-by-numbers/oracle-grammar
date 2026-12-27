@@ -10,6 +10,10 @@ pub enum AttackDefenders {
     PlayersAndPlaneswalkers(PlayerSet),
     /// The defending player, including the protector of a battle (CR 508.5).
     DefendingPlayers(PlayerSet),
+    /// A player attacked by exactly one declared attacker. Count all attackers
+    /// declared against that player, independently of the event's attacker
+    /// filter. Attacks on other players or permanents do not contribute.
+    PlayersAttackedAlone(PlayerSet),
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, bincode::Encode, bincode::Decode)]

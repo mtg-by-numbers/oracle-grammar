@@ -9,7 +9,9 @@ pub(crate) mod schema;
 mod stats_and_damage;
 mod typed;
 pub(crate) use typed::mapped_read_value;
-pub use typed::{MappedMigration, abilities_from_194, abilities_from_238, mapped_read_json};
+pub use typed::{
+    MappedMigration, abilities_from_194, abilities_from_238, legacy_abilities, mapped_read_json,
+};
 
 pub fn input_sites(
     version: u32,

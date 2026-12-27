@@ -481,6 +481,7 @@ fn validate_ability_in_dispatch_4(
             intervening_if: _,
             limits: _,
             announcement: _,
+            resolution_exception: _,
             body: _,
         } => validate_ability_in_case_4(ability, zones, casting_costs),
         _ => unreachable!("all current variants were dispatched"),
@@ -1084,8 +1085,16 @@ fn validate_ability_in_case_4(
             intervening_if,
             limits,
             announcement,
+            resolution_exception,
             body,
         } => {
+            if matches!(
+                resolution_exception,
+                Some(ResolutionException::ResolveWithIllegalTargets)
+            ) && announcement.targets.is_empty()
+            {
+                return Err("resolving with illegal targets requires an announced target".into());
+            }
             scope.event(event)?;
             scope.event = crate::semantics::event_bindings(event);
             if matches!(limits.per_turn, Some(0)) || matches!(limits.total, Some(0)) {

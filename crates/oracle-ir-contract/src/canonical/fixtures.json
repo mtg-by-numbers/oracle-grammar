@@ -1,6 +1,6 @@
 [
   {
-    "schema_version": 246,
+    "schema_version": 247,
     "name": "A Golden Opportunity",
     "characteristics": {
       "supertypes": [],
@@ -43,6 +43,7 @@
                   "targets": [],
                   "modes": null
                 },
+                "resolution_exception": null,
                 "body": {
                   "instructions": [
                     {
@@ -97,6 +98,7 @@
                   "targets": [],
                   "modes": null
                 },
+                "resolution_exception": null,
                 "body": {
                   "instructions": [
                     {
@@ -262,6 +264,7 @@
                   "targets": [],
                   "modes": null
                 },
+                "resolution_exception": null,
                 "body": {
                   "instructions": [
                     {
@@ -418,7 +421,7 @@
     ]
   },
   {
-    "schema_version": 246,
+    "schema_version": 247,
     "name": "Alabaster Host Intercessor",
     "characteristics": {
       "supertypes": [],
@@ -510,6 +513,7 @@
             ],
             "modes": null
           },
+          "resolution_exception": null,
           "body": {
             "instructions": [
               {
@@ -743,7 +747,7 @@
     ]
   },
   {
-    "schema_version": 246,
+    "schema_version": 247,
     "name": "Guile",
     "characteristics": {
       "supertypes": [],
@@ -985,6 +989,7 @@
                 "targets": [],
                 "modes": null
               },
+              "resolution_exception": null,
               "body": {
                 "instructions": [
                   {
@@ -1039,7 +1044,7 @@
     ]
   },
   {
-    "schema_version": 246,
+    "schema_version": 247,
     "name": "Imodane, the Pyrohammer",
     "characteristics": {
       "supertypes": [
@@ -1159,6 +1164,7 @@
             "targets": [],
             "modes": null
           },
+          "resolution_exception": null,
           "body": {
             "instructions": [
               {

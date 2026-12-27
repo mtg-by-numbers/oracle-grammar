@@ -75,6 +75,7 @@ use movement::groups as movement_groups;
 pub use optional_receipts::print_views as optional_receipt_print_views;
 pub use set_views::print_views as object_population_print_views;
 pub use trace::MappedCard;
+pub use trigger_branches::same_trigger_except_event;
 pub use visibility::branch_sites as branch_receipt_sites;
 pub use visibility::export_sites as exported_receipt_sites;
 #[cfg(test)]

@@ -72,6 +72,7 @@
               ],
               "modes": null
             },
+            "resolution_exception": "ResolveWithIllegalTargets",
             "body": {
               "instructions": [
                 {
@@ -263,6 +264,7 @@
               ],
               "modes": null
             },
+            "resolution_exception": "ResolveWithIllegalTargets",
             "body": {
               "instructions": [
                 {
@@ -500,6 +502,7 @@
               ],
               "modes": null
             },
+            "resolution_exception": "ResolveWithIllegalTargets",
             "body": {
               "instructions": [
                 {
@@ -714,6 +717,7 @@
               ],
               "modes": null
             },
+            "resolution_exception": "ResolveWithIllegalTargets",
             "body": {
               "instructions": [
                 {
@@ -928,6 +932,7 @@
               ],
               "modes": null
             },
+            "resolution_exception": "ResolveWithIllegalTargets",
             "body": {
               "instructions": [
                 {

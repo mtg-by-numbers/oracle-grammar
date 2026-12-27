@@ -6887,7 +6887,7 @@ payment_mana_sacrifice_affected ::= "pay" mana_symbols "and" "sacrifice" affecte
 return_card_conditional_type ::= "return" current_card_ref "to" "the" "battlefield" "under" "your" "control" "." "if" "it's" "a" filter_phrase "," "it's" "a" becomes_types "in" "addition" "to" condition_property_it "other" "creature" "types"
 
 /* The granted ability is scoped to the entering object, not the source. */
-/* @sem Change::[Subtypes(Add([Treasure])), SetCardTypes([Artifact]), RemoveAllAbilities, GrantAbility(@scope(Ability::Activated{origin:Ordinary, cost:$cost, limits:_{}, announcement:@announcement, body:$program}))] */
+/* @sem Change::[Subtypes(Add([Treasure])), SetCardTypes([Artifact]), GrantAbility(@scope(Ability::Activated{origin:Ordinary, cost:$cost, limits:_{}, announcement:@announcement, body:$program}))] */
 entry_treasure_ability_changes ::= "it's" "a" "Treasure" "artifact" "with" '"' cost ":" program "," '"' "and" "it" "loses" "all" "other" "card" "types"
 
 /* A random selection and its move form reusable exile clauses. */
@@ -12735,7 +12735,7 @@ postfix_history_branch ::= program "if" chosen_player_didnt_attack_you "." "othe
 /* The fallback refers specifically to the immediately preceding exchange action. */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:Cost{parts:[PlayerAction{player:AbilityController, body:$exchange_failure_body}]}, optional:false}}, If{condition:Not(PaymentChosen(@prior)), then:$exchange_failure_fallback, otherwise:Program{}}]} */
 /* @prefer always */
-exchange_failure_sentence ::= exchange_failure_body "." "if" "you" "don't" "or" "can't" "make" "an" "exchange" "," exchange_failure_fallback "." "this" "ability" "still" "resolves" "if" "its" "target" "becomes" "illegal" "."
+exchange_failure_sentence ::= exchange_failure_body "." "if" "you" "don't" "or" "can't" "make" "an" "exchange" "," exchange_failure_fallback "."
 
 /* An optional target keeps the announcement independently of the source object. */
 /* @sem Operation::Keyword{actor:One(AbilityController), action:KeywordAction::ExchangeControl{first:$self_explicit_ref, second:$target_up_to_one}} */

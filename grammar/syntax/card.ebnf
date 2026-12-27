@@ -209,8 +209,14 @@ loyalty_zero ::= "0"
 /* @sem Ability::Activated{origin:Ordinary, cost:$cost, limits:ActivationLimits{}, announcement:Announcement{modes:$mode_selection}, body:Program{}} */
 activated_modal ::= cost ":" mode_selection
 
+triggered_ability ::= triggered_program | triggered_resolves_with_illegal_targets
+
 /* @sem %trigger($event_clause, $program_sentence) */
-triggered_ability ::= event_clause "," program_sentence
+triggered_program ::= event_clause "," program_sentence
+
+/* Target legality changes whether the trigger resolves, independently of its effects. */
+/* @sem Ability::Triggered{event:$event_clause, limits:_{}, announcement:@announcement, resolution_exception:ResolveWithIllegalTargets, body:$program_sentence} */
+triggered_resolves_with_illegal_targets ::= event_clause "," program_sentence "this" "ability" "still" "resolves" "if" "its" "target" "becomes" "illegal" "."
 
 /* A source's own from-anywhere trigger functions in the destination graveyard.
    Token copies also trigger; the source reference is not a nontoken-card test. */

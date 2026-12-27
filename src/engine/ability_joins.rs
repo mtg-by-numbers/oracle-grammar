@@ -36,15 +36,6 @@ fn branch(ability: &Value) -> Value {
     view
 }
 
-/// Whether two triggered abilities differ in nothing but what triggers them.
-fn same_but_event(a: &Value, b: &Value) -> bool {
-    a["kind"] == "Triggered"
-        && b["kind"] == "Triggered"
-        && ["intervening_if", "limits", "announcement", "body"]
-            .iter()
-            .all(|field| a["args"][*field] == b["args"][*field])
-}
-
 fn events(ability: &Value) -> Vec<Value> {
     match ability["args"]["event"].get("AnyOf") {
         Some(Value::Array(cases)) => cases.clone(),
@@ -67,14 +58,14 @@ fn canonical_one(ability: &Value) -> Option<Value> {
 /// (a body that names the dying source as the event's subject, say).
 fn join_pair(last: &Value, item: &Value) -> Option<(Value, Value)> {
     let (a, b) = (branch(last), branch(item));
-    if same_but_event(&a, &b) {
+    if canonical::same_trigger_except_event(&a, &b) {
         return Some((a, b));
     }
     if a["kind"] != "Triggered" || b["kind"] != "Triggered" {
         return None;
     }
     let (a, b) = (canonical_one(&a)?, canonical_one(&b)?);
-    same_but_event(&a, &b).then_some((a, b))
+    canonical::same_trigger_except_event(&a, &b).then_some((a, b))
 }
 
 /// Adjacent same-but-event triggers joined into one, in their order, or `None`

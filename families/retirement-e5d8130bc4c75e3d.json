@@ -436,9 +436,6 @@
                                               ]
                                             },
                                             {
-                                              "kind": "RemoveAllAbilities"
-                                            },
-                                            {
                                               "kind": "GrantAbility",
                                               "args": {
                                                 "kind": "Activated",
@@ -1078,9 +1075,6 @@
                                               "args": [
                                                 "Artifact"
                                               ]
-                                            },
-                                            {
-                                              "kind": "RemoveAllAbilities"
                                             },
                                             {
                                               "kind": "GrantAbility",

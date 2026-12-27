@@ -875,8 +875,10 @@ clause_delayed_next_turn ::= "at" "the" "beginning" "of" "the" "next" "turn's" "
 /* @sem Instruction::[Effect{result:@next, operation:@scope(Operation::CreateTrigger{event:Turn{point:$next_delayed_step, players:All}, duration:Indefinite, announcement:@announcement, body:Program{instructions:@announced_targets($instructions)}, once:true})}] */
 clause_delayed_end_step_announced ::= next_delayed_step "," instructions
 
-/* @sem Instruction::[Instruction::Effect{result:@next, operation:Operation::CreateDelayedTrigger{event:$delayed_moment_after, start:Immediately, body:Program{instructions:$may_body}}}] */
-clause_delayed_end_step_after ::= may_body delayed_moment_after
+/* The action, including its optional choice, happens at the stated time. */
+/* @sem Instruction::[Effect{result:@next, operation:CreateDelayedTrigger{event:$delayed_moment_after, start:Immediately, body:Program{instructions:$delayed_action_after}}}] */
+clause_delayed_end_step_after ::= delayed_action_after delayed_moment_after
+delayed_action_after ::= may_body | clause_may
 
 /* These boundaries are the first occurrence after the ability resolves. */
 /* @sem $scheduled_step_point */

@@ -203,11 +203,23 @@ fn compatible(a: &mut Value, b: &mut Value, schema: &Schema, tracing: bool) -> b
     true
 }
 
-/// Whether two triggered abilities differ in nothing but what triggers them.
+const SHARED_FIELDS: [&str; 5] = [
+    "intervening_if",
+    "limits",
+    "announcement",
+    "resolution_exception",
+    "body",
+];
+
+/// Whether two triggered abilities agree on everything except their events.
+pub fn same_trigger_except_event(a: &Value, b: &Value) -> bool {
+    same_but_event(a, b, false)
+}
+
 fn same_but_event(a: &Value, b: &Value, tracing: bool) -> bool {
     a["kind"] == "Triggered"
         && b["kind"] == "Triggered"
-        && ["intervening_if", "limits", "announcement", "body"]
+        && SHARED_FIELDS
             .iter()
             .all(|field| trace::same(&a["args"][*field], &b["args"][*field], tracing))
 }
@@ -253,7 +265,7 @@ pub(super) fn merge(items: &mut Vec<Value>, schema: &Schema, tracing: bool) {
             && compatible(last, &mut item, schema, tracing)
         {
             if tracing {
-                for field in ["intervening_if", "limits", "announcement", "body"] {
+                for field in SHARED_FIELDS {
                     trace::merge(&mut last["args"][field], &item["args"][field]);
                 }
             }

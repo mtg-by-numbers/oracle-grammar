@@ -225,6 +225,11 @@ fn an_older_count_migrates_to_each_player() {
         "Whenever a player casts their second spell each turn, draw a card.",
     );
     let current = abilities.clone();
+    abilities[0]["args"]
+        .as_object_mut()
+        .unwrap()
+        .remove("resolution_exception")
+        .unwrap();
     let event = &mut abilities[0]["args"]["event"]["NthEachTurn"];
     event.as_object_mut().unwrap().remove("count").unwrap();
     assert!(crate::engine::validate_abilities(&abilities).is_err());

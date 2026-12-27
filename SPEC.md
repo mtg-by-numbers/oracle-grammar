@@ -140,6 +140,20 @@ The semantic contract is a typed, versioned model. Closed vocabularies use enums
 or validated semantic IDs. Numeric operands retain their domain and structure.
 Serialized inputs must pass schema and semantic validation before acceptance.
 
+`AttackDefenders::PlayersAttackedAlone` counts all attackers declared against
+each attacked player before applying the attacker filter. Attacks on a different
+player, a planeswalker or a battle do not affect that count. Each matching
+attack supplies its own attacker and attacked player.
+
+A targeted trigger can explicitly `ResolveWithIllegalTargets`. If all its
+chosen targets are illegal it still resolves, but those targets remain illegal.
+This exception belongs to the trigger and survives independently of its body.
+Earlier schemas carry no exception. A trigger without targets cannot claim it.
+
+In “you may return … at the beginning of the next end step”, creating the
+delayed trigger is unconditional. Its controller chooses whether to return
+the captured card when that trigger resolves.
+
 `GraveyardDirectlyAbove` tests the single card immediately above the referenced
 card in the specified graveyard. A missing neighbor fails the test.
 `GraveyardPosition` counts matching cards anywhere above the referenced card.
