@@ -213,7 +213,8 @@
                 "args": {
                   "MustAttack": {
                     "attackers": {
-                      "kind": "Any"
+                      "kind": "CardType",
+                      "args": "Creature"
                     },
                     "defenders": {
                       "PlayersAndPlaneswalkers": {
@@ -223,7 +224,13 @@
                         }
                       }
                     },
-                    "count": null
+                    "count": [
+                      "GreaterOrEqual",
+                      {
+                        "kind": "Constant",
+                        "args": 1
+                      }
+                    ]
                   }
                 }
               }

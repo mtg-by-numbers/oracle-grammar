@@ -3811,7 +3811,7 @@ player_direction_attack_limit ::= "may" "attack" "only" "the" "nearest" "opponen
 /* @sem %player_rule($players_singular, $singular_player_continuous_rule) */
 singular_player_continuous ::= players_singular singular_player_continuous_rule "."
 
-singular_player_continuous_rule ::= player_nearest_attack_rule | player_additional_land_rule | player_additional_lands_rule | player_attack_count_rule | player_attack_controller_rule | player_skip_untap_rule
+singular_player_continuous_rule ::= player_nearest_attack_rule | player_additional_land_rule | player_additional_lands_rule | player_attack_count_rule | player_skip_untap_rule
 
 /* @sem PlayerRule::AttackOnly($nearest_chosen_opponent_defenders) */
 player_nearest_attack_rule ::= "may" "attack" "only" nearest_chosen_opponent_defenders
@@ -3824,14 +3824,17 @@ nearest_chosen_opponent_defenders ::= "the" "nearest" "opponent" "in" "the" "cho
 /* @sem PlayerRule::AdditionalLandPlays(Exactly($counter_amount)) */
 player_additional_land_rule ::= "may" "play" counter_amount "additional" "land" "during" "each" "of" "their" "turns"
 
-/* @sem PlayerRule::MustAttack{attackers:$filter_phrase, defenders:Any, count:[GreaterOrEqual, $value]} */
-player_attack_count_rule ::= "must" "attack" "with" "at" "least" value filter_phrase "each" "combat" "if" "able"
+/* The minimum applies to the attackers whether or not a defender is named. */
+/* @sem PlayerRule::MustAttack{attackers:$filter_phrase, defenders:$required_attack, count:[GreaterOrEqual, $value]} */
+player_attack_count_rule ::= "must" required_attack "with" "at" "least" value filter_phrase "each" "combat" "if" "able"
 
-/* @sem PlayerRule::MustAttack{attackers:Any, defenders:$controller_attack_defenders} */
-player_attack_controller_rule ::= "must" "attack" controller_attack_defenders "with" "at" "least" "one" "creature" "each" "combat" "if" "able"
+required_attack ::= attack_any_defender | attack_controller_or_planeswalker
+
+/* @sem AttackDefenders::Any */
+attack_any_defender ::= "attack"
 
 /* @sem AttackDefenders::PlayersAndPlaneswalkers(One(AbilityController)) */
-controller_attack_defenders ::= "you" "or" "a" "planeswalker" "you" "control"
+attack_controller_or_planeswalker ::= "attack" "you" "or" "a" "planeswalker" "you" "control"
 
 /* @sem PlayerRule::Skip(Untap) */
 player_skip_untap_rule ::= "skips" "their" "untap" "step"

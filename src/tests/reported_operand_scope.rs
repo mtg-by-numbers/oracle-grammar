@@ -1,4 +1,4 @@
-//! Choice bounds, result identity and trigger scope in reports #160–169.
+//! Choice bounds, result identity and trigger scope in reports #160–170.
 use super::reported_reader_corrections::{found, read};
 use super::{node, printed_types};
 
@@ -272,5 +272,34 @@ fn the_granted_payment_and_sacrifice_name_the_same_holder() {
     assert_eq!(
         printed_types(&a, &["Enchantment"]),
         "Enchant creature\nEnchanted creature has \"At the beginning of your upkeep, sacrifice this creature unless you pay its mana cost.\""
+    );
+}
+
+#[test]
+fn naming_a_defender_keeps_the_minimum_attacker_requirement() {
+    let mut a = read(
+        "Trove of Temptation",
+        "Enchantment",
+        "{3}{R}",
+        "Each opponent must attack you or a planeswalker you control with at least one creature each combat if able.",
+    );
+    let requirement = found(&a, "MustAttack")[0];
+    assert_eq!(
+        requirement["defenders"],
+        node!({"PlayersAndPlaneswalkers":{"kind":"One","args":{"kind":"AbilityController"}}})
+    );
+    assert_eq!(
+        requirement["attackers"],
+        node!({"kind":"CardType","args":"Creature"})
+    );
+    assert_eq!(
+        requirement["count"],
+        node!(["GreaterOrEqual",{"kind":"Constant","args":1}])
+    );
+    let rule = &mut a[0]["args"]["changes"][0]["args"]["MustAttack"];
+    rule["attackers"]["args"] = node!("Artifact");
+    assert_eq!(
+        printed_types(&a, &["Enchantment"]),
+        "Each opponent must attack you or a planeswalker you control with at least one artifact each combat if able."
     );
 }
