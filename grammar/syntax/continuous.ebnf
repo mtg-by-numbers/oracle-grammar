@@ -3882,8 +3882,8 @@ scoped_suffix_restriction ::= affected scoped_turn_restriction static_suffix_win
 scoped_turn_restriction ::= change_turn_face_up_ban | rule_cant_block
 
 /* The count's bound player supplies the life total and its own starting life. */
-/* @sem Expr::CountPlayers(Intersection([$players_singular, Matching{binding:0, condition:Compare{left:PlayerNumber{player:Bound(0), number:Life}, test:NumberTest::Compare{comparison:Less, value:Divide{numerator:StartingLife(Prior(That)), denominator:Constant(2), rounding:Up}}}}])) */
-count_players_below_half ::= players_singular "whose" "life" "total" "is" "less" "than" "half" "their" "starting" "life" "total"
+/* @sem Expr::CountPlayers(Intersection([$players_singular, Matching{binding:0, condition:$bound_possessive_life_lt_half}])) */
+count_players_below_half ::= players_singular "whose" bound_possessive_life_lt_half
 
 /* @sem Change::[Pump{power:Multiply($value, $count_players_below_half), toughness:Multiply($value_2, $count_players_below_half)}] */
 change_pump_life_players ::= "gets" "+" value "/" "+" value "for" count_players_below_half

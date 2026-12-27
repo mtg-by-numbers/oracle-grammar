@@ -138,8 +138,8 @@
                                             "numerator": {
                                               "kind": "StartingLife",
                                               "args": {
-                                                "kind": "Prior",
-                                                "args": "That"
+                                                "kind": "Bound",
+                                                "args": 0
                                               }
                                             },
                                             "denominator": {
@@ -205,8 +205,8 @@
                                             "numerator": {
                                               "kind": "StartingLife",
                                               "args": {
-                                                "kind": "Prior",
-                                                "args": "That"
+                                                "kind": "Bound",
+                                                "args": 0
                                               }
                                             },
                                             "denominator": {

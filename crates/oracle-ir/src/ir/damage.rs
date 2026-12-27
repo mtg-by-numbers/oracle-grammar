@@ -90,8 +90,11 @@ pub enum DamageKind {
 pub enum DamageGrouping {
     /// One occurrence for each distinct source/recipient pair.
     SourceRecipient,
+    /// One occurrence per source across all matching recipients.
     Source,
+    /// One occurrence per recipient across all matching sources.
     Recipient,
+    /// One occurrence for all matching simultaneous damage.
     Batch,
     /// One occurrence for each player controlling a source.
     SourceController,

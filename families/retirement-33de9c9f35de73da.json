@@ -100,8 +100,8 @@
                   }
                 },
                 "kind": "Combat",
-                "grouping": "SourceRecipient",
-                "subject": "Recipient"
+                "grouping": "Source",
+                "subject": "Source"
               }
             },
             "body": {

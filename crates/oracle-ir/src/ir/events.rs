@@ -16,8 +16,8 @@ pub enum ReplacementEvent {
     Enter {
         objects: ObjectFilter,
     },
-    /// Damage about to be dealt (CR 615). `grouping` stays per source/recipient
-    /// pair, because prevention applies to each such damage event.
+    /// Damage about to be dealt (CR 615). The event's grouping determines
+    /// which damage shares a single application of the prevention effect.
     Damage(DamageEvent),
     Either(Vec<ReplacementEvent>),
     /// An object about to change zones, matched as `EventSpec::ZoneChange`.

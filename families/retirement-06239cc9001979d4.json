@@ -533,53 +533,64 @@
             "Require": {
               "kind": "Not",
               "args": {
-                "kind": "Compare",
-                "args": {
-                  "left": {
-                    "kind": "PlayerNumber",
+                "kind": "AllOf",
+                "args": [
+                  {
+                    "kind": "PlayerIsActive",
                     "args": {
-                      "player": {
-                        "kind": "AbilityController"
-                      },
-                      "number": "TurnsBegun"
+                      "kind": "AbilityController"
                     }
                   },
-                  "test": {
-                    "kind": "AnyOf",
-                    "args": [
-                      {
-                        "kind": "Compare",
+                  {
+                    "kind": "Compare",
+                    "args": {
+                      "left": {
+                        "kind": "PlayerNumber",
                         "args": {
-                          "comparison": "Equal",
-                          "value": {
-                            "kind": "Constant",
-                            "args": 1
-                          }
+                          "player": {
+                            "kind": "AbilityController"
+                          },
+                          "number": "TurnsBegun"
                         }
                       },
-                      {
-                        "kind": "Compare",
-                        "args": {
-                          "comparison": "Equal",
-                          "value": {
-                            "kind": "Constant",
-                            "args": 2
+                      "test": {
+                        "kind": "AnyOf",
+                        "args": [
+                          {
+                            "kind": "Compare",
+                            "args": {
+                              "comparison": "Equal",
+                              "value": {
+                                "kind": "Constant",
+                                "args": 1
+                              }
+                            }
+                          },
+                          {
+                            "kind": "Compare",
+                            "args": {
+                              "comparison": "Equal",
+                              "value": {
+                                "kind": "Constant",
+                                "args": 2
+                              }
+                            }
+                          },
+                          {
+                            "kind": "Compare",
+                            "args": {
+                              "comparison": "Equal",
+                              "value": {
+                                "kind": "Constant",
+                                "args": 3
+                              }
+                            }
                           }
-                        }
-                      },
-                      {
-                        "kind": "Compare",
-                        "args": {
-                          "comparison": "Equal",
-                          "value": {
-                            "kind": "Constant",
-                            "args": 3
-                          }
-                        }
+                        ]
                       }
-                    ]
+                    }
                   }
-                }
+                ]
               }
             }
           }
@@ -788,53 +799,64 @@
             "Require": {
               "kind": "Not",
               "args": {
-                "kind": "Compare",
-                "args": {
-                  "left": {
-                    "kind": "PlayerNumber",
+                "kind": "AllOf",
+                "args": [
+                  {
+                    "kind": "PlayerIsActive",
                     "args": {
-                      "player": {
-                        "kind": "AbilityController"
-                      },
-                      "number": "TurnsBegun"
+                      "kind": "AbilityController"
                     }
                   },
-                  "test": {
-                    "kind": "AnyOf",
-                    "args": [
-                      {
-                        "kind": "Compare",
+                  {
+                    "kind": "Compare",
+                    "args": {
+                      "left": {
+                        "kind": "PlayerNumber",
                         "args": {
-                          "comparison": "Equal",
-                          "value": {
-                            "kind": "Constant",
-                            "args": 1
-                          }
+                          "player": {
+                            "kind": "AbilityController"
+                          },
+                          "number": "TurnsBegun"
                         }
                       },
-                      {
-                        "kind": "Compare",
-                        "args": {
-                          "comparison": "Equal",
-                          "value": {
-                            "kind": "Constant",
-                            "args": 2
+                      "test": {
+                        "kind": "AnyOf",
+                        "args": [
+                          {
+                            "kind": "Compare",
+                            "args": {
+                              "comparison": "Equal",
+                              "value": {
+                                "kind": "Constant",
+                                "args": 1
+                              }
+                            }
+                          },
+                          {
+                            "kind": "Compare",
+                            "args": {
+                              "comparison": "Equal",
+                              "value": {
+                                "kind": "Constant",
+                                "args": 2
+                              }
+                            }
+                          },
+                          {
+                            "kind": "Compare",
+                            "args": {
+                              "comparison": "Equal",
+                              "value": {
+                                "kind": "Constant",
+                                "args": 4
+                              }
+                            }
                           }
-                        }
-                      },
-                      {
-                        "kind": "Compare",
-                        "args": {
-                          "comparison": "Equal",
-                          "value": {
-                            "kind": "Constant",
-                            "args": 4
-                          }
-                        }
+                        ]
                       }
-                    ]
+                    }
                   }
-                }
+                ]
               }
             }
           }

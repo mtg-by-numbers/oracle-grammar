@@ -2293,9 +2293,13 @@ owned_named_zone_after_exile ::= history_cast_hand | owned_private_library
 
 owned_named_zone_after_hand ::= cast_origin_graveyard | owned_private_library
 
-/* The three ordinal operands independently identify the controller's turns. */
-/* @sem Condition::Not(Compare{left:PlayerNumber{player:AbilityController, number:TurnsBegun}, test:NumberTest::AnyOf([NumberTest::Compare{comparison:Equal, value:$spell_ordinal}, NumberTest::Compare{comparison:Equal, value:$spell_ordinal_2}, NumberTest::Compare{comparison:Equal, value:$spell_ordinal_3}])}) */
-condition_not_during_own_ordinal_turns ::= "during" "your" spell_ordinal "," spell_ordinal "," "or" spell_ordinal "turns" "of" "the" "game"
+/* Turns begun stays constant during opponents' turns. Check the active player too. */
+/* @also your_ordinal_turns: "turn"="turns" */
+/* @sem Condition::AllOf([PlayerIsActive(AbilityController), Compare{left:PlayerNumber{player:AbilityController, number:TurnsBegun}, test:NumberTest::AnyOf([NumberTest::Compare{comparison:Equal, value:$spell_ordinal}, NumberTest::Compare{comparison:Equal, value:$spell_ordinal_2}, NumberTest::Compare{comparison:Equal, value:$spell_ordinal_3}])}]) */
+your_ordinal_turn ::= "your" spell_ordinal "," spell_ordinal "," "or" spell_ordinal "turn" "of" "the" "game"
+
+/* @sem Condition::Not($your_ordinal_turns) */
+condition_not_during_own_ordinal_turns ::= "during" your_ordinal_turns
 
 /* @sem %require($condition_not_during_own_ordinal_turns) */
 casting_self_forbidden_ordinal_turns ::= "you" "can't" "cast" SELF_NAME condition_not_during_own_ordinal_turns "."
@@ -2433,9 +2437,8 @@ condition_die_result_comparison ::= value_die_result "is" die_result_comparison_
 /* @sem NumberTest::Compare{comparison:LessOrEqual, value:$value} */
 die_result_upper_test ::= "equal" "to" "or" "less" "than" value
 
-/* Independent ordinals describe turns begun by the relevant controller. */
-/* @sem Condition::Compare{left:PlayerNumber{player:AbilityController, number:TurnsBegun}, test:NumberTest::AnyOf([NumberTest::Compare{comparison:Equal, value:$spell_ordinal}, NumberTest::Compare{comparison:Equal, value:$spell_ordinal_2}, NumberTest::Compare{comparison:Equal, value:$spell_ordinal_3}])} */
-condition_own_ordinal_turns ::= "it's" "your" spell_ordinal "," spell_ordinal "," "or" spell_ordinal "turn" "of" "the" "game"
+/* @sem $your_ordinal_turn */
+condition_own_ordinal_turns ::= "it's" your_ordinal_turn
 
 /* The event group retains the cards whose entry caused this trigger. */
 /* @sem Condition::Compare{left:CountObjects(Matching{objects:EventGroup, filter:Cast{}}), test:NumberTest::Compare{comparison:Equal, value:Constant(0)}} */

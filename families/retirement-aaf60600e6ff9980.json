@@ -334,6 +334,46 @@
                                         }
                                       }
                                     }
+                                  },
+                                  {
+                                    "kind": "PlayerRule",
+                                    "args": {
+                                      "PlayPermissionWith": {
+                                        "permission": {
+                                          "PlayPermission": {
+                                            "cards": {
+                                              "kind": "One",
+                                              "args": {
+                                                "kind": "Result",
+                                                "args": {
+                                                  "result": 1048834,
+                                                  "phase": "After",
+                                                  "index": 0
+                                                }
+                                              }
+                                            },
+                                            "from": "Exile",
+                                            "action": "PlayLand",
+                                            "filter": {
+                                              "kind": "Any"
+                                            }
+                                          }
+                                        },
+                                        "terms": {
+                                          "limit": null,
+                                          "during": null,
+                                          "cost": "Normal",
+                                          "spend_as": null,
+                                          "into_exile": false,
+                                          "condition": null,
+                                          "effects": [],
+                                          "flash": false,
+                                          "may_look": false,
+                                          "then": null,
+                                          "face_down": null
+                                        }
+                                      }
+                                    }
                                   }
                                 ],
                                 "duration": {
@@ -699,6 +739,46 @@
                                         }
                                       }
                                     }
+                                  },
+                                  {
+                                    "kind": "PlayerRule",
+                                    "args": {
+                                      "PlayPermissionWith": {
+                                        "permission": {
+                                          "PlayPermission": {
+                                            "cards": {
+                                              "kind": "One",
+                                              "args": {
+                                                "kind": "Result",
+                                                "args": {
+                                                  "result": 1048834,
+                                                  "phase": "After",
+                                                  "index": 0
+                                                }
+                                              }
+                                            },
+                                            "from": "Exile",
+                                            "action": "PlayLand",
+                                            "filter": {
+                                              "kind": "Any"
+                                            }
+                                          }
+                                        },
+                                        "terms": {
+                                          "limit": null,
+                                          "during": null,
+                                          "cost": "Normal",
+                                          "spend_as": null,
+                                          "into_exile": false,
+                                          "condition": null,
+                                          "effects": [],
+                                          "flash": false,
+                                          "may_look": false,
+                                          "then": null,
+                                          "face_down": null
+                                        }
+                                      }
+                                    }
                                   }
                                 ],
                                 "duration": {
@@ -1053,6 +1133,46 @@
                                               }
                                             }
                                           },
+                                          "spend_as": null,
+                                          "into_exile": false,
+                                          "condition": null,
+                                          "effects": [],
+                                          "flash": false,
+                                          "may_look": false,
+                                          "then": null,
+                                          "face_down": null
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "kind": "PlayerRule",
+                                    "args": {
+                                      "PlayPermissionWith": {
+                                        "permission": {
+                                          "PlayPermission": {
+                                            "cards": {
+                                              "kind": "One",
+                                              "args": {
+                                                "kind": "Result",
+                                                "args": {
+                                                  "result": 1048834,
+                                                  "phase": "After",
+                                                  "index": 0
+                                                }
+                                              }
+                                            },
+                                            "from": "Exile",
+                                            "action": "PlayLand",
+                                            "filter": {
+                                              "kind": "Any"
+                                            }
+                                          }
+                                        },
+                                        "terms": {
+                                          "limit": null,
+                                          "during": null,
+                                          "cost": "Normal",
                                           "spend_as": null,
                                           "into_exile": false,
                                           "condition": null,
@@ -1455,6 +1575,46 @@
                                         }
                                       }
                                     }
+                                  },
+                                  {
+                                    "kind": "PlayerRule",
+                                    "args": {
+                                      "PlayPermissionWith": {
+                                        "permission": {
+                                          "PlayPermission": {
+                                            "cards": {
+                                              "kind": "One",
+                                              "args": {
+                                                "kind": "Result",
+                                                "args": {
+                                                  "result": 1048834,
+                                                  "phase": "After",
+                                                  "index": 0
+                                                }
+                                              }
+                                            },
+                                            "from": "Exile",
+                                            "action": "PlayLand",
+                                            "filter": {
+                                              "kind": "Any"
+                                            }
+                                          }
+                                        },
+                                        "terms": {
+                                          "limit": null,
+                                          "during": null,
+                                          "cost": "Normal",
+                                          "spend_as": null,
+                                          "into_exile": false,
+                                          "condition": null,
+                                          "effects": [],
+                                          "flash": false,
+                                          "may_look": false,
+                                          "then": null,
+                                          "face_down": null
+                                        }
+                                      }
+                                    }
                                   }
                                 ],
                                 "duration": {
@@ -1829,6 +1989,46 @@
                                               }
                                             }
                                           },
+                                          "spend_as": null,
+                                          "into_exile": false,
+                                          "condition": null,
+                                          "effects": [],
+                                          "flash": false,
+                                          "may_look": false,
+                                          "then": null,
+                                          "face_down": null
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "kind": "PlayerRule",
+                                    "args": {
+                                      "PlayPermissionWith": {
+                                        "permission": {
+                                          "PlayPermission": {
+                                            "cards": {
+                                              "kind": "One",
+                                              "args": {
+                                                "kind": "Result",
+                                                "args": {
+                                                  "result": 1048834,
+                                                  "phase": "After",
+                                                  "index": 0
+                                                }
+                                              }
+                                            },
+                                            "from": "Exile",
+                                            "action": "PlayLand",
+                                            "filter": {
+                                              "kind": "Any"
+                                            }
+                                          }
+                                        },
+                                        "terms": {
+                                          "limit": null,
+                                          "during": null,
+                                          "cost": "Normal",
                                           "spend_as": null,
                                           "into_exile": false,
                                           "condition": null,

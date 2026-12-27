@@ -31,10 +31,28 @@
                       "kind": "AllOf",
                       "args": [
                         {
+                          "kind": "PlayerIsActive",
+                          "args": {
+                            "kind": "ControllerOf",
+                            "args": {
+                              "kind": "EventSubject"
+                            }
+                          }
+                        },
+                        {
                           "kind": "Compare",
                           "args": {
                             "left": {
-                              "kind": "TurnNumber"
+                              "kind": "PlayerNumber",
+                              "args": {
+                                "player": {
+                                  "kind": "ControllerOf",
+                                  "args": {
+                                    "kind": "EventSubject"
+                                  }
+                                },
+                                "number": "TurnsBegun"
+                              }
                             },
                             "test": {
                               "kind": "Compare",
@@ -123,10 +141,28 @@
                       "kind": "AllOf",
                       "args": [
                         {
+                          "kind": "PlayerIsActive",
+                          "args": {
+                            "kind": "ControllerOf",
+                            "args": {
+                              "kind": "EventSubject"
+                            }
+                          }
+                        },
+                        {
                           "kind": "Compare",
                           "args": {
                             "left": {
-                              "kind": "TurnNumber"
+                              "kind": "PlayerNumber",
+                              "args": {
+                                "player": {
+                                  "kind": "ControllerOf",
+                                  "args": {
+                                    "kind": "EventSubject"
+                                  }
+                                },
+                                "number": "TurnsBegun"
+                              }
                             },
                             "test": {
                               "kind": "Compare",
@@ -215,10 +251,28 @@
                       "kind": "AllOf",
                       "args": [
                         {
+                          "kind": "PlayerIsActive",
+                          "args": {
+                            "kind": "ControllerOf",
+                            "args": {
+                              "kind": "EventSubject"
+                            }
+                          }
+                        },
+                        {
                           "kind": "Compare",
                           "args": {
                             "left": {
-                              "kind": "TurnNumber"
+                              "kind": "PlayerNumber",
+                              "args": {
+                                "player": {
+                                  "kind": "ControllerOf",
+                                  "args": {
+                                    "kind": "EventSubject"
+                                  }
+                                },
+                                "number": "TurnsBegun"
+                              }
                             },
                             "test": {
                               "kind": "Compare",
@@ -307,10 +361,28 @@
                       "kind": "AllOf",
                       "args": [
                         {
+                          "kind": "PlayerIsActive",
+                          "args": {
+                            "kind": "ControllerOf",
+                            "args": {
+                              "kind": "EventSubject"
+                            }
+                          }
+                        },
+                        {
                           "kind": "Compare",
                           "args": {
                             "left": {
-                              "kind": "TurnNumber"
+                              "kind": "PlayerNumber",
+                              "args": {
+                                "player": {
+                                  "kind": "ControllerOf",
+                                  "args": {
+                                    "kind": "EventSubject"
+                                  }
+                                },
+                                "number": "TurnsBegun"
+                              }
                             },
                             "test": {
                               "kind": "Compare",
@@ -441,10 +513,28 @@
                       "kind": "AllOf",
                       "args": [
                         {
+                          "kind": "PlayerIsActive",
+                          "args": {
+                            "kind": "ControllerOf",
+                            "args": {
+                              "kind": "EventSubject"
+                            }
+                          }
+                        },
+                        {
                           "kind": "Compare",
                           "args": {
                             "left": {
-                              "kind": "TurnNumber"
+                              "kind": "PlayerNumber",
+                              "args": {
+                                "player": {
+                                  "kind": "ControllerOf",
+                                  "args": {
+                                    "kind": "EventSubject"
+                                  }
+                                },
+                                "number": "TurnsBegun"
+                              }
                             },
                             "test": {
                               "kind": "Compare",
@@ -663,10 +753,28 @@
                       "kind": "AllOf",
                       "args": [
                         {
+                          "kind": "PlayerIsActive",
+                          "args": {
+                            "kind": "ControllerOf",
+                            "args": {
+                              "kind": "EventSubject"
+                            }
+                          }
+                        },
+                        {
                           "kind": "Compare",
                           "args": {
                             "left": {
-                              "kind": "TurnNumber"
+                              "kind": "PlayerNumber",
+                              "args": {
+                                "player": {
+                                  "kind": "ControllerOf",
+                                  "args": {
+                                    "kind": "EventSubject"
+                                  }
+                                },
+                                "number": "TurnsBegun"
+                              }
                             },
                             "test": {
                               "kind": "Compare",

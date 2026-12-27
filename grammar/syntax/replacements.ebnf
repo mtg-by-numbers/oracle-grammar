@@ -2002,7 +2002,8 @@ object_counter_body ::= replacement_put_event_counter | replacement_put_event_co
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:Cancel}}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(One(EventSubject)), kind:$counter_kind, amount:$entry_many_amount}]}}]} */
 replacement_put_event_counters ::= "put" entry_many_amount counter_kind "counters" "on" "it" "instead"
 
-/* @sem ReplacementEvent::Damage(_{source_kind:Permanent, sources:$filter_phrase, recipients:ObjectsAndPlayers{objects:$filter_plural, players:One(AbilityController)}, kind:Combat, grouping:SourceRecipient, subject:Recipient}) */
+/* One prevention amount covers a creature's damage to all matching recipients. */
+/* @sem ReplacementEvent::Damage(_{source_kind:Permanent, sources:$filter_phrase, recipients:ObjectsAndPlayers{objects:$filter_plural, players:One(AbilityController)}, kind:Combat, grouping:Source, subject:Source}) */
 replacement_combat_you_and_objects ::= "a" filter_phrase "would" "deal" "combat" "damage" "to" "you" "and" "/" "or" "one" "or" "more" filter_plural
 
 /* Replacement events and their consequences retain the event subject and amount. */
@@ -4031,12 +4032,12 @@ permanent_damage_event_to ::= "a" filter_phrase "would" "deal" prevent_damage "t
 permanent_damage_event_any_recipient ::= "a" filter_phrase "would" "deal" prevent_damage
 
 /* A turn window and a separate condition jointly constrain an entry change. */
-/* @sem Ability::@entering_controller(Ability::Replacement{active:SourceEntering, event:Enter{objects:SameObject($object_ref)}, body:Program{instructions:[If{condition:AllOf([$entry_turn_window, $entry_prior_condition]), then:$entry_window_modification, otherwise:Program{}}]}}) */
+/* @sem Ability::@entering_controller(Ability::Replacement{active:SourceEntering, event:Enter{objects:SameObject($object_ref)}, body:Program{instructions:[If{condition:AllOf([...$entry_turn_window, $entry_prior_condition]), then:$entry_window_modification, otherwise:Program{}}]}}) */
 entry_window_conditional ::= entry_turn_window "," object_ref "enters" entry_window_modification "if" entry_prior_condition "."
 
 entry_window_modification ::= entry_simple_modification | entry_modification
 
-/* @sem Condition::Compare{left:TurnNumber, test:NumberTest::Compare{comparison:LessOrEqual, value:$value}} */
+/* @sem Condition::[PlayerIsActive(AbilityController), Compare{left:PlayerNumber{player:AbilityController, number:TurnsBegun}, test:NumberTest::Compare{comparison:LessOrEqual, value:$value}}] */
 entry_turn_window ::= "during" "your" "first" value "turns" "of" "the" "game"
 
 /* The control follow-up is scoped to an explicit self damage recipient. */
