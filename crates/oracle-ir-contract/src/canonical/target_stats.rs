@@ -74,9 +74,25 @@ fn replace_owner(expr: &mut Value, owner: &Value) {
     property["args"]["object"] = owner.clone();
 }
 
+/// A pump of each stat by the object's own same stat: "double its power" (701.10). Its operand
+/// stays `Affected`, which "gets +X/+0, where X is its power" never prints: a negative amount
+/// doubles there and is 0 here (107.1b).
+fn doubles(pump: &Value) -> bool {
+    let own = |stat: &str, name: &str| {
+        let expr = &pump["args"][stat];
+        (
+            scalar_owner(expr).is_some() && expr["args"]["property"] == name,
+            *expr == node!({"kind":"Constant","args":0}),
+        )
+    };
+    let (power, toughness) = (own("power", "Power"), own("toughness", "Toughness"));
+    (power.0 || power.1) && (toughness.0 || toughness.1) && (power.0 || toughness.0)
+}
+
 fn changes_owner(changes: &[Value], owner: &Value, tracing: bool) -> bool {
     changes.iter().any(|change| {
         change["kind"] == "Pump"
+            && !doubles(change)
             && STATS
                 .iter()
                 .any(|stat| matches_owner(&change["args"][stat], owner, tracing))
@@ -105,7 +121,10 @@ fn rewrite(operation: &mut Value, affected: bool, tracing: bool) -> bool {
     let changes = operation["args"]["changes"]
         .as_array_mut()
         .expect("checked snapshot changes");
-    for change in changes.iter_mut().filter(|c| c["kind"] == "Pump") {
+    for change in changes
+        .iter_mut()
+        .filter(|c| c["kind"] == "Pump" && !doubles(c))
+    {
         for stat in STATS {
             let expr = &mut change["args"][stat];
             if matches_owner(expr, &from, tracing) {

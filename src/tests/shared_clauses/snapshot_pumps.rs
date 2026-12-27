@@ -293,3 +293,31 @@ fn local_filter_candidates_keep_their_scope_and_constant_negation_is_checked() {
         assert_eq!(canonical_abilities(&normalized).unwrap(), normalized);
     }
 }
+
+/// Doubling a negative power subtracts (701.10c); an X that is a negative power is 0 (107.1b). So
+/// the two texts keep two meanings: the doubled operand is the affected object, never the target.
+#[test]
+fn a_doubled_stat_is_not_an_amount_that_equals_it() {
+    let affected = node!({"kind":"Affected"});
+    let target = node!({"kind":"Target","args":{"slot":0,"index":0}});
+    for (text, owner) in [
+        (
+            "Double target creature's power until end of turn.",
+            &affected,
+        ),
+        (
+            "Double the power of target creature until end of turn.",
+            &affected,
+        ),
+        (
+            "Target creature gets +X/+0 until end of turn, where X is its power.",
+            &target,
+        ),
+    ] {
+        let mut reading = compositional(text);
+        assert_eq!(canonical_abilities(&reading).unwrap(), reading, "{text}");
+        printed(&reading);
+        let power = &stats(&mut instructions(&mut reading)[0])["power"];
+        assert_eq!(&power["args"]["object"], owner, "{text}");
+    }
+}
