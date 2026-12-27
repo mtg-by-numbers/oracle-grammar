@@ -4055,7 +4055,7 @@ retirement_singular_grant ::= affected "has" '"' retirement_quoted_trigger '"'
 /* @sem %grant_static($affected, $retirement_quoted_trigger) */
 retirement_plural_grant ::= affected "have" '"' retirement_quoted_trigger '"'
 
-retirement_quoted_trigger ::= defender_property_difference_trigger | retirement_quoted_turn_payment | retirement_created_attachment_trigger | retirement_counter_batch_trigger | retirement_each_player_trigger | holder_mana_counter_trigger | quoted_temporary_exile_trigger
+retirement_quoted_trigger ::= defender_property_difference_trigger | retirement_quoted_turn_payment | quoted_artifact_turn_payment | retirement_created_attachment_trigger | retirement_counter_batch_trigger | retirement_each_player_trigger | holder_mana_counter_trigger | quoted_temporary_exile_trigger
 
 /* The second action counts attachments to the named object, excluding the granting object. */
 /* @sem Ability::Triggered{event:$event_clause, limits:_{}, announcement:@announcement, body:_{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[$token_group], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(Created(@prior)), kind:$counter_kind, amount:CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_phrase, AttachedTo(SameObject($object_ref)), Not(SameObject(GrantingObject))])})}]}}]}} */
@@ -6795,6 +6795,7 @@ host_defending_count ::= "the" "number" "of" filter_plural "defending" "player" 
 host_controller_count ::= "the" "number" "of" filter_plural "its" "controller" "controls"
 
 /* A granted turn trigger retains its holder and composes its payment body. */
+/* @also quoted_artifact_turn_payment: holder_unless_payment_program=artifact_unless_payment_program */
 /* @sem %trigger($turn_event, $holder_unless_payment_program) */
 retirement_quoted_turn_payment ::= "at" turn_event "," holder_unless_payment_program
 
@@ -10145,14 +10146,15 @@ affected_retained_creature_animation ::= affected "becomes" retained_creature_an
 /* @sem Change::[...$static_change, ...$static_numeric_x] */
 static_numeric_anaphor_prefix ::= static_change "," "and" "it" static_numeric_x
 
-/* The granted trigger composes a turn event with the attached-cost payment. */
-/* @sem %trigger($turn_event, $attached_cost_sacrifice_program) */
-retirement_quoted_attached_cost_turn ::= "at" turn_event "," attached_cost_sacrifice_program
-
-/* An artifact host grants this reusable turn/payment trigger to that host. */
 /* @prefer always */
-/* @sem Ability::Static{kind:Ordinary, affected:Objects(One($attached_payment_artifact)), changes:[GrantAbility(@holder($retirement_quoted_attached_cost_turn))]} */
-attached_artifact_payment_grant ::= attached_payment_artifact "has" '"' retirement_quoted_attached_cost_turn '"'
+aura_turn_payment ::= aura_artifact_turn_payment | aura_creature_turn_payment
+
+/* AttachedTo(Source) alone cannot tell the printer which noun to repeat.
+   Use the enchant ability for both host references in a payment grant. */
+/* @also aura_creature_turn_payment: noun_artifact=noun_creature, attached_payment_artifact=enchanted_creature_ref, quoted_artifact_turn_payment=retirement_quoted_turn_payment */
+/* @prefer always */
+/* @sem Ability::[Enchant{hosts:Permanents($noun_artifact)}, Ability::Static(_{kind:Ordinary, affected:Objects(One($attached_payment_artifact)), changes:[GrantAbility(@holder($quoted_artifact_turn_payment))]})] */
+aura_artifact_turn_payment ::= "enchant" noun_artifact NEWLINE attached_payment_artifact "has" '"' quoted_artifact_turn_payment '"'
 
 /* Attached combat restriction and separately scoped granted activation. */
 /* @prefer always */

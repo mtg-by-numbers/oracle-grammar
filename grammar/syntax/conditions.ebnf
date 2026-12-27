@@ -3612,8 +3612,8 @@ condition_play_land_or_cast_outside_hand ::= "you've" "played" "a" "land" "or" "
 /* @sem Condition::Compare{left:PlayerNumber{player:@that_opponent, number:Speed}, test:NumberTest::Compare{comparison:Greater, value:AmongPlayers{players:OthersThan(@that_opponent), number:Speed, aggregation:Maximum}}} */
 condition_opponent_speed_lead ::= "that" "opponent's" "speed" "is" "greater" "than" "each" "other" "player's" "speed"
 
-/* The condition describes the stated object, with the control exception scoped to it. */
-/* @sem Condition::ObjectMatches{object:$self_explicit_ref, filter:AnyOf([Condition(Not(Compare{left:EventHistory{event:Object{event:Attacks, objects:SameObject(Candidate)}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}})), AllOf([ControlledBy(One(AbilityController)), Not(State(ControlledSinceTurnBegan))])])} */
+/* The shared negation applies to both attacking and coming under your control. */
+/* @sem Condition::ObjectMatches{object:$self_explicit_ref, filter:AllOf([Condition(Not(Compare{left:EventHistory{event:Object{event:Attacks, objects:SameObject(Candidate)}, window:ThisTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}})), Not(AllOf([ControlledBy(One(AbilityController)), Not(State(ControlledSinceTurnBegan))]))])} */
 condition_object_attack_or_new_control ::= self_explicit_ref "didn't" "attack" "or" "come" "under" "your" "control" "this" "turn"
 
 /* Used only with the immediately preceding complete-hand reveal payment. */

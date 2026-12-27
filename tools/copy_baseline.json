@@ -30,7 +30,7 @@
  "\"at\" <0> \",\" \"if\" <1> \",\" <2> => %trigger_if(<0>, <1>, <2>) @prefer always": 4,
  "\"at\" <0> \",\" <1> \".\" => %trigger(<0>, <1>)": 19,
  "\"at\" <0> \",\" <1> \".\" => %trigger_instructions(<0>, <1>)": 4,
- "\"at\" <0> \",\" <1> => %trigger(<0>, <1>)": 14,
+ "\"at\" <0> \",\" <1> => %trigger(<0>, <1>)": 13,
  "\"at\" <0> \",\" <1> => %trigger_instructions(<0>, <1>)": 3,
  "\"can't\" \"be\" \"blocked\" \"by\" <0> => Change::[Rule(Prohibit(BeBlocked(<0>)))]": 3,
  "\"card\" <0> => <0>": 3,

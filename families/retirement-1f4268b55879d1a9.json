@@ -108,7 +108,11 @@
                                       "Players": {
                                         "zone": "Graveyard",
                                         "players": {
-                                          "kind": "All"
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "Bound",
+                                            "args": 0
+                                          }
                                         }
                                       }
                                     },
@@ -272,7 +276,11 @@
                                       "Players": {
                                         "zone": "Graveyard",
                                         "players": {
-                                          "kind": "All"
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "Bound",
+                                            "args": 0
+                                          }
                                         }
                                       }
                                     },
@@ -436,7 +444,11 @@
                                       "Players": {
                                         "zone": "Graveyard",
                                         "players": {
-                                          "kind": "All"
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "Bound",
+                                            "args": 0
+                                          }
                                         }
                                       }
                                     },
@@ -605,7 +617,11 @@
                                       "Players": {
                                         "zone": "Library",
                                         "players": {
-                                          "kind": "All"
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "Bound",
+                                            "args": 0
+                                          }
                                         }
                                       }
                                     },
@@ -775,9 +791,10 @@
                                       "Players": {
                                         "zone": "Graveyard",
                                         "players": {
-                                          "kind": "OpponentsOf",
+                                          "kind": "One",
                                           "args": {
-                                            "kind": "AbilityController"
+                                            "kind": "Bound",
+                                            "args": 0
                                           }
                                         }
                                       }
@@ -972,7 +989,11 @@
                                       "Players": {
                                         "zone": "Graveyard",
                                         "players": {
-                                          "kind": "All"
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "Bound",
+                                            "args": 0
+                                          }
                                         }
                                       }
                                     },
@@ -1163,7 +1184,11 @@
                                       "Players": {
                                         "zone": "Library",
                                         "players": {
-                                          "kind": "All"
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "Bound",
+                                            "args": 0
+                                          }
                                         }
                                       }
                                     },

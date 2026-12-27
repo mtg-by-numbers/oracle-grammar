@@ -338,10 +338,7 @@
                                         "Turn": {
                                           "point": "EndStepBegins",
                                           "players": {
-                                            "kind": "One",
-                                            "args": {
-                                              "kind": "AbilityController"
-                                            }
+                                            "kind": "All"
                                           }
                                         }
                                       },
@@ -994,10 +991,7 @@
                                         "Turn": {
                                           "point": "EndStepBegins",
                                           "players": {
-                                            "kind": "One",
-                                            "args": {
-                                              "kind": "AbilityController"
-                                            }
+                                            "kind": "All"
                                           }
                                         }
                                       },
@@ -1421,10 +1415,7 @@
                                         "Turn": {
                                           "point": "EndStepBegins",
                                           "players": {
-                                            "kind": "One",
-                                            "args": {
-                                              "kind": "AbilityController"
-                                            }
+                                            "kind": "All"
                                           }
                                         }
                                       },

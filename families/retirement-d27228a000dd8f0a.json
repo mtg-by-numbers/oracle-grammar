@@ -344,7 +344,7 @@
                                   "test": {
                                     "kind": "Compare",
                                     "args": {
-                                      "comparison": "Greater",
+                                      "comparison": "GreaterOrEqual",
                                       "value": {
                                         "kind": "Constant",
                                         "args": 1
@@ -1063,7 +1063,7 @@
                                   "test": {
                                     "kind": "Compare",
                                     "args": {
-                                      "comparison": "Greater",
+                                      "comparison": "GreaterOrEqual",
                                       "value": {
                                         "kind": "Constant",
                                         "args": 2

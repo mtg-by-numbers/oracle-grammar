@@ -1714,7 +1714,9 @@ activated_remove_counters_extra_turn ::= cost_remove_all_counters_from ":" extra
 /* @sem CostPart::Move{selections:[_{objects:Zone(_{scope:Players{zone:Hand, players:One(AbilityController)}, kind:Card, filter:AllOf([$filter_phrase, Property{property:TotalPowerAndToughness, test:NumberTest::Compare{comparison:LessOrEqual, value:$value}}])}), choose:Exactly($counter_amount)}], destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}} */
 hand_total_stats_entry ::= "put" counter_amount filter_phrase "card" "with" "total" "power" "and" "toughness" value "or" "less" "from" "your" "hand" "onto" "the" "battlefield"
 
-/* The optional payment and sacrifice share the holder as their source. */
+/* The optional payment and sacrifice share the holder as their source.
+   Keep the holder noun in agreement with the Aura's enchant restriction. */
+/* @also artifact_unless_payment_program: payment_self_creature=payment_self_artifact, holder_mana_payment=holder_mana_cost_payment */
 /* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:$holder_mana_payment, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:_{instructions:[Effect{result:@next, operation:@sacrificed_result(Operation::Sacrifice{players:One(AbilityController), objects:One($payment_self_creature)})}]}, otherwise:_{}}]} */
 holder_unless_payment_program ::= "sacrifice" payment_self_creature "unless" "you" "pay" holder_mana_payment "."
 
@@ -1725,6 +1727,9 @@ holder_mana_payment ::= holder_mana_cost_payment | holder_mana_symbols
 
 /* @sem ObjectRef::@self */
 payment_self_creature ::= self_creature | self_permanent
+
+/* @sem ObjectRef::@self */
+payment_self_artifact ::= self_artifact
 
 /* One controlled permanent returned as a payment retains its controller. */
 /* @sem CostObjectSelection::CostObjectSelection{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$noun, ControlledBy(One(AbilityController))])}, choose:Exactly(Constant(1))} */
@@ -2659,16 +2664,6 @@ activated_mana_removed_counter_damage ::= cost_mana "," "↑" cost_remove_all_co
 
 /* @sem Ability::Activated{origin:Ordinary, cost:$cost, limits:$activation_value_minimum, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$affected_retained_creature_animation}]}} */
 activated_retained_creature_minimum ::= cost ":" affected_retained_creature_animation "." activation_value_minimum "."
-
-/* An attached object's mana cost and the granted holder's sacrifice stay distinct. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:$attached_mana_payment, optional:true}}, If{condition:Not(PaymentChosen(@last_result)), then:_{instructions:[Effect{result:@next, operation:@sacrificed_result(Operation::Sacrifice{players:One(AbilityController), objects:One($payment_self_artifact)})}]}, otherwise:_{}}]} */
-attached_cost_sacrifice_program ::= "sacrifice" payment_self_artifact "unless" "you" "pay" attached_mana_payment "."
-
-/* @sem ObjectRef::@self */
-payment_self_artifact ::= self_artifact
-
-/* @sem Cost::Cost{parts:[ManaCostOf(AttachedTo(Source))]} */
-attached_mana_payment ::= "its" "mana" "cost"
 
 /* The receipt in the following entry program is component zero of this exact
    creature-tapping payment, never an unrelated activation cost. */

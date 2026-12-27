@@ -401,33 +401,15 @@
                           "Either": [
                             {
                               "CastSpell": {
-                                "kind": "AllOf",
-                                "args": [
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Creature"
-                                  },
-                                  {
-                                    "kind": "Chosen",
-                                    "args": "CreatureType"
-                                  }
-                                ]
+                                "kind": "Chosen",
+                                "args": "CreatureType"
                               }
                             },
                             {
                               "ActivateAbility": {
                                 "sources": {
-                                  "kind": "AllOf",
-                                  "args": [
-                                    {
-                                      "kind": "CardType",
-                                      "args": "Creature"
-                                    },
-                                    {
-                                      "kind": "Chosen",
-                                      "args": "CreatureType"
-                                    }
-                                  ]
+                                  "kind": "Chosen",
+                                  "args": "CreatureType"
                                 },
                                 "permanents_only": false
                               }

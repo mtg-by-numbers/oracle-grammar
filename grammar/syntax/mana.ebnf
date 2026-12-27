@@ -136,7 +136,7 @@ mana_use_cast_freerunning ::= "cast" mana_spell_one "or" mana_spell_freerunning
 /* @sem ObjectFilter::HasKeywordFamily(Freerunning) */
 mana_spell_freerunning ::= "a" "spell" "that" "has" "freerunning"
 
-/* @sem ObjectFilter::AllOf([Property{property:ColorCount, test:NumberTest::Compare{comparison:Greater, value:$value}}, Not(State(HasX))]) */
+/* @sem ObjectFilter::AllOf([Property{property:ColorCount, test:NumberTest::Compare{comparison:GreaterOrEqual, value:$value}}, Not(State(HasX))]) */
 mana_spell_color_count_without_x ::= "a" "spell" "that's" value "or" "more" "colors" "without" "{" "X" "}" "in" "its" "mana" "cost"
 
 /* @prefer always */
@@ -171,12 +171,6 @@ mana_use_turn_face_up ::= "turn" "a" filter_phrase "face" "up"
 /* @sem ManaPurpose::CostContaining(Term{family:ManaSymbol, form:ManaCostC}) */
 mana_purpose_colorless_cost ::= "a" "cost" "that" "contains" "{" "C" "}"
 
-/* @sem ObjectFilter::@and(ObjectFilter::CardType(Creature), ObjectFilter::Chosen(CreatureType)) */
-mana_spell_chosen_type ::= "a" "spell" "of" "the" "chosen" "type"
-
-/* @sem ManaUse::ActivateAbility{sources:@and(ObjectFilter::CardType(Creature), ObjectFilter::Chosen(CreatureType)), permanents_only:false} */
-mana_use_chosen_source ::= "activate" "an" "ability" "of" "a" "source" "of" "the" "chosen" "type"
-
 /* @sem ManaUse::All([CastSpell($mana_cast_filter), SpentGives{spells:Any, effects:[Term{family:SpellEffect, form:CantBeCountered}]}]) */
 mana_spend_only_countered ::= "spend" "this" "mana" "only" "to" "cast" mana_cast_filter "," "and" "that" "spell" "can't" "be" "countered"
 
@@ -194,8 +188,8 @@ mana_use_cast_activate_pay_colorless ::= mana_use_cast "," mana_use_activate_per
 /* @sem ManaUse::Purpose($mana_purpose_colorless_cost) */
 mana_use_pay_colorless_cost ::= "pay" mana_purpose_colorless_cost
 
-/* @sem ManaUse::Either([CastSpell($mana_spell_chosen_type), $mana_use_chosen_source]) */
-mana_use_cast_chosen_or_activate ::= "cast" mana_spell_chosen_type "or" mana_use_chosen_source
+/* @sem ManaUse::Either([CastSpell($modifier_chosen_type), ActivateAbility{sources:$modifier_chosen_type_2, permanents_only:false}]) */
+mana_use_cast_chosen_or_activate ::= "cast" "a" "spell" modifier_chosen_type "or" "activate" "an" "ability" "of" "a" "source" modifier_chosen_type
 
 /* A defined X keeps its complete value as the ward payment's operand. */
 /* @sem Cost::Cost{parts:[ManaWithX{mana:[X], x:$value}]} */

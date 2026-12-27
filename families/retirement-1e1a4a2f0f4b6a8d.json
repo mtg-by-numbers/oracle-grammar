@@ -67,22 +67,45 @@
                                   "args": {
                                     "result": 0,
                                     "operation": {
-                                      "kind": "Discard",
+                                      "kind": "ChooseObjects",
                                       "args": {
-                                        "players": {
-                                          "kind": "One",
+                                        "player": {
+                                          "kind": "Target",
                                           "args": {
-                                            "kind": "Target",
-                                            "args": {
-                                              "slot": 0,
-                                              "index": 0
+                                            "slot": 0,
+                                            "index": 0
+                                          }
+                                        },
+                                        "objects": {
+                                          "kind": "Zone",
+                                          "args": {
+                                            "scope": {
+                                              "Players": {
+                                                "zone": "Hand",
+                                                "players": {
+                                                  "kind": "One",
+                                                  "args": {
+                                                    "kind": "Target",
+                                                    "args": {
+                                                      "slot": 0,
+                                                      "index": 0
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "kind": "Card",
+                                            "filter": {
+                                              "kind": "Any"
                                             }
                                           }
                                         },
-                                        "amount": {
-                                          "kind": "AnnouncedX"
+                                        "count": {
+                                          "UpTo": {
+                                            "kind": "AnnouncedX"
+                                          }
                                         },
-                                        "random": false
+                                        "constraints": []
                                       }
                                     }
                                   }
@@ -92,33 +115,48 @@
                                   "args": {
                                     "result": 1,
                                     "operation": {
-                                      "kind": "Draw",
+                                      "kind": "DiscardObjects",
                                       "args": {
-                                        "players": {
-                                          "kind": "One",
-                                          "args": {
-                                            "kind": "Target",
-                                            "args": {
-                                              "slot": 0,
-                                              "index": 0
-                                            }
-                                          }
-                                        },
-                                        "amount": {
-                                          "kind": "CountObjects",
-                                          "args": {
-                                            "kind": "Transition",
-                                            "args": {
-                                              "result": 0,
-                                              "phase": "Before"
-                                            }
-                                          }
+                                        "objects": {
+                                          "kind": "Selected",
+                                          "args": 0
                                         }
                                       }
                                     }
                                   }
                                 }
                               ]
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 2,
+                            "operation": {
+                              "kind": "Draw",
+                              "args": {
+                                "players": {
+                                  "kind": "One",
+                                  "args": {
+                                    "kind": "Target",
+                                    "args": {
+                                      "slot": 0,
+                                      "index": 0
+                                    }
+                                  }
+                                },
+                                "amount": {
+                                  "kind": "CountObjects",
+                                  "args": {
+                                    "kind": "Transition",
+                                    "args": {
+                                      "result": 1,
+                                      "phase": "Before"
+                                    }
+                                  }
+                                }
+                              }
                             }
                           }
                         }
@@ -442,23 +480,46 @@
                                   "args": {
                                     "result": 0,
                                     "operation": {
-                                      "kind": "Discard",
+                                      "kind": "ChooseObjects",
                                       "args": {
-                                        "players": {
-                                          "kind": "One",
+                                        "player": {
+                                          "kind": "Target",
                                           "args": {
-                                            "kind": "Target",
-                                            "args": {
-                                              "slot": 0,
-                                              "index": 0
+                                            "slot": 0,
+                                            "index": 0
+                                          }
+                                        },
+                                        "objects": {
+                                          "kind": "Zone",
+                                          "args": {
+                                            "scope": {
+                                              "Players": {
+                                                "zone": "Hand",
+                                                "players": {
+                                                  "kind": "One",
+                                                  "args": {
+                                                    "kind": "Target",
+                                                    "args": {
+                                                      "slot": 0,
+                                                      "index": 0
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "kind": "Card",
+                                            "filter": {
+                                              "kind": "Any"
                                             }
                                           }
                                         },
-                                        "amount": {
-                                          "kind": "Constant",
-                                          "args": 3
+                                        "count": {
+                                          "UpTo": {
+                                            "kind": "Constant",
+                                            "args": 3
+                                          }
                                         },
-                                        "random": false
+                                        "constraints": []
                                       }
                                     }
                                   }
@@ -468,33 +529,48 @@
                                   "args": {
                                     "result": 1,
                                     "operation": {
-                                      "kind": "Draw",
+                                      "kind": "DiscardObjects",
                                       "args": {
-                                        "players": {
-                                          "kind": "One",
-                                          "args": {
-                                            "kind": "Target",
-                                            "args": {
-                                              "slot": 0,
-                                              "index": 0
-                                            }
-                                          }
-                                        },
-                                        "amount": {
-                                          "kind": "CountObjects",
-                                          "args": {
-                                            "kind": "Transition",
-                                            "args": {
-                                              "result": 0,
-                                              "phase": "Before"
-                                            }
-                                          }
+                                        "objects": {
+                                          "kind": "Selected",
+                                          "args": 0
                                         }
                                       }
                                     }
                                   }
                                 }
                               ]
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 2,
+                            "operation": {
+                              "kind": "Draw",
+                              "args": {
+                                "players": {
+                                  "kind": "One",
+                                  "args": {
+                                    "kind": "Target",
+                                    "args": {
+                                      "slot": 0,
+                                      "index": 0
+                                    }
+                                  }
+                                },
+                                "amount": {
+                                  "kind": "CountObjects",
+                                  "args": {
+                                    "kind": "Transition",
+                                    "args": {
+                                      "result": 1,
+                                      "phase": "Before"
+                                    }
+                                  }
+                                }
+                              }
                             }
                           }
                         }
@@ -818,22 +894,45 @@
                                   "args": {
                                     "result": 0,
                                     "operation": {
-                                      "kind": "Discard",
+                                      "kind": "ChooseObjects",
                                       "args": {
-                                        "players": {
-                                          "kind": "One",
+                                        "player": {
+                                          "kind": "Target",
                                           "args": {
-                                            "kind": "Target",
-                                            "args": {
-                                              "slot": 0,
-                                              "index": 0
+                                            "slot": 0,
+                                            "index": 0
+                                          }
+                                        },
+                                        "objects": {
+                                          "kind": "Zone",
+                                          "args": {
+                                            "scope": {
+                                              "Players": {
+                                                "zone": "Hand",
+                                                "players": {
+                                                  "kind": "One",
+                                                  "args": {
+                                                    "kind": "Target",
+                                                    "args": {
+                                                      "slot": 0,
+                                                      "index": 0
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "kind": "Card",
+                                            "filter": {
+                                              "kind": "Any"
                                             }
                                           }
                                         },
-                                        "amount": {
-                                          "kind": "AnnouncedX"
+                                        "count": {
+                                          "UpTo": {
+                                            "kind": "AnnouncedX"
+                                          }
                                         },
-                                        "random": false
+                                        "constraints": []
                                       }
                                     }
                                   }
@@ -843,33 +942,48 @@
                                   "args": {
                                     "result": 1,
                                     "operation": {
-                                      "kind": "Draw",
+                                      "kind": "DiscardObjects",
                                       "args": {
-                                        "players": {
-                                          "kind": "One",
-                                          "args": {
-                                            "kind": "Target",
-                                            "args": {
-                                              "slot": 0,
-                                              "index": 0
-                                            }
-                                          }
-                                        },
-                                        "amount": {
-                                          "kind": "CountObjects",
-                                          "args": {
-                                            "kind": "Transition",
-                                            "args": {
-                                              "result": 0,
-                                              "phase": "Before"
-                                            }
-                                          }
+                                        "objects": {
+                                          "kind": "Selected",
+                                          "args": 0
                                         }
                                       }
                                     }
                                   }
                                 }
                               ]
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 2,
+                            "operation": {
+                              "kind": "Draw",
+                              "args": {
+                                "players": {
+                                  "kind": "One",
+                                  "args": {
+                                    "kind": "Target",
+                                    "args": {
+                                      "slot": 0,
+                                      "index": 0
+                                    }
+                                  }
+                                },
+                                "amount": {
+                                  "kind": "CountObjects",
+                                  "args": {
+                                    "kind": "Transition",
+                                    "args": {
+                                      "result": 1,
+                                      "phase": "Before"
+                                    }
+                                  }
+                                }
+                              }
                             }
                           }
                         }
@@ -1331,22 +1445,45 @@
                                   "args": {
                                     "result": 0,
                                     "operation": {
-                                      "kind": "Discard",
+                                      "kind": "ChooseObjects",
                                       "args": {
-                                        "players": {
-                                          "kind": "One",
+                                        "player": {
+                                          "kind": "Target",
                                           "args": {
-                                            "kind": "Target",
-                                            "args": {
-                                              "slot": 0,
-                                              "index": 0
+                                            "slot": 0,
+                                            "index": 0
+                                          }
+                                        },
+                                        "objects": {
+                                          "kind": "Zone",
+                                          "args": {
+                                            "scope": {
+                                              "Players": {
+                                                "zone": "Hand",
+                                                "players": {
+                                                  "kind": "One",
+                                                  "args": {
+                                                    "kind": "Target",
+                                                    "args": {
+                                                      "slot": 0,
+                                                      "index": 0
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "kind": "Card",
+                                            "filter": {
+                                              "kind": "Any"
                                             }
                                           }
                                         },
-                                        "amount": {
-                                          "kind": "AnnouncedX"
+                                        "count": {
+                                          "UpTo": {
+                                            "kind": "AnnouncedX"
+                                          }
                                         },
-                                        "random": false
+                                        "constraints": []
                                       }
                                     }
                                   }
@@ -1356,33 +1493,48 @@
                                   "args": {
                                     "result": 1,
                                     "operation": {
-                                      "kind": "Draw",
+                                      "kind": "DiscardObjects",
                                       "args": {
-                                        "players": {
-                                          "kind": "One",
-                                          "args": {
-                                            "kind": "Target",
-                                            "args": {
-                                              "slot": 0,
-                                              "index": 0
-                                            }
-                                          }
-                                        },
-                                        "amount": {
-                                          "kind": "CountObjects",
-                                          "args": {
-                                            "kind": "Transition",
-                                            "args": {
-                                              "result": 0,
-                                              "phase": "Before"
-                                            }
-                                          }
+                                        "objects": {
+                                          "kind": "Selected",
+                                          "args": 0
                                         }
                                       }
                                     }
                                   }
                                 }
                               ]
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 2,
+                            "operation": {
+                              "kind": "Draw",
+                              "args": {
+                                "players": {
+                                  "kind": "One",
+                                  "args": {
+                                    "kind": "Target",
+                                    "args": {
+                                      "slot": 0,
+                                      "index": 0
+                                    }
+                                  }
+                                },
+                                "amount": {
+                                  "kind": "CountObjects",
+                                  "args": {
+                                    "kind": "Transition",
+                                    "args": {
+                                      "result": 1,
+                                      "phase": "Before"
+                                    }
+                                  }
+                                }
+                              }
                             }
                           }
                         }
@@ -1725,22 +1877,45 @@
                                   "args": {
                                     "result": 0,
                                     "operation": {
-                                      "kind": "Discard",
+                                      "kind": "ChooseObjects",
                                       "args": {
-                                        "players": {
-                                          "kind": "One",
+                                        "player": {
+                                          "kind": "Target",
                                           "args": {
-                                            "kind": "Target",
-                                            "args": {
-                                              "slot": 0,
-                                              "index": 0
+                                            "slot": 0,
+                                            "index": 0
+                                          }
+                                        },
+                                        "objects": {
+                                          "kind": "Zone",
+                                          "args": {
+                                            "scope": {
+                                              "Players": {
+                                                "zone": "Hand",
+                                                "players": {
+                                                  "kind": "One",
+                                                  "args": {
+                                                    "kind": "Target",
+                                                    "args": {
+                                                      "slot": 0,
+                                                      "index": 0
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "kind": "Card",
+                                            "filter": {
+                                              "kind": "Any"
                                             }
                                           }
                                         },
-                                        "amount": {
-                                          "kind": "AnnouncedX"
+                                        "count": {
+                                          "UpTo": {
+                                            "kind": "AnnouncedX"
+                                          }
                                         },
-                                        "random": false
+                                        "constraints": []
                                       }
                                     }
                                   }
@@ -1750,33 +1925,48 @@
                                   "args": {
                                     "result": 1,
                                     "operation": {
-                                      "kind": "Draw",
+                                      "kind": "DiscardObjects",
                                       "args": {
-                                        "players": {
-                                          "kind": "One",
-                                          "args": {
-                                            "kind": "Target",
-                                            "args": {
-                                              "slot": 0,
-                                              "index": 0
-                                            }
-                                          }
-                                        },
-                                        "amount": {
-                                          "kind": "CountObjects",
-                                          "args": {
-                                            "kind": "Transition",
-                                            "args": {
-                                              "result": 0,
-                                              "phase": "Before"
-                                            }
-                                          }
+                                        "objects": {
+                                          "kind": "Selected",
+                                          "args": 0
                                         }
                                       }
                                     }
                                   }
                                 }
                               ]
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 2,
+                            "operation": {
+                              "kind": "Draw",
+                              "args": {
+                                "players": {
+                                  "kind": "One",
+                                  "args": {
+                                    "kind": "Target",
+                                    "args": {
+                                      "slot": 0,
+                                      "index": 0
+                                    }
+                                  }
+                                },
+                                "amount": {
+                                  "kind": "CountObjects",
+                                  "args": {
+                                    "kind": "Transition",
+                                    "args": {
+                                      "result": 1,
+                                      "phase": "Before"
+                                    }
+                                  }
+                                }
+                              }
                             }
                           }
                         }

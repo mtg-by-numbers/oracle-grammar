@@ -1019,6 +1019,7 @@ mod tree_codec;
 mod vizier_surface;
 
 mod payment_batches;
+mod reported_operand_scope;
 mod reported_player_conditions;
 mod reported_reader_corrections;
 mod reported_resolution_conditions;

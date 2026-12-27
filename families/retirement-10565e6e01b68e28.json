@@ -30,7 +30,7 @@
                   "kind": "Source"
                 },
                 "filter": {
-                  "kind": "AnyOf",
+                  "kind": "AllOf",
                   "args": [
                     {
                       "kind": "Condition",
@@ -72,25 +72,28 @@
                       }
                     },
                     {
-                      "kind": "AllOf",
-                      "args": [
-                        {
-                          "kind": "ControlledBy",
-                          "args": {
-                            "kind": "One",
+                      "kind": "Not",
+                      "args": {
+                        "kind": "AllOf",
+                        "args": [
+                          {
+                            "kind": "ControlledBy",
                             "args": {
-                              "kind": "AbilityController"
+                              "kind": "One",
+                              "args": {
+                                "kind": "AbilityController"
+                              }
+                            }
+                          },
+                          {
+                            "kind": "Not",
+                            "args": {
+                              "kind": "State",
+                              "args": "ControlledSinceTurnBegan"
                             }
                           }
-                        },
-                        {
-                          "kind": "Not",
-                          "args": {
-                            "kind": "State",
-                            "args": "ControlledSinceTurnBegan"
-                          }
-                        }
-                      ]
+                        ]
+                      }
                     }
                   ]
                 }
@@ -167,7 +170,7 @@
                   "kind": "Source"
                 },
                 "filter": {
-                  "kind": "AnyOf",
+                  "kind": "AllOf",
                   "args": [
                     {
                       "kind": "Condition",
@@ -209,25 +212,28 @@
                       }
                     },
                     {
-                      "kind": "AllOf",
-                      "args": [
-                        {
-                          "kind": "ControlledBy",
-                          "args": {
-                            "kind": "One",
+                      "kind": "Not",
+                      "args": {
+                        "kind": "AllOf",
+                        "args": [
+                          {
+                            "kind": "ControlledBy",
                             "args": {
-                              "kind": "AbilityController"
+                              "kind": "One",
+                              "args": {
+                                "kind": "AbilityController"
+                              }
+                            }
+                          },
+                          {
+                            "kind": "Not",
+                            "args": {
+                              "kind": "State",
+                              "args": "ControlledSinceTurnBegan"
                             }
                           }
-                        },
-                        {
-                          "kind": "Not",
-                          "args": {
-                            "kind": "State",
-                            "args": "ControlledSinceTurnBegan"
-                          }
-                        }
-                      ]
+                        ]
+                      }
                     }
                   ]
                 }
@@ -304,7 +310,7 @@
                   "kind": "Source"
                 },
                 "filter": {
-                  "kind": "AnyOf",
+                  "kind": "AllOf",
                   "args": [
                     {
                       "kind": "Condition",
@@ -346,25 +352,28 @@
                       }
                     },
                     {
-                      "kind": "AllOf",
-                      "args": [
-                        {
-                          "kind": "ControlledBy",
-                          "args": {
-                            "kind": "One",
+                      "kind": "Not",
+                      "args": {
+                        "kind": "AllOf",
+                        "args": [
+                          {
+                            "kind": "ControlledBy",
                             "args": {
-                              "kind": "AbilityController"
+                              "kind": "One",
+                              "args": {
+                                "kind": "AbilityController"
+                              }
+                            }
+                          },
+                          {
+                            "kind": "Not",
+                            "args": {
+                              "kind": "State",
+                              "args": "ControlledSinceTurnBegan"
                             }
                           }
-                        },
-                        {
-                          "kind": "Not",
-                          "args": {
-                            "kind": "State",
-                            "args": "ControlledSinceTurnBegan"
-                          }
-                        }
-                      ]
+                        ]
+                      }
                     }
                   ]
                 }
@@ -469,7 +478,7 @@
                   "kind": "Source"
                 },
                 "filter": {
-                  "kind": "AnyOf",
+                  "kind": "AllOf",
                   "args": [
                     {
                       "kind": "Condition",
@@ -511,25 +520,28 @@
                       }
                     },
                     {
-                      "kind": "AllOf",
-                      "args": [
-                        {
-                          "kind": "ControlledBy",
-                          "args": {
-                            "kind": "One",
+                      "kind": "Not",
+                      "args": {
+                        "kind": "AllOf",
+                        "args": [
+                          {
+                            "kind": "ControlledBy",
                             "args": {
-                              "kind": "AbilityController"
+                              "kind": "One",
+                              "args": {
+                                "kind": "AbilityController"
+                              }
+                            }
+                          },
+                          {
+                            "kind": "Not",
+                            "args": {
+                              "kind": "State",
+                              "args": "ControlledSinceTurnBegan"
                             }
                           }
-                        },
-                        {
-                          "kind": "Not",
-                          "args": {
-                            "kind": "State",
-                            "args": "ControlledSinceTurnBegan"
-                          }
-                        }
-                      ]
+                        ]
+                      }
                     }
                   ]
                 }
@@ -628,7 +640,7 @@
                   "kind": "Source"
                 },
                 "filter": {
-                  "kind": "AnyOf",
+                  "kind": "AllOf",
                   "args": [
                     {
                       "kind": "Condition",
@@ -670,25 +682,28 @@
                       }
                     },
                     {
-                      "kind": "AllOf",
-                      "args": [
-                        {
-                          "kind": "ControlledBy",
-                          "args": {
-                            "kind": "One",
+                      "kind": "Not",
+                      "args": {
+                        "kind": "AllOf",
+                        "args": [
+                          {
+                            "kind": "ControlledBy",
                             "args": {
-                              "kind": "AbilityController"
+                              "kind": "One",
+                              "args": {
+                                "kind": "AbilityController"
+                              }
+                            }
+                          },
+                          {
+                            "kind": "Not",
+                            "args": {
+                              "kind": "State",
+                              "args": "ControlledSinceTurnBegan"
                             }
                           }
-                        },
-                        {
-                          "kind": "Not",
-                          "args": {
-                            "kind": "State",
-                            "args": "ControlledSinceTurnBegan"
-                          }
-                        }
-                      ]
+                        ]
+                      }
                     }
                   ]
                 }
