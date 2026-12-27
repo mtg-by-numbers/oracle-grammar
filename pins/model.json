@@ -4,11 +4,11 @@
   "schema_version": 246,
   "packages": {
     "oracle-ir": {
-      "version": "0.22.0",
+      "version": "0.23.0",
       "path": "crates/oracle-ir"
     },
     "oracle-ir-contract": {
-      "version": "0.25.0",
+      "version": "0.26.0",
       "path": "crates/oracle-ir-contract"
     }
   },
