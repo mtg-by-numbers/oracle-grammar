@@ -1,6 +1,6 @@
 [
   {
-    "schema_version": 245,
+    "schema_version": 246,
     "name": "A Golden Opportunity",
     "characteristics": {
       "supertypes": [],
@@ -418,7 +418,7 @@
     ]
   },
   {
-    "schema_version": 245,
+    "schema_version": 246,
     "name": "Alabaster Host Intercessor",
     "characteristics": {
       "supertypes": [],
@@ -743,7 +743,7 @@
     ]
   },
   {
-    "schema_version": 245,
+    "schema_version": 246,
     "name": "Guile",
     "characteristics": {
       "supertypes": [],
@@ -1039,7 +1039,7 @@
     ]
   },
   {
-    "schema_version": 245,
+    "schema_version": 246,
     "name": "Imodane, the Pyrohammer",
     "characteristics": {
       "supertypes": [

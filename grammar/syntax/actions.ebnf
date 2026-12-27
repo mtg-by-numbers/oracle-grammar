@@ -19727,9 +19727,9 @@ return_linked_choice_pool ::= exile_linked_population | owned_linked_exile_selec
 /* @sem Change::SetController(AbilityController) */
 regeneration_conditional_change ::= "you" "gain" "control" "of" "that"
 
-/* The completion receipt belongs to this regeneration action. */
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[PlayerAction{player:AbilityController, body:Program{instructions:[Effect{result:@next, operation:CreateRegenerationShields{objects:One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:@agree($noun, $noun_2)}), index:0})}}]}}]}, optional:false}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One($it_ref)), changes:[$regeneration_conditional_change], duration:Indefinite, evaluation:Snapshot}}]}, otherwise:Program{}}]} */
-program_regeneration_conditional ::= "regenerate" "target" noun "." regeneration_conditional_change noun "if" it_ref "regenerates" "this" "way"
+/* The shield and its callback refer to the same announced target. */
+/* @sem Program::Program{instructions:[Effect{result:@next, operation:WithReflexive{action:CreateRegenerationShields{objects:One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:@agree($noun, $noun_2)}), index:0})}, when:Regenerates, body:Program(_{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One(Target{slot:@last_slot, index:0})), changes:[$regeneration_conditional_change], duration:Indefinite, evaluation:Snapshot}}]})}}]} */
+program_regeneration_conditional ::= "regenerate" "target" noun "." regeneration_conditional_change noun "if" "it" "regenerates" "this" "way"
 
 /* Select a qualifying card owned by the previously identified player from exile. */
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Shared(Exile), kind:Card, filter:@and($card_ability_qualifier, ObjectFilter::OwnedBy(One($that_player_word)))}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersGraveyard(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */

@@ -202,7 +202,7 @@
                   }
                 },
                 "intervening_if": {
-                  "kind": "GraveyardPosition",
+                  "kind": "GraveyardDirectlyAbove",
                   "args": {
                     "card": {
                       "kind": "Source"
@@ -213,11 +213,6 @@
                     "above": {
                       "kind": "CardType",
                       "args": "Creature"
-                    },
-                    "comparison": "GreaterOrEqual",
-                    "amount": {
-                      "kind": "Constant",
-                      "args": 1
                     }
                   }
                 },
@@ -900,7 +895,9 @@
                           "kind": "Constant",
                           "args": 1
                         },
-                        "preventable": true
+                        "preventable": true,
+                        "additional": [],
+                        "rider": null
                       }
                     }
                   }
@@ -931,7 +928,7 @@
                   }
                 },
                 "intervening_if": {
-                  "kind": "GraveyardPosition",
+                  "kind": "GraveyardDirectlyAbove",
                   "args": {
                     "card": {
                       "kind": "Source"
@@ -942,11 +939,6 @@
                     "above": {
                       "kind": "CardType",
                       "args": "Creature"
-                    },
-                    "comparison": "GreaterOrEqual",
-                    "amount": {
-                      "kind": "Constant",
-                      "args": 1
                     }
                   }
                 },

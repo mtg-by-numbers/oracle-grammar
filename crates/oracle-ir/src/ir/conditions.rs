@@ -105,13 +105,20 @@ pub enum Condition {
         objects: ObjectSet,
         tied: bool,
     },
-    /// In this graveyard, with this many cards above it.
+    /// In this graveyard, with this many matching cards anywhere above it.
     GraveyardPosition {
         card: ObjectRef,
         player: PlayerRef,
         above: ObjectFilter,
         comparison: Comparison,
         amount: Expr,
+    },
+    /// In this graveyard, with an immediate predecessor matching `above`.
+    /// An absent or nonmatching predecessor fails even if another card matches.
+    GraveyardDirectlyAbove {
+        card: ObjectRef,
+        player: PlayerRef,
+        above: ObjectFilter,
     },
     /// What a player showed as this spell was cast.
     AsCast {

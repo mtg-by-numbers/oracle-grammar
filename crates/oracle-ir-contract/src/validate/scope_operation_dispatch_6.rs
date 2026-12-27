@@ -397,6 +397,17 @@ impl<'a> Scope<'a> {
                 self.expr(discard)
             }
             Operation::RedistributeLife(players) => self.players(players),
+            Operation::WithReflexive {
+                action,
+                when: ReflexiveWhen::Regenerates,
+                body,
+            } => {
+                if !matches!(action.as_ref(), Operation::CreateRegenerationShields { .. }) {
+                    return Err("regeneration requires a shield from this action".into());
+                }
+                self.operation(action)?;
+                self.operand(body)
+            }
             Operation::WithReflexive { action, .. } => self.operation(action),
             _ => unreachable!("validated dispatch"),
         }

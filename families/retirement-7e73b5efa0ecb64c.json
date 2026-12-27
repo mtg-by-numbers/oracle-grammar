@@ -48,101 +48,68 @@
                   "args": {
                     "result": 0,
                     "operation": {
-                      "kind": "PayCost",
+                      "kind": "WithReflexive",
                       "args": {
-                        "player": {
-                          "kind": "AbilityController"
-                        },
-                        "cost": {
-                          "parts": [
-                            {
-                              "PlayerAction": {
-                                "player": {
-                                  "kind": "AbilityController"
-                                },
-                                "body": {
-                                  "instructions": [
-                                    {
-                                      "kind": "Effect",
-                                      "args": {
-                                        "result": 1048576,
-                                        "operation": {
-                                          "kind": "CreateRegenerationShields",
-                                          "args": {
-                                            "objects": {
-                                              "kind": "One",
-                                              "args": {
-                                                "kind": "Target",
-                                                "args": {
-                                                  "slot": 0,
-                                                  "index": 0
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  ]
+                        "action": {
+                          "kind": "CreateRegenerationShields",
+                          "args": {
+                            "objects": {
+                              "kind": "One",
+                              "args": {
+                                "kind": "Target",
+                                "args": {
+                                  "slot": 0,
+                                  "index": 0
                                 }
                               }
                             }
-                          ]
+                          }
                         },
-                        "optional": false
-                      }
-                    }
-                  }
-                },
-                {
-                  "kind": "If",
-                  "args": {
-                    "condition": {
-                      "kind": "PaymentChosen",
-                      "args": 0
-                    },
-                    "then": {
-                      "instructions": [
-                        {
-                          "kind": "Effect",
+                        "when": "Regenerates",
+                        "body": {
+                          "kind": "Program",
                           "args": {
-                            "result": 1,
-                            "operation": {
-                              "kind": "CreateContinuousEffect",
-                              "args": {
-                                "source": {
-                                  "kind": "Source"
-                                },
-                                "affected": {
-                                  "Objects": {
-                                    "kind": "One",
+                            "instructions": [
+                              {
+                                "kind": "Effect",
+                                "args": {
+                                  "result": 1,
+                                  "operation": {
+                                    "kind": "CreateContinuousEffect",
                                     "args": {
-                                      "kind": "Target",
-                                      "args": {
-                                        "slot": 0,
-                                        "index": 0
-                                      }
+                                      "source": {
+                                        "kind": "Source"
+                                      },
+                                      "affected": {
+                                        "Objects": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "Target",
+                                            "args": {
+                                              "slot": 0,
+                                              "index": 0
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "changes": [
+                                        {
+                                          "kind": "SetController",
+                                          "args": {
+                                            "kind": "AbilityController"
+                                          }
+                                        }
+                                      ],
+                                      "duration": "Indefinite",
+                                      "evaluation": "Snapshot"
                                     }
                                   }
-                                },
-                                "changes": [
-                                  {
-                                    "kind": "SetController",
-                                    "args": {
-                                      "kind": "AbilityController"
-                                    }
-                                  }
-                                ],
-                                "duration": "Indefinite",
-                                "evaluation": "Snapshot"
+                                }
                               }
-                            }
+                            ]
                           }
                         }
-                      ]
-                    },
-                    "otherwise": {
-                      "instructions": []
+                      }
                     }
                   }
                 }
@@ -201,101 +168,68 @@
                   "args": {
                     "result": 0,
                     "operation": {
-                      "kind": "PayCost",
+                      "kind": "WithReflexive",
                       "args": {
-                        "player": {
-                          "kind": "AbilityController"
-                        },
-                        "cost": {
-                          "parts": [
-                            {
-                              "PlayerAction": {
-                                "player": {
-                                  "kind": "AbilityController"
-                                },
-                                "body": {
-                                  "instructions": [
-                                    {
-                                      "kind": "Effect",
-                                      "args": {
-                                        "result": 1048576,
-                                        "operation": {
-                                          "kind": "CreateRegenerationShields",
-                                          "args": {
-                                            "objects": {
-                                              "kind": "One",
-                                              "args": {
-                                                "kind": "Target",
-                                                "args": {
-                                                  "slot": 0,
-                                                  "index": 0
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  ]
+                        "action": {
+                          "kind": "CreateRegenerationShields",
+                          "args": {
+                            "objects": {
+                              "kind": "One",
+                              "args": {
+                                "kind": "Target",
+                                "args": {
+                                  "slot": 0,
+                                  "index": 0
                                 }
                               }
                             }
-                          ]
+                          }
                         },
-                        "optional": false
-                      }
-                    }
-                  }
-                },
-                {
-                  "kind": "If",
-                  "args": {
-                    "condition": {
-                      "kind": "PaymentChosen",
-                      "args": 0
-                    },
-                    "then": {
-                      "instructions": [
-                        {
-                          "kind": "Effect",
+                        "when": "Regenerates",
+                        "body": {
+                          "kind": "Program",
                           "args": {
-                            "result": 1,
-                            "operation": {
-                              "kind": "CreateContinuousEffect",
-                              "args": {
-                                "source": {
-                                  "kind": "Source"
-                                },
-                                "affected": {
-                                  "Objects": {
-                                    "kind": "One",
+                            "instructions": [
+                              {
+                                "kind": "Effect",
+                                "args": {
+                                  "result": 1,
+                                  "operation": {
+                                    "kind": "CreateContinuousEffect",
                                     "args": {
-                                      "kind": "Target",
-                                      "args": {
-                                        "slot": 0,
-                                        "index": 0
-                                      }
+                                      "source": {
+                                        "kind": "Source"
+                                      },
+                                      "affected": {
+                                        "Objects": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "Target",
+                                            "args": {
+                                              "slot": 0,
+                                              "index": 0
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "changes": [
+                                        {
+                                          "kind": "SetController",
+                                          "args": {
+                                            "kind": "AbilityController"
+                                          }
+                                        }
+                                      ],
+                                      "duration": "Indefinite",
+                                      "evaluation": "Snapshot"
                                     }
                                   }
-                                },
-                                "changes": [
-                                  {
-                                    "kind": "SetController",
-                                    "args": {
-                                      "kind": "AbilityController"
-                                    }
-                                  }
-                                ],
-                                "duration": "Indefinite",
-                                "evaluation": "Snapshot"
+                                }
                               }
-                            }
+                            ]
                           }
                         }
-                      ]
-                    },
-                    "otherwise": {
-                      "instructions": []
+                      }
                     }
                   }
                 }
@@ -354,101 +288,68 @@
                   "args": {
                     "result": 0,
                     "operation": {
-                      "kind": "PayCost",
+                      "kind": "WithReflexive",
                       "args": {
-                        "player": {
-                          "kind": "AbilityController"
-                        },
-                        "cost": {
-                          "parts": [
-                            {
-                              "PlayerAction": {
-                                "player": {
-                                  "kind": "AbilityController"
-                                },
-                                "body": {
-                                  "instructions": [
-                                    {
-                                      "kind": "Effect",
-                                      "args": {
-                                        "result": 1048576,
-                                        "operation": {
-                                          "kind": "CreateRegenerationShields",
-                                          "args": {
-                                            "objects": {
-                                              "kind": "One",
-                                              "args": {
-                                                "kind": "Target",
-                                                "args": {
-                                                  "slot": 0,
-                                                  "index": 0
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  ]
+                        "action": {
+                          "kind": "CreateRegenerationShields",
+                          "args": {
+                            "objects": {
+                              "kind": "One",
+                              "args": {
+                                "kind": "Target",
+                                "args": {
+                                  "slot": 0,
+                                  "index": 0
                                 }
                               }
                             }
-                          ]
+                          }
                         },
-                        "optional": false
-                      }
-                    }
-                  }
-                },
-                {
-                  "kind": "If",
-                  "args": {
-                    "condition": {
-                      "kind": "PaymentChosen",
-                      "args": 0
-                    },
-                    "then": {
-                      "instructions": [
-                        {
-                          "kind": "Effect",
+                        "when": "Regenerates",
+                        "body": {
+                          "kind": "Program",
                           "args": {
-                            "result": 1,
-                            "operation": {
-                              "kind": "CreateContinuousEffect",
-                              "args": {
-                                "source": {
-                                  "kind": "Source"
-                                },
-                                "affected": {
-                                  "Objects": {
-                                    "kind": "One",
+                            "instructions": [
+                              {
+                                "kind": "Effect",
+                                "args": {
+                                  "result": 1,
+                                  "operation": {
+                                    "kind": "CreateContinuousEffect",
                                     "args": {
-                                      "kind": "Target",
-                                      "args": {
-                                        "slot": 0,
-                                        "index": 0
-                                      }
+                                      "source": {
+                                        "kind": "Source"
+                                      },
+                                      "affected": {
+                                        "Objects": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "Target",
+                                            "args": {
+                                              "slot": 0,
+                                              "index": 0
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "changes": [
+                                        {
+                                          "kind": "SetController",
+                                          "args": {
+                                            "kind": "AbilityController"
+                                          }
+                                        }
+                                      ],
+                                      "duration": "Indefinite",
+                                      "evaluation": "Snapshot"
                                     }
                                   }
-                                },
-                                "changes": [
-                                  {
-                                    "kind": "SetController",
-                                    "args": {
-                                      "kind": "AbilityController"
-                                    }
-                                  }
-                                ],
-                                "duration": "Indefinite",
-                                "evaluation": "Snapshot"
+                                }
                               }
-                            }
+                            ]
                           }
                         }
-                      ]
-                    },
-                    "otherwise": {
-                      "instructions": []
+                      }
                     }
                   }
                 }
@@ -542,101 +443,68 @@
                   "args": {
                     "result": 0,
                     "operation": {
-                      "kind": "PayCost",
+                      "kind": "WithReflexive",
                       "args": {
-                        "player": {
-                          "kind": "AbilityController"
-                        },
-                        "cost": {
-                          "parts": [
-                            {
-                              "PlayerAction": {
-                                "player": {
-                                  "kind": "AbilityController"
-                                },
-                                "body": {
-                                  "instructions": [
-                                    {
-                                      "kind": "Effect",
-                                      "args": {
-                                        "result": 1048576,
-                                        "operation": {
-                                          "kind": "CreateRegenerationShields",
-                                          "args": {
-                                            "objects": {
-                                              "kind": "One",
-                                              "args": {
-                                                "kind": "Target",
-                                                "args": {
-                                                  "slot": 0,
-                                                  "index": 0
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  ]
+                        "action": {
+                          "kind": "CreateRegenerationShields",
+                          "args": {
+                            "objects": {
+                              "kind": "One",
+                              "args": {
+                                "kind": "Target",
+                                "args": {
+                                  "slot": 0,
+                                  "index": 0
                                 }
                               }
                             }
-                          ]
+                          }
                         },
-                        "optional": false
-                      }
-                    }
-                  }
-                },
-                {
-                  "kind": "If",
-                  "args": {
-                    "condition": {
-                      "kind": "PaymentChosen",
-                      "args": 0
-                    },
-                    "then": {
-                      "instructions": [
-                        {
-                          "kind": "Effect",
+                        "when": "Regenerates",
+                        "body": {
+                          "kind": "Program",
                           "args": {
-                            "result": 1,
-                            "operation": {
-                              "kind": "CreateContinuousEffect",
-                              "args": {
-                                "source": {
-                                  "kind": "Source"
-                                },
-                                "affected": {
-                                  "Objects": {
-                                    "kind": "One",
+                            "instructions": [
+                              {
+                                "kind": "Effect",
+                                "args": {
+                                  "result": 1,
+                                  "operation": {
+                                    "kind": "CreateContinuousEffect",
                                     "args": {
-                                      "kind": "Target",
-                                      "args": {
-                                        "slot": 0,
-                                        "index": 0
-                                      }
+                                      "source": {
+                                        "kind": "Source"
+                                      },
+                                      "affected": {
+                                        "Objects": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "Target",
+                                            "args": {
+                                              "slot": 0,
+                                              "index": 0
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "changes": [
+                                        {
+                                          "kind": "SetController",
+                                          "args": {
+                                            "kind": "AbilityController"
+                                          }
+                                        }
+                                      ],
+                                      "duration": "Indefinite",
+                                      "evaluation": "Snapshot"
                                     }
                                   }
-                                },
-                                "changes": [
-                                  {
-                                    "kind": "SetController",
-                                    "args": {
-                                      "kind": "AbilityController"
-                                    }
-                                  }
-                                ],
-                                "duration": "Indefinite",
-                                "evaluation": "Snapshot"
+                                }
                               }
-                            }
+                            ]
                           }
                         }
-                      ]
-                    },
-                    "otherwise": {
-                      "instructions": []
+                      }
                     }
                   }
                 }
@@ -716,101 +584,68 @@
                   "args": {
                     "result": 0,
                     "operation": {
-                      "kind": "PayCost",
+                      "kind": "WithReflexive",
                       "args": {
-                        "player": {
-                          "kind": "AbilityController"
-                        },
-                        "cost": {
-                          "parts": [
-                            {
-                              "PlayerAction": {
-                                "player": {
-                                  "kind": "AbilityController"
-                                },
-                                "body": {
-                                  "instructions": [
-                                    {
-                                      "kind": "Effect",
-                                      "args": {
-                                        "result": 1048576,
-                                        "operation": {
-                                          "kind": "CreateRegenerationShields",
-                                          "args": {
-                                            "objects": {
-                                              "kind": "One",
-                                              "args": {
-                                                "kind": "Target",
-                                                "args": {
-                                                  "slot": 0,
-                                                  "index": 0
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  ]
+                        "action": {
+                          "kind": "CreateRegenerationShields",
+                          "args": {
+                            "objects": {
+                              "kind": "One",
+                              "args": {
+                                "kind": "Target",
+                                "args": {
+                                  "slot": 0,
+                                  "index": 0
                                 }
                               }
                             }
-                          ]
+                          }
                         },
-                        "optional": false
-                      }
-                    }
-                  }
-                },
-                {
-                  "kind": "If",
-                  "args": {
-                    "condition": {
-                      "kind": "PaymentChosen",
-                      "args": 0
-                    },
-                    "then": {
-                      "instructions": [
-                        {
-                          "kind": "Effect",
+                        "when": "Regenerates",
+                        "body": {
+                          "kind": "Program",
                           "args": {
-                            "result": 1,
-                            "operation": {
-                              "kind": "CreateContinuousEffect",
-                              "args": {
-                                "source": {
-                                  "kind": "Source"
-                                },
-                                "affected": {
-                                  "Objects": {
-                                    "kind": "One",
+                            "instructions": [
+                              {
+                                "kind": "Effect",
+                                "args": {
+                                  "result": 1,
+                                  "operation": {
+                                    "kind": "CreateContinuousEffect",
                                     "args": {
-                                      "kind": "Target",
-                                      "args": {
-                                        "slot": 0,
-                                        "index": 0
-                                      }
+                                      "source": {
+                                        "kind": "Source"
+                                      },
+                                      "affected": {
+                                        "Objects": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "Target",
+                                            "args": {
+                                              "slot": 0,
+                                              "index": 0
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "changes": [
+                                        {
+                                          "kind": "SetController",
+                                          "args": {
+                                            "kind": "AbilityController"
+                                          }
+                                        }
+                                      ],
+                                      "duration": "Indefinite",
+                                      "evaluation": "Snapshot"
                                     }
                                   }
-                                },
-                                "changes": [
-                                  {
-                                    "kind": "SetController",
-                                    "args": {
-                                      "kind": "AbilityController"
-                                    }
-                                  }
-                                ],
-                                "duration": "Indefinite",
-                                "evaluation": "Snapshot"
+                                }
                               }
-                            }
+                            ]
                           }
                         }
-                      ]
-                    },
-                    "otherwise": {
-                      "instructions": []
+                      }
                     }
                   }
                 }

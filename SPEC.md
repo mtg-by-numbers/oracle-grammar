@@ -140,6 +140,14 @@ The semantic contract is a typed, versioned model. Closed vocabularies use enums
 or validated semantic IDs. Numeric operands retain their domain and structure.
 Serialized inputs must pass schema and semantic validation before acceptance.
 
+`GraveyardDirectlyAbove` tests the single card immediately above the referenced
+card in the specified graveyard. A missing neighbor fails the test.
+`GraveyardPosition` counts matching cards anywhere above the referenced card.
+
+The `Regenerates` callback of `WithReflexive` belongs to the shield its action
+creates. The callback applies only when that shield replaces destruction.
+Creating the shield or letting it expire leaves the callback unperformed.
+
 In activation events and activation-cost rules, an ability source is checked
 before costs are paid. A bare permanent type supplies a battlefield check. An
 ability can qualify even if paying its cost moves its source.

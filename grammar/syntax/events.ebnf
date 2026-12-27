@@ -1364,8 +1364,8 @@ graveyard_local_turn ::= "at" turn_event
 /* @sem Condition::ObjectMatches{object:$self_ref, filter:InZone(Players{zone:Graveyard, players:One(AbilityController)})} */
 graveyard_local_present ::= self_ref "is" "in" "your" "graveyard"
 
-/* @sem Condition::GraveyardPosition{card:$self_ref, player:AbilityController, above:$filter_phrase, comparison:GreaterOrEqual, amount:$counter_amount} */
-graveyard_local_position ::= self_ref "is" "in" "your" "graveyard" "with" counter_amount filter_phrase "card" "directly" "above" "it"
+/* @sem Condition::GraveyardDirectlyAbove{card:$self_ref, player:AbilityController, above:$top_reveal_kind} */
+graveyard_local_position ::= self_ref "is" "in" "your" "graveyard" "with" top_reveal_kind "directly" "above" "it"
 
 graveyard_local_condition ::= graveyard_local_present | graveyard_local_position | graveyard_local_above_threshold | graveyard_local_only_card
 

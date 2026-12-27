@@ -1020,6 +1020,7 @@ mod vizier_surface;
 
 mod payment_batches;
 mod reported_reader_corrections;
+mod reported_resolution_conditions;
 mod reported_target_domains;
 mod reported_targets_and_searches;
 mod subset_shapes;

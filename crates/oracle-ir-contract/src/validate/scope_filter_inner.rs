@@ -385,6 +385,11 @@ impl<'a> Scope<'a> {
                 self.operand(color)?;
                 self.objects(objects)
             }
+            Condition::GraveyardDirectlyAbove {
+                card,
+                player,
+                above,
+            } => self.graveyard_position(card, player, above),
             Condition::GraveyardPosition {
                 card,
                 player,
@@ -392,9 +397,7 @@ impl<'a> Scope<'a> {
                 amount,
                 ..
             } => {
-                self.object(card)?;
-                self.player(player)?;
-                self.filter(above)?;
+                self.graveyard_position(card, player, above)?;
                 self.expr(amount)
             }
             Condition::PlayerDid {
@@ -506,10 +509,7 @@ impl<'a> Scope<'a> {
                 )),
             },
             Condition::AllOf(items) | Condition::AnyOf(items) => {
-                for item in items {
-                    self.condition(item)?;
-                }
-                Ok(())
+                items.iter().try_for_each(|item| self.condition(item))
             }
             Condition::Not(condition) => self.condition(condition),
             Condition::RingBearerChosen(filter) => {
@@ -523,6 +523,17 @@ impl<'a> Scope<'a> {
                 self.filter(filter)
             }
         }
+    }
+
+    fn graveyard_position(
+        &self,
+        card: &ObjectRef,
+        player: &PlayerRef,
+        above: &ObjectFilter,
+    ) -> Result {
+        self.object(card)?;
+        self.player(player)?;
+        self.filter(above)
     }
 
     fn payment_decision(&self, result: &ResultId) -> Result {
