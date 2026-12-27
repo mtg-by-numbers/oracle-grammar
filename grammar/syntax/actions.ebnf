@@ -12537,9 +12537,9 @@ shared_event_controller_unless_mana ::= operation "unless" "that" "creature's" "
 /* @sem Instruction::[Effect{result:@mark, operation:Discard{players:$players_singular, amount:$card_count, random:false}}, Effect{result:@next, operation:Draw{players:One(AbilityController), amount:CountDistinct{objects:Transition{result:@marked, phase:After}, property:$discarded_distinct_property}}}] */
 instructions_discard_distinct_draw ::= players_singular "discards" card_count "." "then" "you" "draw" "a" "card" "for" "each" discarded_distinct_property "among" "cards" "discarded" "this" "way"
 
-/* A one-card draw per opponent makes successful draws equal successful opponents.
+/* Each opponent who drew at least one card counts once, however many that opponent drew.
    Keep the producer in this sequence so the receipt cannot name another action. */
-/* @sem Instruction::[Effect{result:@next, operation:Draw{players:OpponentsOf(AbilityController), amount:Constant(1)}}, Effect{result:@next, operation:Draw{players:$draw_receipt_recipient, amount:Performed(@prior)}}] */
+/* @sem Instruction::[Effect{result:@next, operation:Draw{players:OpponentsOf(AbilityController), amount:Constant(1)}}, Effect{result:@next, operation:Draw{players:$draw_receipt_recipient, amount:CountPlayers(Intersection([OpponentsOf(AbilityController), Matching{binding:0, condition:Compare{left:CountObjects(MovedBy{result:@prior, phase:After, player:Bound(0)}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}}]))}}] */
 instructions_opponent_single_draw_receipt ::= "each" "opponent" "draws" "a" "card" "," "then" draw_receipt_recipient "a" "card" "for" "each" "opponent" "who" "drew" "a" "card" "this" "way"
 
 /* The card-count wording also supports arbitrary requested draw amounts. */

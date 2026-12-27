@@ -52,8 +52,53 @@
                           }
                         },
                         "amount": {
-                          "kind": "Performed",
-                          "args": 0
+                          "kind": "CountPlayers",
+                          "args": {
+                            "kind": "Intersection",
+                            "args": [
+                              {
+                                "kind": "OpponentsOf",
+                                "args": {
+                                  "kind": "AbilityController"
+                                }
+                              },
+                              {
+                                "kind": "Matching",
+                                "args": {
+                                  "binding": 0,
+                                  "condition": {
+                                    "kind": "Compare",
+                                    "args": {
+                                      "left": {
+                                        "kind": "CountObjects",
+                                        "args": {
+                                          "kind": "MovedBy",
+                                          "args": {
+                                            "result": 0,
+                                            "phase": "After",
+                                            "player": {
+                                              "kind": "Bound",
+                                              "args": 0
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "test": {
+                                        "kind": "Compare",
+                                        "args": {
+                                          "comparison": "Greater",
+                                          "value": {
+                                            "kind": "Constant",
+                                            "args": 0
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
                         }
                       }
                     }
@@ -119,8 +164,53 @@
                           }
                         },
                         "amount": {
-                          "kind": "Performed",
-                          "args": 0
+                          "kind": "CountPlayers",
+                          "args": {
+                            "kind": "Intersection",
+                            "args": [
+                              {
+                                "kind": "OpponentsOf",
+                                "args": {
+                                  "kind": "AbilityController"
+                                }
+                              },
+                              {
+                                "kind": "Matching",
+                                "args": {
+                                  "binding": 0,
+                                  "condition": {
+                                    "kind": "Compare",
+                                    "args": {
+                                      "left": {
+                                        "kind": "CountObjects",
+                                        "args": {
+                                          "kind": "MovedBy",
+                                          "args": {
+                                            "result": 0,
+                                            "phase": "After",
+                                            "player": {
+                                              "kind": "Bound",
+                                              "args": 0
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "test": {
+                                        "kind": "Compare",
+                                        "args": {
+                                          "comparison": "Greater",
+                                          "value": {
+                                            "kind": "Constant",
+                                            "args": 0
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
                         }
                       }
                     }
@@ -277,8 +367,53 @@
                           }
                         },
                         "amount": {
-                          "kind": "Performed",
-                          "args": 0
+                          "kind": "CountPlayers",
+                          "args": {
+                            "kind": "Intersection",
+                            "args": [
+                              {
+                                "kind": "OpponentsOf",
+                                "args": {
+                                  "kind": "AbilityController"
+                                }
+                              },
+                              {
+                                "kind": "Matching",
+                                "args": {
+                                  "binding": 0,
+                                  "condition": {
+                                    "kind": "Compare",
+                                    "args": {
+                                      "left": {
+                                        "kind": "CountObjects",
+                                        "args": {
+                                          "kind": "MovedBy",
+                                          "args": {
+                                            "result": 0,
+                                            "phase": "After",
+                                            "player": {
+                                              "kind": "Bound",
+                                              "args": 0
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "test": {
+                                        "kind": "Compare",
+                                        "args": {
+                                          "comparison": "Greater",
+                                          "value": {
+                                            "kind": "Constant",
+                                            "args": 0
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          }
                         }
                       }
                     }
