@@ -21898,8 +21898,10 @@ observed_choice_declined_discard ::= "if" "you" "do" "," that_player_word "disca
 /* @sem Ability::Spell{announcement:@announcement, body:_{instructions:[...$observed_opponent_negative_choice, ...$observed_choice_declined_discard]}} */
 spell_observed_negative_choice_discard ::= observed_opponent_negative_choice "." observed_choice_declined_discard "."
 
-/* The selection carries the same typed filter in its target and cast operands. */
-/* @sem Instruction::[Optional{decider:AbilityController, body:_{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:$free_target_spell_redirect_selection, count:Exactly(Constant(1)), terms:_{cost:Free, into_exile:true}}}]}}] */
+/* The selection carries the same typed filter in its target and cast operands. Only
+   an instant or sorcery spell is exiled, so the redirect is an effect of its own and
+   not a term of the cast. */
+/* @sem Instruction::[Optional{decider:AbilityController, body:_{instructions:[Effect{result:@mark, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:$free_target_spell_redirect_selection, count:Exactly(Constant(1)), terms:_{cost:Free}}}, Effect{result:@next, operation:CreateReplacement{event:ZoneChange{objects:AllOf([InSet(Transition{result:@marked, phase:After}), AnyOf([CardType(Instant), CardType(Sorcery)]), OwnedBy(One(AbilityController))]), from:Stack, to:Graveyard}, limit:UntilExpired, duration:Indefinite, body:Program{instructions:[Effect{result:@next, operation:ModifyEvent{change:SetDestination(Exile)}}]}}}]}}] */
 clause_free_target_spell_redirect ::= "you" "may" "cast" free_target_spell_redirect_selection "without" "paying" "its" "mana" "cost" "." "if" "an" "instant" "or" "sorcery" "spell" "cast" "this" "way" "would" "be" "put" "into" "your" "graveyard" "," "exile" "it" "instead"
 
 /* @sem ObjectSet::Matching{objects:One(Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Card, zones:[Graveyard]}), count:Exactly(Constant(1)), filter:@and($free_target_spell_kinds, ObjectFilter::InZone(Players{zone:Graveyard, players:One(AbilityController)}))}), index:0}), filter:$free_target_spell_kinds} */
