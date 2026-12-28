@@ -48,15 +48,6 @@
                             "kind": "AllOf",
                             "args": [
                               {
-                                "kind": "ControlledBy",
-                                "args": {
-                                  "kind": "OpponentsOf",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                }
-                              },
-                              {
                                 "kind": "TargetsAny",
                                 "args": {
                                   "kind": "Objects",
@@ -88,6 +79,15 @@
                                     }
                                   }
                                 }
+                              },
+                              {
+                                "kind": "ControlledBy",
+                                "args": {
+                                  "kind": "OpponentsOf",
+                                  "args": {
+                                    "kind": "AbilityController"
+                                  }
+                                }
                               }
                             ]
                           },
@@ -104,7 +104,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 0,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "Counter",
                               "args": {
@@ -132,7 +132,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967294,
                             "operation": {
                               "kind": "Draw",
                               "args": {
@@ -178,15 +178,6 @@
                             "kind": "AllOf",
                             "args": [
                               {
-                                "kind": "ControlledBy",
-                                "args": {
-                                  "kind": "OpponentsOf",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                }
-                              },
-                              {
                                 "kind": "TargetsAny",
                                 "args": {
                                   "kind": "Objects",
@@ -216,6 +207,15 @@
                                         ]
                                       }
                                     }
+                                  }
+                                }
+                              },
+                              {
+                                "kind": "ControlledBy",
+                                "args": {
+                                  "kind": "OpponentsOf",
+                                  "args": {
+                                    "kind": "AbilityController"
                                   }
                                 }
                               }
@@ -260,31 +260,82 @@
                           }
                         },
                         {
-                          "kind": "Effect",
+                          "kind": "If",
                           "args": {
-                            "result": 1,
-                            "operation": {
-                              "kind": "Destroy",
+                            "condition": {
+                              "kind": "Compare",
                               "args": {
-                                "objects": {
-                                  "kind": "One",
+                                "left": {
+                                  "kind": "CountObjects",
                                   "args": {
-                                    "kind": "Recorded",
+                                    "kind": "Matching",
                                     "args": {
-                                      "result": 0,
-                                      "by": null
+                                      "objects": {
+                                        "kind": "Recorded",
+                                        "args": 0
+                                      },
+                                      "filter": {
+                                        "kind": "AbilityOf",
+                                        "args": {
+                                          "kind": "InZone",
+                                          "args": {
+                                            "Shared": "Battlefield"
+                                          }
+                                        }
+                                      }
                                     }
                                   }
                                 },
-                                "regeneration": true
+                                "test": {
+                                  "kind": "Compare",
+                                  "args": {
+                                    "comparison": "GreaterOrEqual",
+                                    "value": {
+                                      "kind": "Constant",
+                                      "args": 1
+                                    }
+                                  }
+                                }
                               }
+                            },
+                            "then": {
+                              "instructions": [
+                                {
+                                  "kind": "Effect",
+                                  "args": {
+                                    "result": 4294967293,
+                                    "operation": {
+                                      "kind": "Destroy",
+                                      "args": {
+                                        "objects": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "SourceOf",
+                                            "args": {
+                                              "kind": "Recorded",
+                                              "args": {
+                                                "result": 0,
+                                                "by": null
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "regeneration": true
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "otherwise": {
+                              "instructions": []
                             }
                           }
                         },
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 2,
+                            "result": 4294967292,
                             "operation": {
                               "kind": "Draw",
                               "args": {
@@ -375,15 +426,6 @@
                             "kind": "AllOf",
                             "args": [
                               {
-                                "kind": "ControlledBy",
-                                "args": {
-                                  "kind": "OpponentsOf",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                }
-                              },
-                              {
                                 "kind": "TargetsAny",
                                 "args": {
                                   "kind": "Objects",
@@ -415,6 +457,15 @@
                                     }
                                   }
                                 }
+                              },
+                              {
+                                "kind": "ControlledBy",
+                                "args": {
+                                  "kind": "OpponentsOf",
+                                  "args": {
+                                    "kind": "AbilityController"
+                                  }
+                                }
                               }
                             ]
                           },
@@ -431,7 +482,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 0,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "Counter",
                               "args": {
@@ -459,7 +510,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967294,
                             "operation": {
                               "kind": "Draw",
                               "args": {
@@ -505,15 +556,6 @@
                             "kind": "AllOf",
                             "args": [
                               {
-                                "kind": "ControlledBy",
-                                "args": {
-                                  "kind": "OpponentsOf",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                }
-                              },
-                              {
                                 "kind": "TargetsAny",
                                 "args": {
                                   "kind": "Objects",
@@ -543,6 +585,15 @@
                                         ]
                                       }
                                     }
+                                  }
+                                }
+                              },
+                              {
+                                "kind": "ControlledBy",
+                                "args": {
+                                  "kind": "OpponentsOf",
+                                  "args": {
+                                    "kind": "AbilityController"
                                   }
                                 }
                               }
@@ -587,31 +638,82 @@
                           }
                         },
                         {
-                          "kind": "Effect",
+                          "kind": "If",
                           "args": {
-                            "result": 1,
-                            "operation": {
-                              "kind": "Destroy",
+                            "condition": {
+                              "kind": "Compare",
                               "args": {
-                                "objects": {
-                                  "kind": "One",
+                                "left": {
+                                  "kind": "CountObjects",
                                   "args": {
-                                    "kind": "Recorded",
+                                    "kind": "Matching",
                                     "args": {
-                                      "result": 0,
-                                      "by": null
+                                      "objects": {
+                                        "kind": "Recorded",
+                                        "args": 0
+                                      },
+                                      "filter": {
+                                        "kind": "AbilityOf",
+                                        "args": {
+                                          "kind": "InZone",
+                                          "args": {
+                                            "Shared": "Battlefield"
+                                          }
+                                        }
+                                      }
                                     }
                                   }
                                 },
-                                "regeneration": true
+                                "test": {
+                                  "kind": "Compare",
+                                  "args": {
+                                    "comparison": "GreaterOrEqual",
+                                    "value": {
+                                      "kind": "Constant",
+                                      "args": 1
+                                    }
+                                  }
+                                }
                               }
+                            },
+                            "then": {
+                              "instructions": [
+                                {
+                                  "kind": "Effect",
+                                  "args": {
+                                    "result": 4294967293,
+                                    "operation": {
+                                      "kind": "Destroy",
+                                      "args": {
+                                        "objects": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "SourceOf",
+                                            "args": {
+                                              "kind": "Recorded",
+                                              "args": {
+                                                "result": 0,
+                                                "by": null
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "regeneration": true
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "otherwise": {
+                              "instructions": []
                             }
                           }
                         },
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 2,
+                            "result": 4294967292,
                             "operation": {
                               "kind": "Draw",
                               "args": {
@@ -702,15 +804,6 @@
                             "kind": "AllOf",
                             "args": [
                               {
-                                "kind": "ControlledBy",
-                                "args": {
-                                  "kind": "OpponentsOf",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                }
-                              },
-                              {
                                 "kind": "TargetsAny",
                                 "args": {
                                   "kind": "Objects",
@@ -742,6 +835,15 @@
                                     }
                                   }
                                 }
+                              },
+                              {
+                                "kind": "ControlledBy",
+                                "args": {
+                                  "kind": "OpponentsOf",
+                                  "args": {
+                                    "kind": "AbilityController"
+                                  }
+                                }
                               }
                             ]
                           },
@@ -758,7 +860,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 0,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "Counter",
                               "args": {
@@ -786,7 +888,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967294,
                             "operation": {
                               "kind": "Draw",
                               "args": {
@@ -832,15 +934,6 @@
                             "kind": "AllOf",
                             "args": [
                               {
-                                "kind": "ControlledBy",
-                                "args": {
-                                  "kind": "OpponentsOf",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                }
-                              },
-                              {
                                 "kind": "TargetsAny",
                                 "args": {
                                   "kind": "Objects",
@@ -870,6 +963,15 @@
                                         ]
                                       }
                                     }
+                                  }
+                                }
+                              },
+                              {
+                                "kind": "ControlledBy",
+                                "args": {
+                                  "kind": "OpponentsOf",
+                                  "args": {
+                                    "kind": "AbilityController"
                                   }
                                 }
                               }
@@ -914,31 +1016,82 @@
                           }
                         },
                         {
-                          "kind": "Effect",
+                          "kind": "If",
                           "args": {
-                            "result": 1,
-                            "operation": {
-                              "kind": "Destroy",
+                            "condition": {
+                              "kind": "Compare",
                               "args": {
-                                "objects": {
-                                  "kind": "One",
+                                "left": {
+                                  "kind": "CountObjects",
                                   "args": {
-                                    "kind": "Recorded",
+                                    "kind": "Matching",
                                     "args": {
-                                      "result": 0,
-                                      "by": null
+                                      "objects": {
+                                        "kind": "Recorded",
+                                        "args": 0
+                                      },
+                                      "filter": {
+                                        "kind": "AbilityOf",
+                                        "args": {
+                                          "kind": "InZone",
+                                          "args": {
+                                            "Shared": "Battlefield"
+                                          }
+                                        }
+                                      }
                                     }
                                   }
                                 },
-                                "regeneration": true
+                                "test": {
+                                  "kind": "Compare",
+                                  "args": {
+                                    "comparison": "GreaterOrEqual",
+                                    "value": {
+                                      "kind": "Constant",
+                                      "args": 1
+                                    }
+                                  }
+                                }
                               }
+                            },
+                            "then": {
+                              "instructions": [
+                                {
+                                  "kind": "Effect",
+                                  "args": {
+                                    "result": 4294967293,
+                                    "operation": {
+                                      "kind": "Destroy",
+                                      "args": {
+                                        "objects": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "SourceOf",
+                                            "args": {
+                                              "kind": "Recorded",
+                                              "args": {
+                                                "result": 0,
+                                                "by": null
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "regeneration": true
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "otherwise": {
+                              "instructions": []
                             }
                           }
                         },
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 2,
+                            "result": 4294967292,
                             "operation": {
                               "kind": "Draw",
                               "args": {
@@ -1050,15 +1203,6 @@
                             "kind": "AllOf",
                             "args": [
                               {
-                                "kind": "ControlledBy",
-                                "args": {
-                                  "kind": "OpponentsOf",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                }
-                              },
-                              {
                                 "kind": "TargetsAny",
                                 "args": {
                                   "kind": "Objects",
@@ -1090,6 +1234,15 @@
                                     }
                                   }
                                 }
+                              },
+                              {
+                                "kind": "ControlledBy",
+                                "args": {
+                                  "kind": "OpponentsOf",
+                                  "args": {
+                                    "kind": "AbilityController"
+                                  }
+                                }
                               }
                             ]
                           },
@@ -1106,7 +1259,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 0,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "Counter",
                               "args": {
@@ -1134,7 +1287,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967294,
                             "operation": {
                               "kind": "Draw",
                               "args": {
@@ -1180,15 +1333,6 @@
                             "kind": "AllOf",
                             "args": [
                               {
-                                "kind": "ControlledBy",
-                                "args": {
-                                  "kind": "OpponentsOf",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                }
-                              },
-                              {
                                 "kind": "TargetsAny",
                                 "args": {
                                   "kind": "Objects",
@@ -1218,6 +1362,15 @@
                                         ]
                                       }
                                     }
+                                  }
+                                }
+                              },
+                              {
+                                "kind": "ControlledBy",
+                                "args": {
+                                  "kind": "OpponentsOf",
+                                  "args": {
+                                    "kind": "AbilityController"
                                   }
                                 }
                               }
@@ -1262,31 +1415,82 @@
                           }
                         },
                         {
-                          "kind": "Effect",
+                          "kind": "If",
                           "args": {
-                            "result": 1,
-                            "operation": {
-                              "kind": "Destroy",
+                            "condition": {
+                              "kind": "Compare",
                               "args": {
-                                "objects": {
-                                  "kind": "One",
+                                "left": {
+                                  "kind": "CountObjects",
                                   "args": {
-                                    "kind": "Recorded",
+                                    "kind": "Matching",
                                     "args": {
-                                      "result": 0,
-                                      "by": null
+                                      "objects": {
+                                        "kind": "Recorded",
+                                        "args": 0
+                                      },
+                                      "filter": {
+                                        "kind": "AbilityOf",
+                                        "args": {
+                                          "kind": "InZone",
+                                          "args": {
+                                            "Shared": "Battlefield"
+                                          }
+                                        }
+                                      }
                                     }
                                   }
                                 },
-                                "regeneration": true
+                                "test": {
+                                  "kind": "Compare",
+                                  "args": {
+                                    "comparison": "GreaterOrEqual",
+                                    "value": {
+                                      "kind": "Constant",
+                                      "args": 1
+                                    }
+                                  }
+                                }
                               }
+                            },
+                            "then": {
+                              "instructions": [
+                                {
+                                  "kind": "Effect",
+                                  "args": {
+                                    "result": 4294967293,
+                                    "operation": {
+                                      "kind": "Destroy",
+                                      "args": {
+                                        "objects": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "SourceOf",
+                                            "args": {
+                                              "kind": "Recorded",
+                                              "args": {
+                                                "result": 0,
+                                                "by": null
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "regeneration": true
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "otherwise": {
+                              "instructions": []
                             }
                           }
                         },
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 2,
+                            "result": 4294967292,
                             "operation": {
                               "kind": "Draw",
                               "args": {
@@ -1395,15 +1599,6 @@
                             "kind": "AllOf",
                             "args": [
                               {
-                                "kind": "ControlledBy",
-                                "args": {
-                                  "kind": "OpponentsOf",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                }
-                              },
-                              {
                                 "kind": "TargetsAny",
                                 "args": {
                                   "kind": "Objects",
@@ -1435,6 +1630,15 @@
                                     }
                                   }
                                 }
+                              },
+                              {
+                                "kind": "ControlledBy",
+                                "args": {
+                                  "kind": "OpponentsOf",
+                                  "args": {
+                                    "kind": "AbilityController"
+                                  }
+                                }
                               }
                             ]
                           },
@@ -1451,7 +1655,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 0,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "Counter",
                               "args": {
@@ -1479,7 +1683,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967294,
                             "operation": {
                               "kind": "Draw",
                               "args": {
@@ -1525,15 +1729,6 @@
                             "kind": "AllOf",
                             "args": [
                               {
-                                "kind": "ControlledBy",
-                                "args": {
-                                  "kind": "OpponentsOf",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                }
-                              },
-                              {
                                 "kind": "TargetsAny",
                                 "args": {
                                   "kind": "Objects",
@@ -1563,6 +1758,15 @@
                                         ]
                                       }
                                     }
+                                  }
+                                }
+                              },
+                              {
+                                "kind": "ControlledBy",
+                                "args": {
+                                  "kind": "OpponentsOf",
+                                  "args": {
+                                    "kind": "AbilityController"
                                   }
                                 }
                               }
@@ -1607,31 +1811,82 @@
                           }
                         },
                         {
-                          "kind": "Effect",
+                          "kind": "If",
                           "args": {
-                            "result": 1,
-                            "operation": {
-                              "kind": "Destroy",
+                            "condition": {
+                              "kind": "Compare",
                               "args": {
-                                "objects": {
-                                  "kind": "One",
+                                "left": {
+                                  "kind": "CountObjects",
                                   "args": {
-                                    "kind": "Recorded",
+                                    "kind": "Matching",
                                     "args": {
-                                      "result": 0,
-                                      "by": null
+                                      "objects": {
+                                        "kind": "Recorded",
+                                        "args": 0
+                                      },
+                                      "filter": {
+                                        "kind": "AbilityOf",
+                                        "args": {
+                                          "kind": "InZone",
+                                          "args": {
+                                            "Shared": "Battlefield"
+                                          }
+                                        }
+                                      }
                                     }
                                   }
                                 },
-                                "regeneration": true
+                                "test": {
+                                  "kind": "Compare",
+                                  "args": {
+                                    "comparison": "GreaterOrEqual",
+                                    "value": {
+                                      "kind": "Constant",
+                                      "args": 1
+                                    }
+                                  }
+                                }
                               }
+                            },
+                            "then": {
+                              "instructions": [
+                                {
+                                  "kind": "Effect",
+                                  "args": {
+                                    "result": 4294967293,
+                                    "operation": {
+                                      "kind": "Destroy",
+                                      "args": {
+                                        "objects": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "SourceOf",
+                                            "args": {
+                                              "kind": "Recorded",
+                                              "args": {
+                                                "result": 0,
+                                                "by": null
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "regeneration": true
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "otherwise": {
+                              "instructions": []
                             }
                           }
                         },
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 2,
+                            "result": 4294967292,
                             "operation": {
                               "kind": "Draw",
                               "args": {

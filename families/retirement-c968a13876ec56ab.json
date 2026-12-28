@@ -70,6 +70,7 @@
               ],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -110,21 +111,35 @@
                                 "args": 0
                               },
                               "filter": {
-                                "kind": "AnyOf",
-                                "args": [
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Artifact"
-                                  },
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Creature"
-                                  },
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Planeswalker"
-                                  }
-                                ]
+                                "kind": "AbilityOf",
+                                "args": {
+                                  "kind": "AllOf",
+                                  "args": [
+                                    {
+                                      "kind": "AnyOf",
+                                      "args": [
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Artifact"
+                                        },
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Creature"
+                                        },
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Planeswalker"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "InZone",
+                                      "args": {
+                                        "Shared": "Battlefield"
+                                      }
+                                    }
+                                  ]
+                                }
                               }
                             }
                           }
@@ -146,7 +161,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -157,10 +172,13 @@
                                   "Objects": {
                                     "kind": "One",
                                     "args": {
-                                      "kind": "Recorded",
+                                      "kind": "SourceOf",
                                       "args": {
-                                        "result": 0,
-                                        "by": null
+                                        "kind": "Recorded",
+                                        "args": {
+                                          "result": 0,
+                                          "by": null
+                                        }
                                       }
                                     }
                                   }
@@ -264,6 +282,7 @@
               ],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -304,21 +323,35 @@
                                 "args": 0
                               },
                               "filter": {
-                                "kind": "AnyOf",
-                                "args": [
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Artifact"
-                                  },
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Enchantment"
-                                  },
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Planeswalker"
-                                  }
-                                ]
+                                "kind": "AbilityOf",
+                                "args": {
+                                  "kind": "AllOf",
+                                  "args": [
+                                    {
+                                      "kind": "AnyOf",
+                                      "args": [
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Artifact"
+                                        },
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Enchantment"
+                                        },
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Planeswalker"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "InZone",
+                                      "args": {
+                                        "Shared": "Battlefield"
+                                      }
+                                    }
+                                  ]
+                                }
                               }
                             }
                           }
@@ -340,7 +373,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -351,10 +384,13 @@
                                   "Objects": {
                                     "kind": "One",
                                     "args": {
-                                      "kind": "Recorded",
+                                      "kind": "SourceOf",
                                       "args": {
-                                        "result": 0,
-                                        "by": null
+                                        "kind": "Recorded",
+                                        "args": {
+                                          "result": 0,
+                                          "by": null
+                                        }
                                       }
                                     }
                                   }
@@ -458,6 +494,7 @@
               ],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -498,21 +535,35 @@
                                 "args": 0
                               },
                               "filter": {
-                                "kind": "AnyOf",
-                                "args": [
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Artifact"
-                                  },
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Creature"
-                                  },
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Land"
-                                  }
-                                ]
+                                "kind": "AbilityOf",
+                                "args": {
+                                  "kind": "AllOf",
+                                  "args": [
+                                    {
+                                      "kind": "AnyOf",
+                                      "args": [
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Artifact"
+                                        },
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Creature"
+                                        },
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Land"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "InZone",
+                                      "args": {
+                                        "Shared": "Battlefield"
+                                      }
+                                    }
+                                  ]
+                                }
                               }
                             }
                           }
@@ -534,7 +585,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -545,10 +596,13 @@
                                   "Objects": {
                                     "kind": "One",
                                     "args": {
-                                      "kind": "Recorded",
+                                      "kind": "SourceOf",
                                       "args": {
-                                        "result": 0,
-                                        "by": null
+                                        "kind": "Recorded",
+                                        "args": {
+                                          "result": 0,
+                                          "by": null
+                                        }
                                       }
                                     }
                                   }
@@ -682,6 +736,7 @@
               ],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -722,21 +777,35 @@
                                 "args": 0
                               },
                               "filter": {
-                                "kind": "AnyOf",
-                                "args": [
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Artifact"
-                                  },
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Enchantment"
-                                  },
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Planeswalker"
-                                  }
-                                ]
+                                "kind": "AbilityOf",
+                                "args": {
+                                  "kind": "AllOf",
+                                  "args": [
+                                    {
+                                      "kind": "AnyOf",
+                                      "args": [
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Artifact"
+                                        },
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Enchantment"
+                                        },
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Planeswalker"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "InZone",
+                                      "args": {
+                                        "Shared": "Battlefield"
+                                      }
+                                    }
+                                  ]
+                                }
                               }
                             }
                           }
@@ -758,7 +827,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -769,10 +838,13 @@
                                   "Objects": {
                                     "kind": "One",
                                     "args": {
-                                      "kind": "Recorded",
+                                      "kind": "SourceOf",
                                       "args": {
-                                        "result": 0,
-                                        "by": null
+                                        "kind": "Recorded",
+                                        "args": {
+                                          "result": 0,
+                                          "by": null
+                                        }
                                       }
                                     }
                                   }
@@ -903,6 +975,7 @@
               ],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -943,21 +1016,35 @@
                                 "args": 0
                               },
                               "filter": {
-                                "kind": "AnyOf",
-                                "args": [
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Artifact"
-                                  },
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Creature"
-                                  },
-                                  {
-                                    "kind": "CardType",
-                                    "args": "Land"
-                                  }
-                                ]
+                                "kind": "AbilityOf",
+                                "args": {
+                                  "kind": "AllOf",
+                                  "args": [
+                                    {
+                                      "kind": "AnyOf",
+                                      "args": [
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Artifact"
+                                        },
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Creature"
+                                        },
+                                        {
+                                          "kind": "CardType",
+                                          "args": "Land"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "kind": "InZone",
+                                      "args": {
+                                        "Shared": "Battlefield"
+                                      }
+                                    }
+                                  ]
+                                }
                               }
                             }
                           }
@@ -979,7 +1066,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -990,10 +1077,13 @@
                                   "Objects": {
                                     "kind": "One",
                                     "args": {
-                                      "kind": "Recorded",
+                                      "kind": "SourceOf",
                                       "args": {
-                                        "result": 0,
-                                        "by": null
+                                        "kind": "Recorded",
+                                        "args": {
+                                          "result": 0,
+                                          "by": null
+                                        }
                                       }
                                     }
                                   }
