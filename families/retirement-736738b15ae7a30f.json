@@ -57,15 +57,15 @@
                         "args": [
                           {
                             "kind": "CardType",
+                            "args": "Artifact"
+                          },
+                          {
+                            "kind": "CardType",
                             "args": "Instant"
                           },
                           {
                             "kind": "CardType",
                             "args": "Sorcery"
-                          },
-                          {
-                            "kind": "CardType",
-                            "args": "Artifact"
                           }
                         ]
                       },
@@ -93,6 +93,7 @@
               ],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -108,7 +109,7 @@
                           "args": {
                             "result": 0,
                             "operation": {
-                              "kind": "PlayWith",
+                              "kind": "PlayCards",
                               "args": {
                                 "actor": {
                                   "kind": "One",
@@ -135,15 +136,15 @@
                                       "args": [
                                         {
                                           "kind": "CardType",
+                                          "args": "Artifact"
+                                        },
+                                        {
+                                          "kind": "CardType",
                                           "args": "Instant"
                                         },
                                         {
                                           "kind": "CardType",
                                           "args": "Sorcery"
-                                        },
-                                        {
-                                          "kind": "CardType",
-                                          "args": "Artifact"
                                         }
                                       ]
                                     }
@@ -160,15 +161,90 @@
                                   "during": null,
                                   "cost": "Free",
                                   "spend_as": null,
-                                  "into_exile": true,
+                                  "into_exile": false,
                                   "condition": null,
                                   "effects": [],
                                   "flash": false,
                                   "may_look": false,
                                   "then": null,
-                                  "face_down": null
+                                  "face_down": null,
+                                  "cast_filter": null
                                 },
                                 "group": null
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "CreateReplacement",
+                              "args": {
+                                "event": {
+                                  "ZoneChange": {
+                                    "objects": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "AnyOf",
+                                          "args": [
+                                            {
+                                              "kind": "CardType",
+                                              "args": "Instant"
+                                            },
+                                            {
+                                              "kind": "CardType",
+                                              "args": "Sorcery"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "kind": "InSet",
+                                          "args": {
+                                            "kind": "Transition",
+                                            "args": {
+                                              "result": 0,
+                                              "phase": "After"
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "from": "Stack",
+                                    "to": "Graveyard"
+                                  }
+                                },
+                                "limit": "UntilExpired",
+                                "duration": "Indefinite",
+                                "body": {
+                                  "instructions": [
+                                    {
+                                      "kind": "Effect",
+                                      "args": {
+                                        "result": 4294967295,
+                                        "operation": {
+                                          "kind": "ModifyEvent",
+                                          "args": {
+                                            "change": {
+                                              "SetDestination": "Exile"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
                               }
                             }
                           }
@@ -242,15 +318,15 @@
                         "args": [
                           {
                             "kind": "CardType",
+                            "args": "Enchantment"
+                          },
+                          {
+                            "kind": "CardType",
                             "args": "Instant"
                           },
                           {
                             "kind": "CardType",
                             "args": "Sorcery"
-                          },
-                          {
-                            "kind": "CardType",
-                            "args": "Enchantment"
                           }
                         ]
                       },
@@ -278,6 +354,7 @@
               ],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -293,7 +370,7 @@
                           "args": {
                             "result": 0,
                             "operation": {
-                              "kind": "PlayWith",
+                              "kind": "PlayCards",
                               "args": {
                                 "actor": {
                                   "kind": "One",
@@ -320,15 +397,15 @@
                                       "args": [
                                         {
                                           "kind": "CardType",
+                                          "args": "Enchantment"
+                                        },
+                                        {
+                                          "kind": "CardType",
                                           "args": "Instant"
                                         },
                                         {
                                           "kind": "CardType",
                                           "args": "Sorcery"
-                                        },
-                                        {
-                                          "kind": "CardType",
-                                          "args": "Enchantment"
                                         }
                                       ]
                                     }
@@ -345,15 +422,90 @@
                                   "during": null,
                                   "cost": "Free",
                                   "spend_as": null,
-                                  "into_exile": true,
+                                  "into_exile": false,
                                   "condition": null,
                                   "effects": [],
                                   "flash": false,
                                   "may_look": false,
                                   "then": null,
-                                  "face_down": null
+                                  "face_down": null,
+                                  "cast_filter": null
                                 },
                                 "group": null
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "CreateReplacement",
+                              "args": {
+                                "event": {
+                                  "ZoneChange": {
+                                    "objects": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "AnyOf",
+                                          "args": [
+                                            {
+                                              "kind": "CardType",
+                                              "args": "Instant"
+                                            },
+                                            {
+                                              "kind": "CardType",
+                                              "args": "Sorcery"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "kind": "InSet",
+                                          "args": {
+                                            "kind": "Transition",
+                                            "args": {
+                                              "result": 0,
+                                              "phase": "After"
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "from": "Stack",
+                                    "to": "Graveyard"
+                                  }
+                                },
+                                "limit": "UntilExpired",
+                                "duration": "Indefinite",
+                                "body": {
+                                  "instructions": [
+                                    {
+                                      "kind": "Effect",
+                                      "args": {
+                                        "result": 4294967295,
+                                        "operation": {
+                                          "kind": "ModifyEvent",
+                                          "args": {
+                                            "change": {
+                                              "SetDestination": "Exile"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
                               }
                             }
                           }
@@ -427,15 +579,15 @@
                         "args": [
                           {
                             "kind": "CardType",
+                            "args": "Creature"
+                          },
+                          {
+                            "kind": "CardType",
                             "args": "Instant"
                           },
                           {
                             "kind": "CardType",
                             "args": "Sorcery"
-                          },
-                          {
-                            "kind": "CardType",
-                            "args": "Creature"
                           }
                         ]
                       },
@@ -463,6 +615,7 @@
               ],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -478,7 +631,7 @@
                           "args": {
                             "result": 0,
                             "operation": {
-                              "kind": "PlayWith",
+                              "kind": "PlayCards",
                               "args": {
                                 "actor": {
                                   "kind": "One",
@@ -505,15 +658,15 @@
                                       "args": [
                                         {
                                           "kind": "CardType",
+                                          "args": "Creature"
+                                        },
+                                        {
+                                          "kind": "CardType",
                                           "args": "Instant"
                                         },
                                         {
                                           "kind": "CardType",
                                           "args": "Sorcery"
-                                        },
-                                        {
-                                          "kind": "CardType",
-                                          "args": "Creature"
                                         }
                                       ]
                                     }
@@ -530,15 +683,90 @@
                                   "during": null,
                                   "cost": "Free",
                                   "spend_as": null,
-                                  "into_exile": true,
+                                  "into_exile": false,
                                   "condition": null,
                                   "effects": [],
                                   "flash": false,
                                   "may_look": false,
                                   "then": null,
-                                  "face_down": null
+                                  "face_down": null,
+                                  "cast_filter": null
                                 },
                                 "group": null
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "CreateReplacement",
+                              "args": {
+                                "event": {
+                                  "ZoneChange": {
+                                    "objects": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "AnyOf",
+                                          "args": [
+                                            {
+                                              "kind": "CardType",
+                                              "args": "Instant"
+                                            },
+                                            {
+                                              "kind": "CardType",
+                                              "args": "Sorcery"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "kind": "InSet",
+                                          "args": {
+                                            "kind": "Transition",
+                                            "args": {
+                                              "result": 0,
+                                              "phase": "After"
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "from": "Stack",
+                                    "to": "Graveyard"
+                                  }
+                                },
+                                "limit": "UntilExpired",
+                                "duration": "Indefinite",
+                                "body": {
+                                  "instructions": [
+                                    {
+                                      "kind": "Effect",
+                                      "args": {
+                                        "result": 4294967295,
+                                        "operation": {
+                                          "kind": "ModifyEvent",
+                                          "args": {
+                                            "change": {
+                                              "SetDestination": "Exile"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
                               }
                             }
                           }
@@ -644,15 +872,15 @@
                         "args": [
                           {
                             "kind": "CardType",
+                            "args": "Enchantment"
+                          },
+                          {
+                            "kind": "CardType",
                             "args": "Instant"
                           },
                           {
                             "kind": "CardType",
                             "args": "Sorcery"
-                          },
-                          {
-                            "kind": "CardType",
-                            "args": "Enchantment"
                           }
                         ]
                       },
@@ -680,6 +908,7 @@
               ],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -695,7 +924,7 @@
                           "args": {
                             "result": 0,
                             "operation": {
-                              "kind": "PlayWith",
+                              "kind": "PlayCards",
                               "args": {
                                 "actor": {
                                   "kind": "One",
@@ -722,15 +951,15 @@
                                       "args": [
                                         {
                                           "kind": "CardType",
+                                          "args": "Enchantment"
+                                        },
+                                        {
+                                          "kind": "CardType",
                                           "args": "Instant"
                                         },
                                         {
                                           "kind": "CardType",
                                           "args": "Sorcery"
-                                        },
-                                        {
-                                          "kind": "CardType",
-                                          "args": "Enchantment"
                                         }
                                       ]
                                     }
@@ -747,15 +976,90 @@
                                   "during": null,
                                   "cost": "Free",
                                   "spend_as": null,
-                                  "into_exile": true,
+                                  "into_exile": false,
                                   "condition": null,
                                   "effects": [],
                                   "flash": false,
                                   "may_look": false,
                                   "then": null,
-                                  "face_down": null
+                                  "face_down": null,
+                                  "cast_filter": null
                                 },
                                 "group": null
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "CreateReplacement",
+                              "args": {
+                                "event": {
+                                  "ZoneChange": {
+                                    "objects": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "AnyOf",
+                                          "args": [
+                                            {
+                                              "kind": "CardType",
+                                              "args": "Instant"
+                                            },
+                                            {
+                                              "kind": "CardType",
+                                              "args": "Sorcery"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "kind": "InSet",
+                                          "args": {
+                                            "kind": "Transition",
+                                            "args": {
+                                              "result": 0,
+                                              "phase": "After"
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "from": "Stack",
+                                    "to": "Graveyard"
+                                  }
+                                },
+                                "limit": "UntilExpired",
+                                "duration": "Indefinite",
+                                "body": {
+                                  "instructions": [
+                                    {
+                                      "kind": "Effect",
+                                      "args": {
+                                        "result": 4294967295,
+                                        "operation": {
+                                          "kind": "ModifyEvent",
+                                          "args": {
+                                            "change": {
+                                              "SetDestination": "Exile"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
                               }
                             }
                           }
@@ -857,15 +1161,15 @@
                         "args": [
                           {
                             "kind": "CardType",
+                            "args": "Creature"
+                          },
+                          {
+                            "kind": "CardType",
                             "args": "Instant"
                           },
                           {
                             "kind": "CardType",
                             "args": "Sorcery"
-                          },
-                          {
-                            "kind": "CardType",
-                            "args": "Creature"
                           }
                         ]
                       },
@@ -893,6 +1197,7 @@
               ],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -908,7 +1213,7 @@
                           "args": {
                             "result": 0,
                             "operation": {
-                              "kind": "PlayWith",
+                              "kind": "PlayCards",
                               "args": {
                                 "actor": {
                                   "kind": "One",
@@ -935,15 +1240,15 @@
                                       "args": [
                                         {
                                           "kind": "CardType",
+                                          "args": "Creature"
+                                        },
+                                        {
+                                          "kind": "CardType",
                                           "args": "Instant"
                                         },
                                         {
                                           "kind": "CardType",
                                           "args": "Sorcery"
-                                        },
-                                        {
-                                          "kind": "CardType",
-                                          "args": "Creature"
                                         }
                                       ]
                                     }
@@ -960,15 +1265,90 @@
                                   "during": null,
                                   "cost": "Free",
                                   "spend_as": null,
-                                  "into_exile": true,
+                                  "into_exile": false,
                                   "condition": null,
                                   "effects": [],
                                   "flash": false,
                                   "may_look": false,
                                   "then": null,
-                                  "face_down": null
+                                  "face_down": null,
+                                  "cast_filter": null
                                 },
                                 "group": null
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "kind": "Effect",
+                          "args": {
+                            "result": 4294967294,
+                            "operation": {
+                              "kind": "CreateReplacement",
+                              "args": {
+                                "event": {
+                                  "ZoneChange": {
+                                    "objects": {
+                                      "kind": "AllOf",
+                                      "args": [
+                                        {
+                                          "kind": "AnyOf",
+                                          "args": [
+                                            {
+                                              "kind": "CardType",
+                                              "args": "Instant"
+                                            },
+                                            {
+                                              "kind": "CardType",
+                                              "args": "Sorcery"
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "kind": "OwnedBy",
+                                          "args": {
+                                            "kind": "One",
+                                            "args": {
+                                              "kind": "AbilityController"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "kind": "InSet",
+                                          "args": {
+                                            "kind": "Transition",
+                                            "args": {
+                                              "result": 0,
+                                              "phase": "After"
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    "from": "Stack",
+                                    "to": "Graveyard"
+                                  }
+                                },
+                                "limit": "UntilExpired",
+                                "duration": "Indefinite",
+                                "body": {
+                                  "instructions": [
+                                    {
+                                      "kind": "Effect",
+                                      "args": {
+                                        "result": 4294967295,
+                                        "operation": {
+                                          "kind": "ModifyEvent",
+                                          "args": {
+                                            "change": {
+                                              "SetDestination": "Exile"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
                               }
                             }
                           }

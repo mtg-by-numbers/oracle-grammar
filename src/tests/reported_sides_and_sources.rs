@@ -1,7 +1,7 @@
 //! Whose side an evasion word reads, the source of a countered ability, the
 //! turn a history names, choices that must be made and types that are set.
 use super::reported_reader_corrections::{found, read};
-use super::node;
+use super::{node, validate_abilities};
 use crate::model::value::Value;
 
 /// The permanents whose ability is in the receipt of the counter.
@@ -166,4 +166,19 @@ fn targets_from_your_graveyard_are_in_yours() {
     );
     let target = &card[0]["args"]["announcement"]["targets"][0]["filter"];
     assert_eq!(found(target, "Players")[0]["zone"], "Graveyard");
+}
+
+#[test]
+fn only_an_instant_or_sorcery_cast_this_way_is_exiled() {
+    let card = read(
+        "Vault Wyrm",
+        "Creature — Dragon",
+        "{3}{R}",
+        "When this creature enters, you may cast target instant, sorcery, or artifact card from your graveyard without paying its mana cost. If an instant or sorcery spell cast this way would be put into your graveyard, exile it instead.",
+    );
+    let terms = &found(&card, "PlayCards")[0]["terms"];
+    assert_ne!(terms["into_exile"], true);
+    let moved = found(&card, "CreateReplacement")[0];
+    assert_eq!(found(&moved["event"], "CardType").len(), 2);
+    validate_abilities(&card).unwrap();
 }
