@@ -332,6 +332,13 @@ pub enum RuleChange {
     },
     /// Prevent these players from becoming the affected object's controller.
     CantGainControl(PlayerSet),
+    /// Can block attackers matching `attackers` as though this creature had the
+    /// evasion keyword itself. `BlocksDespite` reads the attackers as lacking it:
+    /// the two differ for a blocker that has the keyword.
+    BlocksAsThoughHas {
+        attackers: ObjectFilter,
+        evasion: BlockEvasion,
+    },
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, bincode::Encode, bincode::Decode)]

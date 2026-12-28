@@ -1024,6 +1024,7 @@ mod reported_operand_scope;
 mod reported_player_conditions;
 mod reported_reader_corrections;
 mod reported_resolution_conditions;
+mod reported_sides_and_sources;
 mod reported_target_domains;
 mod reported_targets_and_searches;
 mod reported_trigger_scope;

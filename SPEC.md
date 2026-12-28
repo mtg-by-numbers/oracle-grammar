@@ -159,6 +159,10 @@ it at a later step, the return branch creates the delayed trigger. That
 trigger names the battlefield arrival of the return. The initial exile
 result still identifies the cards eligible to return.
 
+`BlocksDespite` reads the attackers as lacking the named evasion ability.
+`BlocksAsThoughHas` reads the blocker as having it. The two differ for a
+blocker that has the ability itself.
+
 `GraveyardDirectlyAbove` tests the single card immediately above the referenced
 card in the specified graveyard. A missing neighbor fails the test.
 `GraveyardPosition` counts matching cards anywhere above the referenced card.
