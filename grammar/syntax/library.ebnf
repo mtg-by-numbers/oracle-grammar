@@ -5872,16 +5872,13 @@ observed_card_kind_test ::= "a" filter_phrase "card" "is" "revealed" "this" "way
 /* @sem Operation::Reveal{objects:Take{objects:Zone{scope:Players{zone:Library, players:One($player_ref)}, kind:Card, filter:Any}, count:Constant(1), from:Top}} */
 player_reveals_single_top ::= player_ref "reveals" "the" "top" "card" "of" "their" "library"
 
-/* The test and cast branch are restricted to the immediately preceding top-card reveal. */
-/* @sem Instruction::[Effect{result:@mark, operation:Reveal{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}}}, If{condition:Compare{left:CountObjects(Matching{objects:Observed(@marked), filter:$revealed_shared_type_filter}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}, then:Program{instructions:$revealed_top_cast_declined}, otherwise:Program{}}] */
-instructions_reveal_shared_type_cast ::= "reveal" "the" "top" "card" "of" "your" "library" "." "if" "it's" revealed_shared_type_filter "," revealed_top_cast_declined
+/* The test and cast branch are restricted to the immediately preceding top-card reveal.
+   A card that could not be cast was not cast either: the decline runs in both branches. */
+/* @sem Instruction::[Effect{result:@mark, operation:Reveal{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}}}, If{condition:Compare{left:CountObjects(Matching{objects:Observed(@marked), filter:$revealed_shared_type_filter}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}, then:Program{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:Cost::Cost{parts:[PlayerAction{player:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}, count:Exactly(Constant(1)), terms:_{cost:Free}}}]}}]}, optional:true}}, If{condition:Not(PaymentChosen(@prior)), then:Program{instructions:$revealed_top_cast_decline}, otherwise:Program{}}]}, otherwise:Program{instructions:$revealed_top_cast_decline}}] */
+instructions_reveal_shared_type_cast ::= "reveal" "the" "top" "card" "of" "your" "library" "." "if" "it's" revealed_shared_type_filter "," "you" "may" "cast" "it" "without" "paying" "its" "mana" "cost" "." "if" "you" "don't" "cast" "it" "," revealed_top_cast_decline
 
 /* @sem ObjectFilter::AllOf([$card_filter, SharesWithAny{property:CreatureTypes, with:Zone{scope:Shared(Battlefield), kind:Permanent, filter:$filter_phrase}}]) */
 revealed_shared_type_filter ::= "a" card_filter "card" "that" "shares" "a" "creature" "type" "with" "a" filter_phrase
-
-/* The cast payment and its declined continuation share the same result. */
-/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[PlayerAction{player:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}, count:Exactly(Constant(1)), terms:_{cost:Free}}}]}}]}, optional:true}}, If{condition:Not(PaymentChosen(@marked)), then:Program{instructions:$revealed_top_cast_decline}, otherwise:Program{}}] */
-revealed_top_cast_declined ::= "you" "may" "cast" "it" "without" "paying" "its" "mana" "cost" "." "if" "you" "don't" "cast" "it" "," revealed_top_cast_decline
 
 revealed_top_cast_decline ::= top_reveal_put | independent_top_continuation
 
