@@ -136,3 +136,22 @@ fn becoming_an_artifact_by_name_sets_the_types() {
     );
     assert!(found(&card, "AddCardType").is_empty());
 }
+
+#[test]
+fn one_verb_puts_the_counters_of_both_kinds_at_once() {
+    let card = read(
+        "Hall of Names",
+        "Land",
+        "",
+        "{T}: Choose target commander that entered this turn. Put a +1/+1 counter on it if it's a creature and a loyalty counter on it if it's a planeswalker.",
+    );
+    let puts = found(&card, "PutCounters");
+    assert_eq!(puts.len(), 1);
+    let placements = puts[0]["placements"].as_array().unwrap();
+    assert_eq!(placements.len(), 2);
+    for (placement, kind) in placements.iter().zip(["Creature", "Planeswalker"]) {
+        let narrowed = found(&placement["recipients"], "Matching")[0];
+        assert_eq!(narrowed["filter"], node!({"kind":"CardType","args":kind}));
+    }
+    assert!(found(&card, "If").is_empty());
+}
