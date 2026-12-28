@@ -105,7 +105,13 @@
                                 "args": 0
                               },
                               "filter": {
-                                "kind": "Any"
+                                "kind": "AbilityOf",
+                                "args": {
+                                  "kind": "InZone",
+                                  "args": {
+                                    "Shared": "Battlefield"
+                                  }
+                                }
                               }
                             }
                           }
@@ -127,7 +133,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -138,10 +144,13 @@
                                   "Objects": {
                                     "kind": "One",
                                     "args": {
-                                      "kind": "Recorded",
+                                      "kind": "SourceOf",
                                       "args": {
-                                        "result": 0,
-                                        "by": null
+                                        "kind": "Recorded",
+                                        "args": {
+                                          "result": 0,
+                                          "by": null
+                                        }
                                       }
                                     }
                                   }
@@ -272,7 +281,13 @@
                                 "args": 0
                               },
                               "filter": {
-                                "kind": "Any"
+                                "kind": "AbilityOf",
+                                "args": {
+                                  "kind": "InZone",
+                                  "args": {
+                                    "Shared": "Battlefield"
+                                  }
+                                }
                               }
                             }
                           }
@@ -294,7 +309,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -305,10 +320,13 @@
                                   "Objects": {
                                     "kind": "One",
                                     "args": {
-                                      "kind": "Recorded",
+                                      "kind": "SourceOf",
                                       "args": {
-                                        "result": 0,
-                                        "by": null
+                                        "kind": "Recorded",
+                                        "args": {
+                                          "result": 0,
+                                          "by": null
+                                        }
                                       }
                                     }
                                   }
@@ -439,7 +457,13 @@
                                 "args": 0
                               },
                               "filter": {
-                                "kind": "Any"
+                                "kind": "AbilityOf",
+                                "args": {
+                                  "kind": "InZone",
+                                  "args": {
+                                    "Shared": "Battlefield"
+                                  }
+                                }
                               }
                             }
                           }
@@ -461,7 +485,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -472,10 +496,13 @@
                                   "Objects": {
                                     "kind": "One",
                                     "args": {
-                                      "kind": "Recorded",
+                                      "kind": "SourceOf",
                                       "args": {
-                                        "result": 0,
-                                        "by": null
+                                        "kind": "Recorded",
+                                        "args": {
+                                          "result": 0,
+                                          "by": null
+                                        }
                                       }
                                     }
                                   }
@@ -623,7 +650,13 @@
                                 "args": 0
                               },
                               "filter": {
-                                "kind": "Any"
+                                "kind": "AbilityOf",
+                                "args": {
+                                  "kind": "InZone",
+                                  "args": {
+                                    "Shared": "Battlefield"
+                                  }
+                                }
                               }
                             }
                           }
@@ -645,7 +678,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -656,10 +689,13 @@
                                   "Objects": {
                                     "kind": "One",
                                     "args": {
-                                      "kind": "Recorded",
+                                      "kind": "SourceOf",
                                       "args": {
-                                        "result": 0,
-                                        "by": null
+                                        "kind": "Recorded",
+                                        "args": {
+                                          "result": 0,
+                                          "by": null
+                                        }
                                       }
                                     }
                                   }
@@ -799,7 +835,13 @@
                                 "args": 0
                               },
                               "filter": {
-                                "kind": "Any"
+                                "kind": "AbilityOf",
+                                "args": {
+                                  "kind": "InZone",
+                                  "args": {
+                                    "Shared": "Battlefield"
+                                  }
+                                }
                               }
                             }
                           }
@@ -821,7 +863,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -832,10 +874,13 @@
                                   "Objects": {
                                     "kind": "One",
                                     "args": {
-                                      "kind": "Recorded",
+                                      "kind": "SourceOf",
                                       "args": {
-                                        "result": 0,
-                                        "by": null
+                                        "kind": "Recorded",
+                                        "args": {
+                                          "result": 0,
+                                          "by": null
+                                        }
                                       }
                                     }
                                   }
@@ -991,7 +1036,13 @@
                                 "args": 0
                               },
                               "filter": {
-                                "kind": "Any"
+                                "kind": "AbilityOf",
+                                "args": {
+                                  "kind": "InZone",
+                                  "args": {
+                                    "Shared": "Battlefield"
+                                  }
+                                }
                               }
                             }
                           }
@@ -1013,7 +1064,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -1024,10 +1075,13 @@
                                   "Objects": {
                                     "kind": "One",
                                     "args": {
-                                      "kind": "Recorded",
+                                      "kind": "SourceOf",
                                       "args": {
-                                        "result": 0,
-                                        "by": null
+                                        "kind": "Recorded",
+                                        "args": {
+                                          "result": 0,
+                                          "by": null
+                                        }
                                       }
                                     }
                                   }
@@ -1185,7 +1239,13 @@
                                 "args": 0
                               },
                               "filter": {
-                                "kind": "Any"
+                                "kind": "AbilityOf",
+                                "args": {
+                                  "kind": "InZone",
+                                  "args": {
+                                    "Shared": "Battlefield"
+                                  }
+                                }
                               }
                             }
                           }
@@ -1207,7 +1267,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967295,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -1218,10 +1278,13 @@
                                   "Objects": {
                                     "kind": "One",
                                     "args": {
-                                      "kind": "Recorded",
+                                      "kind": "SourceOf",
                                       "args": {
-                                        "result": 0,
-                                        "by": null
+                                        "kind": "Recorded",
+                                        "args": {
+                                          "result": 0,
+                                          "by": null
+                                        }
                                       }
                                     }
                                   }

@@ -1,6 +1,13 @@
 //! Whose side an evasion word reads, the source of a countered ability, the
 //! turn a history names, choices that must be made and types that are set.
 use super::reported_reader_corrections::{found, read};
+use super::node;
+use crate::model::value::Value;
+
+/// The permanents whose ability is in the receipt of the counter.
+fn from_a_permanent() -> Value {
+    node!({"kind":"AbilityOf","args":{"kind":"InZone","args":{"Shared":"Battlefield"}}})
+}
 
 #[test]
 fn a_blocker_read_as_having_shadow_is_not_an_attacker_read_as_lacking_it() {
@@ -18,4 +25,50 @@ fn a_blocker_read_as_having_shadow_is_not_an_attacker_read_as_lacking_it() {
     assert!(found(&holder, "BlocksDespite").is_empty());
     assert_eq!(found(&attackers, "BlocksDespite")[0]["evasion"], "Shadow");
     assert!(found(&attackers, "BlocksAsThoughHas").is_empty());
+}
+
+#[test]
+fn that_permanent_is_the_source_of_the_countered_ability() {
+    let destroy = read(
+        "Land Ward",
+        "Instant",
+        "{2}{U}",
+        "Counter target spell or ability an opponent controls that targets a land you control. If a permanent's ability is countered this way, destroy that permanent.\nDraw two cards.",
+    );
+    let quiet = read(
+        "Quiet the Relic",
+        "Instant",
+        "{1}{U}",
+        "Counter target activated or triggered ability. If a permanent's ability is countered this way, activated abilities of that permanent can't be activated this turn.",
+    );
+    let strip = read(
+        "Tidal Warden",
+        "Creature — Merfolk",
+        "{1}{U}",
+        "When this creature enters, counter up to one target activated or triggered ability. If an ability of an artifact, creature, or planeswalker is countered this way, that permanent loses all abilities for as long as this creature remains on the battlefield.",
+    );
+    for card in [&destroy, &quiet, &strip] {
+        assert_eq!(found(card, "If").len(), 1);
+        assert_eq!(found(card, "SourceOf").len(), 1);
+    }
+    for card in [&destroy, &quiet] {
+        let tested = found(card, "Matching");
+        assert!(tested.iter().any(|set| set["filter"] == from_a_permanent()));
+    }
+    // The kinds are the permanent's; an ability on the stack has none.
+    let source = found(&strip, "AbilityOf")[0];
+    assert_eq!(found(source, "InZone").len(), 1);
+    assert_eq!(found(source, "CardType").len(), 3);
+    // A countered spell destroys nothing, and either way two cards are drawn.
+    let options = &destroy[0]["args"]["announcement"]["modes"]["options"];
+    assert!(found(&options[0], "Destroy").is_empty());
+    assert_eq!(found(&options[1], "Destroy").len(), 1);
+    for option in [&options[0], &options[1]] {
+        assert_eq!(found(option, "Draw").len(), 1);
+        assert!(
+            found(option, "If")
+                .iter()
+                .all(|test| found(test, "Draw").is_empty())
+        );
+    }
 }
