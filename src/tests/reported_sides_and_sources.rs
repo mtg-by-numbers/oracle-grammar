@@ -155,3 +155,15 @@ fn one_verb_puts_the_counters_of_both_kinds_at_once() {
     }
     assert!(found(&card, "If").is_empty());
 }
+
+#[test]
+fn targets_from_your_graveyard_are_in_yours() {
+    let card = read(
+        "Kesh, Chaos Reader",
+        "Legendary Planeswalker — Kaya",
+        "{3}{R}",
+        "−6: Exile any number of target cards from your graveyard. Add {R} for each card exiled this way. You may play those cards this turn.",
+    );
+    let target = &card[0]["args"]["announcement"]["targets"][0]["filter"];
+    assert_eq!(found(target, "Players")[0]["zone"], "Graveyard");
+}
