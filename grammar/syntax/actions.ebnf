@@ -19538,14 +19538,14 @@ optional_destroy_graveyard_controller_tokens ::= "you" "may" "destroy" "up" "to"
 unblocked_attacker_becomes_blocked ::= "target" "unblocked" "attacking" noun "becomes" "blocked"
 
 /* The immediately installed delayed trigger schedules the stated action. */
-/* @sem Instruction::Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:UpkeepBegins, players:All}, start:Immediately, body:Program{instructions:$clause_imperative}}} */
-immediate_next_turn_upkeep_action ::= clause_imperative "at" "the" "beginning" "of" "the" "next" "turn's" "upkeep"
+/* @sem Instruction::Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:UpkeepBegins, players:All}, start:NextTurn, body:Program{instructions:$clause_imperative}}} */
+imperative_next_turn_upkeep_action ::= clause_imperative "at" "the" "beginning" "of" "the" "next" "turn's" "upkeep"
 
-/* @sem Ability::[Spell{announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$unblocked_attacker_becomes_blocked}, $immediate_next_turn_upkeep_action]}}] */
-line_blocked_then_next_turn_action ::= unblocked_attacker_becomes_blocked "." NEWLINE immediate_next_turn_upkeep_action "."
+/* @sem Ability::[Spell{announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$unblocked_attacker_becomes_blocked}, $imperative_next_turn_upkeep_action]}}] */
+line_blocked_then_next_turn_action ::= unblocked_attacker_becomes_blocked "." NEWLINE imperative_next_turn_upkeep_action "."
 
-/* @sem Ability::[Spell{announcement:@announcement, body:Program{instructions:[...$become_blocked_reminded, $immediate_next_turn_upkeep_action]}}] */
-line_reminded_blocked_then_next_turn_action ::= become_blocked_reminded NEWLINE immediate_next_turn_upkeep_action "."
+/* @sem Ability::[Spell{announcement:@announcement, body:Program{instructions:[...$become_blocked_reminded, $imperative_next_turn_upkeep_action]}}] */
+line_reminded_blocked_then_next_turn_action ::= become_blocked_reminded NEWLINE imperative_next_turn_upkeep_action "."
 
 /* Sequential choices keep their reference identities in each phrase. */
 /* @sem Instruction::[...$chosen_player_counter_placement, ...$second_player_draw, ...$third_player_tokens] */

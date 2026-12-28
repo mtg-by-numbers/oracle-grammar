@@ -182,3 +182,16 @@ fn only_an_instant_or_sorcery_cast_this_way_is_exiled() {
     assert_eq!(found(&moved["event"], "CardType").len(), 2);
     validate_abilities(&card).unwrap();
 }
+
+#[test]
+fn a_draw_at_the_next_turns_upkeep_waits_for_the_next_turn() {
+    let card = read(
+        "Verdant Riddle",
+        "Instant",
+        "{W}",
+        "Cast this spell only during the declare blockers step.\nTarget unblocked attacking creature becomes blocked. (This spell works on creatures that can't be blocked.)\nDraw a card at the beginning of the next turn's upkeep.",
+    );
+    let delayed = found(&card, "CreateDelayedTrigger");
+    assert_eq!(delayed.len(), 1);
+    assert_eq!(delayed[0]["start"], "NextTurn");
+}
