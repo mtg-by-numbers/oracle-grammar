@@ -72,3 +72,23 @@ fn that_permanent_is_the_source_of_the_countered_ability() {
         );
     }
 }
+
+#[test]
+fn last_turn_and_their_last_turn_are_two_windows() {
+    let entered = read(
+        "Tidekeeper",
+        "Enchantment Creature — God",
+        "{2}{W}{U}",
+        "At the beginning of each upkeep, if you had another creature enter the battlefield under your control last turn, draw a card.",
+    );
+    assert_eq!(found(&entered, "EventHistory")[0]["window"], "LastTurn");
+    let attacked = read(
+        "Elder Avenger",
+        "Creature — Dragon",
+        "{4}{G}",
+        "Whenever this creature deals combat damage to a player, if that player attacked you during their last turn, exile target nonland permanent that player controls.",
+    );
+    let history = found(&attacked, "EventHistory")[0];
+    let by = &found(history, "Attack")[0]["by"];
+    assert_eq!(history["window"]["LastTurnOf"], by["args"]);
+}

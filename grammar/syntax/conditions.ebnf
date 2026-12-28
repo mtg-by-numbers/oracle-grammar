@@ -1350,8 +1350,8 @@ bound_player_last_turn_history ::= player_history_action "during" "their" "last"
 /* @sem PlayerHistory::AttackedPlayer($condition_player) */
 player_history_action ::= "attacked" condition_player
 
-/* The window is the ability controller’s own most recent completed turn. */
-/* @sem Condition::PlayerDid{player:AbilityController, event:$historical_entry_under_your_control, window:LastTurnOf(AbilityController)} */
+/* "Last turn" is the turn just before this one, whoever's it was. */
+/* @sem Condition::Compare{left:EventHistory{event:$historical_entry_under_your_control, window:LastTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
 condition_you_had_entry_last_turn ::= "you" "had" historical_entry_under_your_control "last" "turn"
 
 /* @sem Condition::ObjectMatches{object:$object_ref, filter:Counters(_{kind:$counter_kind, comparison:Equal, value:Constant(0)})} */
@@ -3699,11 +3699,9 @@ condition_none_those_creatures_attacked_you ::= "none" "of" "those" "creatures" 
 condition_cast_opponent_a_and ::= condition_opponent_controls_a "and" condition_one
 
 /* A past attack keeps its attacker and defending player independent. */
-/* @sem EventSpec::Batch{event:Attack{attackers:Any, by:One($player_ref), defenders:Players(One($condition_player))}, per:Defender} */
-history_player_attack_batch ::= player_ref "attacked" condition_player
-
-/* @sem Condition::Compare{left:EventHistory{event:$history_player_attack_batch, window:LastTurn, measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
-condition_attack_batch_last_turn ::= history_player_attack_batch "during" "their" "last" "turn"
+/* "Their last turn" is the attacking player's own, not the turn just before. */
+/* @sem Condition::Compare{left:EventHistory{event:EventSpec::Batch{event:Attack{attackers:Any, by:One($player_ref), defenders:Players(One($condition_player))}, per:Defender}, window:LastTurnOf($player_ref), measure:Occurrences}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}} */
+condition_attack_batch_last_turn ::= player_ref "attacked" condition_player "during" "their" "last" "turn"
 
 /* The cast event subject is the spell whose spending is tested. */
 /* @sem Condition::ObjectMatches{object:$it_ref, filter:Condition(Not(Compare{left:ManaSpent{object:Candidate, filter:_{colors:[$unspent_mana_symbol]}, aggregation:Count}, test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}))} */
