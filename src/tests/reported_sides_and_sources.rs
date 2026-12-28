@@ -92,3 +92,15 @@ fn last_turn_and_their_last_turn_are_two_windows() {
     let by = &found(history, "Attack")[0]["by"];
     assert_eq!(history["window"]["LastTurnOf"], by["args"]);
 }
+
+#[test]
+fn a_card_of_each_value_must_be_chosen() {
+    let card = read(
+        "Raise the Ranks",
+        "Sorcery",
+        "{3}{B}",
+        "Choose a creature card with mana value 1 in your graveyard, then do the same for creature cards with mana value 2 and 3. Return those cards to the battlefield.",
+    );
+    let step = &found(&card, "WithSelections")[0]["steps"][0];
+    assert!(step["count"].get("AsManyAsCan").is_some());
+}
