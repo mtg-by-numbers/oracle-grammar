@@ -10782,8 +10782,9 @@ resolution_combat_program ::= resolution_combat_target "can't" "block" this_dura
 resolution_combat_target ::= "target" "creature" opponent_or_you_control
 
 /* The named type conversion and the subsequent granted abilities are separate
-   continuous effects; both retain their current operands. */
-/* @sem Change::[AddSupertype(Legendary), Subtypes(Add([Equipment])), AddCardType(Artifact), SetName($referenced_card_name)] */
+   continuous effects; both retain their current operands. The words name the new
+   types without "in addition to its other types", so they replace the old ones. */
+/* @sem Change::[AddSupertype(Legendary), Subtypes(Replace(Artifact([Equipment]))), SetCardTypes([Artifact]), SetName($referenced_card_name)] */
 named_legendary_equipment_changes ::= "a" "legendary" "Equipment" "artifact" "named" referenced_card_name
 
 /* @sem Change::[RemoveAllAbilities, GrantAbility(@scope(Ability::Activated{origin:Equip, cost:Cost{parts:[Mana($mana_symbols)]}, limits:_{sorcery:true}, body:_{instructions:[Effect{result:@next, operation:Attach{attachments:One(Source), host:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([CardType(Creature), ControlledBy(One(AbilityController))])}), index:0}}}]}, announcement:@announcement})), GrantAbility($token_equipped_pump)] */

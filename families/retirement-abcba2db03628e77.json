@@ -12,17 +12,21 @@
           "kind": "Triggered",
           "args": {
             "event": {
-              "ZoneChange": {
+              "Player": {
+                "event": "EntersUnderControl",
+                "players": {
+                  "kind": "All"
+                },
                 "objects": {
                   "kind": "AllOf",
                   "args": [
                     {
-                      "kind": "Supertype",
-                      "args": "Legendary"
-                    },
-                    {
                       "kind": "CardType",
                       "args": "Creature"
+                    },
+                    {
+                      "kind": "Supertype",
+                      "args": "Legendary"
                     },
                     {
                       "kind": "ControlledBy",
@@ -34,9 +38,7 @@
                       }
                     }
                   ]
-                },
-                "from": null,
-                "to": "Battlefield"
+                }
               }
             },
             "intervening_if": null,
@@ -48,6 +50,7 @@
               "targets": [],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -72,7 +75,7 @@
                                     {
                                       "kind": "Effect",
                                       "args": {
-                                        "result": 1048576,
+                                        "result": 4294967295,
                                         "operation": {
                                           "kind": "CreateContinuousEffect",
                                           "args": {
@@ -93,12 +96,20 @@
                                                 "args": "Legendary"
                                               },
                                               {
-                                                "kind": "AddArtifactType",
-                                                "args": "Equipment"
+                                                "kind": "Subtypes",
+                                                "args": {
+                                                  "Replace": {
+                                                    "Artifact": [
+                                                      "Equipment"
+                                                    ]
+                                                  }
+                                                }
                                               },
                                               {
-                                                "kind": "AddCardType",
-                                                "args": "Artifact"
+                                                "kind": "SetCardTypes",
+                                                "args": [
+                                                  "Artifact"
+                                                ]
                                               },
                                               {
                                                 "kind": "SetName",
@@ -134,7 +145,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967294,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -228,7 +239,7 @@
                                             {
                                               "kind": "Effect",
                                               "args": {
-                                                "result": 0,
+                                                "result": 4294967295,
                                                 "operation": {
                                                   "kind": "Attach",
                                                   "args": {
@@ -322,17 +333,21 @@
           "kind": "Triggered",
           "args": {
             "event": {
-              "ZoneChange": {
+              "Player": {
+                "event": "EntersUnderControl",
+                "players": {
+                  "kind": "All"
+                },
                 "objects": {
                   "kind": "AllOf",
                   "args": [
                     {
-                      "kind": "Supertype",
-                      "args": "Legendary"
-                    },
-                    {
                       "kind": "CardType",
                       "args": "Creature"
+                    },
+                    {
+                      "kind": "Supertype",
+                      "args": "Legendary"
                     },
                     {
                       "kind": "ControlledBy",
@@ -344,9 +359,7 @@
                       }
                     }
                   ]
-                },
-                "from": null,
-                "to": "Battlefield"
+                }
               }
             },
             "intervening_if": null,
@@ -358,6 +371,7 @@
               "targets": [],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -382,7 +396,7 @@
                                     {
                                       "kind": "Effect",
                                       "args": {
-                                        "result": 1048576,
+                                        "result": 4294967295,
                                         "operation": {
                                           "kind": "CreateContinuousEffect",
                                           "args": {
@@ -403,12 +417,20 @@
                                                 "args": "Legendary"
                                               },
                                               {
-                                                "kind": "AddArtifactType",
-                                                "args": "Equipment"
+                                                "kind": "Subtypes",
+                                                "args": {
+                                                  "Replace": {
+                                                    "Artifact": [
+                                                      "Equipment"
+                                                    ]
+                                                  }
+                                                }
                                               },
                                               {
-                                                "kind": "AddCardType",
-                                                "args": "Artifact"
+                                                "kind": "SetCardTypes",
+                                                "args": [
+                                                  "Artifact"
+                                                ]
                                               },
                                               {
                                                 "kind": "SetName",
@@ -444,7 +466,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967294,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -538,7 +560,7 @@
                                             {
                                               "kind": "Effect",
                                               "args": {
-                                                "result": 0,
+                                                "result": 4294967295,
                                                 "operation": {
                                                   "kind": "Attach",
                                                   "args": {
@@ -632,17 +654,21 @@
           "kind": "Triggered",
           "args": {
             "event": {
-              "ZoneChange": {
+              "Player": {
+                "event": "EntersUnderControl",
+                "players": {
+                  "kind": "All"
+                },
                 "objects": {
                   "kind": "AllOf",
                   "args": [
                     {
-                      "kind": "Supertype",
-                      "args": "Legendary"
-                    },
-                    {
                       "kind": "CardType",
                       "args": "Creature"
+                    },
+                    {
+                      "kind": "Supertype",
+                      "args": "Legendary"
                     },
                     {
                       "kind": "ControlledBy",
@@ -654,9 +680,7 @@
                       }
                     }
                   ]
-                },
-                "from": null,
-                "to": "Battlefield"
+                }
               }
             },
             "intervening_if": null,
@@ -668,6 +692,7 @@
               "targets": [],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -692,7 +717,7 @@
                                     {
                                       "kind": "Effect",
                                       "args": {
-                                        "result": 1048576,
+                                        "result": 4294967295,
                                         "operation": {
                                           "kind": "CreateContinuousEffect",
                                           "args": {
@@ -713,12 +738,20 @@
                                                 "args": "Legendary"
                                               },
                                               {
-                                                "kind": "AddArtifactType",
-                                                "args": "Equipment"
+                                                "kind": "Subtypes",
+                                                "args": {
+                                                  "Replace": {
+                                                    "Artifact": [
+                                                      "Equipment"
+                                                    ]
+                                                  }
+                                                }
                                               },
                                               {
-                                                "kind": "AddCardType",
-                                                "args": "Artifact"
+                                                "kind": "SetCardTypes",
+                                                "args": [
+                                                  "Artifact"
+                                                ]
                                               },
                                               {
                                                 "kind": "SetName",
@@ -754,7 +787,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967294,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -848,7 +881,7 @@
                                             {
                                               "kind": "Effect",
                                               "args": {
-                                                "result": 0,
+                                                "result": 4294967295,
                                                 "operation": {
                                                   "kind": "Attach",
                                                   "args": {
@@ -942,17 +975,21 @@
           "kind": "Triggered",
           "args": {
             "event": {
-              "ZoneChange": {
+              "Player": {
+                "event": "EntersUnderControl",
+                "players": {
+                  "kind": "All"
+                },
                 "objects": {
                   "kind": "AllOf",
                   "args": [
                     {
-                      "kind": "Supertype",
-                      "args": "Legendary"
-                    },
-                    {
                       "kind": "CardType",
                       "args": "Creature"
+                    },
+                    {
+                      "kind": "Supertype",
+                      "args": "Legendary"
                     },
                     {
                       "kind": "ControlledBy",
@@ -964,9 +1001,7 @@
                       }
                     }
                   ]
-                },
-                "from": null,
-                "to": "Battlefield"
+                }
               }
             },
             "intervening_if": null,
@@ -978,6 +1013,7 @@
               "targets": [],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -1002,7 +1038,7 @@
                                     {
                                       "kind": "Effect",
                                       "args": {
-                                        "result": 1048576,
+                                        "result": 4294967295,
                                         "operation": {
                                           "kind": "CreateContinuousEffect",
                                           "args": {
@@ -1023,12 +1059,20 @@
                                                 "args": "Legendary"
                                               },
                                               {
-                                                "kind": "AddArtifactType",
-                                                "args": "Equipment"
+                                                "kind": "Subtypes",
+                                                "args": {
+                                                  "Replace": {
+                                                    "Artifact": [
+                                                      "Equipment"
+                                                    ]
+                                                  }
+                                                }
                                               },
                                               {
-                                                "kind": "AddCardType",
-                                                "args": "Artifact"
+                                                "kind": "SetCardTypes",
+                                                "args": [
+                                                  "Artifact"
+                                                ]
                                               },
                                               {
                                                 "kind": "SetName",
@@ -1064,7 +1108,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967294,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -1158,7 +1202,7 @@
                                             {
                                               "kind": "Effect",
                                               "args": {
-                                                "result": 0,
+                                                "result": 4294967295,
                                                 "operation": {
                                                   "kind": "Attach",
                                                   "args": {
@@ -1298,7 +1342,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "AddMana",
                       "args": {
@@ -1330,17 +1374,21 @@
           "kind": "Triggered",
           "args": {
             "event": {
-              "ZoneChange": {
+              "Player": {
+                "event": "EntersUnderControl",
+                "players": {
+                  "kind": "All"
+                },
                 "objects": {
                   "kind": "AllOf",
                   "args": [
                     {
-                      "kind": "Supertype",
-                      "args": "Legendary"
-                    },
-                    {
                       "kind": "CardType",
                       "args": "Creature"
+                    },
+                    {
+                      "kind": "Supertype",
+                      "args": "Legendary"
                     },
                     {
                       "kind": "ControlledBy",
@@ -1352,9 +1400,7 @@
                       }
                     }
                   ]
-                },
-                "from": null,
-                "to": "Battlefield"
+                }
               }
             },
             "intervening_if": null,
@@ -1366,6 +1412,7 @@
               "targets": [],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -1390,7 +1437,7 @@
                                     {
                                       "kind": "Effect",
                                       "args": {
-                                        "result": 1048576,
+                                        "result": 4294967295,
                                         "operation": {
                                           "kind": "CreateContinuousEffect",
                                           "args": {
@@ -1411,12 +1458,20 @@
                                                 "args": "Legendary"
                                               },
                                               {
-                                                "kind": "AddArtifactType",
-                                                "args": "Equipment"
+                                                "kind": "Subtypes",
+                                                "args": {
+                                                  "Replace": {
+                                                    "Artifact": [
+                                                      "Equipment"
+                                                    ]
+                                                  }
+                                                }
                                               },
                                               {
-                                                "kind": "AddCardType",
-                                                "args": "Artifact"
+                                                "kind": "SetCardTypes",
+                                                "args": [
+                                                  "Artifact"
+                                                ]
                                               },
                                               {
                                                 "kind": "SetName",
@@ -1452,7 +1507,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967294,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -1546,7 +1601,7 @@
                                             {
                                               "kind": "Effect",
                                               "args": {
-                                                "result": 0,
+                                                "result": 4294967295,
                                                 "operation": {
                                                   "kind": "Attach",
                                                   "args": {
@@ -1680,7 +1735,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "AddMana",
                       "args": {
@@ -1712,17 +1767,21 @@
           "kind": "Triggered",
           "args": {
             "event": {
-              "ZoneChange": {
+              "Player": {
+                "event": "EntersUnderControl",
+                "players": {
+                  "kind": "All"
+                },
                 "objects": {
                   "kind": "AllOf",
                   "args": [
                     {
-                      "kind": "Supertype",
-                      "args": "Legendary"
-                    },
-                    {
                       "kind": "CardType",
                       "args": "Creature"
+                    },
+                    {
+                      "kind": "Supertype",
+                      "args": "Legendary"
                     },
                     {
                       "kind": "ControlledBy",
@@ -1734,9 +1793,7 @@
                       }
                     }
                   ]
-                },
-                "from": null,
-                "to": "Battlefield"
+                }
               }
             },
             "intervening_if": null,
@@ -1748,6 +1805,7 @@
               "targets": [],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -1772,7 +1830,7 @@
                                     {
                                       "kind": "Effect",
                                       "args": {
-                                        "result": 1048576,
+                                        "result": 4294967295,
                                         "operation": {
                                           "kind": "CreateContinuousEffect",
                                           "args": {
@@ -1793,12 +1851,20 @@
                                                 "args": "Legendary"
                                               },
                                               {
-                                                "kind": "AddArtifactType",
-                                                "args": "Equipment"
+                                                "kind": "Subtypes",
+                                                "args": {
+                                                  "Replace": {
+                                                    "Artifact": [
+                                                      "Equipment"
+                                                    ]
+                                                  }
+                                                }
                                               },
                                               {
-                                                "kind": "AddCardType",
-                                                "args": "Artifact"
+                                                "kind": "SetCardTypes",
+                                                "args": [
+                                                  "Artifact"
+                                                ]
                                               },
                                               {
                                                 "kind": "SetName",
@@ -1834,7 +1900,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967294,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -1928,7 +1994,7 @@
                                             {
                                               "kind": "Effect",
                                               "args": {
-                                                "result": 0,
+                                                "result": 4294967295,
                                                 "operation": {
                                                   "kind": "Attach",
                                                   "args": {
@@ -2062,7 +2128,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "AddMana",
                       "args": {
@@ -2094,17 +2160,21 @@
           "kind": "Triggered",
           "args": {
             "event": {
-              "ZoneChange": {
+              "Player": {
+                "event": "EntersUnderControl",
+                "players": {
+                  "kind": "All"
+                },
                 "objects": {
                   "kind": "AllOf",
                   "args": [
                     {
-                      "kind": "Supertype",
-                      "args": "Legendary"
-                    },
-                    {
                       "kind": "CardType",
                       "args": "Creature"
+                    },
+                    {
+                      "kind": "Supertype",
+                      "args": "Legendary"
                     },
                     {
                       "kind": "ControlledBy",
@@ -2116,9 +2186,7 @@
                       }
                     }
                   ]
-                },
-                "from": null,
-                "to": "Battlefield"
+                }
               }
             },
             "intervening_if": null,
@@ -2130,6 +2198,7 @@
               "targets": [],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
@@ -2154,7 +2223,7 @@
                                     {
                                       "kind": "Effect",
                                       "args": {
-                                        "result": 1048576,
+                                        "result": 4294967295,
                                         "operation": {
                                           "kind": "CreateContinuousEffect",
                                           "args": {
@@ -2175,12 +2244,20 @@
                                                 "args": "Legendary"
                                               },
                                               {
-                                                "kind": "AddArtifactType",
-                                                "args": "Equipment"
+                                                "kind": "Subtypes",
+                                                "args": {
+                                                  "Replace": {
+                                                    "Artifact": [
+                                                      "Equipment"
+                                                    ]
+                                                  }
+                                                }
                                               },
                                               {
-                                                "kind": "AddCardType",
-                                                "args": "Artifact"
+                                                "kind": "SetCardTypes",
+                                                "args": [
+                                                  "Artifact"
+                                                ]
                                               },
                                               {
                                                 "kind": "SetName",
@@ -2216,7 +2293,7 @@
                         {
                           "kind": "Effect",
                           "args": {
-                            "result": 1,
+                            "result": 4294967294,
                             "operation": {
                               "kind": "CreateContinuousEffect",
                               "args": {
@@ -2310,7 +2387,7 @@
                                             {
                                               "kind": "Effect",
                                               "args": {
-                                                "result": 0,
+                                                "result": 4294967295,
                                                 "operation": {
                                                   "kind": "Attach",
                                                   "args": {

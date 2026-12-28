@@ -120,3 +120,19 @@ fn a_revealed_card_that_could_not_be_cast_was_not_cast() {
     assert_eq!(kept(&test["otherwise"]), 1);
     assert!(found(&test["otherwise"], "PayCost").is_empty());
 }
+
+#[test]
+fn becoming_an_artifact_by_name_sets_the_types() {
+    let card = read(
+        "The Cold Forge",
+        "Legendary Artifact",
+        "{2}",
+        "Whenever a legendary creature you control enters, you may have The Cold Forge become a legendary Equipment artifact named The Cold Forge. If you do, it gains equip {3} and \"Equipped creature gets +3/+3\" and loses all other abilities.",
+    );
+    assert_eq!(found(&card, "SetCardTypes")[0], &node!(["Artifact"]));
+    assert_eq!(
+        found(&card, "Subtypes")[0],
+        &node!({"Replace":{"Artifact":["Equipment"]}})
+    );
+    assert!(found(&card, "AddCardType").is_empty());
+}
