@@ -119,7 +119,7 @@
               {
                 "kind": "Rule",
                 "args": {
-                  "BlocksDespite": {
+                  "BlocksAsThoughHas": {
                     "attackers": {
                       "kind": "Any"
                     },

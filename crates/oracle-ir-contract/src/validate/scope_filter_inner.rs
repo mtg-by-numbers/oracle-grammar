@@ -678,7 +678,8 @@ impl<'a> Scope<'a> {
             | RuleChange::AttachOnlyTo(f)
             | RuleChange::AttackDrags(f)
             | RuleChange::AttacksWhenAttacking(f)
-            | RuleChange::BlocksDespite { attackers: f, .. } => self.filter(f),
+            | RuleChange::BlocksDespite { attackers: f, .. }
+            | RuleChange::BlocksAsThoughHas { attackers: f, .. } => self.filter(f),
             RuleChange::BlocksOnlyIf(condition) => self.condition(condition),
             RuleChange::BlockedByDefender { players, .. } => self.players(players),
             RuleChange::TapCostUsesToughness(_) | RuleChange::Unique(_) => Ok(()),

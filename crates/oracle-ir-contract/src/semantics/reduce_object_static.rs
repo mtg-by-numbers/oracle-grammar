@@ -48,10 +48,13 @@ pub(super) fn reduce_object_static(bare: &str, operands: &[Operand]) -> Option<R
         ("MustAttackIfAnotherCreatureAttacks", [Objects(set)]) => {
             Some(R::AttacksWhenAttacking(event_filter(set)?))
         }
-        ("CanBlockCreaturesWithShadowAsThoughTheyDidntHaveShadow", [])
-        | ("CanBlockCreaturesWithShadowAsThoughItHadShadow", []) => {
+        ("CanBlockCreaturesWithShadowAsThoughTheyDidntHaveShadow", []) => {
             despite(ObjectFilter::Any, BlockEvasion::Shadow)
         }
+        ("CanBlockCreaturesWithShadowAsThoughItHadShadow", []) => Some(R::BlocksAsThoughHas {
+            attackers: ObjectFilter::Any,
+            evasion: BlockEvasion::Shadow,
+        }),
         ("CanBlockCreaturesWithFlyingAsThoughItHadReach", [Objects(set)]) => {
             despite(event_filter(set)?, BlockEvasion::Flying)
         }

@@ -2126,13 +2126,14 @@ block_extra_plural ::= count_plural "creatures" "each" "combat"
 block_extra_per_object ::= "creature" "each" "combat" "for" affected
 /* @sem RuleChange::BlockWhileTapped */
 block_tapped_permission ::= "as" "though" "they" "were" "untapped"
-/* @sem RuleChange::BlocksDespite{attackers:Any, evasion:$block_shadow_rationale} */
-block_shadow_permission ::= "creatures" "with" "shadow" block_shadow_rationale
-block_shadow_rationale ::= block_shadow_holder | block_shadow_attackers
-/* @sem BlockEvasion::Shadow */
-block_shadow_holder ::= "as" "though" "it" "had" "shadow"
-/* @sem BlockEvasion::Shadow */
-block_shadow_attackers ::= "as" "though" "they" "didn't" "have" "shadow"
+/* The words say which side is read as something else: the blocker is read as
+   having shadow, or the attackers are read as lacking it. A blocker that has
+   shadow itself can block those attackers only under the first. */
+block_shadow_permission ::= block_shadow_holder | block_shadow_attackers
+/* @sem RuleChange::BlocksAsThoughHas{attackers:Any, evasion:Shadow} */
+block_shadow_holder ::= "creatures" "with" "shadow" "as" "though" "it" "had" "shadow"
+/* @sem RuleChange::BlocksDespite{attackers:Any, evasion:Shadow} */
+block_shadow_attackers ::= "creatures" "with" "shadow" "as" "though" "they" "didn't" "have" "shadow"
 
 /* Attachment eligibility is a filter, independent of the equipment holder. */
 /* @sem Change::[Rule(AttachOnlyTo($tap_event_singular_a))] */
