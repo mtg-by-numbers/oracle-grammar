@@ -3901,7 +3901,8 @@ entry_counter_items_last_pair ::= entry_counter_instruction "," "and" entry_coun
 /* @sem Instruction::Effect{result:@next, operation:$entry_counter_item} */
 entry_counter_instruction ::= entry_counter_item
 
-/* Compose an entry replacement from its subject and its counter modification. */
+/* Prefer the entry wording so "spent to cast it" keeps the entering subject. */
+/* @prefer always */
 /* @sem Ability::Replacement{active:Battlefield, event:$each_filtered_entry_event, body:Program{instructions:[Effect{result:@next, operation:$each_filtered_entry_counter_change}]}} */
 each_filtered_entry_replacement ::= each_filtered_entry_event each_filtered_entry_counter_change "."
 
@@ -4126,8 +4127,8 @@ each_filtered_entry_counter_change ::= entry_additional_counter_per_mana_source
 /* @sem Operation::ModifyEvent{change:AddCounters{kind:$counter_kind, amount:$entry_singular_mana_source_count}} */
 entry_additional_counter_per_mana_source ::= "with" "an" "additional" counter_kind "counter" "on" "it" entry_singular_mana_source_count
 
-/* @sem Expr::ManaSpentFrom{object:Source, sources:$filter_phrase} */
-entry_singular_mana_source_count ::= "for" "each" "mana" "from" "an" filter_phrase "source" "spent" "to" "cast" "it"
+/* @sem $article_filter_phrase */
+entry_filtered_source ::= article_filter_phrase "source"
 
 /* Reveal and choose from the same filtered hand; the choice result supplies the grant. */
 /* @sem Instruction::[Effect{result:@next, operation:Reveal{objects:Zone{scope:Players{zone:Hand, players:One($player_ref)}, kind:Card, filter:AnyOf([$lasting_permanent_type, $lasting_permanent_type_2])}}}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone{scope:Players{zone:Hand, players:One($player_ref)}, kind:Card, filter:AnyOf([$lasting_permanent_type, $lasting_permanent_type_2])}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:CreatePerpetualEffect{objects:One(Result{result:@prior, phase:After, index:0}), changes:[GrantAbility(Ability::@entering_controller($quoted_permanent_enters_tapped))]}}] */

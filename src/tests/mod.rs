@@ -939,6 +939,7 @@ mod raw_reminders;
 mod reference_prints;
 mod reported_action_results;
 mod reported_announcement_and_results;
+mod reported_cast_operands;
 mod reported_choices;
 mod reported_corrections;
 mod reported_event_amounts;

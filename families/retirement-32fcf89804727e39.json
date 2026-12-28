@@ -114,59 +114,6 @@
                     "terms": {
                       "limit": null,
                       "during": null,
-                      "cost": "Normal",
-                      "spend_as": null,
-                      "into_exile": false,
-                      "condition": null,
-                      "effects": [],
-                      "flash": false,
-                      "may_look": false,
-                      "then": null,
-                      "face_down": null
-                    }
-                  }
-                }
-              },
-              {
-                "kind": "PlayerRule",
-                "args": {
-                  "PlayPermissionWith": {
-                    "permission": {
-                      "PlayPermission": {
-                        "cards": {
-                          "kind": "Zone",
-                          "args": {
-                            "scope": {
-                              "Players": {
-                                "zone": "Graveyard",
-                                "players": {
-                                  "kind": "One",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                }
-                              }
-                            },
-                            "kind": "Card",
-                            "filter": {
-                              "kind": "History",
-                              "args": {
-                                "event": "Surveilled",
-                                "window": "ThisTurn"
-                              }
-                            }
-                          }
-                        },
-                        "from": "Graveyard",
-                        "action": "CastSpell",
-                        "filter": {
-                          "kind": "Any"
-                        }
-                      }
-                    },
-                    "terms": {
-                      "limit": null,
-                      "during": null,
                       "cost": {
                         "Alternate": {
                           "kind": "Cost",
@@ -309,59 +256,6 @@
                     "terms": {
                       "limit": null,
                       "during": null,
-                      "cost": "Normal",
-                      "spend_as": null,
-                      "into_exile": false,
-                      "condition": null,
-                      "effects": [],
-                      "flash": false,
-                      "may_look": false,
-                      "then": null,
-                      "face_down": null
-                    }
-                  }
-                }
-              },
-              {
-                "kind": "PlayerRule",
-                "args": {
-                  "PlayPermissionWith": {
-                    "permission": {
-                      "PlayPermission": {
-                        "cards": {
-                          "kind": "Zone",
-                          "args": {
-                            "scope": {
-                              "Players": {
-                                "zone": "Hand",
-                                "players": {
-                                  "kind": "One",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                }
-                              }
-                            },
-                            "kind": "Card",
-                            "filter": {
-                              "kind": "History",
-                              "args": {
-                                "event": "Surveilled",
-                                "window": "ThisTurn"
-                              }
-                            }
-                          }
-                        },
-                        "from": "Hand",
-                        "action": "CastSpell",
-                        "filter": {
-                          "kind": "Any"
-                        }
-                      }
-                    },
-                    "terms": {
-                      "limit": null,
-                      "during": null,
                       "cost": {
                         "Alternate": {
                           "kind": "Cost",
@@ -443,59 +337,6 @@
                         },
                         "from": "Library",
                         "action": "PlayLand",
-                        "filter": {
-                          "kind": "Any"
-                        }
-                      }
-                    },
-                    "terms": {
-                      "limit": null,
-                      "during": null,
-                      "cost": "Normal",
-                      "spend_as": null,
-                      "into_exile": false,
-                      "condition": null,
-                      "effects": [],
-                      "flash": false,
-                      "may_look": false,
-                      "then": null,
-                      "face_down": null
-                    }
-                  }
-                }
-              },
-              {
-                "kind": "PlayerRule",
-                "args": {
-                  "PlayPermissionWith": {
-                    "permission": {
-                      "PlayPermission": {
-                        "cards": {
-                          "kind": "Zone",
-                          "args": {
-                            "scope": {
-                              "Players": {
-                                "zone": "Library",
-                                "players": {
-                                  "kind": "One",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                }
-                              }
-                            },
-                            "kind": "Card",
-                            "filter": {
-                              "kind": "History",
-                              "args": {
-                                "event": "Surveilled",
-                                "window": "ThisTurn"
-                              }
-                            }
-                          }
-                        },
-                        "from": "Library",
-                        "action": "CastSpell",
                         "filter": {
                           "kind": "Any"
                         }
@@ -740,59 +581,6 @@
                     "terms": {
                       "limit": null,
                       "during": null,
-                      "cost": "Normal",
-                      "spend_as": null,
-                      "into_exile": false,
-                      "condition": null,
-                      "effects": [],
-                      "flash": false,
-                      "may_look": false,
-                      "then": null,
-                      "face_down": null
-                    }
-                  }
-                }
-              },
-              {
-                "kind": "PlayerRule",
-                "args": {
-                  "PlayPermissionWith": {
-                    "permission": {
-                      "PlayPermission": {
-                        "cards": {
-                          "kind": "Zone",
-                          "args": {
-                            "scope": {
-                              "Players": {
-                                "zone": "Hand",
-                                "players": {
-                                  "kind": "One",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                }
-                              }
-                            },
-                            "kind": "Card",
-                            "filter": {
-                              "kind": "History",
-                              "args": {
-                                "event": "Surveilled",
-                                "window": "ThisTurn"
-                              }
-                            }
-                          }
-                        },
-                        "from": "Hand",
-                        "action": "CastSpell",
-                        "filter": {
-                          "kind": "Any"
-                        }
-                      }
-                    },
-                    "terms": {
-                      "limit": null,
-                      "during": null,
                       "cost": {
                         "Alternate": {
                           "kind": "Cost",
@@ -912,59 +700,6 @@
                         },
                         "from": "Library",
                         "action": "PlayLand",
-                        "filter": {
-                          "kind": "Any"
-                        }
-                      }
-                    },
-                    "terms": {
-                      "limit": null,
-                      "during": null,
-                      "cost": "Normal",
-                      "spend_as": null,
-                      "into_exile": false,
-                      "condition": null,
-                      "effects": [],
-                      "flash": false,
-                      "may_look": false,
-                      "then": null,
-                      "face_down": null
-                    }
-                  }
-                }
-              },
-              {
-                "kind": "PlayerRule",
-                "args": {
-                  "PlayPermissionWith": {
-                    "permission": {
-                      "PlayPermission": {
-                        "cards": {
-                          "kind": "Zone",
-                          "args": {
-                            "scope": {
-                              "Players": {
-                                "zone": "Library",
-                                "players": {
-                                  "kind": "One",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                }
-                              }
-                            },
-                            "kind": "Card",
-                            "filter": {
-                              "kind": "History",
-                              "args": {
-                                "event": "Surveilled",
-                                "window": "ThisTurn"
-                              }
-                            }
-                          }
-                        },
-                        "from": "Library",
-                        "action": "CastSpell",
                         "filter": {
                           "kind": "Any"
                         }

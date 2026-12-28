@@ -5309,8 +5309,10 @@ granted_bloodthirst ::= "bloodthirst" value
 /* @sem ObjectFilter::AllOf([Not(SameObject(Source)), $filter_plural, ControlledBy(One(AbilityController))]) */
 entry_other_controlled ::= "other" filter_plural "you" "control"
 
-/* @sem Expr::ManaSpentFrom{object:EventSubject, sources:$filter_phrase} */
-entry_mana_source_count ::= "for" "each" "mana" "from" "a" filter_phrase "spent" "to" "cast" "them"
+/* In both forms the entering permanent is the spell that was paid for. */
+/* @also entry_singular_mana_source_count: article_filter_phrase=entry_filtered_source, "them"="it" */
+/* @sem Expr::ManaSpentFrom{object:EventSubject, sources:$article_filter_phrase} */
+entry_mana_source_count ::= "for" "each" "mana" "from" article_filter_phrase "spent" "to" "cast" "them"
 
 /* @prefer always */
 /* @sem Ability::Replacement{active:Battlefield, event:Enter{objects:$entry_other_controlled}, body:_{instructions:[Effect{result:@next, operation:ModifyEvent{change:AddCounters(_{kind:$counter_kind, amount:$entry_mana_source_count})}}]}} */
@@ -6391,8 +6393,8 @@ granted_explicit_player_program ::= "you" player_action_base
 /* The equipped ability belongs to each affected permanent. */
 /* grant_equipment_keyword is shared as plain_equip_grant. */
 
-/* The population and its origin are shared by all three permissions. */
-/* @sem Ability::Static(_{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:Zone(_{scope:Players{zone:$own_cast_zone, players:One(AbilityController)}, kind:Card, filter:$permission_history}), origins:CardPlayOrigins([$own_cast_zone]), action:PlayLand, filter:Any, terms:Some(_{cost:Normal})}), PlayerRule(PlayPermission{cards:Zone(_{scope:Players{zone:$own_cast_zone, players:One(AbilityController)}, kind:Card, filter:$permission_history}), origins:CardPlayOrigins([$own_cast_zone]), action:CastSpell, filter:Any, terms:Some(_{cost:Normal})}), PlayerRule(PlayPermission{cards:Zone(_{scope:Players{zone:$own_cast_zone, players:One(AbilityController)}, kind:Card, filter:$permission_history}), origins:CardPlayOrigins([$own_cast_zone]), action:CastSpell, filter:Any, terms:Some(_{cost:Alternate(Cost{parts:[$permission_alternate_cost]})})})]}) */
+/* The land play is normal. Every spell cast this way requires the stated cost. */
+/* @sem Ability::Static(_{kind:Ordinary, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:Zone(_{scope:Players{zone:$own_cast_zone, players:One(AbilityController)}, kind:Card, filter:$permission_history}), origins:CardPlayOrigins([$own_cast_zone]), action:PlayLand, filter:Any, terms:Some(_{cost:Normal})}), PlayerRule(PlayPermission{cards:Zone(_{scope:Players{zone:$own_cast_zone, players:One(AbilityController)}, kind:Card, filter:$permission_history}), origins:CardPlayOrigins([$own_cast_zone]), action:CastSpell, filter:Any, terms:Some(_{cost:Alternate(Cost{parts:[$permission_alternate_cost]})})})]}) */
 static_history_lands_spells ::= "you" "may" "play" "lands" "and" "cast" "spells" "from" "among" "cards" "in" own_cast_zone permission_history "." "if" "you" "cast" "a" "spell" "this" "way" "," "you" permission_alternate_cost "."
 
 permission_history ::= permission_surveilled_history | drawn_cards_history

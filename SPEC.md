@@ -258,6 +258,11 @@ and `Player(PlaysCard)` covers either action. The permission's own action
 and limit apply independently. When two exile moves feed one permission,
 their arrivals share that limit.
 
+The card query selects the original cards. A restriction on the spell's
+mana value belongs in `terms.cast_filter`, which checks each proposed spell
+with its chosen face. A later move of the uncast card uses the original
+result and checks that the card remains in exile.
+
 A `Caused` event makes the causing spell or ability available as
 `EventStackObject` inside its nested event. This lets a shuffle require the
 cause's controller as the shuffling player. When a spell gains control of an

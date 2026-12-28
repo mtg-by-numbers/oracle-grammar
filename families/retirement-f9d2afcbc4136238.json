@@ -69,55 +69,8 @@
                                 },
                                 "action": "CastSpell",
                                 "cards": {
-                                  "kind": "Matching",
-                                  "args": {
-                                    "objects": {
-                                      "kind": "ExileUntilMatches",
-                                      "args": 0
-                                    },
-                                    "filter": {
-                                      "kind": "Property",
-                                      "args": {
-                                        "property": "ManaValue",
-                                        "test": {
-                                          "kind": "Compare",
-                                          "args": {
-                                            "comparison": "Less",
-                                            "value": {
-                                              "kind": "CountObjects",
-                                              "args": {
-                                                "kind": "Zone",
-                                                "args": {
-                                                  "scope": {
-                                                    "Shared": "Battlefield"
-                                                  },
-                                                  "kind": "Permanent",
-                                                  "filter": {
-                                                    "kind": "AllOf",
-                                                    "args": [
-                                                      {
-                                                        "kind": "Subtype",
-                                                        "args": "Mountain"
-                                                      },
-                                                      {
-                                                        "kind": "ControlledBy",
-                                                        "args": {
-                                                          "kind": "One",
-                                                          "args": {
-                                                            "kind": "AbilityController"
-                                                          }
-                                                        }
-                                                      }
-                                                    ]
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
+                                  "kind": "ExileUntilMatches",
+                                  "args": 0
                                 },
                                 "count": {
                                   "Exactly": {
@@ -137,7 +90,48 @@
                                   "may_look": false,
                                   "then": null,
                                   "face_down": null,
-                                  "cast_filter": null
+                                  "cast_filter": {
+                                    "kind": "Property",
+                                    "args": {
+                                      "property": "ManaValue",
+                                      "test": {
+                                        "kind": "Compare",
+                                        "args": {
+                                          "comparison": "Less",
+                                          "value": {
+                                            "kind": "CountObjects",
+                                            "args": {
+                                              "kind": "Zone",
+                                              "args": {
+                                                "scope": {
+                                                  "Shared": "Battlefield"
+                                                },
+                                                "kind": "Permanent",
+                                                "filter": {
+                                                  "kind": "AllOf",
+                                                  "args": [
+                                                    {
+                                                      "kind": "Subtype",
+                                                      "args": "Mountain"
+                                                    },
+                                                    {
+                                                      "kind": "ControlledBy",
+                                                      "args": {
+                                                        "kind": "One",
+                                                        "args": {
+                                                          "kind": "AbilityController"
+                                                        }
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
                                 },
                                 "group": null
                               }
@@ -317,55 +311,8 @@
                                 },
                                 "action": "CastSpell",
                                 "cards": {
-                                  "kind": "Matching",
-                                  "args": {
-                                    "objects": {
-                                      "kind": "ExileUntilMatches",
-                                      "args": 0
-                                    },
-                                    "filter": {
-                                      "kind": "Property",
-                                      "args": {
-                                        "property": "ManaValue",
-                                        "test": {
-                                          "kind": "Compare",
-                                          "args": {
-                                            "comparison": "Less",
-                                            "value": {
-                                              "kind": "CountObjects",
-                                              "args": {
-                                                "kind": "Zone",
-                                                "args": {
-                                                  "scope": {
-                                                    "Shared": "Battlefield"
-                                                  },
-                                                  "kind": "Permanent",
-                                                  "filter": {
-                                                    "kind": "AllOf",
-                                                    "args": [
-                                                      {
-                                                        "kind": "Subtype",
-                                                        "args": "Mountain"
-                                                      },
-                                                      {
-                                                        "kind": "ControlledBy",
-                                                        "args": {
-                                                          "kind": "One",
-                                                          "args": {
-                                                            "kind": "AbilityController"
-                                                          }
-                                                        }
-                                                      }
-                                                    ]
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
+                                  "kind": "ExileUntilMatches",
+                                  "args": 0
                                 },
                                 "count": {
                                   "Exactly": {
@@ -385,7 +332,48 @@
                                   "may_look": false,
                                   "then": null,
                                   "face_down": null,
-                                  "cast_filter": null
+                                  "cast_filter": {
+                                    "kind": "Property",
+                                    "args": {
+                                      "property": "ManaValue",
+                                      "test": {
+                                        "kind": "Compare",
+                                        "args": {
+                                          "comparison": "Less",
+                                          "value": {
+                                            "kind": "CountObjects",
+                                            "args": {
+                                              "kind": "Zone",
+                                              "args": {
+                                                "scope": {
+                                                  "Shared": "Battlefield"
+                                                },
+                                                "kind": "Permanent",
+                                                "filter": {
+                                                  "kind": "AllOf",
+                                                  "args": [
+                                                    {
+                                                      "kind": "Subtype",
+                                                      "args": "Mountain"
+                                                    },
+                                                    {
+                                                      "kind": "ControlledBy",
+                                                      "args": {
+                                                        "kind": "One",
+                                                        "args": {
+                                                          "kind": "AbilityController"
+                                                        }
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
                                 },
                                 "group": null
                               }
@@ -509,29 +497,8 @@
                                 },
                                 "action": "CastSpell",
                                 "cards": {
-                                  "kind": "Matching",
-                                  "args": {
-                                    "objects": {
-                                      "kind": "ExileUntilMatches",
-                                      "args": 0
-                                    },
-                                    "filter": {
-                                      "kind": "Property",
-                                      "args": {
-                                        "property": "ManaValue",
-                                        "test": {
-                                          "kind": "Compare",
-                                          "args": {
-                                            "comparison": "Less",
-                                            "value": {
-                                              "kind": "Constant",
-                                              "args": 3
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
+                                  "kind": "ExileUntilMatches",
+                                  "args": 0
                                 },
                                 "count": {
                                   "Exactly": {
@@ -551,7 +518,22 @@
                                   "may_look": false,
                                   "then": null,
                                   "face_down": null,
-                                  "cast_filter": null
+                                  "cast_filter": {
+                                    "kind": "Property",
+                                    "args": {
+                                      "property": "ManaValue",
+                                      "test": {
+                                        "kind": "Compare",
+                                        "args": {
+                                          "comparison": "Less",
+                                          "value": {
+                                            "kind": "Constant",
+                                            "args": 3
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
                                 },
                                 "group": null
                               }
@@ -701,55 +683,8 @@
                                 },
                                 "action": "CastSpell",
                                 "cards": {
-                                  "kind": "Matching",
-                                  "args": {
-                                    "objects": {
-                                      "kind": "ExileUntilMatches",
-                                      "args": 0
-                                    },
-                                    "filter": {
-                                      "kind": "Property",
-                                      "args": {
-                                        "property": "ManaValue",
-                                        "test": {
-                                          "kind": "Compare",
-                                          "args": {
-                                            "comparison": "Less",
-                                            "value": {
-                                              "kind": "CountObjects",
-                                              "args": {
-                                                "kind": "Zone",
-                                                "args": {
-                                                  "scope": {
-                                                    "Shared": "Battlefield"
-                                                  },
-                                                  "kind": "Permanent",
-                                                  "filter": {
-                                                    "kind": "AllOf",
-                                                    "args": [
-                                                      {
-                                                        "kind": "Subtype",
-                                                        "args": "Island"
-                                                      },
-                                                      {
-                                                        "kind": "ControlledBy",
-                                                        "args": {
-                                                          "kind": "One",
-                                                          "args": {
-                                                            "kind": "AbilityController"
-                                                          }
-                                                        }
-                                                      }
-                                                    ]
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
+                                  "kind": "ExileUntilMatches",
+                                  "args": 0
                                 },
                                 "count": {
                                   "Exactly": {
@@ -769,7 +704,48 @@
                                   "may_look": false,
                                   "then": null,
                                   "face_down": null,
-                                  "cast_filter": null
+                                  "cast_filter": {
+                                    "kind": "Property",
+                                    "args": {
+                                      "property": "ManaValue",
+                                      "test": {
+                                        "kind": "Compare",
+                                        "args": {
+                                          "comparison": "Less",
+                                          "value": {
+                                            "kind": "CountObjects",
+                                            "args": {
+                                              "kind": "Zone",
+                                              "args": {
+                                                "scope": {
+                                                  "Shared": "Battlefield"
+                                                },
+                                                "kind": "Permanent",
+                                                "filter": {
+                                                  "kind": "AllOf",
+                                                  "args": [
+                                                    {
+                                                      "kind": "Subtype",
+                                                      "args": "Island"
+                                                    },
+                                                    {
+                                                      "kind": "ControlledBy",
+                                                      "args": {
+                                                        "kind": "One",
+                                                        "args": {
+                                                          "kind": "AbilityController"
+                                                        }
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
                                 },
                                 "group": null
                               }
@@ -972,55 +948,8 @@
                                 },
                                 "action": "CastSpell",
                                 "cards": {
-                                  "kind": "Matching",
-                                  "args": {
-                                    "objects": {
-                                      "kind": "ExileUntilMatches",
-                                      "args": 0
-                                    },
-                                    "filter": {
-                                      "kind": "Property",
-                                      "args": {
-                                        "property": "ManaValue",
-                                        "test": {
-                                          "kind": "Compare",
-                                          "args": {
-                                            "comparison": "Greater",
-                                            "value": {
-                                              "kind": "CountObjects",
-                                              "args": {
-                                                "kind": "Zone",
-                                                "args": {
-                                                  "scope": {
-                                                    "Shared": "Battlefield"
-                                                  },
-                                                  "kind": "Permanent",
-                                                  "filter": {
-                                                    "kind": "AllOf",
-                                                    "args": [
-                                                      {
-                                                        "kind": "Subtype",
-                                                        "args": "Mountain"
-                                                      },
-                                                      {
-                                                        "kind": "ControlledBy",
-                                                        "args": {
-                                                          "kind": "One",
-                                                          "args": {
-                                                            "kind": "AbilityController"
-                                                          }
-                                                        }
-                                                      }
-                                                    ]
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
+                                  "kind": "ExileUntilMatches",
+                                  "args": 0
                                 },
                                 "count": {
                                   "Exactly": {
@@ -1040,7 +969,48 @@
                                   "may_look": false,
                                   "then": null,
                                   "face_down": null,
-                                  "cast_filter": null
+                                  "cast_filter": {
+                                    "kind": "Property",
+                                    "args": {
+                                      "property": "ManaValue",
+                                      "test": {
+                                        "kind": "Compare",
+                                        "args": {
+                                          "comparison": "Greater",
+                                          "value": {
+                                            "kind": "CountObjects",
+                                            "args": {
+                                              "kind": "Zone",
+                                              "args": {
+                                                "scope": {
+                                                  "Shared": "Battlefield"
+                                                },
+                                                "kind": "Permanent",
+                                                "filter": {
+                                                  "kind": "AllOf",
+                                                  "args": [
+                                                    {
+                                                      "kind": "Subtype",
+                                                      "args": "Mountain"
+                                                    },
+                                                    {
+                                                      "kind": "ControlledBy",
+                                                      "args": {
+                                                        "kind": "One",
+                                                        "args": {
+                                                          "kind": "AbilityController"
+                                                        }
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
                                 },
                                 "group": null
                               }
@@ -1249,115 +1219,87 @@
                   }
                 },
                 {
-                  "kind": "If",
+                  "kind": "Optional",
                   "args": {
-                    "condition": {
-                      "kind": "ObjectMatches",
-                      "args": {
-                        "object": {
-                          "kind": "Query",
+                    "decider": {
+                      "kind": "AbilityController"
+                    },
+                    "body": {
+                      "instructions": [
+                        {
+                          "kind": "Effect",
                           "args": {
-                            "objects": {
-                              "kind": "ExileUntilMatches",
-                              "args": 0
-                            },
-                            "index": 0
-                          }
-                        },
-                        "filter": {
-                          "kind": "Property",
-                          "args": {
-                            "property": "ManaValue",
-                            "test": {
-                              "kind": "Compare",
+                            "result": 4294967295,
+                            "operation": {
+                              "kind": "PlayCards",
                               "args": {
-                                "comparison": "LessOrEqual",
-                                "value": {
-                                  "kind": "EventHistory",
+                                "actor": {
+                                  "kind": "One",
                                   "args": {
-                                    "event": {
-                                      "Player": {
-                                        "event": "GainsLife",
-                                        "players": {
-                                          "kind": "One",
-                                          "args": {
-                                            "kind": "AbilityController"
-                                          }
-                                        },
-                                        "objects": null
-                                      }
-                                    },
-                                    "window": "ThisTurn",
-                                    "measure": "TotalAmount"
+                                    "kind": "AbilityController"
                                   }
-                                }
+                                },
+                                "action": "CastSpell",
+                                "cards": {
+                                  "kind": "ExileUntilMatches",
+                                  "args": 0
+                                },
+                                "count": {
+                                  "Exactly": {
+                                    "kind": "Constant",
+                                    "args": 1
+                                  }
+                                },
+                                "terms": {
+                                  "limit": null,
+                                  "during": null,
+                                  "cost": "Free",
+                                  "spend_as": null,
+                                  "into_exile": false,
+                                  "condition": null,
+                                  "effects": [],
+                                  "flash": false,
+                                  "may_look": false,
+                                  "then": null,
+                                  "face_down": null,
+                                  "cast_filter": {
+                                    "kind": "Property",
+                                    "args": {
+                                      "property": "ManaValue",
+                                      "test": {
+                                        "kind": "Compare",
+                                        "args": {
+                                          "comparison": "LessOrEqual",
+                                          "value": {
+                                            "kind": "EventHistory",
+                                            "args": {
+                                              "event": {
+                                                "Player": {
+                                                  "event": "GainsLife",
+                                                  "players": {
+                                                    "kind": "One",
+                                                    "args": {
+                                                      "kind": "AbilityController"
+                                                    }
+                                                  },
+                                                  "objects": null
+                                                }
+                                              },
+                                              "window": "ThisTurn",
+                                              "measure": "TotalAmount"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "group": null
                               }
                             }
                           }
                         }
-                      }
-                    },
-                    "then": {
-                      "instructions": [
-                        {
-                          "kind": "Optional",
-                          "args": {
-                            "decider": {
-                              "kind": "AbilityController"
-                            },
-                            "body": {
-                              "instructions": [
-                                {
-                                  "kind": "Effect",
-                                  "args": {
-                                    "result": 4294967295,
-                                    "operation": {
-                                      "kind": "PlayCards",
-                                      "args": {
-                                        "actor": {
-                                          "kind": "One",
-                                          "args": {
-                                            "kind": "AbilityController"
-                                          }
-                                        },
-                                        "action": "CastSpell",
-                                        "cards": {
-                                          "kind": "ExileUntilMatches",
-                                          "args": 0
-                                        },
-                                        "count": {
-                                          "Exactly": {
-                                            "kind": "Constant",
-                                            "args": 1
-                                          }
-                                        },
-                                        "terms": {
-                                          "limit": null,
-                                          "during": null,
-                                          "cost": "Free",
-                                          "spend_as": null,
-                                          "into_exile": false,
-                                          "condition": null,
-                                          "effects": [],
-                                          "flash": false,
-                                          "may_look": false,
-                                          "then": null,
-                                          "face_down": null,
-                                          "cast_filter": null
-                                        },
-                                        "group": null
-                                      }
-                                    }
-                                  }
-                                }
-                              ]
-                            }
-                          }
-                        }
                       ]
-                    },
-                    "otherwise": {
-                      "instructions": []
                     }
                   }
                 },

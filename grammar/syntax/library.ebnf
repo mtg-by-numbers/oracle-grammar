@@ -325,7 +325,7 @@ look_put_then_body ::= look_top ("," "then" | "and") look_put_split
 /* Looking at or revealing the top of your library, taking some of those cards and
    putting the rest away. The take chooses from the observed cards still in the
    library; the rest excludes what the move took. Later sentences follow the block. */
-instructions_dig ::= exile_mana_threshold_free_cast | conjure_random_creature_event_mana | clause_top_exile_play_those | dig_conditional_reveal_selection | grouped_reveal_opponent_partition | clause_look_target_library_exile | look_target_library_optional_shuffle | look_split_cast_origin_instead | dig_block | dig_block_more | dig_block_untaken | dig_look_keep_exile | reveal_until_exile_prefixed | shuffle_owned_reveal_partition | planar_look_split | dig_reveal_required_hand_miss | sacrifice_count_reveal_partition | target_player_look_graveyard | foreign_look_graveyard_partition | dig_reveal_hand_graveyard_if | look_defined_take_shuffle | reveal_selected_hand | reveal_alternating_partition | reveal_alternating_rest_partition | instructions_player_reveal_test_move | dig_hand_grave_max_life | observed_exile_face_piles_group | instructions_exile_until_count_entry | instructions_player_reveal_choose_rest | exile_until_cast_value_otherwise_hand | look_hand_library_population | player_reveal_entry_value_remainder | reveal_said_before_done | dig_conditional_reveal_battlefield | reveal_hand_value_partition | scaled_look_partition_followed | scaled_look_partition | exile_until_receipt_value_damage | reveal_land_damage_reorder | reveal_until_observed_pump_reorder | observed_until_value_damage_reorder | exile_until_cast_value_uncast_hand | mirrored_entry_pair_fight | mirrored_entry_pair | exile_until_filtered_cast_hand_remainder | look_three_partition_single | look_partition_remainder | exile_until_counter_suspend | exile_until_it_counter_suspend | dig_conditional_reveal_cast | dig_target_look_exile_remainder | player_exile_until_cast_bottom | reveal_matching_exile_shuffle_cast | dig_player_look_partition | look_payment_observed_branches | dig_look_any_hand_loss | instructions_look_entry_reflexive_damage | hidden_target_top_access | dig_reveal_graveyard_named_tokens
+instructions_dig ::= exile_mana_threshold_free_cast | conjure_random_creature_event_mana | clause_top_exile_play_those | dig_conditional_reveal_selection | grouped_reveal_opponent_partition | clause_look_target_library_exile | look_target_library_optional_shuffle | look_split_cast_origin_instead | dig_block | dig_block_more | dig_block_untaken | dig_look_keep_exile | reveal_until_exile_prefixed | shuffle_owned_reveal_partition | planar_look_split | dig_reveal_required_hand_miss | sacrifice_count_reveal_partition | target_player_look_graveyard | foreign_look_graveyard_partition | dig_reveal_hand_graveyard_if | look_defined_take_shuffle | reveal_selected_hand | reveal_alternating_partition | reveal_alternating_rest_partition | instructions_player_reveal_test_move | dig_hand_grave_max_life | observed_exile_face_piles_group | instructions_exile_until_count_entry | instructions_player_reveal_choose_rest | look_hand_library_population | player_reveal_entry_value_remainder | reveal_said_before_done | dig_conditional_reveal_battlefield | reveal_hand_value_partition | scaled_look_partition_followed | scaled_look_partition | exile_until_receipt_value_damage | reveal_land_damage_reorder | reveal_until_observed_pump_reorder | observed_until_value_damage_reorder | exile_until_cast_value_uncast_hand | mirrored_entry_pair_fight | mirrored_entry_pair | exile_until_filtered_cast_hand_remainder | look_three_partition_single | look_partition_remainder | exile_until_counter_suspend | exile_until_it_counter_suspend | dig_conditional_reveal_cast | dig_target_look_exile_remainder | player_exile_until_cast_bottom | reveal_matching_exile_shuffle_cast | dig_player_look_partition | look_payment_observed_branches | dig_look_any_hand_loss | instructions_look_entry_reflexive_damage | hidden_target_top_access | dig_reveal_graveyard_named_tokens
 
 /* A graveyard split may precede an independent instruction. */
 /* @sem Instruction::[...$look_hand_graveyard_split, ...$instructions] */
@@ -6200,13 +6200,26 @@ exiled_one_waterbend_permission ::= while_you_control "," "you" "may" "cast" "th
 /* @sem Ability::Triggered{event:$event_clause, limits:_{}, announcement:@announcement, body:_{instructions:[$target_opponent_mill_cards, ...$opponent_graveyard_exile_one_pair, $exiled_one_waterbend_permission]}} */
 trigger_opponent_mill_graveyard_exile_permission ::= event_clause "," target_opponent_mill_cards "." opponent_graveyard_exile_one_pair "." exiled_one_waterbend_permission "."
 
-/* A mana-value check gates the optional cast. Move the matching card to hand
-   if it is still in exile after the chance to cast it. */
-/* @sem Instruction::[If{condition:ObjectMatches{object:@exiled_card_reference, filter:Property{property:ManaValue, test:NumberTest::Compare{comparison:$stat_comparison, value:$value}}}, then:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:One(@exiled_card_reference), count:Exactly(Constant(1)), terms:PlayTerms{cost:Free}}}]}}]}, otherwise:Program{}}, Effect{result:@next, operation:Move{objects:InZone{objects:One(@exiled_card_reference), zone:Exile}, destination:OwnersHand(CardArrival{}), qualifiers:[]}}] */
-exiled_card_cast_value_otherwise_hand ::= "you" "may" "cast" "that" "card" "without" "paying" "its" "mana" "cost" "if" "the" "spell's" "mana" "value" "is" stat_comparison value "." "otherwise" "," "put" "it" "into" "your" "hand"
+/* Check the proposed spell face while casting. The original matching card
+   goes to hand if it remains in exile after the offer. */
+/* @also exiled_card_cast_value_explicit_hand: uncast_card_condition=uncast_card_explicit */
+/* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:One(@exiled_card_reference), count:Exactly(Constant(1)), terms:PlayTerms{cost:Free, cast_filter:Property{property:ManaValue, test:NumberTest::Compare{comparison:$stat_comparison, value:$value}}}}}]}}, Effect{result:@next, operation:Move{objects:InZone{objects:One(@exiled_card_reference), zone:Exile}, destination:OwnersHand(CardArrival{}), qualifiers:[]}}] */
+exiled_card_cast_value_uncast_hand ::= "you" "may" "cast" "that" "card" "without" "paying" "its" "mana" "cost" "if" "the" "spell's" "mana" "value" "is" stat_comparison value "." uncast_card_condition "," "put" "it" "into" "your" "hand"
 
-/* @sem %sequence($clause_exile_until_card, $exiled_card_cast_value_otherwise_hand) */
-exile_until_cast_value_otherwise_hand ::= clause_exile_until_card "." exiled_card_cast_value_otherwise_hand
+/* Prefer the explicit fallback for a standalone spell. A trigger can use
+   "otherwise". Both spellings share the cast terms and the move to hand. */
+/* @prefer always */
+/* @sem %sequence($clause_exile_until_card, $exiled_card_cast_value_explicit_hand) */
+exile_until_cast_value_explicit_hand ::= clause_exile_until_card "." exiled_card_cast_value_explicit_hand
+
+/* @sem %sequence($clause_exile_until_card, $exiled_card_cast_value_uncast_hand) */
+exile_until_cast_value_uncast_hand ::= clause_exile_until_card "." exiled_card_cast_value_uncast_hand
+
+/* @sem () */
+uncast_card_condition ::= "otherwise" | uncast_card_explicit
+
+/* @sem () */
+uncast_card_explicit ::= "if" "you" "don't" "cast" "that" "card" "this" "way"
 
 /* The search receipt is the antecedent for both mutually exclusive moves. */
 /* @sem Instruction::If{condition:Compare{left:CountObjects(Matching{objects:Selected(@marked), filter:Property{property:ManaValue, test:NumberTest::Compare{comparison:LessOrEqual, value:$value}}}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:[Effect{result:@next, operation:Move{objects:Selected(@marked), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}]}, otherwise:Program{instructions:[Effect{result:@next, operation:Move{objects:Selected(@marked), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}]}} */
@@ -6702,9 +6715,13 @@ destroy_receipt_named_target ::= destroy_receipt_land_target | destroy_receipt_c
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:@and($adjective_nonbasic, @and($noun_land, $modifier_opponent_controls))}), index:0} */
 destroy_receipt_land_target ::= "destroy" "target" adjective_nonbasic noun_land modifier_opponent_controls "." "that" "land's"
 
+/* These complete library and exile clauses retain their own operands.
+   A following instruction begins a separate sentence. */
 /* @prefer always */
-/* @sem %sequence($clause_destroy_receipt_controller_search, $instructions) */
-instructions_destroy_receipt_sequence ::= clause_destroy_receipt_controller_search "." instructions
+/* @sem %sequence($library_clause_before_followup, $instructions) */
+instructions_library_followup ::= library_clause_before_followup "." instructions
+
+library_clause_before_followup ::= clause_destroy_receipt_controller_search | clause_revealed_hand_or_graveyard_exile | clause_look_exile_play_any_type
 
 /* The cast consumes the adjacent face-down exile receipt from the looked-at cards. */
 /* @sem Instruction::[Effect{result:@next, operation:$look_top}, Effect{result:@next, operation:Move{objects:InZone{objects:Observed(@prior), zone:Library}, destination:Exile{visibility:FaceDown, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:Zone{scope:Shared(Exile), kind:Card, filter:AllOf([ExiledWith(Source), AnyOf([$filter_phrase, $adjective_nontype])])}, count:Exactly($counter_amount), terms:PlayTerms{cost:Free}}}]}}] */
@@ -6828,14 +6845,6 @@ distinct_search_opponent_cast ::= distinct_search_opponent_return "." "you" "may
 
 /* @sem %sequence($distinct_search_opponent_cast, $instructions) */
 distinct_search_opponent_cast_more ::= distinct_search_opponent_cast "." instructions
-
-/* Keep the stopped-on exile receipt through both the optional cast and the
-   subsequent move of the same card if it remains in exile. */
-/* @sem Instruction::[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:Matching{objects:One(@exiled_card_reference), filter:Property{property:ManaValue, test:NumberTest::Compare{comparison:$stat_comparison, value:$value}}}, count:Exactly(Constant(1)), terms:PlayTerms{cost:Free}}}]}}, Effect{result:@next, operation:Move{objects:InZone{objects:One(@exiled_card_reference), zone:Exile}, destination:OwnersHand(CardArrival{}), qualifiers:[]}}] */
-exiled_card_cast_value_uncast_hand ::= "you" "may" "cast" "that" "card" "without" "paying" "its" "mana" "cost" "if" "the" "spell's" "mana" "value" "is" stat_comparison value "." "if" "you" "don't" "cast" "that" "card" "this" "way" "," "put" "it" "into" "your" "hand"
-
-/* @sem %sequence($clause_exile_until_card, $exiled_card_cast_value_uncast_hand) */
-exile_until_cast_value_uncast_hand ::= clause_exile_until_card "." exiled_card_cast_value_uncast_hand
 
 /* Each player keeps a chosen hand subset; the rest goes to that player's shuffled library. */
 /* @sem Instruction::[ForEachPlayer{players:$players_singular, binding:0, body:_{instructions:[Effect{result:@next, operation:WithSelections{steps:[_{binding:@selection_id(0), objects:Zone(_{scope:Players{zone:Hand, players:One(Bound(0))}, kind:Card, filter:Any}), chooser:Players(One(Bound(0))), count:Exactly($card_count)}], action:Move{objects:Difference{objects:Zone(_{scope:Players{zone:Hand, players:One(Bound(0))}, kind:Card, filter:Any}), excluding:Prepared(@selection_id(0))}, destination:Library{position:Shuffled, order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]}}}]}}] */
@@ -7162,11 +7171,6 @@ look_leave_some_bottom ::= look_top "," "put" "all" "but" number_words "of" "the
    two alternatives each move only their own selected card. */
 /* @sem Instruction::[Effect{result:@next, operation:Reveal{objects:Zone(_{scope:Players{zone:Hand, players:One($target_opponent)}, kind:Card, filter:Any})}}, ChooseOne{decider:AbilityController, options:[_{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone(_{scope:Players{zone:Hand, players:One($target_opponent)}, kind:Card, filter:$adjective_nontype}), count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}]}, _{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone(_{scope:Players{zone:Graveyard, players:One($target_opponent)}, kind:Card, filter:Any}), count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}]}]}] */
 clause_revealed_hand_or_graveyard_exile ::= target_opponent "reveals" "their" "hand" "." "you" "choose" "a" adjective_nontype "card" "from" "it" "or" "a" "card" "from" "their" "graveyard" "." "exile" "that" "card"
-
-/* Keep the next instruction as its own sentence after this choice. */
-/* @prefer always */
-/* @sem %sequence($clause_revealed_hand_or_graveyard_exile, $instructions) */
-instructions_revealed_hand_or_graveyard_more ::= clause_revealed_hand_or_graveyard_exile "." instructions
 
 /* The singular search, entry and shuffle form one group. Both later effects
    refer to that group's battlefield arrival, not the intervening shuffle. */
@@ -7506,10 +7510,6 @@ search_filter_mana_ability_or ::= filter_phrase "card" "with" "a" "mana" "abilit
 /* The inspected library slice and its exile receipt stay within one phrase. */
 /* @sem Instruction::[Effect{result:@next, operation:LookAt{player:AbilityController, objects:Take{objects:Zone{scope:Players{zone:Library, players:One($player_possessive)}, kind:Card, filter:Any}, count:$top_many, from:Top}}}, Effect{result:@next, operation:Move{objects:InZone{objects:Observed(@prior), zone:Library}, destination:Exile{visibility:FaceDown, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:Transition{result:@prior, phase:After}, origins:CardPlayOrigins([Exile]), action:Either, filter:Any, terms:Some(_{cost:Normal, spend_as:AnyType})})], duration:WhileAnyExiled(Transition{result:@prior, phase:After}), evaluation:LiveObjects}}] */
 clause_look_exile_play_any_type ::= "look" "at" "the" "top" top_many "of" player_possessive "library" "and" "exile" "those" "cards" "face" "down" "." "you" "may" "play" "those" "cards" "for" "as" "long" "as" "they" "remain" "exiled" "," "and" "mana" "of" "any" "type" "can" "be" "spent" "to" "cast" "them"
-
-/* @prefer always */
-/* @sem %sequence($clause_look_exile_play_any_type, $instructions) */
-instructions_look_exile_play_more ::= clause_look_exile_play_any_type "." instructions
 
 /* A shared card noun can cover an unqualified kind or a qualified kind. */
 /* @sem ObjectFilter::AnyOf([$card_word, $card_stacked]) */
