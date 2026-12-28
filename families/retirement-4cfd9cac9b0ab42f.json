@@ -45,7 +45,18 @@
                   },
                   "count": "AnyNumber",
                   "filter": {
-                    "kind": "Any"
+                    "kind": "InZone",
+                    "args": {
+                      "Players": {
+                        "zone": "Graveyard",
+                        "players": {
+                          "kind": "One",
+                          "args": {
+                            "kind": "AbilityController"
+                          }
+                        }
+                      }
+                    }
                   },
                   "players": null,
                   "distribute": null,
@@ -85,7 +96,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 1,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "AddMana",
                       "args": {
@@ -138,7 +149,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 2,
+                    "result": 4294967294,
                     "operation": {
                       "kind": "CreateContinuousEffect",
                       "args": {
@@ -165,11 +176,16 @@
                                     "phase": "After"
                                   }
                                 },
-                                "from": "Exile",
+                                "origins": [
+                                  "Exile"
+                                ],
                                 "action": "Either",
                                 "filter": {
                                   "kind": "Any"
-                                }
+                                },
+                                "terms": null,
+                                "cast_effects": null,
+                                "counter_payment": null
                               }
                             }
                           }
@@ -232,7 +248,18 @@
                   },
                   "count": "AnyNumber",
                   "filter": {
-                    "kind": "Any"
+                    "kind": "InZone",
+                    "args": {
+                      "Players": {
+                        "zone": "Graveyard",
+                        "players": {
+                          "kind": "One",
+                          "args": {
+                            "kind": "AbilityController"
+                          }
+                        }
+                      }
+                    }
                   },
                   "players": null,
                   "distribute": null,
@@ -272,7 +299,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 1,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "AddMana",
                       "args": {
@@ -325,7 +352,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 2,
+                    "result": 4294967294,
                     "operation": {
                       "kind": "CreateContinuousEffect",
                       "args": {
@@ -352,11 +379,16 @@
                                     "phase": "After"
                                   }
                                 },
-                                "from": "Exile",
+                                "origins": [
+                                  "Exile"
+                                ],
                                 "action": "Either",
                                 "filter": {
                                   "kind": "Any"
-                                }
+                                },
+                                "terms": null,
+                                "cast_effects": null,
+                                "counter_payment": null
                               }
                             }
                           }
@@ -419,7 +451,18 @@
                   },
                   "count": "AnyNumber",
                   "filter": {
-                    "kind": "Any"
+                    "kind": "InZone",
+                    "args": {
+                      "Players": {
+                        "zone": "Graveyard",
+                        "players": {
+                          "kind": "One",
+                          "args": {
+                            "kind": "AbilityController"
+                          }
+                        }
+                      }
+                    }
                   },
                   "players": null,
                   "distribute": null,
@@ -459,7 +502,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 1,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "AddMana",
                       "args": {
@@ -512,7 +555,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 2,
+                    "result": 4294967294,
                     "operation": {
                       "kind": "CreateContinuousEffect",
                       "args": {
@@ -539,11 +582,16 @@
                                     "phase": "After"
                                   }
                                 },
-                                "from": "Exile",
+                                "origins": [
+                                  "Exile"
+                                ],
                                 "action": "Either",
                                 "filter": {
                                   "kind": "Any"
-                                }
+                                },
+                                "terms": null,
+                                "cast_effects": null,
+                                "counter_payment": null
                               }
                             }
                           }
@@ -616,21 +664,13 @@
                   }
                 },
                 "spells": {
-                  "kind": "AllOf",
-                  "args": [
-                    {
-                      "kind": "Any"
-                    },
-                    {
-                      "kind": "Cast",
-                      "args": {
-                        "by": null,
-                        "from": {
-                          "Shared": "Exile"
-                        }
-                      }
+                  "kind": "Cast",
+                  "args": {
+                    "by": null,
+                    "from": {
+                      "Shared": "Exile"
                     }
-                  ]
+                  }
                 }
               }
             },
@@ -643,12 +683,13 @@
               "targets": [],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "DealDamage",
                       "args": {
@@ -668,6 +709,8 @@
                           "kind": "Constant",
                           "args": 2
                         },
+                        "rider": null,
+                        "additional": [],
                         "preventable": true
                       }
                     }
@@ -676,7 +719,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 1,
+                    "result": 4294967294,
                     "operation": {
                       "kind": "GainLife",
                       "args": {
@@ -730,7 +773,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "CreateTokens",
                       "args": {
@@ -825,7 +868,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Keyword",
                       "args": {
@@ -888,7 +931,18 @@
                   },
                   "count": "AnyNumber",
                   "filter": {
-                    "kind": "Any"
+                    "kind": "InZone",
+                    "args": {
+                      "Players": {
+                        "zone": "Graveyard",
+                        "players": {
+                          "kind": "One",
+                          "args": {
+                            "kind": "AbilityController"
+                          }
+                        }
+                      }
+                    }
                   },
                   "players": null,
                   "distribute": null,
@@ -928,7 +982,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 1,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "AddMana",
                       "args": {
@@ -981,7 +1035,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 2,
+                    "result": 4294967294,
                     "operation": {
                       "kind": "CreateContinuousEffect",
                       "args": {
@@ -1008,11 +1062,16 @@
                                     "phase": "After"
                                   }
                                 },
-                                "from": "Exile",
+                                "origins": [
+                                  "Exile"
+                                ],
                                 "action": "Either",
                                 "filter": {
                                   "kind": "Any"
-                                }
+                                },
+                                "terms": null,
+                                "cast_effects": null,
+                                "counter_payment": null
                               }
                             }
                           }
@@ -1079,21 +1138,13 @@
                   }
                 },
                 "spells": {
-                  "kind": "AllOf",
-                  "args": [
-                    {
-                      "kind": "Any"
-                    },
-                    {
-                      "kind": "Cast",
-                      "args": {
-                        "by": null,
-                        "from": {
-                          "Shared": "Exile"
-                        }
-                      }
+                  "kind": "Cast",
+                  "args": {
+                    "by": null,
+                    "from": {
+                      "Shared": "Exile"
                     }
-                  ]
+                  }
                 }
               }
             },
@@ -1106,12 +1157,13 @@
               "targets": [],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "DealDamage",
                       "args": {
@@ -1131,6 +1183,8 @@
                           "kind": "Constant",
                           "args": 2
                         },
+                        "rider": null,
+                        "additional": [],
                         "preventable": true
                       }
                     }
@@ -1139,7 +1193,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 1,
+                    "result": 4294967294,
                     "operation": {
                       "kind": "GainLife",
                       "args": {
@@ -1193,7 +1247,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "CreateTokens",
                       "args": {
@@ -1288,7 +1342,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Keyword",
                       "args": {
@@ -1351,7 +1405,18 @@
                   },
                   "count": "AnyNumber",
                   "filter": {
-                    "kind": "Any"
+                    "kind": "InZone",
+                    "args": {
+                      "Players": {
+                        "zone": "Graveyard",
+                        "players": {
+                          "kind": "One",
+                          "args": {
+                            "kind": "AbilityController"
+                          }
+                        }
+                      }
+                    }
                   },
                   "players": null,
                   "distribute": null,
@@ -1391,7 +1456,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 1,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "AddMana",
                       "args": {
@@ -1444,7 +1509,7 @@
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 2,
+                    "result": 4294967294,
                     "operation": {
                       "kind": "CreateContinuousEffect",
                       "args": {
@@ -1471,11 +1536,16 @@
                                     "phase": "After"
                                   }
                                 },
-                                "from": "Exile",
+                                "origins": [
+                                  "Exile"
+                                ],
                                 "action": "Either",
                                 "filter": {
                                   "kind": "Any"
-                                }
+                                },
+                                "terms": null,
+                                "cast_effects": null,
+                                "counter_payment": null
                               }
                             }
                           }

@@ -18227,7 +18227,7 @@ instructions_destroy_graveyard_count_damage ::= destroy "." object_ref "deals" "
 
 /* The receipt is scoped to this exile producer, including its destination and
    target selection, so both the count and permission refer to the same move. */
-/* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Graveyard]}), count:AnyNumber, filter:Any})) */
+/* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Graveyard]}), count:AnyNumber, filter:InZone(Players{zone:Graveyard, players:One(AbilityController)})})) */
 exile_any_target_graveyard_cards ::= "any" "number" "of" "target" "cards" "from" "your" "graveyard"
 
 /* @sem Program::Program{instructions:[Effect{result:@mark, operation:Move{objects:$exile_any_target_graveyard_cards, destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:AddMana{players:One(AbilityController), mana:Repeat{amount:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:InZone(Shared(Exile))}), production:$mana_production, choice:Once}}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:Transition{result:@marked, phase:After}, origins:CardPlayOrigins([Exile]), action:Either, filter:Any})], duration:$this_duration, evaluation:LiveObjects}}]} */
