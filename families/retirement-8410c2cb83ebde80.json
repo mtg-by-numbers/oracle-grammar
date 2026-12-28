@@ -73,7 +73,11 @@
                         "including": null
                       }
                     },
-                    "window": "LastTurn",
+                    "window": {
+                      "LastTurnOf": {
+                        "kind": "EventSubject"
+                      }
+                    },
                     "measure": "Occurrences"
                   }
                 },
@@ -140,12 +144,13 @@
               ],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Move",
                       "args": {
@@ -241,7 +246,11 @@
                         "including": null
                       }
                     },
-                    "window": "LastTurn",
+                    "window": {
+                      "LastTurnOf": {
+                        "kind": "EventSubject"
+                      }
+                    },
                     "measure": "Occurrences"
                   }
                 },
@@ -308,12 +317,13 @@
               ],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Move",
                       "args": {
@@ -485,7 +495,11 @@
                         "including": null
                       }
                     },
-                    "window": "LastTurn",
+                    "window": {
+                      "LastTurnOf": {
+                        "kind": "EventSubject"
+                      }
+                    },
                     "measure": "Occurrences"
                   }
                 },
@@ -552,12 +566,13 @@
               ],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Move",
                       "args": {
@@ -706,7 +721,11 @@
                         "including": null
                       }
                     },
-                    "window": "LastTurn",
+                    "window": {
+                      "LastTurnOf": {
+                        "kind": "EventSubject"
+                      }
+                    },
                     "measure": "Occurrences"
                   }
                 },
@@ -773,12 +792,13 @@
               ],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Move",
                       "args": {

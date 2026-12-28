@@ -2709,7 +2709,7 @@ singular_combat_blocks ::= "blocks"
 /* @sem ObjectEvent::BecomesBlocked */
 singular_combat_blocked ::= "becomes" "blocked"
 
-/* @sem PlayerHistory::PermanentEntered(AllOf([Not(SameObject(Source)), $filter_phrase])) */
+/* @sem EventSpec::Player{event:EntersUnderControl, players:All, objects:AllOf(@unordered([$filter_phrase, ControlledBy(One(AbilityController)), Not(SameObject(Source))]))} */
 historical_entry_under_your_control ::= "another" filter_phrase "enter" "the" "battlefield" "under" "your" "control"
 
 /* An activation qualifier wraps an independently represented event. */

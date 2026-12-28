@@ -21,34 +21,58 @@
               }
             },
             "intervening_if": {
-              "kind": "PlayerDid",
+              "kind": "Compare",
               "args": {
-                "player": {
-                  "kind": "AbilityController"
-                },
-                "event": {
-                  "PermanentEntered": {
-                    "kind": "AllOf",
-                    "args": [
-                      {
-                        "kind": "Not",
-                        "args": {
-                          "kind": "SameObject",
-                          "args": {
-                            "kind": "Source"
-                          }
+                "left": {
+                  "kind": "EventHistory",
+                  "args": {
+                    "event": {
+                      "Player": {
+                        "event": "EntersUnderControl",
+                        "players": {
+                          "kind": "All"
+                        },
+                        "objects": {
+                          "kind": "AllOf",
+                          "args": [
+                            {
+                              "kind": "CardType",
+                              "args": "Creature"
+                            },
+                            {
+                              "kind": "ControlledBy",
+                              "args": {
+                                "kind": "One",
+                                "args": {
+                                  "kind": "AbilityController"
+                                }
+                              }
+                            },
+                            {
+                              "kind": "Not",
+                              "args": {
+                                "kind": "SameObject",
+                                "args": {
+                                  "kind": "Source"
+                                }
+                              }
+                            }
+                          ]
                         }
-                      },
-                      {
-                        "kind": "CardType",
-                        "args": "Creature"
                       }
-                    ]
+                    },
+                    "window": "LastTurn",
+                    "measure": "Occurrences"
                   }
                 },
-                "window": {
-                  "LastTurnOf": {
-                    "kind": "AbilityController"
+                "test": {
+                  "kind": "Compare",
+                  "args": {
+                    "comparison": "GreaterOrEqual",
+                    "value": {
+                      "kind": "Constant",
+                      "args": 1
+                    }
                   }
                 }
               }
@@ -61,12 +85,13 @@
               "targets": [],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Draw",
                       "args": {
@@ -112,34 +137,58 @@
               }
             },
             "intervening_if": {
-              "kind": "PlayerDid",
+              "kind": "Compare",
               "args": {
-                "player": {
-                  "kind": "AbilityController"
-                },
-                "event": {
-                  "PermanentEntered": {
-                    "kind": "AllOf",
-                    "args": [
-                      {
-                        "kind": "Not",
-                        "args": {
-                          "kind": "SameObject",
-                          "args": {
-                            "kind": "Source"
-                          }
+                "left": {
+                  "kind": "EventHistory",
+                  "args": {
+                    "event": {
+                      "Player": {
+                        "event": "EntersUnderControl",
+                        "players": {
+                          "kind": "All"
+                        },
+                        "objects": {
+                          "kind": "AllOf",
+                          "args": [
+                            {
+                              "kind": "CardType",
+                              "args": "Artifact"
+                            },
+                            {
+                              "kind": "ControlledBy",
+                              "args": {
+                                "kind": "One",
+                                "args": {
+                                  "kind": "AbilityController"
+                                }
+                              }
+                            },
+                            {
+                              "kind": "Not",
+                              "args": {
+                                "kind": "SameObject",
+                                "args": {
+                                  "kind": "Source"
+                                }
+                              }
+                            }
+                          ]
                         }
-                      },
-                      {
-                        "kind": "CardType",
-                        "args": "Artifact"
                       }
-                    ]
+                    },
+                    "window": "LastTurn",
+                    "measure": "Occurrences"
                   }
                 },
-                "window": {
-                  "LastTurnOf": {
-                    "kind": "AbilityController"
+                "test": {
+                  "kind": "Compare",
+                  "args": {
+                    "comparison": "GreaterOrEqual",
+                    "value": {
+                      "kind": "Constant",
+                      "args": 1
+                    }
                   }
                 }
               }
@@ -152,12 +201,13 @@
               "targets": [],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Draw",
                       "args": {
@@ -203,34 +253,58 @@
               }
             },
             "intervening_if": {
-              "kind": "PlayerDid",
+              "kind": "Compare",
               "args": {
-                "player": {
-                  "kind": "AbilityController"
-                },
-                "event": {
-                  "PermanentEntered": {
-                    "kind": "AllOf",
-                    "args": [
-                      {
-                        "kind": "Not",
-                        "args": {
-                          "kind": "SameObject",
-                          "args": {
-                            "kind": "Source"
-                          }
+                "left": {
+                  "kind": "EventHistory",
+                  "args": {
+                    "event": {
+                      "Player": {
+                        "event": "EntersUnderControl",
+                        "players": {
+                          "kind": "All"
+                        },
+                        "objects": {
+                          "kind": "AllOf",
+                          "args": [
+                            {
+                              "kind": "CardType",
+                              "args": "Land"
+                            },
+                            {
+                              "kind": "ControlledBy",
+                              "args": {
+                                "kind": "One",
+                                "args": {
+                                  "kind": "AbilityController"
+                                }
+                              }
+                            },
+                            {
+                              "kind": "Not",
+                              "args": {
+                                "kind": "SameObject",
+                                "args": {
+                                  "kind": "Source"
+                                }
+                              }
+                            }
+                          ]
                         }
-                      },
-                      {
-                        "kind": "CardType",
-                        "args": "Land"
                       }
-                    ]
+                    },
+                    "window": "LastTurn",
+                    "measure": "Occurrences"
                   }
                 },
-                "window": {
-                  "LastTurnOf": {
-                    "kind": "AbilityController"
+                "test": {
+                  "kind": "Compare",
+                  "args": {
+                    "comparison": "GreaterOrEqual",
+                    "value": {
+                      "kind": "Constant",
+                      "args": 1
+                    }
                   }
                 }
               }
@@ -243,12 +317,13 @@
               "targets": [],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Draw",
                       "args": {
@@ -401,34 +476,58 @@
               }
             },
             "intervening_if": {
-              "kind": "PlayerDid",
+              "kind": "Compare",
               "args": {
-                "player": {
-                  "kind": "AbilityController"
-                },
-                "event": {
-                  "PermanentEntered": {
-                    "kind": "AllOf",
-                    "args": [
-                      {
-                        "kind": "Not",
-                        "args": {
-                          "kind": "SameObject",
-                          "args": {
-                            "kind": "Source"
-                          }
+                "left": {
+                  "kind": "EventHistory",
+                  "args": {
+                    "event": {
+                      "Player": {
+                        "event": "EntersUnderControl",
+                        "players": {
+                          "kind": "All"
+                        },
+                        "objects": {
+                          "kind": "AllOf",
+                          "args": [
+                            {
+                              "kind": "CardType",
+                              "args": "Artifact"
+                            },
+                            {
+                              "kind": "ControlledBy",
+                              "args": {
+                                "kind": "One",
+                                "args": {
+                                  "kind": "AbilityController"
+                                }
+                              }
+                            },
+                            {
+                              "kind": "Not",
+                              "args": {
+                                "kind": "SameObject",
+                                "args": {
+                                  "kind": "Source"
+                                }
+                              }
+                            }
+                          ]
                         }
-                      },
-                      {
-                        "kind": "CardType",
-                        "args": "Artifact"
                       }
-                    ]
+                    },
+                    "window": "LastTurn",
+                    "measure": "Occurrences"
                   }
                 },
-                "window": {
-                  "LastTurnOf": {
-                    "kind": "AbilityController"
+                "test": {
+                  "kind": "Compare",
+                  "args": {
+                    "comparison": "GreaterOrEqual",
+                    "value": {
+                      "kind": "Constant",
+                      "args": 1
+                    }
                   }
                 }
               }
@@ -441,12 +540,13 @@
               "targets": [],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Draw",
                       "args": {
@@ -596,34 +696,58 @@
               }
             },
             "intervening_if": {
-              "kind": "PlayerDid",
+              "kind": "Compare",
               "args": {
-                "player": {
-                  "kind": "AbilityController"
-                },
-                "event": {
-                  "PermanentEntered": {
-                    "kind": "AllOf",
-                    "args": [
-                      {
-                        "kind": "Not",
-                        "args": {
-                          "kind": "SameObject",
-                          "args": {
-                            "kind": "Source"
-                          }
+                "left": {
+                  "kind": "EventHistory",
+                  "args": {
+                    "event": {
+                      "Player": {
+                        "event": "EntersUnderControl",
+                        "players": {
+                          "kind": "All"
+                        },
+                        "objects": {
+                          "kind": "AllOf",
+                          "args": [
+                            {
+                              "kind": "CardType",
+                              "args": "Creature"
+                            },
+                            {
+                              "kind": "ControlledBy",
+                              "args": {
+                                "kind": "One",
+                                "args": {
+                                  "kind": "AbilityController"
+                                }
+                              }
+                            },
+                            {
+                              "kind": "Not",
+                              "args": {
+                                "kind": "SameObject",
+                                "args": {
+                                  "kind": "Source"
+                                }
+                              }
+                            }
+                          ]
                         }
-                      },
-                      {
-                        "kind": "CardType",
-                        "args": "Creature"
                       }
-                    ]
+                    },
+                    "window": "LastTurn",
+                    "measure": "Occurrences"
                   }
                 },
-                "window": {
-                  "LastTurnOf": {
-                    "kind": "AbilityController"
+                "test": {
+                  "kind": "Compare",
+                  "args": {
+                    "comparison": "GreaterOrEqual",
+                    "value": {
+                      "kind": "Constant",
+                      "args": 1
+                    }
                   }
                 }
               }
@@ -636,12 +760,13 @@
               "targets": [],
               "modes": null
             },
+            "resolution_exception": null,
             "body": {
               "instructions": [
                 {
                   "kind": "Effect",
                   "args": {
-                    "result": 0,
+                    "result": 4294967295,
                     "operation": {
                       "kind": "Draw",
                       "args": {
