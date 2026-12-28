@@ -104,3 +104,19 @@ fn a_card_of_each_value_must_be_chosen() {
     let step = &found(&card, "WithSelections")[0]["steps"][0];
     assert!(step["count"].get("AsManyAsCan").is_some());
 }
+
+#[test]
+fn a_revealed_card_that_could_not_be_cast_was_not_cast() {
+    let card = read(
+        "Kindred Call",
+        "Enchantment",
+        "{2}{G}",
+        "At the beginning of your upkeep, reveal the top card of your library. If it's a creature card that shares a creature type with a creature you control, you may cast it without paying its mana cost. If you don't cast it, put it on the bottom of your library.",
+    );
+    let body = &card[0]["args"]["body"]["instructions"];
+    let test = &body[1]["args"];
+    let kept = |branch: &Value| found(branch, "Move").len();
+    assert_eq!(kept(&test["then"]), 1);
+    assert_eq!(kept(&test["otherwise"]), 1);
+    assert!(found(&test["otherwise"], "PayCost").is_empty());
+}
