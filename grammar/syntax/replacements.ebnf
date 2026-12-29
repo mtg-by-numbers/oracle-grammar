@@ -892,6 +892,10 @@ scheduled_draw_step ::= "draw" "step"
 /* @sem TurnPoint::CombatEnds */
 scheduled_end_of_combat_step ::= "end" "of" "combat" "step"
 
+/* A later upkeep this turn cannot fulfill a next-turn delay. */
+/* @also next_turn_imperative_delay: may_body=clause_imperative */
+/* @also next_turn_controller_delay: may_body=next_turn_target_controller_may_draw */
+/* @also next_turn_you_delay: may_body=clause_you */
 /* @sem Instruction::[Instruction::Effect{result:@next, operation:Operation::CreateDelayedTrigger{event:Turn{point:UpkeepBegins, players:All}, start:NextTurn, body:Program{instructions:$may_body}}}] */
 clause_delayed_upkeep_after ::= may_body "at" "the" "beginning" "of" "the" "next" "turn's" "upkeep"
 

@@ -464,7 +464,7 @@ copy_stats_types_quoted ::= "it's" "a" signed_number "/" signed_number token_sub
 copy_granted_token_static ::= "it" "has" '"' "this" "token" static_changes "." '"'
 
 /* The added supertype, creature types and name remain separate copy exceptions. */
-/* @sem Vec<CopyException>::[CopyException::AddSupertypes([Legendary]), CopyException::Subtypes(Add($becomes_types)), CopyException::SetName($referenced_card_name)] */
+/* @sem Vec<CopyException>::[CopyException::AddSupertypes([Legendary]), CopyException::Subtypes(Replace(Creature($becomes_types))), CopyException::SetName($referenced_card_name)] */
 /* @prefer always */
 copy_legendary_named_types ::= "it's" "a" "legendary" becomes_types "named" referenced_card_name
 

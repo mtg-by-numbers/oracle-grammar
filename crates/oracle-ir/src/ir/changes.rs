@@ -15,6 +15,14 @@ pub enum CardTypeDomain {
     },
 }
 
+/// Characteristics doubled together using their values before the change.
+#[derive(Clone, Debug, Serialize, Deserialize, bincode::Encode, bincode::Decode)]
+pub enum DoubledStats {
+    Power,
+    Toughness,
+    PowerAndToughness,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize, bincode::Encode, bincode::Decode)]
 #[serde(tag = "kind", content = "args")]
 pub enum Change {
@@ -29,6 +37,13 @@ pub enum Change {
     Pump {
         power: Expr,
         toughness: Expr,
+    },
+    /// Explicit doubling (CR 107.1b). Each affected creature receives a
+    /// signed adjustment of its own stat times (2^times − 1). A negative
+    /// stat gets more negative. A calculated +X/+Y stays a `Pump`.
+    DoubleStats {
+        stats: DoubledStats,
+        times: Expr,
     },
     /// Set either or both base characteristics in the same change.
     SetBasePowerToughness {

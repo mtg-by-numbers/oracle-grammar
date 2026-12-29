@@ -79,27 +79,12 @@
                                 },
                                 "changes": [
                                   {
-                                    "kind": "Pump",
+                                    "kind": "DoubleStats",
                                     "args": {
-                                      "power": {
-                                        "kind": "ObjectProperty",
-                                        "args": {
-                                          "object": {
-                                            "kind": "Affected"
-                                          },
-                                          "property": "Power",
-                                          "information": "CurrentOrLastKnown"
-                                        }
-                                      },
-                                      "toughness": {
-                                        "kind": "ObjectProperty",
-                                        "args": {
-                                          "object": {
-                                            "kind": "Affected"
-                                          },
-                                          "property": "Toughness",
-                                          "information": "CurrentOrLastKnown"
-                                        }
+                                      "stats": "PowerAndToughness",
+                                      "times": {
+                                        "kind": "Constant",
+                                        "args": 1
                                       }
                                     }
                                   }
@@ -186,7 +171,9 @@
                                   "kind": "Constant",
                                   "args": 5
                                 },
-                                "preventable": true
+                                "preventable": true,
+                                "additional": [],
+                                "rider": null
                               }
                             }
                           }
@@ -300,27 +287,12 @@
                                 },
                                 "changes": [
                                   {
-                                    "kind": "Pump",
+                                    "kind": "DoubleStats",
                                     "args": {
-                                      "power": {
-                                        "kind": "ObjectProperty",
-                                        "args": {
-                                          "object": {
-                                            "kind": "Affected"
-                                          },
-                                          "property": "Power",
-                                          "information": "CurrentOrLastKnown"
-                                        }
-                                      },
-                                      "toughness": {
-                                        "kind": "ObjectProperty",
-                                        "args": {
-                                          "object": {
-                                            "kind": "Affected"
-                                          },
-                                          "property": "Toughness",
-                                          "information": "CurrentOrLastKnown"
-                                        }
+                                      "stats": "PowerAndToughness",
+                                      "times": {
+                                        "kind": "Constant",
+                                        "args": 1
                                       }
                                     }
                                   }
@@ -407,7 +379,9 @@
                                   "kind": "Constant",
                                   "args": 5
                                 },
-                                "preventable": true
+                                "preventable": true,
+                                "additional": [],
+                                "rider": null
                               }
                             }
                           }
@@ -522,27 +496,12 @@
                                 },
                                 "changes": [
                                   {
-                                    "kind": "Pump",
+                                    "kind": "DoubleStats",
                                     "args": {
-                                      "power": {
-                                        "kind": "ObjectProperty",
-                                        "args": {
-                                          "object": {
-                                            "kind": "Affected"
-                                          },
-                                          "property": "Power",
-                                          "information": "CurrentOrLastKnown"
-                                        }
-                                      },
-                                      "toughness": {
-                                        "kind": "ObjectProperty",
-                                        "args": {
-                                          "object": {
-                                            "kind": "Affected"
-                                          },
-                                          "property": "Toughness",
-                                          "information": "CurrentOrLastKnown"
-                                        }
+                                      "stats": "PowerAndToughness",
+                                      "times": {
+                                        "kind": "Constant",
+                                        "args": 1
                                       }
                                     }
                                   }
@@ -629,7 +588,9 @@
                                   "kind": "Constant",
                                   "args": 5
                                 },
-                                "preventable": true
+                                "preventable": true,
+                                "additional": [],
+                                "rider": null
                               }
                             }
                           }
@@ -767,27 +728,12 @@
                                 },
                                 "changes": [
                                   {
-                                    "kind": "Pump",
+                                    "kind": "DoubleStats",
                                     "args": {
-                                      "power": {
-                                        "kind": "ObjectProperty",
-                                        "args": {
-                                          "object": {
-                                            "kind": "Affected"
-                                          },
-                                          "property": "Power",
-                                          "information": "CurrentOrLastKnown"
-                                        }
-                                      },
-                                      "toughness": {
-                                        "kind": "ObjectProperty",
-                                        "args": {
-                                          "object": {
-                                            "kind": "Affected"
-                                          },
-                                          "property": "Toughness",
-                                          "information": "CurrentOrLastKnown"
-                                        }
+                                      "stats": "PowerAndToughness",
+                                      "times": {
+                                        "kind": "Constant",
+                                        "args": 1
                                       }
                                     }
                                   }
@@ -874,7 +820,9 @@
                                   "kind": "Constant",
                                   "args": 3
                                 },
-                                "preventable": true
+                                "preventable": true,
+                                "additional": [],
+                                "rider": null
                               }
                             }
                           }
@@ -1009,27 +957,12 @@
                                 },
                                 "changes": [
                                   {
-                                    "kind": "Pump",
+                                    "kind": "DoubleStats",
                                     "args": {
-                                      "power": {
-                                        "kind": "ObjectProperty",
-                                        "args": {
-                                          "object": {
-                                            "kind": "Affected"
-                                          },
-                                          "property": "Power",
-                                          "information": "CurrentOrLastKnown"
-                                        }
-                                      },
-                                      "toughness": {
-                                        "kind": "ObjectProperty",
-                                        "args": {
-                                          "object": {
-                                            "kind": "Affected"
-                                          },
-                                          "property": "Toughness",
-                                          "information": "CurrentOrLastKnown"
-                                        }
+                                      "stats": "PowerAndToughness",
+                                      "times": {
+                                        "kind": "Constant",
+                                        "args": 1
                                       }
                                     }
                                   }
@@ -1116,7 +1049,9 @@
                                   "kind": "Constant",
                                   "args": 5
                                 },
-                                "preventable": true
+                                "preventable": true,
+                                "additional": [],
+                                "rider": null
                               }
                             }
                           }

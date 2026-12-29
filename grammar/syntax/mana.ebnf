@@ -59,7 +59,7 @@ mana_use_atom ::= mana_use_foretell | mana_use_cast | mana_use_activate | mana_u
    share one cast verb, as in "an instant or sorcery spell or a kicked spell". */
 /* @sem ManaUse::CastSpell($mana_cast_filter) */
 mana_use_cast ::= "cast" mana_cast_filter
-mana_cast_filter ::= mana_spells_from_exile | mana_spells_from_own_graveyard | spells_exact_color_count | cast_spells_filter | mana_spell_one | mana_spell_alternatives | mana_spells_outside_starting_deck | mana_spells_monocolored_chosen | mana_spell_color_count_without_x | mana_spells_value_or_x | mana_spell_outside_zone | mana_last_linked_card | mana_spell_with_keyword | mana_spells_flashback_graveyard | mana_commander_cast_filter | mana_spells_with_x_cost | mana_spells_without_abilities | mana_spell_from_your_graveyard | mana_instant_sorcery_two_kinds | mana_filtered_spells_value_or_x | mana_cast_foretold_spells | top_nontype_spells
+mana_cast_filter ::= mana_spells_from_exile | mana_spells_from_own_graveyard | spells_exact_color_count | cast_spells_filter | mana_spell_one | mana_spell_alternatives | mana_spells_outside_starting_deck | mana_spells_monocolored_chosen | mana_spell_color_count_without_x | mana_spells_value_or_x | mana_spell_outside_zone | mana_last_linked_card | mana_spell_with_keyword | mana_spells_flashback_graveyard | mana_commander_cast_filter | mana_spells_with_x_cost | mana_spells_without_abilities | mana_spell_from_your_graveyard | mana_instant_sorcery_two_kinds | mana_filtered_spells_value_or_x | mana_cast_foretell_spells | top_nontype_spells
 /* @sem ObjectFilter::Not(InStartingDeck(One(AbilityController))) */
 mana_spells_outside_starting_deck ::= "spells" "that" "aren't" "from" "your" "starting" "deck"
 /* @sem ObjectFilter::AllOf([Property{property:ColorCount, test:NumberTest::Compare{comparison:Equal, value:Constant(1)}}, Chosen(Color)]) */
@@ -709,8 +709,9 @@ activated_mana_cant_cast_hand ::= cost ":" "add" mana_production "." "this" "man
 /* @sem ManaUse::Purpose(Foretell) */
 mana_use_foretell_cards ::= "foretell" "cards"
 
-/* @sem ObjectFilter::State(Foretold) */
-mana_cast_foretold_spells ::= "spells" "that" "have" "foretell"
+/* A spell can have foretell without having been foretold. */
+/* @sem ObjectFilter::HasKeywordFamily(Foretell) */
+mana_cast_foretell_spells ::= "spells" "that" "have" "foretell"
 
 /* @sem ManaUse::Purpose(ClassLevel) */
 mana_use_class_level ::= "gain" "a" "Class" "level"

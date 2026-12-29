@@ -286,6 +286,14 @@ subtype domain is an explicit edit. A chosen land type is resolved from its own
 operand. The all-creature-types change uses the rules' creature-type universe.
 Copy exceptions share the literal subtype edit and apply it to copiable values.
 
+An explicit doubling uses `Change::DoubleStats`. The change names power,
+toughness or both and carries a nonnegative repetition count. For each
+affected creature, the signed adjustment to each selected stat is its
+value at resolution times `(2^times - 1)`. Doubling −1 gives −2. A calculated
++X/+0 with X equal to that power stays a `Pump` and grants zero in that case.
+Schema 247 and earlier used the same bonus for both wordings. Migration
+preserves that bonus. Reparse the original text to recover explicit doubling.
+
 One base characteristic change can set power, toughness, or both. Omitted
 operands leave that characteristic alone. One damage operation from a source
 has a required first recipient group and amount, and may have additional

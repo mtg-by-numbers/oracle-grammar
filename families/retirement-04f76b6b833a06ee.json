@@ -172,7 +172,14 @@
                                                                 "args": {
                                                                   "kind": "One",
                                                                   "args": {
-                                                                    "kind": "AbilityController"
+                                                                    "kind": "ControllerOf",
+                                                                    "args": {
+                                                                      "kind": "Target",
+                                                                      "args": {
+                                                                        "slot": 0,
+                                                                        "index": 0
+                                                                      }
+                                                                    }
                                                                   }
                                                                 }
                                                               },
@@ -458,7 +465,14 @@
                                                                 "args": {
                                                                   "kind": "One",
                                                                   "args": {
-                                                                    "kind": "AbilityController"
+                                                                    "kind": "ControllerOf",
+                                                                    "args": {
+                                                                      "kind": "Target",
+                                                                      "args": {
+                                                                        "slot": 0,
+                                                                        "index": 0
+                                                                      }
+                                                                    }
                                                                   }
                                                                 }
                                                               },
@@ -744,7 +758,14 @@
                                                                 "args": {
                                                                   "kind": "One",
                                                                   "args": {
-                                                                    "kind": "AbilityController"
+                                                                    "kind": "ControllerOf",
+                                                                    "args": {
+                                                                      "kind": "Target",
+                                                                      "args": {
+                                                                        "slot": 0,
+                                                                        "index": 0
+                                                                      }
+                                                                    }
                                                                   }
                                                                 }
                                                               },
@@ -1077,7 +1098,14 @@
                                                                 "args": {
                                                                   "kind": "One",
                                                                   "args": {
-                                                                    "kind": "AbilityController"
+                                                                    "kind": "ControllerOf",
+                                                                    "args": {
+                                                                      "kind": "Target",
+                                                                      "args": {
+                                                                        "slot": 0,
+                                                                        "index": 0
+                                                                      }
+                                                                    }
                                                                   }
                                                                 }
                                                               },
@@ -1406,7 +1434,14 @@
                                                                 "args": {
                                                                   "kind": "One",
                                                                   "args": {
-                                                                    "kind": "AbilityController"
+                                                                    "kind": "ControllerOf",
+                                                                    "args": {
+                                                                      "kind": "Target",
+                                                                      "args": {
+                                                                        "slot": 0,
+                                                                        "index": 0
+                                                                      }
+                                                                    }
                                                                   }
                                                                 }
                                                               },

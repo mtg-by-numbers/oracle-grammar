@@ -982,8 +982,8 @@ entry_self_skip_untap ::= "doesn't" "untap" "during" "your" "untap" "step"
 rule_skip_untap_controller ::= "doesn't" "untap" "during" "its" "controller's" "untap" "step"
     | "don't" "untap" "during" "their" "untap" "step"
 
-/* @sem Instruction::[Effect{result:@mark, operation:NoteObjects{objects:$static_pump_subject}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(Selected(@marked)), changes:[Pump{power:ObjectProperty{object:Affected, property:Power, information:CurrentOrLastKnown}, toughness:Constant(0)}], duration:$duration, evaluation:Snapshot}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(Selected(@marked)), changes:$changes, duration:$duration_2, evaluation:Snapshot}}] */
-clause_double_power_same_group ::= "double" "the" "power" "of" static_pump_subject duration "." counter_group_reference changes duration
+/* @sem Instruction::[Effect{result:@mark, operation:NoteObjects{objects:$static_pump_subject}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(Selected(@marked)), changes:$double_power, duration:$duration, evaluation:Snapshot}}, Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(Selected(@marked)), changes:$changes, duration:$duration_2, evaluation:Snapshot}}] */
+clause_double_power_same_group ::= "double" "the" double_power "of" static_pump_subject duration "." counter_group_reference changes duration
 
 /* The characteristic bonus is unconditional. Only the blocking prohibition
    has the stated owner-defender exception; owner and controller differ. */
@@ -2543,13 +2543,13 @@ double_equipped_possessive ::= "equipped" "creature's"
 
 double_stat_change ::= double_power_and_toughness | double_power | double_toughness
 
-/* @sem Change::[Pump{power:ObjectProperty{object:Affected, property:Power, information:CurrentOrLastKnown}, toughness:ObjectProperty{object:Affected, property:Toughness, information:CurrentOrLastKnown}}] */
+/* @sem Change::[DoubleStats{stats:PowerAndToughness, times:Constant(1)}] */
 double_power_and_toughness ::= "power" "and" "toughness"
 
-/* @sem Change::[Pump{power:ObjectProperty{object:Affected, property:Power, information:CurrentOrLastKnown}, toughness:Constant(0)}] */
+/* @sem Change::[DoubleStats{stats:Power, times:Constant(1)}] */
 double_power ::= "power"
 
-/* @sem Change::[Pump{power:Constant(0), toughness:ObjectProperty{object:Affected, property:Toughness, information:CurrentOrLastKnown}}] */
+/* @sem Change::[DoubleStats{stats:Toughness, times:Constant(1)}] */
 double_toughness ::= "toughness"
 
 /* Quoted abilities and type additions compose as changes to the same holder.
@@ -5533,7 +5533,7 @@ indefinite_singular_snapshot ::= other_target_up_to singular_loss
 singular_loss ::= "loses" "all" "abilities"
 
 /* The repeated doubling is a snapshot of the same target's current power. */
-/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(One($repeated_power_target)), changes:[Pump{power:Multiply([ObjectProperty{object:$repeated_power_target, property:Power, information:CurrentOrLastKnown}, Subtract([Exponentiate(Constant(2), $number), Constant(1)])]), toughness:Constant(0)}], duration:$duration, evaluation:Snapshot} */
+/* @sem Operation::CreateContinuousEffect{source:Source, affected:Objects(One($repeated_power_target)), changes:[DoubleStats{stats:Power, times:$number}], duration:$duration, evaluation:Snapshot} */
 repeated_target_power ::= duration "," "double" repeated_power_target "power" number "times"
 
 /* @sem %target_permanent($owner_target_kind) */

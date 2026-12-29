@@ -4179,8 +4179,8 @@ perpetual_unearth_own_cost ::= "gains" "unearth" "." "the" "unearth" "cost" "is"
 instructions_perpetual_graveyard_cast ::= graveyard_perpetual_target "perpetually" perpetual_card_type_change "." "you" "may" "cast" "that" "card" this_duration
 
 /* A postposed next-turn upkeep applies to the immediately stated instruction. */
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:UpkeepBegins, players:All}, start:NextTurn, body:Program{instructions:[...$clause_you]}}}]} */
-next_turn_upkeep_you_program ::= clause_you "at" "the" "beginning" "of" "the" "next" "turn's" "upkeep" "."
+/* @sem Program::Program{instructions:$next_turn_you_delay} */
+next_turn_upkeep_you_program ::= next_turn_you_delay "."
 
 /* @sem @scope(Mode::Mode{announcement:@announcement, body:$next_turn_upkeep_you_program, weight:1}) */
 mode_next_turn_upkeep_you ::= "•" next_turn_upkeep_you_program
@@ -6675,12 +6675,21 @@ instructions_opponent_tap_if_done_quoted ::= optional_tap_payment "." "if" "they
 willing_opponent_tap_one ::= "tap" "an" "untapped" filter_phrase "they" "control"
 
 /* Repeat the complete paid action, including the success test. */
-/* @sem Instruction::[Repeatable{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[$repeat_random_card_cost]}, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:$repeat_discard_mana_damage}, Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:RepeatProcess}]}}]}, otherwise:Program{}}]}] */
-instructions_repeat_paid_discard_damage ::= repeat_random_card_cost "." "if" "you" "do" "," repeat_discard_mana_damage "." "you" "may" "repeat" "this" "process" "any" "number" "of" "times"
+/* @sem Instruction::[Repeatable{instructions:[Effect{result:@mark, operation:$repeat_discard_payment}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Effect{result:@next, operation:$repeat_discard_mana_damage}, Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:RepeatProcess}]}}]}, otherwise:Program{}}]}] */
+instructions_repeat_paid_discard_damage ::= repeat_discard_payment "." "if" "you" "do" "," repeat_discard_mana_damage "." "you" "may" "repeat" "this" "process" "any" "number" "of" "times"
 
 /* The property reads the input to that exact payment, before it moved. */
 /* @sem Operation::DealDamage{source:$object_ref, recipients:Objects($affected), amount:ObjectProperty{object:Query{objects:CostObjects{payment:Resolution(@marked), component:[0], view:Inputs, phase:Before}, index:0}, property:$stat, information:CurrentOrLastKnown}, preventable:true, additional:[]} */
 repeat_discard_mana_damage ::= object_ref "deals" "damage" "equal" "to" "that" "card's" stat "to" affected
+
+/* The choice to repeat is separate from the first discard of each pass. */
+repeat_discard_payment ::= required_random_discard | offered_random_discard
+
+/* @sem Operation::PayCost{player:AbilityController, cost:Cost{parts:[$repeat_random_card_cost]}, optional:false} */
+required_random_discard ::= repeat_random_card_cost
+
+/* @sem Operation::PayCost{player:AbilityController, cost:Cost{parts:[$repeat_random_card_cost]}, optional:true} */
+offered_random_discard ::= "you" "may" repeat_random_card_cost
 
 /* A singleton random discard is the producer of the measured card. */
 repeat_random_card_cost ::= cost_discard_random_one | repeat_random_filtered_card_cost
@@ -8657,9 +8666,9 @@ instructions_choose_cast_conditional ::= "choose" choose_cast_graveyard_target "
 /* @sem Operation::CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(Prohibit(CastSpell{filter:Any}))], duration:$this_duration, evaluation:LiveObjects} */
 cast_additional_prohibition ::= "you" "can't" "cast" "additional" "spells" this_duration
 
-/* The controller can choose to redirect the same source's counter-count damage
-   to the ability controller; the target and both damage amounts stay coupled. */
-/* @sem Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:ControllerOf($counter_damage_target), cost:Cost{parts:[PlayerAction{player:ControllerOf($counter_damage_target), body:Program{instructions:[Effect{result:@next, operation:DealDamage{source:$self_ref_named, recipients:Players(One(AbilityController)), amount:CountCounters{recipients:Objects(One(Source)), kind:$counter_kind, information:CurrentOrLastKnown}, preventable:true, additional:[]}}]}}]}, optional:true}}, If{condition:Not(PaymentChosen(@marked)), then:Program{instructions:[Effect{result:@next, operation:DealDamage{source:$self_ref_named, recipients:Objects(One($counter_damage_target)), amount:CountCounters{recipients:Objects(One(Source)), kind:$counter_kind, information:CurrentOrLastKnown}, preventable:true, additional:[]}}]}, otherwise:Program{}}]} */
+/* The target's controller may take the damage themselves. If they decline,
+   the source deals that same amount to the targeted creature. */
+/* @sem Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:ControllerOf($counter_damage_target), cost:Cost{parts:[PlayerAction{player:ControllerOf($counter_damage_target), body:Program{instructions:[Effect{result:@next, operation:DealDamage{source:$self_ref_named, recipients:Players(One(ControllerOf($counter_damage_target))), amount:CountCounters{recipients:Objects(One(Source)), kind:$counter_kind, information:CurrentOrLastKnown}, preventable:true, additional:[]}}]}}]}, optional:true}}, If{condition:Not(PaymentChosen(@marked)), then:Program{instructions:[Effect{result:@next, operation:DealDamage{source:$self_ref_named, recipients:Objects(One($counter_damage_target)), amount:CountCounters{recipients:Objects(One(Source)), kind:$counter_kind, information:CurrentOrLastKnown}, preventable:true, additional:[]}}]}, otherwise:Program{}}]} */
 callback_counter_damage_unless ::= self_ref_named "deals" "damage" "equal" "to" "the" "number" "of" counter_kind "counters" "on" "it" "to" counter_damage_target "unless" "that" "creature's" "controller" "has" self_named "deal" "that" "much" "damage" "to" "them"
 
 /* The possessive continuation explicitly identifies a creature. */
@@ -15961,12 +15970,6 @@ paired_perpetual_populations ::= paired_pump_battlefield "and" paired_pump_hand 
 /* @sem Instruction::[Optional{decider:$its_controller, body:Program{instructions:[Effect{result:@next, operation:DrawUpTo{players:One($its_controller), amount:$number}}]}}] */
 next_turn_target_controller_may_draw ::= its_controller "may" "draw" "up" "to" number "cards"
 
-/* @sem Instruction::[Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:UpkeepBegins, players:All}, start:NextTurn, body:Program{instructions:$next_turn_target_controller_may_draw}}}] */
-next_turn_controller_delay ::= next_turn_target_controller_may_draw "at" "the" "beginning" "of" "the" "next" "turn's" "upkeep"
-
-/* @sem Instruction::[Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:UpkeepBegins, players:All}, start:NextTurn, body:Program{instructions:$clause_you}}}] */
-next_turn_you_delay ::= clause_you "at" "the" "beginning" "of" "the" "next" "turn's" "upkeep"
-
 /* Compose an announced counter with independently delayed instructions. */
 /* @sem Ability::[Spell{announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$counter_shared}, ...$next_turn_controller_delay, ...$next_turn_you_delay]}}] */
 line_counter_delayed_instructions ::= counter_shared "." next_turn_controller_delay "." NEWLINE next_turn_you_delay "."
@@ -19536,15 +19539,11 @@ optional_destroy_graveyard_controller_tokens ::= "you" "may" "destroy" "up" "to"
 /* @sem Operation::Keyword{actor:One(AbilityController), action:KeywordAction::BecomeBlocked{object:Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(1)), filter:AllOf([State(Unblocked), Attacking, $noun])}), index:0}}} */
 unblocked_attacker_becomes_blocked ::= "target" "unblocked" "attacking" noun "becomes" "blocked"
 
-/* The immediately installed delayed trigger schedules the stated action. */
-/* @sem Instruction::Effect{result:@next, operation:CreateDelayedTrigger{event:Turn{point:UpkeepBegins, players:All}, start:Immediately, body:Program{instructions:$clause_imperative}}} */
-immediate_next_turn_upkeep_action ::= clause_imperative "at" "the" "beginning" "of" "the" "next" "turn's" "upkeep"
+/* @sem Ability::[Spell{announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$unblocked_attacker_becomes_blocked}, ...$next_turn_imperative_delay]}}] */
+line_blocked_then_next_turn_action ::= unblocked_attacker_becomes_blocked "." NEWLINE next_turn_imperative_delay "."
 
-/* @sem Ability::[Spell{announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:$unblocked_attacker_becomes_blocked}, $immediate_next_turn_upkeep_action]}}] */
-line_blocked_then_next_turn_action ::= unblocked_attacker_becomes_blocked "." NEWLINE immediate_next_turn_upkeep_action "."
-
-/* @sem Ability::[Spell{announcement:@announcement, body:Program{instructions:[...$become_blocked_reminded, $immediate_next_turn_upkeep_action]}}] */
-line_reminded_blocked_then_next_turn_action ::= become_blocked_reminded NEWLINE immediate_next_turn_upkeep_action "."
+/* @sem Ability::[Spell{announcement:@announcement, body:Program{instructions:[...$become_blocked_reminded, ...$next_turn_imperative_delay]}}] */
+line_reminded_blocked_then_next_turn_action ::= become_blocked_reminded NEWLINE next_turn_imperative_delay "."
 
 /* Sequential choices keep their reference identities in each phrase. */
 /* @sem Instruction::[...$chosen_player_counter_placement, ...$second_player_draw, ...$third_player_tokens] */

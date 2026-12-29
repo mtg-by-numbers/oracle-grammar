@@ -80,21 +80,12 @@
                         },
                         "changes": [
                           {
-                            "kind": "Pump",
+                            "kind": "DoubleStats",
                             "args": {
-                              "power": {
-                                "kind": "ObjectProperty",
-                                "args": {
-                                  "object": {
-                                    "kind": "Affected"
-                                  },
-                                  "property": "Power",
-                                  "information": "CurrentOrLastKnown"
-                                }
-                              },
-                              "toughness": {
+                              "stats": "Power",
+                              "times": {
                                 "kind": "Constant",
-                                "args": 0
+                                "args": 1
                               }
                             }
                           }
@@ -106,7 +97,8 @@
                   }
                 }
               ]
-            }
+            },
+            "resolution_exception": null
           }
         }
       ],
@@ -422,27 +414,12 @@
                         },
                         "changes": [
                           {
-                            "kind": "Pump",
+                            "kind": "DoubleStats",
                             "args": {
-                              "power": {
-                                "kind": "ObjectProperty",
-                                "args": {
-                                  "object": {
-                                    "kind": "Affected"
-                                  },
-                                  "property": "Power",
-                                  "information": "CurrentOrLastKnown"
-                                }
-                              },
-                              "toughness": {
-                                "kind": "ObjectProperty",
-                                "args": {
-                                  "object": {
-                                    "kind": "Affected"
-                                  },
-                                  "property": "Toughness",
-                                  "information": "CurrentOrLastKnown"
-                                }
+                              "stats": "PowerAndToughness",
+                              "times": {
+                                "kind": "Constant",
+                                "args": 1
                               }
                             }
                           }
@@ -679,27 +656,12 @@
                         },
                         "changes": [
                           {
-                            "kind": "Pump",
+                            "kind": "DoubleStats",
                             "args": {
-                              "power": {
-                                "kind": "ObjectProperty",
-                                "args": {
-                                  "object": {
-                                    "kind": "Affected"
-                                  },
-                                  "property": "Power",
-                                  "information": "CurrentOrLastKnown"
-                                }
-                              },
-                              "toughness": {
-                                "kind": "ObjectProperty",
-                                "args": {
-                                  "object": {
-                                    "kind": "Affected"
-                                  },
-                                  "property": "Toughness",
-                                  "information": "CurrentOrLastKnown"
-                                }
+                              "stats": "PowerAndToughness",
+                              "times": {
+                                "kind": "Constant",
+                                "args": 1
                               }
                             }
                           }

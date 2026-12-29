@@ -128,7 +128,8 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "resolution_exception": null
                 }
               },
               {
@@ -345,7 +346,8 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "resolution_exception": null
                 }
               },
               {
@@ -428,10 +430,14 @@
                                           ]
                                         },
                                         {
-                                          "kind": "AddCreatureTypes",
-                                          "args": [
-                                            "Alien"
-                                          ]
+                                          "kind": "Subtypes",
+                                          "args": {
+                                            "Replace": {
+                                              "Creature": [
+                                                "Alien"
+                                              ]
+                                            }
+                                          }
                                         },
                                         {
                                           "kind": "SetName",
@@ -453,7 +459,8 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "resolution_exception": null
                 }
               }
             ]
@@ -590,7 +597,8 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "resolution_exception": null
                 }
               },
               {
@@ -807,7 +815,8 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "resolution_exception": null
                 }
               },
               {
@@ -890,10 +899,14 @@
                                           ]
                                         },
                                         {
-                                          "kind": "AddCreatureTypes",
-                                          "args": [
-                                            "Alien"
-                                          ]
+                                          "kind": "Subtypes",
+                                          "args": {
+                                            "Replace": {
+                                              "Creature": [
+                                                "Alien"
+                                              ]
+                                            }
+                                          }
                                         },
                                         {
                                           "kind": "SetName",
@@ -915,7 +928,8 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "resolution_exception": null
                 }
               }
             ]
@@ -1052,7 +1066,8 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "resolution_exception": null
                 }
               },
               {
@@ -1269,7 +1284,8 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "resolution_exception": null
                 }
               },
               {
@@ -1352,10 +1368,14 @@
                                           ]
                                         },
                                         {
-                                          "kind": "AddCreatureTypes",
-                                          "args": [
-                                            "Alien"
-                                          ]
+                                          "kind": "Subtypes",
+                                          "args": {
+                                            "Replace": {
+                                              "Creature": [
+                                                "Alien"
+                                              ]
+                                            }
+                                          }
                                         },
                                         {
                                           "kind": "SetName",
@@ -1377,7 +1397,8 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "resolution_exception": null
                 }
               }
             ]
@@ -1540,7 +1561,8 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "resolution_exception": null
                 }
               },
               {
@@ -1757,7 +1779,8 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "resolution_exception": null
                 }
               },
               {
@@ -1840,10 +1863,14 @@
                                           ]
                                         },
                                         {
-                                          "kind": "AddCreatureTypes",
-                                          "args": [
-                                            "Alien"
-                                          ]
+                                          "kind": "Subtypes",
+                                          "args": {
+                                            "Replace": {
+                                              "Creature": [
+                                                "Alien"
+                                              ]
+                                            }
+                                          }
                                         },
                                         {
                                           "kind": "SetName",
@@ -1865,7 +1892,8 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "resolution_exception": null
                 }
               }
             ]
@@ -2022,7 +2050,8 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "resolution_exception": null
                 }
               },
               {
@@ -2239,7 +2268,8 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "resolution_exception": null
                 }
               },
               {
@@ -2322,10 +2352,14 @@
                                           ]
                                         },
                                         {
-                                          "kind": "AddCreatureTypes",
-                                          "args": [
-                                            "Alien"
-                                          ]
+                                          "kind": "Subtypes",
+                                          "args": {
+                                            "Replace": {
+                                              "Creature": [
+                                                "Alien"
+                                              ]
+                                            }
+                                          }
                                         },
                                         {
                                           "kind": "SetName",
@@ -2347,7 +2381,8 @@
                         }
                       }
                     ]
-                  }
+                  },
+                  "resolution_exception": null
                 }
               }
             ]

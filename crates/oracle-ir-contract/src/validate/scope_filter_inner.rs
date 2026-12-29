@@ -750,6 +750,10 @@ impl<'a> Scope<'a> {
             Change::PlayerRule(rule) => self.player_rule(rule),
             Change::Rule(rule) => self.rule(rule),
             Change::SetController(player) => self.player(player),
+            Change::DoubleStats { times, .. } => {
+                bounds::nonnegative(times)?;
+                self.expr(times)
+            }
             Change::Pump { power, toughness } => {
                 self.expr(power)?;
                 self.expr(toughness)

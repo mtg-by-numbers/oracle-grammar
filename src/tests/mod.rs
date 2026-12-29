@@ -942,6 +942,7 @@ mod reported_announcement_and_results;
 mod reported_cast_operands;
 mod reported_choices;
 mod reported_corrections;
+mod reported_doubling_and_scope;
 mod reported_event_amounts;
 mod reported_events;
 mod reported_issue_contracts;

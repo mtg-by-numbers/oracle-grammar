@@ -257,51 +257,11 @@
                         },
                         "changes": [
                           {
-                            "kind": "Pump",
+                            "kind": "DoubleStats",
                             "args": {
-                              "power": {
-                                "kind": "Multiply",
-                                "args": [
-                                  {
-                                    "kind": "ObjectProperty",
-                                    "args": {
-                                      "object": {
-                                        "kind": "Target",
-                                        "args": {
-                                          "slot": 0,
-                                          "index": 0
-                                        }
-                                      },
-                                      "property": "Power",
-                                      "information": "CurrentOrLastKnown"
-                                    }
-                                  },
-                                  {
-                                    "kind": "Subtract",
-                                    "args": [
-                                      {
-                                        "kind": "Exponentiate",
-                                        "args": [
-                                          {
-                                            "kind": "Constant",
-                                            "args": 2
-                                          },
-                                          {
-                                            "kind": "AnnouncedX"
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "kind": "Constant",
-                                        "args": 1
-                                      }
-                                    ]
-                                  }
-                                ]
-                              },
-                              "toughness": {
-                                "kind": "Constant",
-                                "args": 0
+                              "stats": "Power",
+                              "times": {
+                                "kind": "AnnouncedX"
                               }
                             }
                           }
@@ -391,52 +351,12 @@
                         },
                         "changes": [
                           {
-                            "kind": "Pump",
+                            "kind": "DoubleStats",
                             "args": {
-                              "power": {
-                                "kind": "Multiply",
-                                "args": [
-                                  {
-                                    "kind": "ObjectProperty",
-                                    "args": {
-                                      "object": {
-                                        "kind": "Target",
-                                        "args": {
-                                          "slot": 0,
-                                          "index": 0
-                                        }
-                                      },
-                                      "property": "Power",
-                                      "information": "CurrentOrLastKnown"
-                                    }
-                                  },
-                                  {
-                                    "kind": "Subtract",
-                                    "args": [
-                                      {
-                                        "kind": "Exponentiate",
-                                        "args": [
-                                          {
-                                            "kind": "Constant",
-                                            "args": 2
-                                          },
-                                          {
-                                            "kind": "Constant",
-                                            "args": 2
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "kind": "Constant",
-                                        "args": 1
-                                      }
-                                    ]
-                                  }
-                                ]
-                              },
-                              "toughness": {
+                              "stats": "Power",
+                              "times": {
                                 "kind": "Constant",
-                                "args": 0
+                                "args": 2
                               }
                             }
                           }
@@ -544,51 +464,11 @@
                         },
                         "changes": [
                           {
-                            "kind": "Pump",
+                            "kind": "DoubleStats",
                             "args": {
-                              "power": {
-                                "kind": "Multiply",
-                                "args": [
-                                  {
-                                    "kind": "ObjectProperty",
-                                    "args": {
-                                      "object": {
-                                        "kind": "Target",
-                                        "args": {
-                                          "slot": 0,
-                                          "index": 0
-                                        }
-                                      },
-                                      "property": "Power",
-                                      "information": "CurrentOrLastKnown"
-                                    }
-                                  },
-                                  {
-                                    "kind": "Subtract",
-                                    "args": [
-                                      {
-                                        "kind": "Exponentiate",
-                                        "args": [
-                                          {
-                                            "kind": "Constant",
-                                            "args": 2
-                                          },
-                                          {
-                                            "kind": "AnnouncedX"
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "kind": "Constant",
-                                        "args": 1
-                                      }
-                                    ]
-                                  }
-                                ]
-                              },
-                              "toughness": {
-                                "kind": "Constant",
-                                "args": 0
+                              "stats": "Power",
+                              "times": {
+                                "kind": "AnnouncedX"
                               }
                             }
                           }
@@ -693,51 +573,11 @@
                         },
                         "changes": [
                           {
-                            "kind": "Pump",
+                            "kind": "DoubleStats",
                             "args": {
-                              "power": {
-                                "kind": "Multiply",
-                                "args": [
-                                  {
-                                    "kind": "ObjectProperty",
-                                    "args": {
-                                      "object": {
-                                        "kind": "Target",
-                                        "args": {
-                                          "slot": 0,
-                                          "index": 0
-                                        }
-                                      },
-                                      "property": "Power",
-                                      "information": "CurrentOrLastKnown"
-                                    }
-                                  },
-                                  {
-                                    "kind": "Subtract",
-                                    "args": [
-                                      {
-                                        "kind": "Exponentiate",
-                                        "args": [
-                                          {
-                                            "kind": "Constant",
-                                            "args": 2
-                                          },
-                                          {
-                                            "kind": "AnnouncedX"
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "kind": "Constant",
-                                        "args": 1
-                                      }
-                                    ]
-                                  }
-                                ]
-                              },
-                              "toughness": {
-                                "kind": "Constant",
-                                "args": 0
+                              "stats": "Power",
+                              "times": {
+                                "kind": "AnnouncedX"
                               }
                             }
                           }
