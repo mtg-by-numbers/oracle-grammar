@@ -276,17 +276,42 @@
                                         "selections": [
                                           {
                                             "objects": {
-                                              "kind": "One",
+                                              "kind": "Matching",
                                               "args": {
-                                                "kind": "Result",
-                                                "args": {
-                                                  "result": 1,
-                                                  "phase": "After",
-                                                  "index": 0
+                                                "objects": {
+                                                  "kind": "InZone",
+                                                  "args": {
+                                                    "objects": {
+                                                      "kind": "One",
+                                                      "args": {
+                                                        "kind": "Result",
+                                                        "args": {
+                                                          "result": 1,
+                                                          "phase": "After",
+                                                          "index": 0
+                                                        }
+                                                      }
+                                                    },
+                                                    "zone": "Graveyard"
+                                                  }
+                                                },
+                                                "filter": {
+                                                  "kind": "OwnedBy",
+                                                  "args": {
+                                                    "kind": "One",
+                                                    "args": {
+                                                      "kind": "AbilityController"
+                                                    }
+                                                  }
                                                 }
                                               }
                                             },
-                                            "choose": null
+                                            "choose": {
+                                              "Exactly": {
+                                                "kind": "Constant",
+                                                "args": 1
+                                              }
+                                            }
                                           }
                                         ],
                                         "destination": {
@@ -712,17 +737,42 @@
                                         "selections": [
                                           {
                                             "objects": {
-                                              "kind": "One",
+                                              "kind": "Matching",
                                               "args": {
-                                                "kind": "Result",
-                                                "args": {
-                                                  "result": 1,
-                                                  "phase": "After",
-                                                  "index": 0
+                                                "objects": {
+                                                  "kind": "InZone",
+                                                  "args": {
+                                                    "objects": {
+                                                      "kind": "One",
+                                                      "args": {
+                                                        "kind": "Result",
+                                                        "args": {
+                                                          "result": 1,
+                                                          "phase": "After",
+                                                          "index": 0
+                                                        }
+                                                      }
+                                                    },
+                                                    "zone": "Graveyard"
+                                                  }
+                                                },
+                                                "filter": {
+                                                  "kind": "OwnedBy",
+                                                  "args": {
+                                                    "kind": "One",
+                                                    "args": {
+                                                      "kind": "AbilityController"
+                                                    }
+                                                  }
                                                 }
                                               }
                                             },
-                                            "choose": null
+                                            "choose": {
+                                              "Exactly": {
+                                                "kind": "Constant",
+                                                "args": 1
+                                              }
+                                            }
                                           }
                                         ],
                                         "destination": {
@@ -1144,17 +1194,42 @@
                                         "selections": [
                                           {
                                             "objects": {
-                                              "kind": "One",
+                                              "kind": "Matching",
                                               "args": {
-                                                "kind": "Result",
-                                                "args": {
-                                                  "result": 1,
-                                                  "phase": "After",
-                                                  "index": 0
+                                                "objects": {
+                                                  "kind": "InZone",
+                                                  "args": {
+                                                    "objects": {
+                                                      "kind": "One",
+                                                      "args": {
+                                                        "kind": "Result",
+                                                        "args": {
+                                                          "result": 1,
+                                                          "phase": "After",
+                                                          "index": 0
+                                                        }
+                                                      }
+                                                    },
+                                                    "zone": "Graveyard"
+                                                  }
+                                                },
+                                                "filter": {
+                                                  "kind": "OwnedBy",
+                                                  "args": {
+                                                    "kind": "One",
+                                                    "args": {
+                                                      "kind": "AbilityController"
+                                                    }
+                                                  }
                                                 }
                                               }
                                             },
-                                            "choose": null
+                                            "choose": {
+                                              "Exactly": {
+                                                "kind": "Constant",
+                                                "args": 1
+                                              }
+                                            }
                                           }
                                         ],
                                         "destination": {
@@ -1576,17 +1651,42 @@
                                         "selections": [
                                           {
                                             "objects": {
-                                              "kind": "One",
+                                              "kind": "Matching",
                                               "args": {
-                                                "kind": "Result",
-                                                "args": {
-                                                  "result": 1,
-                                                  "phase": "After",
-                                                  "index": 0
+                                                "objects": {
+                                                  "kind": "InZone",
+                                                  "args": {
+                                                    "objects": {
+                                                      "kind": "One",
+                                                      "args": {
+                                                        "kind": "Result",
+                                                        "args": {
+                                                          "result": 1,
+                                                          "phase": "After",
+                                                          "index": 0
+                                                        }
+                                                      }
+                                                    },
+                                                    "zone": "Graveyard"
+                                                  }
+                                                },
+                                                "filter": {
+                                                  "kind": "OwnedBy",
+                                                  "args": {
+                                                    "kind": "One",
+                                                    "args": {
+                                                      "kind": "AbilityController"
+                                                    }
+                                                  }
                                                 }
                                               }
                                             },
-                                            "choose": null
+                                            "choose": {
+                                              "Exactly": {
+                                                "kind": "Constant",
+                                                "args": 1
+                                              }
+                                            }
                                           }
                                         ],
                                         "destination": {
@@ -2008,17 +2108,42 @@
                                         "selections": [
                                           {
                                             "objects": {
-                                              "kind": "One",
+                                              "kind": "Matching",
                                               "args": {
-                                                "kind": "Result",
-                                                "args": {
-                                                  "result": 1,
-                                                  "phase": "After",
-                                                  "index": 0
+                                                "objects": {
+                                                  "kind": "InZone",
+                                                  "args": {
+                                                    "objects": {
+                                                      "kind": "One",
+                                                      "args": {
+                                                        "kind": "Result",
+                                                        "args": {
+                                                          "result": 1,
+                                                          "phase": "After",
+                                                          "index": 0
+                                                        }
+                                                      }
+                                                    },
+                                                    "zone": "Graveyard"
+                                                  }
+                                                },
+                                                "filter": {
+                                                  "kind": "OwnedBy",
+                                                  "args": {
+                                                    "kind": "One",
+                                                    "args": {
+                                                      "kind": "AbilityController"
+                                                    }
+                                                  }
                                                 }
                                               }
                                             },
-                                            "choose": null
+                                            "choose": {
+                                              "Exactly": {
+                                                "kind": "Constant",
+                                                "args": 1
+                                              }
+                                            }
                                           }
                                         ],
                                         "destination": {
@@ -2467,17 +2592,42 @@
                                         "selections": [
                                           {
                                             "objects": {
-                                              "kind": "One",
+                                              "kind": "Matching",
                                               "args": {
-                                                "kind": "Result",
-                                                "args": {
-                                                  "result": 1,
-                                                  "phase": "After",
-                                                  "index": 0
+                                                "objects": {
+                                                  "kind": "InZone",
+                                                  "args": {
+                                                    "objects": {
+                                                      "kind": "One",
+                                                      "args": {
+                                                        "kind": "Result",
+                                                        "args": {
+                                                          "result": 1,
+                                                          "phase": "After",
+                                                          "index": 0
+                                                        }
+                                                      }
+                                                    },
+                                                    "zone": "Graveyard"
+                                                  }
+                                                },
+                                                "filter": {
+                                                  "kind": "OwnedBy",
+                                                  "args": {
+                                                    "kind": "One",
+                                                    "args": {
+                                                      "kind": "AbilityController"
+                                                    }
+                                                  }
                                                 }
                                               }
                                             },
-                                            "choose": null
+                                            "choose": {
+                                              "Exactly": {
+                                                "kind": "Constant",
+                                                "args": 1
+                                              }
+                                            }
                                           }
                                         ],
                                         "destination": {
@@ -2927,17 +3077,42 @@
                                         "selections": [
                                           {
                                             "objects": {
-                                              "kind": "One",
+                                              "kind": "Matching",
                                               "args": {
-                                                "kind": "Result",
-                                                "args": {
-                                                  "result": 1,
-                                                  "phase": "After",
-                                                  "index": 0
+                                                "objects": {
+                                                  "kind": "InZone",
+                                                  "args": {
+                                                    "objects": {
+                                                      "kind": "One",
+                                                      "args": {
+                                                        "kind": "Result",
+                                                        "args": {
+                                                          "result": 1,
+                                                          "phase": "After",
+                                                          "index": 0
+                                                        }
+                                                      }
+                                                    },
+                                                    "zone": "Graveyard"
+                                                  }
+                                                },
+                                                "filter": {
+                                                  "kind": "OwnedBy",
+                                                  "args": {
+                                                    "kind": "One",
+                                                    "args": {
+                                                      "kind": "AbilityController"
+                                                    }
+                                                  }
                                                 }
                                               }
                                             },
-                                            "choose": null
+                                            "choose": {
+                                              "Exactly": {
+                                                "kind": "Constant",
+                                                "args": 1
+                                              }
+                                            }
                                           }
                                         ],
                                         "destination": {
@@ -3387,17 +3562,42 @@
                                         "selections": [
                                           {
                                             "objects": {
-                                              "kind": "One",
+                                              "kind": "Matching",
                                               "args": {
-                                                "kind": "Result",
-                                                "args": {
-                                                  "result": 1,
-                                                  "phase": "After",
-                                                  "index": 0
+                                                "objects": {
+                                                  "kind": "InZone",
+                                                  "args": {
+                                                    "objects": {
+                                                      "kind": "One",
+                                                      "args": {
+                                                        "kind": "Result",
+                                                        "args": {
+                                                          "result": 1,
+                                                          "phase": "After",
+                                                          "index": 0
+                                                        }
+                                                      }
+                                                    },
+                                                    "zone": "Graveyard"
+                                                  }
+                                                },
+                                                "filter": {
+                                                  "kind": "OwnedBy",
+                                                  "args": {
+                                                    "kind": "One",
+                                                    "args": {
+                                                      "kind": "AbilityController"
+                                                    }
+                                                  }
                                                 }
                                               }
                                             },
-                                            "choose": null
+                                            "choose": {
+                                              "Exactly": {
+                                                "kind": "Constant",
+                                                "args": 1
+                                              }
+                                            }
                                           }
                                         ],
                                         "destination": {

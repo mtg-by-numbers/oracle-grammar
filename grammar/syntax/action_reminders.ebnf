@@ -2263,6 +2263,7 @@ targeted_creature_return_reminded ::= "whenever" "a" noun_creature "becomes" "th
 /* @sem Instruction::[Effect{result:@next, operation:Destroy{objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AnyOf([SameObject($target_permanent), SameObject($target_permanent_2), SameObject($target_permanent_3), SameObject($target_permanent_4)])}, regeneration:true}}] */
 four_targets_destroy_reminded ::= "destroy" target_permanent "," target_permanent "," target_permanent "," "and" target_permanent "." "(" "you" "can't" "cast" "this" "spell" "unless" "you" "have" "legal" "choices" "for" "all" "its" "targets" "." ")"
 
+/* @prefer always */
 /* @sem %trigger($event_scry_and_surveil, $program_look_top_cast_once) */
 scry_surveillance_look_reminded ::= "whenever" event_scry_and_surveil "," program_look_top_cast_once "(" "look" "at" "the" "card" "after" "you" "scry" "or" "surveil" "." ")"
 

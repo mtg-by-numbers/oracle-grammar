@@ -139,63 +139,37 @@
                               }
                             }
                           }
-                        },
-                        {
-                          "kind": "Effect",
-                          "args": {
-                            "result": 2,
-                            "operation": {
-                              "kind": "Move",
-                              "args": {
-                                "objects": {
-                                  "kind": "Take",
-                                  "args": {
-                                    "objects": {
-                                      "kind": "Zone",
-                                      "args": {
-                                        "scope": {
-                                          "Players": {
-                                            "zone": "Library",
-                                            "players": {
-                                              "kind": "One",
-                                              "args": {
-                                                "kind": "AbilityController"
-                                              }
-                                            }
-                                          }
-                                        },
-                                        "kind": "Card",
-                                        "filter": {
-                                          "kind": "Any"
-                                        }
-                                      }
-                                    },
-                                    "count": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    },
-                                    "from": "Top"
-                                  }
-                                },
-                                "destination": {
-                                  "Library": {
-                                    "position": "Bottom",
-                                    "order": "DestinationDefault",
-                                    "arrival": {
-                                      "counters": [],
-                                      "states": []
-                                    }
-                                  }
-                                },
-                                "qualifiers": []
-                              }
-                            }
-                          }
                         }
                       ]
                     },
                     "otherwise": {
                       "instructions": []
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
+                    "result": 2,
+                    "operation": {
+                      "kind": "Move",
+                      "args": {
+                        "objects": {
+                          "kind": "Observed",
+                          "args": 0
+                        },
+                        "destination": {
+                          "Library": {
+                            "position": "Bottom",
+                            "order": "DestinationDefault",
+                            "arrival": {
+                              "counters": [],
+                              "states": []
+                            }
+                          }
+                        },
+                        "qualifiers": []
+                      }
                     }
                   }
                 }
@@ -345,63 +319,37 @@
                               }
                             }
                           }
-                        },
-                        {
-                          "kind": "Effect",
-                          "args": {
-                            "result": 2,
-                            "operation": {
-                              "kind": "Move",
-                              "args": {
-                                "objects": {
-                                  "kind": "Take",
-                                  "args": {
-                                    "objects": {
-                                      "kind": "Zone",
-                                      "args": {
-                                        "scope": {
-                                          "Players": {
-                                            "zone": "Library",
-                                            "players": {
-                                              "kind": "One",
-                                              "args": {
-                                                "kind": "AbilityController"
-                                              }
-                                            }
-                                          }
-                                        },
-                                        "kind": "Card",
-                                        "filter": {
-                                          "kind": "Any"
-                                        }
-                                      }
-                                    },
-                                    "count": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    },
-                                    "from": "Top"
-                                  }
-                                },
-                                "destination": {
-                                  "Library": {
-                                    "position": "Bottom",
-                                    "order": "DestinationDefault",
-                                    "arrival": {
-                                      "counters": [],
-                                      "states": []
-                                    }
-                                  }
-                                },
-                                "qualifiers": []
-                              }
-                            }
-                          }
                         }
                       ]
                     },
                     "otherwise": {
                       "instructions": []
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
+                    "result": 2,
+                    "operation": {
+                      "kind": "Move",
+                      "args": {
+                        "objects": {
+                          "kind": "Observed",
+                          "args": 0
+                        },
+                        "destination": {
+                          "Library": {
+                            "position": "Bottom",
+                            "order": "DestinationDefault",
+                            "arrival": {
+                              "counters": [],
+                              "states": []
+                            }
+                          }
+                        },
+                        "qualifiers": []
+                      }
                     }
                   }
                 }
@@ -551,63 +499,37 @@
                               }
                             }
                           }
-                        },
-                        {
-                          "kind": "Effect",
-                          "args": {
-                            "result": 2,
-                            "operation": {
-                              "kind": "Move",
-                              "args": {
-                                "objects": {
-                                  "kind": "Take",
-                                  "args": {
-                                    "objects": {
-                                      "kind": "Zone",
-                                      "args": {
-                                        "scope": {
-                                          "Players": {
-                                            "zone": "Library",
-                                            "players": {
-                                              "kind": "One",
-                                              "args": {
-                                                "kind": "AbilityController"
-                                              }
-                                            }
-                                          }
-                                        },
-                                        "kind": "Card",
-                                        "filter": {
-                                          "kind": "Any"
-                                        }
-                                      }
-                                    },
-                                    "count": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    },
-                                    "from": "Top"
-                                  }
-                                },
-                                "destination": {
-                                  "Library": {
-                                    "position": "Bottom",
-                                    "order": "DestinationDefault",
-                                    "arrival": {
-                                      "counters": [],
-                                      "states": []
-                                    }
-                                  }
-                                },
-                                "qualifiers": []
-                              }
-                            }
-                          }
                         }
                       ]
                     },
                     "otherwise": {
                       "instructions": []
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
+                    "result": 2,
+                    "operation": {
+                      "kind": "Move",
+                      "args": {
+                        "objects": {
+                          "kind": "Observed",
+                          "args": 0
+                        },
+                        "destination": {
+                          "Library": {
+                            "position": "Bottom",
+                            "order": "DestinationDefault",
+                            "arrival": {
+                              "counters": [],
+                              "states": []
+                            }
+                          }
+                        },
+                        "qualifiers": []
+                      }
                     }
                   }
                 }
@@ -784,63 +706,37 @@
                               }
                             }
                           }
-                        },
-                        {
-                          "kind": "Effect",
-                          "args": {
-                            "result": 2,
-                            "operation": {
-                              "kind": "Move",
-                              "args": {
-                                "objects": {
-                                  "kind": "Take",
-                                  "args": {
-                                    "objects": {
-                                      "kind": "Zone",
-                                      "args": {
-                                        "scope": {
-                                          "Players": {
-                                            "zone": "Library",
-                                            "players": {
-                                              "kind": "One",
-                                              "args": {
-                                                "kind": "AbilityController"
-                                              }
-                                            }
-                                          }
-                                        },
-                                        "kind": "Card",
-                                        "filter": {
-                                          "kind": "Any"
-                                        }
-                                      }
-                                    },
-                                    "count": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    },
-                                    "from": "Top"
-                                  }
-                                },
-                                "destination": {
-                                  "Library": {
-                                    "position": "Bottom",
-                                    "order": "DestinationDefault",
-                                    "arrival": {
-                                      "counters": [],
-                                      "states": []
-                                    }
-                                  }
-                                },
-                                "qualifiers": []
-                              }
-                            }
-                          }
                         }
                       ]
                     },
                     "otherwise": {
                       "instructions": []
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
+                    "result": 2,
+                    "operation": {
+                      "kind": "Move",
+                      "args": {
+                        "objects": {
+                          "kind": "Observed",
+                          "args": 0
+                        },
+                        "destination": {
+                          "Library": {
+                            "position": "Bottom",
+                            "order": "DestinationDefault",
+                            "arrival": {
+                              "counters": [],
+                              "states": []
+                            }
+                          }
+                        },
+                        "qualifiers": []
+                      }
                     }
                   }
                 }
@@ -1011,63 +907,37 @@
                               }
                             }
                           }
-                        },
-                        {
-                          "kind": "Effect",
-                          "args": {
-                            "result": 2,
-                            "operation": {
-                              "kind": "Move",
-                              "args": {
-                                "objects": {
-                                  "kind": "Take",
-                                  "args": {
-                                    "objects": {
-                                      "kind": "Zone",
-                                      "args": {
-                                        "scope": {
-                                          "Players": {
-                                            "zone": "Library",
-                                            "players": {
-                                              "kind": "One",
-                                              "args": {
-                                                "kind": "AbilityController"
-                                              }
-                                            }
-                                          }
-                                        },
-                                        "kind": "Card",
-                                        "filter": {
-                                          "kind": "Any"
-                                        }
-                                      }
-                                    },
-                                    "count": {
-                                      "kind": "Constant",
-                                      "args": 1
-                                    },
-                                    "from": "Top"
-                                  }
-                                },
-                                "destination": {
-                                  "Library": {
-                                    "position": "Bottom",
-                                    "order": "DestinationDefault",
-                                    "arrival": {
-                                      "counters": [],
-                                      "states": []
-                                    }
-                                  }
-                                },
-                                "qualifiers": []
-                              }
-                            }
-                          }
                         }
                       ]
                     },
                     "otherwise": {
                       "instructions": []
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
+                    "result": 2,
+                    "operation": {
+                      "kind": "Move",
+                      "args": {
+                        "objects": {
+                          "kind": "Observed",
+                          "args": 0
+                        },
+                        "destination": {
+                          "Library": {
+                            "position": "Bottom",
+                            "order": "DestinationDefault",
+                            "arrival": {
+                              "counters": [],
+                              "states": []
+                            }
+                          }
+                        },
+                        "qualifiers": []
+                      }
                     }
                   }
                 }

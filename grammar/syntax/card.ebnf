@@ -1638,11 +1638,13 @@ discarded_copy_type_a ::= "a" noun_atomic "card"
 /* @sem Vec<CopyException>::[SetPowerToughness{power:$number_digits, toughness:$number_digits_2}, Subtypes(Add($becomes_types)), AddCardTypes([Artifact, Creature]), AddAbilities([Keyword($keyword_value)])] */
 discarded_copy_token_exceptions ::= "," "except" "it's" "a" number_digits "/" number_digits becomes_types "artifact" "creature" "with" keyword_value "in" "addition" "to" "its" "other" "types"
 
-/* @sem Instruction::[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:_{parts:[Move{selections:[_{objects:One(Result{result:@prior, phase:After, index:0})}], destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}}]}}}, If{condition:PaymentChosen(@marked), then:_{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[_{amount:$counter_amount, words:CreatingEffect, recipe:Copy{object:Query{objects:CostObjects{payment:Resolution(@marked), component:[0], view:Performed, phase:After}, index:0}, exceptions:$discarded_copy_token_exceptions}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}, otherwise:_{}}] */
-discarded_copy_after_exile ::= "exile" "it" "from" "your" "graveyard" "." "if" "you" "do" "," "create" counter_amount "token" "that's" "a" "copy" "of" "it" discarded_copy_token_exceptions
+/* Test the card as it was discarded, then pay with its new graveyard
+   object. Only the performed exile supplies the token's model. */
+/* @sem Instruction::If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:Before}, filter:$discarded_copy_type}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:_{instructions:[Effect{result:@next, operation:PayCost{player:AbilityController, cost:$discarded_card_exile_cost}}, If{condition:PaymentChosen(@last_result), then:_{instructions:[Effect{result:@next, operation:CreateTokens{players:One(AbilityController), tokens:[_{amount:$counter_amount, words:CreatingEffect, recipe:Copy{object:Query{objects:CostObjects{payment:Resolution(@prior), component:[0], view:Performed, phase:After}, index:0}, exceptions:$discarded_copy_token_exceptions}}], entry:BattlefieldArrival{tapped:false, counters:[], states:[]}}}]}, otherwise:_{}}]}, otherwise:_{}} */
+discarded_copy_after_exile ::= "if" "the" "discarded" "card" "was" discarded_copy_type "," discarded_card_exile_cost "." "if" "you" "do" "," "create" counter_amount "token" "that's" "a" "copy" "of" "it" discarded_copy_token_exceptions
 
-/* @sem Instruction::[Effect{result:@next, operation:Draw{players:One(AbilityController), amount:$card_count}}, Effect{result:@next, operation:Discard{players:One(AbilityController), amount:Constant(1)}}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@last_result, phase:Before}, filter:$discarded_copy_type}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:_{instructions:$discarded_copy_after_exile}, otherwise:_{}}] */
-instructions_draw_discard_exile_copy ::= "draw" card_count "," "then" "discard" "a" "card" "." "if" "the" "discarded" "card" "was" discarded_copy_type "," discarded_copy_after_exile
+/* @sem Instruction::[Effect{result:@next, operation:Draw{players:One(AbilityController), amount:$card_count}}, $discard_one_marked, $discarded_copy_after_exile] */
+instructions_draw_discard_exile_copy ::= "draw" card_count "," "then" discard_one_marked "." discarded_copy_after_exile
 
 /* Limit the follow-up to the creatures just goaded, including any goad replacements. */
 /* @sem ObjectSet::Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([CardType(Creature), ControlledBy($goaded_creature_controller)])} */
@@ -3347,11 +3349,11 @@ controller_damage_if_graveyard_paid ::= "if" "you" "do" "," named_also_damage_ta
 named_discard_reveal_activation ::= cost_discard_another_named_self ":" until_own "."
 
 /* The land test and move use the same discard, independently of the draw. */
-/* @sem Ability::Triggered{event:$event_clause, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:@apply(PlayerSet::One(AbilityController), $draw_base)}, $discard_one_for_land_return, $return_discarded_card_if_kind]}} */
-triggered_draw_discard_return ::= event_clause "," draw_base "," "then" discard_one_for_land_return "." return_discarded_card_if_kind "."
+/* @sem Ability::Triggered{event:$event_clause, limits:TriggerLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:@apply(PlayerSet::One(AbilityController), $draw_base)}, $discard_one_marked, $return_discarded_card_if_kind]}} */
+triggered_draw_discard_return ::= event_clause "," draw_base "," "then" discard_one_marked "." return_discarded_card_if_kind "."
 
 /* @sem Instruction::Effect{result:@mark, operation:Discard{players:One(AbilityController), amount:Constant(1)}} */
-discard_one_for_land_return ::= "discard" "a" "card"
+discard_one_marked ::= "discard" "a" "card"
 
 /* @sem Instruction::If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:Before}, filter:$card_filter}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:[Effect{result:@next, operation:Move{objects:Matching{objects:InZone{objects:Transition{result:@marked, phase:After}, zone:Graveyard}, filter:$card_filter}, destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:true}}, qualifiers:[]}}]}, otherwise:Program{}} */
 return_discarded_card_if_kind ::= "if" "you" "discard" "a" card_filter "card" "this" "way" "," "put" "it" "from" "your" "graveyard" "onto" "the" "battlefield" "tapped"

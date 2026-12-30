@@ -50,6 +50,50 @@
                 {
                   "kind": "Effect",
                   "args": {
+                    "result": 0,
+                    "operation": {
+                      "kind": "LookAt",
+                      "args": {
+                        "player": {
+                          "kind": "AbilityController"
+                        },
+                        "objects": {
+                          "kind": "Take",
+                          "args": {
+                            "objects": {
+                              "kind": "Zone",
+                              "args": {
+                                "scope": {
+                                  "Players": {
+                                    "zone": "Library",
+                                    "players": {
+                                      "kind": "One",
+                                      "args": {
+                                        "kind": "AbilityController"
+                                      }
+                                    }
+                                  }
+                                },
+                                "kind": "Card",
+                                "filter": {
+                                  "kind": "Any"
+                                }
+                              }
+                            },
+                            "count": {
+                              "kind": "Constant",
+                              "args": 1
+                            },
+                            "from": "Top"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
                     "result": 2,
                     "operation": {
                       "kind": "PlayersDo",
@@ -71,124 +115,43 @@
                                 {
                                   "kind": "Effect",
                                   "args": {
-                                    "result": 0,
+                                    "result": 1,
                                     "operation": {
-                                      "kind": "LookAt",
+                                      "kind": "PlayCards",
                                       "args": {
-                                        "player": {
-                                          "kind": "AbilityController"
+                                        "actor": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "AbilityController"
+                                          }
                                         },
-                                        "objects": {
-                                          "kind": "Take",
-                                          "args": {
-                                            "objects": {
-                                              "kind": "Zone",
-                                              "args": {
-                                                "scope": {
-                                                  "Players": {
-                                                    "zone": "Library",
-                                                    "players": {
-                                                      "kind": "One",
-                                                      "args": {
-                                                        "kind": "AbilityController"
-                                                      }
-                                                    }
-                                                  }
-                                                },
-                                                "kind": "Card",
-                                                "filter": {
-                                                  "kind": "Any"
-                                                }
-                                              }
-                                            },
-                                            "count": {
-                                              "kind": "Constant",
-                                              "args": 1
-                                            },
-                                            "from": "Top"
+                                        "action": "CastSpell",
+                                        "cards": {
+                                          "kind": "Observed",
+                                          "args": 0
+                                        },
+                                        "count": {
+                                          "Exactly": {
+                                            "kind": "Constant",
+                                            "args": 1
                                           }
-                                        }
+                                        },
+                                        "terms": {
+                                          "limit": null,
+                                          "during": null,
+                                          "cost": "Free",
+                                          "spend_as": null,
+                                          "into_exile": false,
+                                          "condition": null,
+                                          "effects": [],
+                                          "flash": false,
+                                          "may_look": false,
+                                          "then": null,
+                                          "face_down": null,
+                                          "cast_filter": null
+                                        },
+                                        "group": null
                                       }
-                                    }
-                                  }
-                                },
-                                {
-                                  "kind": "Optional",
-                                  "args": {
-                                    "decider": {
-                                      "kind": "AbilityController"
-                                    },
-                                    "body": {
-                                      "instructions": [
-                                        {
-                                          "kind": "Effect",
-                                          "args": {
-                                            "result": 1,
-                                            "operation": {
-                                              "kind": "PlayWith",
-                                              "args": {
-                                                "actor": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                },
-                                                "action": "CastSpell",
-                                                "cards": {
-                                                  "kind": "Take",
-                                                  "args": {
-                                                    "objects": {
-                                                      "kind": "Zone",
-                                                      "args": {
-                                                        "scope": {
-                                                          "Players": {
-                                                            "zone": "Library",
-                                                            "players": {
-                                                              "kind": "One",
-                                                              "args": {
-                                                                "kind": "AbilityController"
-                                                              }
-                                                            }
-                                                          }
-                                                        },
-                                                        "kind": "Card",
-                                                        "filter": {
-                                                          "kind": "Any"
-                                                        }
-                                                      }
-                                                    },
-                                                    "count": {
-                                                      "kind": "Constant",
-                                                      "args": 1
-                                                    },
-                                                    "from": "Top"
-                                                  }
-                                                },
-                                                "count": {
-                                                  "Exactly": {
-                                                    "kind": "Constant",
-                                                    "args": 1
-                                                  }
-                                                },
-                                                "terms": {
-                                                  "limit": null,
-                                                  "during": null,
-                                                  "cost": "Free",
-                                                  "spend_as": null,
-                                                  "into_exile": false,
-                                                  "condition": null,
-                                                  "effects": [],
-                                                  "flash": false,
-                                                  "may_look": false,
-                                                  "then": null,
-                                                  "face_down": null
-                                                },
-                                                "group": null
-                                              }
-                                            }
-                                          }
-                                        }
-                                      ]
                                     }
                                   }
                                 }
@@ -202,7 +165,8 @@
                   }
                 }
               ]
-            }
+            },
+            "resolution_exception": null
           }
         }
       ],
@@ -258,6 +222,50 @@
                 {
                   "kind": "Effect",
                   "args": {
+                    "result": 0,
+                    "operation": {
+                      "kind": "LookAt",
+                      "args": {
+                        "player": {
+                          "kind": "AbilityController"
+                        },
+                        "objects": {
+                          "kind": "Take",
+                          "args": {
+                            "objects": {
+                              "kind": "Zone",
+                              "args": {
+                                "scope": {
+                                  "Players": {
+                                    "zone": "Library",
+                                    "players": {
+                                      "kind": "One",
+                                      "args": {
+                                        "kind": "AbilityController"
+                                      }
+                                    }
+                                  }
+                                },
+                                "kind": "Card",
+                                "filter": {
+                                  "kind": "Any"
+                                }
+                              }
+                            },
+                            "count": {
+                              "kind": "Constant",
+                              "args": 1
+                            },
+                            "from": "Top"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
                     "result": 2,
                     "operation": {
                       "kind": "PlayersDo",
@@ -279,124 +287,43 @@
                                 {
                                   "kind": "Effect",
                                   "args": {
-                                    "result": 0,
+                                    "result": 1,
                                     "operation": {
-                                      "kind": "LookAt",
+                                      "kind": "PlayCards",
                                       "args": {
-                                        "player": {
-                                          "kind": "AbilityController"
+                                        "actor": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "AbilityController"
+                                          }
                                         },
-                                        "objects": {
-                                          "kind": "Take",
-                                          "args": {
-                                            "objects": {
-                                              "kind": "Zone",
-                                              "args": {
-                                                "scope": {
-                                                  "Players": {
-                                                    "zone": "Library",
-                                                    "players": {
-                                                      "kind": "One",
-                                                      "args": {
-                                                        "kind": "AbilityController"
-                                                      }
-                                                    }
-                                                  }
-                                                },
-                                                "kind": "Card",
-                                                "filter": {
-                                                  "kind": "Any"
-                                                }
-                                              }
-                                            },
-                                            "count": {
-                                              "kind": "Constant",
-                                              "args": 1
-                                            },
-                                            "from": "Top"
+                                        "action": "CastSpell",
+                                        "cards": {
+                                          "kind": "Observed",
+                                          "args": 0
+                                        },
+                                        "count": {
+                                          "Exactly": {
+                                            "kind": "Constant",
+                                            "args": 1
                                           }
-                                        }
+                                        },
+                                        "terms": {
+                                          "limit": null,
+                                          "during": null,
+                                          "cost": "Free",
+                                          "spend_as": null,
+                                          "into_exile": false,
+                                          "condition": null,
+                                          "effects": [],
+                                          "flash": false,
+                                          "may_look": false,
+                                          "then": null,
+                                          "face_down": null,
+                                          "cast_filter": null
+                                        },
+                                        "group": null
                                       }
-                                    }
-                                  }
-                                },
-                                {
-                                  "kind": "Optional",
-                                  "args": {
-                                    "decider": {
-                                      "kind": "AbilityController"
-                                    },
-                                    "body": {
-                                      "instructions": [
-                                        {
-                                          "kind": "Effect",
-                                          "args": {
-                                            "result": 1,
-                                            "operation": {
-                                              "kind": "PlayWith",
-                                              "args": {
-                                                "actor": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                },
-                                                "action": "CastSpell",
-                                                "cards": {
-                                                  "kind": "Take",
-                                                  "args": {
-                                                    "objects": {
-                                                      "kind": "Zone",
-                                                      "args": {
-                                                        "scope": {
-                                                          "Players": {
-                                                            "zone": "Library",
-                                                            "players": {
-                                                              "kind": "One",
-                                                              "args": {
-                                                                "kind": "AbilityController"
-                                                              }
-                                                            }
-                                                          }
-                                                        },
-                                                        "kind": "Card",
-                                                        "filter": {
-                                                          "kind": "Any"
-                                                        }
-                                                      }
-                                                    },
-                                                    "count": {
-                                                      "kind": "Constant",
-                                                      "args": 1
-                                                    },
-                                                    "from": "Top"
-                                                  }
-                                                },
-                                                "count": {
-                                                  "Exactly": {
-                                                    "kind": "Constant",
-                                                    "args": 1
-                                                  }
-                                                },
-                                                "terms": {
-                                                  "limit": null,
-                                                  "during": null,
-                                                  "cost": "Free",
-                                                  "spend_as": null,
-                                                  "into_exile": false,
-                                                  "condition": null,
-                                                  "effects": [],
-                                                  "flash": false,
-                                                  "may_look": false,
-                                                  "then": null,
-                                                  "face_down": null
-                                                },
-                                                "group": null
-                                              }
-                                            }
-                                          }
-                                        }
-                                      ]
                                     }
                                   }
                                 }
@@ -410,7 +337,8 @@
                   }
                 }
               ]
-            }
+            },
+            "resolution_exception": null
           }
         }
       ],
@@ -466,6 +394,50 @@
                 {
                   "kind": "Effect",
                   "args": {
+                    "result": 0,
+                    "operation": {
+                      "kind": "LookAt",
+                      "args": {
+                        "player": {
+                          "kind": "AbilityController"
+                        },
+                        "objects": {
+                          "kind": "Take",
+                          "args": {
+                            "objects": {
+                              "kind": "Zone",
+                              "args": {
+                                "scope": {
+                                  "Players": {
+                                    "zone": "Library",
+                                    "players": {
+                                      "kind": "One",
+                                      "args": {
+                                        "kind": "AbilityController"
+                                      }
+                                    }
+                                  }
+                                },
+                                "kind": "Card",
+                                "filter": {
+                                  "kind": "Any"
+                                }
+                              }
+                            },
+                            "count": {
+                              "kind": "Constant",
+                              "args": 1
+                            },
+                            "from": "Top"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
                     "result": 2,
                     "operation": {
                       "kind": "PlayersDo",
@@ -487,124 +459,43 @@
                                 {
                                   "kind": "Effect",
                                   "args": {
-                                    "result": 0,
+                                    "result": 1,
                                     "operation": {
-                                      "kind": "LookAt",
+                                      "kind": "PlayCards",
                                       "args": {
-                                        "player": {
-                                          "kind": "AbilityController"
+                                        "actor": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "AbilityController"
+                                          }
                                         },
-                                        "objects": {
-                                          "kind": "Take",
-                                          "args": {
-                                            "objects": {
-                                              "kind": "Zone",
-                                              "args": {
-                                                "scope": {
-                                                  "Players": {
-                                                    "zone": "Library",
-                                                    "players": {
-                                                      "kind": "One",
-                                                      "args": {
-                                                        "kind": "AbilityController"
-                                                      }
-                                                    }
-                                                  }
-                                                },
-                                                "kind": "Card",
-                                                "filter": {
-                                                  "kind": "Any"
-                                                }
-                                              }
-                                            },
-                                            "count": {
-                                              "kind": "Constant",
-                                              "args": 1
-                                            },
-                                            "from": "Top"
+                                        "action": "CastSpell",
+                                        "cards": {
+                                          "kind": "Observed",
+                                          "args": 0
+                                        },
+                                        "count": {
+                                          "Exactly": {
+                                            "kind": "Constant",
+                                            "args": 1
                                           }
-                                        }
+                                        },
+                                        "terms": {
+                                          "limit": null,
+                                          "during": null,
+                                          "cost": "Free",
+                                          "spend_as": null,
+                                          "into_exile": false,
+                                          "condition": null,
+                                          "effects": [],
+                                          "flash": false,
+                                          "may_look": false,
+                                          "then": null,
+                                          "face_down": null,
+                                          "cast_filter": null
+                                        },
+                                        "group": null
                                       }
-                                    }
-                                  }
-                                },
-                                {
-                                  "kind": "Optional",
-                                  "args": {
-                                    "decider": {
-                                      "kind": "AbilityController"
-                                    },
-                                    "body": {
-                                      "instructions": [
-                                        {
-                                          "kind": "Effect",
-                                          "args": {
-                                            "result": 1,
-                                            "operation": {
-                                              "kind": "PlayWith",
-                                              "args": {
-                                                "actor": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                },
-                                                "action": "CastSpell",
-                                                "cards": {
-                                                  "kind": "Take",
-                                                  "args": {
-                                                    "objects": {
-                                                      "kind": "Zone",
-                                                      "args": {
-                                                        "scope": {
-                                                          "Players": {
-                                                            "zone": "Library",
-                                                            "players": {
-                                                              "kind": "One",
-                                                              "args": {
-                                                                "kind": "AbilityController"
-                                                              }
-                                                            }
-                                                          }
-                                                        },
-                                                        "kind": "Card",
-                                                        "filter": {
-                                                          "kind": "Any"
-                                                        }
-                                                      }
-                                                    },
-                                                    "count": {
-                                                      "kind": "Constant",
-                                                      "args": 1
-                                                    },
-                                                    "from": "Top"
-                                                  }
-                                                },
-                                                "count": {
-                                                  "Exactly": {
-                                                    "kind": "Constant",
-                                                    "args": 1
-                                                  }
-                                                },
-                                                "terms": {
-                                                  "limit": null,
-                                                  "during": null,
-                                                  "cost": "Free",
-                                                  "spend_as": null,
-                                                  "into_exile": false,
-                                                  "condition": null,
-                                                  "effects": [],
-                                                  "flash": false,
-                                                  "may_look": false,
-                                                  "then": null,
-                                                  "face_down": null
-                                                },
-                                                "group": null
-                                              }
-                                            }
-                                          }
-                                        }
-                                      ]
                                     }
                                   }
                                 }
@@ -618,7 +509,8 @@
                   }
                 }
               ]
-            }
+            },
+            "resolution_exception": null
           }
         }
       ],
@@ -753,6 +645,50 @@
                 {
                   "kind": "Effect",
                   "args": {
+                    "result": 0,
+                    "operation": {
+                      "kind": "LookAt",
+                      "args": {
+                        "player": {
+                          "kind": "AbilityController"
+                        },
+                        "objects": {
+                          "kind": "Take",
+                          "args": {
+                            "objects": {
+                              "kind": "Zone",
+                              "args": {
+                                "scope": {
+                                  "Players": {
+                                    "zone": "Library",
+                                    "players": {
+                                      "kind": "One",
+                                      "args": {
+                                        "kind": "AbilityController"
+                                      }
+                                    }
+                                  }
+                                },
+                                "kind": "Card",
+                                "filter": {
+                                  "kind": "Any"
+                                }
+                              }
+                            },
+                            "count": {
+                              "kind": "Constant",
+                              "args": 1
+                            },
+                            "from": "Top"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
                     "result": 2,
                     "operation": {
                       "kind": "PlayersDo",
@@ -774,124 +710,43 @@
                                 {
                                   "kind": "Effect",
                                   "args": {
-                                    "result": 0,
+                                    "result": 1,
                                     "operation": {
-                                      "kind": "LookAt",
+                                      "kind": "PlayCards",
                                       "args": {
-                                        "player": {
-                                          "kind": "AbilityController"
+                                        "actor": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "AbilityController"
+                                          }
                                         },
-                                        "objects": {
-                                          "kind": "Take",
-                                          "args": {
-                                            "objects": {
-                                              "kind": "Zone",
-                                              "args": {
-                                                "scope": {
-                                                  "Players": {
-                                                    "zone": "Library",
-                                                    "players": {
-                                                      "kind": "One",
-                                                      "args": {
-                                                        "kind": "AbilityController"
-                                                      }
-                                                    }
-                                                  }
-                                                },
-                                                "kind": "Card",
-                                                "filter": {
-                                                  "kind": "Any"
-                                                }
-                                              }
-                                            },
-                                            "count": {
-                                              "kind": "Constant",
-                                              "args": 1
-                                            },
-                                            "from": "Top"
+                                        "action": "CastSpell",
+                                        "cards": {
+                                          "kind": "Observed",
+                                          "args": 0
+                                        },
+                                        "count": {
+                                          "Exactly": {
+                                            "kind": "Constant",
+                                            "args": 1
                                           }
-                                        }
+                                        },
+                                        "terms": {
+                                          "limit": null,
+                                          "during": null,
+                                          "cost": "Free",
+                                          "spend_as": null,
+                                          "into_exile": false,
+                                          "condition": null,
+                                          "effects": [],
+                                          "flash": false,
+                                          "may_look": false,
+                                          "then": null,
+                                          "face_down": null,
+                                          "cast_filter": null
+                                        },
+                                        "group": null
                                       }
-                                    }
-                                  }
-                                },
-                                {
-                                  "kind": "Optional",
-                                  "args": {
-                                    "decider": {
-                                      "kind": "AbilityController"
-                                    },
-                                    "body": {
-                                      "instructions": [
-                                        {
-                                          "kind": "Effect",
-                                          "args": {
-                                            "result": 1,
-                                            "operation": {
-                                              "kind": "PlayWith",
-                                              "args": {
-                                                "actor": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                },
-                                                "action": "CastSpell",
-                                                "cards": {
-                                                  "kind": "Take",
-                                                  "args": {
-                                                    "objects": {
-                                                      "kind": "Zone",
-                                                      "args": {
-                                                        "scope": {
-                                                          "Players": {
-                                                            "zone": "Library",
-                                                            "players": {
-                                                              "kind": "One",
-                                                              "args": {
-                                                                "kind": "AbilityController"
-                                                              }
-                                                            }
-                                                          }
-                                                        },
-                                                        "kind": "Card",
-                                                        "filter": {
-                                                          "kind": "Any"
-                                                        }
-                                                      }
-                                                    },
-                                                    "count": {
-                                                      "kind": "Constant",
-                                                      "args": 1
-                                                    },
-                                                    "from": "Top"
-                                                  }
-                                                },
-                                                "count": {
-                                                  "Exactly": {
-                                                    "kind": "Constant",
-                                                    "args": 1
-                                                  }
-                                                },
-                                                "terms": {
-                                                  "limit": null,
-                                                  "during": null,
-                                                  "cost": "Free",
-                                                  "spend_as": null,
-                                                  "into_exile": false,
-                                                  "condition": null,
-                                                  "effects": [],
-                                                  "flash": false,
-                                                  "may_look": false,
-                                                  "then": null,
-                                                  "face_down": null
-                                                },
-                                                "group": null
-                                              }
-                                            }
-                                          }
-                                        }
-                                      ]
                                     }
                                   }
                                 }
@@ -905,7 +760,8 @@
                   }
                 }
               ]
-            }
+            },
+            "resolution_exception": null
           }
         }
       ],
@@ -1037,6 +893,50 @@
                 {
                   "kind": "Effect",
                   "args": {
+                    "result": 0,
+                    "operation": {
+                      "kind": "LookAt",
+                      "args": {
+                        "player": {
+                          "kind": "AbilityController"
+                        },
+                        "objects": {
+                          "kind": "Take",
+                          "args": {
+                            "objects": {
+                              "kind": "Zone",
+                              "args": {
+                                "scope": {
+                                  "Players": {
+                                    "zone": "Library",
+                                    "players": {
+                                      "kind": "One",
+                                      "args": {
+                                        "kind": "AbilityController"
+                                      }
+                                    }
+                                  }
+                                },
+                                "kind": "Card",
+                                "filter": {
+                                  "kind": "Any"
+                                }
+                              }
+                            },
+                            "count": {
+                              "kind": "Constant",
+                              "args": 1
+                            },
+                            "from": "Top"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "Effect",
+                  "args": {
                     "result": 2,
                     "operation": {
                       "kind": "PlayersDo",
@@ -1058,124 +958,43 @@
                                 {
                                   "kind": "Effect",
                                   "args": {
-                                    "result": 0,
+                                    "result": 1,
                                     "operation": {
-                                      "kind": "LookAt",
+                                      "kind": "PlayCards",
                                       "args": {
-                                        "player": {
-                                          "kind": "AbilityController"
+                                        "actor": {
+                                          "kind": "One",
+                                          "args": {
+                                            "kind": "AbilityController"
+                                          }
                                         },
-                                        "objects": {
-                                          "kind": "Take",
-                                          "args": {
-                                            "objects": {
-                                              "kind": "Zone",
-                                              "args": {
-                                                "scope": {
-                                                  "Players": {
-                                                    "zone": "Library",
-                                                    "players": {
-                                                      "kind": "One",
-                                                      "args": {
-                                                        "kind": "AbilityController"
-                                                      }
-                                                    }
-                                                  }
-                                                },
-                                                "kind": "Card",
-                                                "filter": {
-                                                  "kind": "Any"
-                                                }
-                                              }
-                                            },
-                                            "count": {
-                                              "kind": "Constant",
-                                              "args": 1
-                                            },
-                                            "from": "Top"
+                                        "action": "CastSpell",
+                                        "cards": {
+                                          "kind": "Observed",
+                                          "args": 0
+                                        },
+                                        "count": {
+                                          "Exactly": {
+                                            "kind": "Constant",
+                                            "args": 1
                                           }
-                                        }
+                                        },
+                                        "terms": {
+                                          "limit": null,
+                                          "during": null,
+                                          "cost": "Free",
+                                          "spend_as": null,
+                                          "into_exile": false,
+                                          "condition": null,
+                                          "effects": [],
+                                          "flash": false,
+                                          "may_look": false,
+                                          "then": null,
+                                          "face_down": null,
+                                          "cast_filter": null
+                                        },
+                                        "group": null
                                       }
-                                    }
-                                  }
-                                },
-                                {
-                                  "kind": "Optional",
-                                  "args": {
-                                    "decider": {
-                                      "kind": "AbilityController"
-                                    },
-                                    "body": {
-                                      "instructions": [
-                                        {
-                                          "kind": "Effect",
-                                          "args": {
-                                            "result": 1,
-                                            "operation": {
-                                              "kind": "PlayWith",
-                                              "args": {
-                                                "actor": {
-                                                  "kind": "One",
-                                                  "args": {
-                                                    "kind": "AbilityController"
-                                                  }
-                                                },
-                                                "action": "CastSpell",
-                                                "cards": {
-                                                  "kind": "Take",
-                                                  "args": {
-                                                    "objects": {
-                                                      "kind": "Zone",
-                                                      "args": {
-                                                        "scope": {
-                                                          "Players": {
-                                                            "zone": "Library",
-                                                            "players": {
-                                                              "kind": "One",
-                                                              "args": {
-                                                                "kind": "AbilityController"
-                                                              }
-                                                            }
-                                                          }
-                                                        },
-                                                        "kind": "Card",
-                                                        "filter": {
-                                                          "kind": "Any"
-                                                        }
-                                                      }
-                                                    },
-                                                    "count": {
-                                                      "kind": "Constant",
-                                                      "args": 1
-                                                    },
-                                                    "from": "Top"
-                                                  }
-                                                },
-                                                "count": {
-                                                  "Exactly": {
-                                                    "kind": "Constant",
-                                                    "args": 1
-                                                  }
-                                                },
-                                                "terms": {
-                                                  "limit": null,
-                                                  "during": null,
-                                                  "cost": "Free",
-                                                  "spend_as": null,
-                                                  "into_exile": false,
-                                                  "condition": null,
-                                                  "effects": [],
-                                                  "flash": false,
-                                                  "may_look": false,
-                                                  "then": null,
-                                                  "face_down": null
-                                                },
-                                                "group": null
-                                              }
-                                            }
-                                          }
-                                        }
-                                      ]
                                     }
                                   }
                                 }
@@ -1189,7 +1008,8 @@
                   }
                 }
               ]
-            }
+            },
+            "resolution_exception": null
           }
         }
       ],

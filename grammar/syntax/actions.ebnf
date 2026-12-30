@@ -8479,8 +8479,15 @@ instructions_reveal_two_mana_choices ::= target_opponent "reveals" "their" "hand
 
 /* Only a discarded card still in your graveyard can pay this cost.
    Both continuations refer to the card that payment actually exiled. */
-/* @sem Cost::Cost{parts:[Move{selections:[_{objects:Matching{objects:InZone{objects:EventGroup, zone:Graveyard}, filter:OwnedBy(One(AbilityController))}, choose:Exactly(Constant(1))}], destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}}]} */
-discard_group_exile_cost ::= "exile" "one" "of" "them" "from" "your" "graveyard"
+/* @also discarded_card_exile_cost: discarded_group=discarded_card_after_move */
+/* @sem Cost::Cost{parts:[Move{selections:[_{objects:Matching{objects:InZone{objects:$discarded_group, zone:Graveyard}, filter:OwnedBy(One(AbilityController))}, choose:Exactly(Constant(1))}], destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}}]} */
+discard_group_exile_cost ::= "exile" discarded_group "from" "your" "graveyard"
+
+/* @sem ObjectSet::EventGroup */
+discarded_group ::= "one" "of" "them"
+
+/* @sem ObjectSet::One(Result{result:@marked, phase:After, index:0}) */
+discarded_card_after_move ::= "it"
 
 discard_group_exile_followup ::= discard_group_exile_cast | discard_group_exile_tapped_later
 
@@ -17551,11 +17558,13 @@ instructions_repeat_top_library_four_shuffle ::= repeat_top_library_choices "." 
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:$target_opponent, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$uncontrolled_kind, ControlledBy(OthersThan(AbilityController))])}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:One(Result{result:@prior, phase:After, index:0}), destination:Library{position:Top, order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:ChooseObjects{player:Target{slot:@last_slot, index:0}, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$uncontrolled_kind_2, ControlledBy(OthersThan(AbilityController))])}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:One(Result{result:@prior, phase:After, index:0}), destination:Library{position:Top, order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:ChooseObjects{player:Target{slot:@last_slot, index:0}, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$uncontrolled_kind_3, ControlledBy(OthersThan(AbilityController))])}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:One(Result{result:@prior, phase:After, index:0}), destination:Library{position:Top, order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:ChooseObjects{player:Target{slot:@last_slot, index:0}, objects:Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$uncontrolled_kind_4, ControlledBy(OthersThan(AbilityController))])}, count:AsManyAsCan(Constant(1))}}, Effect{result:@next, operation:Move{objects:One(Result{result:@prior, phase:After, index:0}), destination:Library{position:Top, order:DestinationDefault, arrival:CardArrival{counters:[], states:[]}}, qualifiers:[]}}] */
 repeat_top_library_choices ::= target_opponent "chooses" uncontrolled_kind "you" "don't" "control" "and" "puts" "it" "on" "top" "of" "its" "owner's" "library" "," "then" "repeats" "this" "process" "for" uncontrolled_kind "," uncontrolled_kind "," "and" uncontrolled_kind
 
-/* Two target permanents controlled by the same opponent: sacrifice one, place counters on the unsacrificed other. */
+/* The targets share a controller. Only legal targets enter the choice. */
 /* @sem @target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Permanent, zones:[Battlefield]}), count:Exactly(Constant(2)), filter:AllOf([$plural, ControlledBy(OpponentsOf(AbilityController))]), constraints:[CommonProperty(Controllers)]}) */
 same_opponent_target_pair ::= "two" "target" plural "controlled" "by" "the" "same" "opponent"
 
-/* @sem Instruction::[Effect{result:@mark, operation:@sacrificed_result(Operation::Sacrifice{players:One(ControllerOf(Target{slot:$same_opponent_target_pair, index:0})), objects:Targets($same_opponent_target_pair), choose:AsManyAsCan(Constant(1))})}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(Difference{objects:Targets($same_opponent_target_pair), excluding:Transition{result:@marked, phase:Before}}), kind:$counter_kind, amount:$counter_amount}]}}] */
+/* Identify the other creature from the choice, even if the sacrifice is
+   prevented or replaced. An empty choice has no other member. */
+/* @sem Instruction::[Effect{result:@mark, operation:ChooseObjects{player:PlayerOrControllerOf(Objects(Targets($same_opponent_target_pair))), objects:Targets($same_opponent_target_pair), count:AsManyAsCan(Constant(1))}}, If{condition:Compare{left:CountObjects(Selected(@marked)), test:NumberTest::Compare{comparison:Equal, value:Constant(1)}}, then:Program{instructions:[Effect{result:@next, operation:@sacrificed_result(Operation::Sacrifice{players:One(Performer(@marked)), objects:Selected(@marked)})}, Effect{result:@next, operation:PutCounters{placements:[_{recipients:Objects(Unselected(@marked)), kind:$counter_kind, amount:$counter_amount}]}}]}, otherwise:Program{}}] */
 instructions_same_opponent_sacrifice_counter_other ::= "choose" same_opponent_target_pair "." "that" "player" "chooses" "and" "sacrifices" "one" "of" "those" "creatures" "." "put" counter_amount counter_kind "counter" "on" "the" "other"
 
 /* Optional death-destination exile paired with a conditional target exile; both exiled cards without suspend gain suspend. */

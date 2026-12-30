@@ -6658,10 +6658,10 @@ captured_top_choice_rest ::= captured_top_choice "." dig_rest_put
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:UpTo($number)}}, Effect{result:@next, operation:ReorderLibrary{chooser:AbilityController, library_owner:AbilityController, objects:Selected(@prior), end:Top, order:Chosen}}] */
 captured_top_choice ::= "you" "may" "put" number "of" "those" "cards" "on" "top" "of" "your" "library"
 
-/* Combat removal leaves the observed library top unchanged; all operands
-   share this single-card reveal contract. */
-/* @sem Instruction::[Effect{result:@mark, operation:Reveal{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}}}, If{condition:Compare{left:CountObjects(Matching{objects:Observed(@marked), filter:$filter_phrase}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}, then:Program{instructions:[Effect{result:@next, operation:$remove_from_combat_action}, Effect{result:@next, operation:Move{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(1), from:Top}, destination:$top_reveal_destination, qualifiers:[]}}]}, otherwise:Program{}}] */
-reveal_top_filtered_combat_then_move ::= "reveal" "the" "top" "card" "of" "your" "library" "." "if" "it's" "a" filter_phrase "card" "," remove_from_combat_action "." "then" "put" "the" "revealed" "card" top_reveal_destination
+/* The test gates combat removal alone. Move the original observation,
+   including the empty set when the library was empty. */
+/* @sem Instruction::[Effect{result:@mark, operation:$reveal_single_library_top}, If{condition:Compare{left:CountObjects(Matching{objects:Observed(@marked), filter:$filter_phrase}), test:NumberTest::Compare{comparison:GreaterOrEqual, value:Constant(1)}}, then:Program{instructions:[Effect{result:@next, operation:$remove_from_combat_action}]}, otherwise:Program{}}, Effect{result:@next, operation:Move{objects:Observed(@marked), destination:$top_reveal_destination, qualifiers:[]}}] */
+reveal_top_filtered_combat_then_move ::= reveal_single_library_top "." "if" "it's" "a" filter_phrase "card" "," remove_from_combat_action "." "then" "put" "the" "revealed" "card" top_reveal_destination
 
 /* Keep the revealed population and the selected exile receipt in one group. */
 /* @sem Instruction::[Effect{result:@mark, operation:$reveal_top}, Effect{result:@next, operation:WithSelections{steps:[_{binding:@selection_id(0), chooser:Players(One(AbilityController)), objects:InZone{objects:Observed(@marked), zone:Library}, count:AnyNumber, constraints:[OneForEachCardType(All)]}], action:Move{objects:Prepared(@selection_id(0)), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}}, Effect{result:@next, operation:Move{objects:InZone{objects:Observed(@marked), zone:Library}, destination:OwnersGraveyard(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
@@ -8435,10 +8435,10 @@ search_choice_shared_land_type ::= "up" "to" value filter_phrase "cards" "that" 
 instructions_each_reveal_value_move ::= players_singular "reveals" "the" "top" "card" "of" "their" "library" "," "loses" "life" "equal" "to" "that" "card's" stat "," "then" "puts" "it" named_reveal_rest_destination
 
 /* A single library slice is both inspected and offered for casting. */
-/* look_cast_single_top is shared as own_library_top_card. */
-
-/* @sem Program::Program{instructions:[Effect{result:@next, operation:PlayersDo{players:One(AbilityController), any_one:false, optional:true, once_each_turn:true, body:[Program{instructions:[Effect{result:@next, operation:LookAt{player:AbilityController, objects:$own_library_top_card}}, Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:$own_library_top_card, count:Exactly(Constant(1)), terms:_{cost:Free}}}]}}]}], otherwise:[]}}]} */
-program_look_top_cast_once ::= "look" "at" own_library_top_card "." "you" "may" "cast" "that" "card" "without" "paying" "its" "mana" "cost" "." "do" "this" "only" "once" "each" "turn" "."
+/* The look is mandatory. Only casting the observed card spends the
+   once-per-turn offer. */
+/* @sem Program::Program{instructions:[Effect{result:@mark, operation:LookAt{player:AbilityController, objects:$own_library_top_card}}, Effect{result:@next, operation:PlayersDo{players:One(AbilityController), any_one:false, optional:true, once_each_turn:true, body:[Program{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:Observed(@marked), count:Exactly(Constant(1)), terms:_{cost:Free}}}]}], otherwise:[]}}]} */
+program_look_top_cast_once ::= "look" "at" own_library_top_card "." "you" "may" "cast" "that" "card" "without" "paying" "its" "mana" "cost" "." action_once_suffix
 
 /* Permanent cards use the common permanent-type union. */
 /* @sem $card_permanent */

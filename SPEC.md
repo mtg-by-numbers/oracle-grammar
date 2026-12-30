@@ -242,6 +242,17 @@ cards are still exiled. A last-matching linked exile reference filters the
 incarnations still in exile before applying the exile order. It can therefore
 read an earlier matching card after a newer exile.
 
+For a choice of one from a pair of targets with a common controller,
+`ChooseObjects` offers the legal targets. A single selection gives the
+sacrifice its `Selected` objects and the follow-up its `Unselected` objects.
+If nothing was chosen, “the other” has no referent. Preventing the sacrifice
+does not change the choice.
+
+When a mandatory look precedes a once-per-turn offer to cast the card,
+`LookAt` supplies the observation to `PlayCards`. Only the cast belongs
+inside the optional `PlayersDo`. Looking and declining to cast leave the
+offer available for a later trigger that turn.
+
 A mana replacement selects all units, colored units, or one concrete type in
 one pending production event. An output production is evaluated per selected
 unit. A color substitution retains the selected units' quantities and
