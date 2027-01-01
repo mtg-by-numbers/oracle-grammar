@@ -325,13 +325,15 @@ look_put_then_body ::= look_top ("," "then" | "and") look_put_split
 /* Looking at or revealing the top of your library, taking some of those cards and
    putting the rest away. The take chooses from the observed cards still in the
    library; the rest excludes what the move took. Later sentences follow the block. */
-instructions_dig ::= exile_mana_threshold_free_cast | conjure_random_creature_event_mana | clause_top_exile_play_those | dig_conditional_reveal_selection | grouped_reveal_opponent_partition | clause_look_target_library_exile | look_target_library_optional_shuffle | look_split_cast_origin_instead | dig_block | dig_block_more | dig_block_untaken | dig_look_keep_exile | reveal_until_exile_prefixed | shuffle_owned_reveal_partition | planar_look_split | dig_reveal_required_hand_miss | sacrifice_count_reveal_partition | target_player_look_graveyard | foreign_look_graveyard_partition | dig_reveal_hand_graveyard_if | look_defined_take_shuffle | reveal_selected_hand | reveal_alternating_partition | reveal_alternating_rest_partition | instructions_player_reveal_test_move | dig_hand_grave_max_life | observed_exile_face_piles_group | instructions_exile_until_count_entry | instructions_player_reveal_choose_rest | look_hand_library_population | player_reveal_entry_value_remainder | reveal_said_before_done | dig_conditional_reveal_battlefield | reveal_hand_value_partition | scaled_look_partition_followed | scaled_look_partition | exile_until_receipt_value_damage | reveal_land_damage_reorder | reveal_until_observed_pump_reorder | observed_until_value_damage_reorder | exile_until_cast_value_uncast_hand | mirrored_entry_pair_fight | mirrored_entry_pair | exile_until_filtered_cast_hand_remainder | look_three_partition_single | look_partition_remainder | exile_until_counter_suspend | exile_until_it_counter_suspend | dig_conditional_reveal_cast | dig_target_look_exile_remainder | player_exile_until_cast_bottom | reveal_matching_exile_shuffle_cast | dig_player_look_partition | look_payment_observed_branches | dig_look_any_hand_loss | instructions_look_entry_reflexive_damage | hidden_target_top_access | dig_reveal_graveyard_named_tokens
+instructions_dig ::= exile_mana_threshold_free_cast | conjure_random_creature_event_mana | clause_top_exile_play_those | dig_conditional_reveal_selection | grouped_reveal_opponent_partition | clause_look_target_library_exile | look_target_library_optional_shuffle | look_split_cast_origin_instead | dig_block | dig_block_more | dig_block_untaken | dig_look_keep_exile | reveal_until_exile_prefixed | shuffle_owned_reveal_partition | planar_look_split | dig_reveal_required_hand_miss | sacrifice_count_reveal_partition | target_player_look_graveyard | foreign_look_graveyard_partition | dig_reveal_hand_graveyard_if | dig_reveal_hand_graveyard | look_defined_take_shuffle | reveal_selected_hand | reveal_alternating_partition | reveal_alternating_rest_partition | instructions_player_reveal_test_move | dig_hand_grave_max_life | observed_exile_face_piles_group | instructions_exile_until_count_entry | instructions_player_reveal_choose_rest | look_hand_library_population | player_reveal_entry_value_remainder | reveal_said_before_done | dig_conditional_reveal_battlefield | reveal_hand_value_partition | scaled_look_partition_followed | scaled_look_partition | exile_until_receipt_value_damage | reveal_land_damage_reorder | reveal_until_observed_pump_reorder | observed_until_value_damage_reorder | exile_until_cast_value_uncast_hand | mirrored_entry_pair_fight | mirrored_entry_pair | exile_until_filtered_cast_hand_remainder | look_three_partition_single | look_partition_remainder | exile_until_counter_suspend | exile_until_it_counter_suspend | dig_conditional_reveal_cast | dig_target_look_exile_remainder | player_exile_until_cast_bottom | reveal_matching_exile_shuffle_cast | dig_player_look_partition | look_payment_observed_branches | dig_look_any_hand_loss | instructions_look_entry_reflexive_damage | hidden_target_top_access | dig_reveal_graveyard_named_tokens
 
 /* A graveyard split may precede an independent instruction. */
 /* @sem Instruction::[...$look_hand_graveyard_split, ...$instructions] */
 look_hand_graveyard_split_more ::= look_hand_graveyard_split "." instructions
 
 /* The selected and remaining cards both retain their observation and move receipts. */
+/* @also look_other_hand_split: rest_graveyard=hand_other_graveyard */
+/* @also reveal_hand_graveyard_split: rest_graveyard=dig_hand_rest */
 /* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:$look_hand_count, constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:$rest_graveyard}] */
 look_hand_graveyard_split ::= "put" look_hand_count "into" "your" "hand" "and" rest_graveyard
 
@@ -4822,9 +4824,16 @@ foreign_observed_graveyard_split ::= "put" value "of" "those" "cards" "into" "th
 /* @sem Instruction::[Effect{result:@mark, operation:LookAt{player:AbilityController, objects:Take{objects:Zone{scope:Players{zone:Library, players:One($target_possessive)}, kind:Card, filter:Any}, count:$top_count, from:Top}}}, ...$foreign_observed_graveyard_split] */
 foreign_look_graveyard_partition ::= "look" "at" "the" "top" top_count "of" target_possessive "library" "." foreign_observed_graveyard_split
 
-/* This producer fixes the hand destination before the receipt is tested. */
-/* @sem Instruction::[Effect{result:@mark, operation:$reveal_top}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:$look_hand_count, constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:$dig_hand_rest}, If{condition:Compare{left:CountObjects(Matching{objects:Union([Transition{result:@back(2), phase:Before}]), filter:$filter_phrase}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:$program, otherwise:_{}}] */
-dig_reveal_hand_graveyard_if ::= reveal_top "." "put" look_hand_count "into" "your" "hand" "and" dig_hand_rest "." "if" "you" "put" "an" filter_phrase "card" "into" "your" "hand" "this" "way" "," program
+/* Both moves bind to the observation even without a later test. */
+/* @sem %mark_and_continue($reveal_top, $reveal_hand_graveyard_split) */
+dig_reveal_hand_graveyard ::= reveal_top "." reveal_hand_graveyard_split
+
+/* @sem Instruction::[...$dig_reveal_hand_graveyard, $dig_hand_move_if] */
+dig_reveal_hand_graveyard_if ::= dig_reveal_hand_graveyard "." dig_hand_move_if
+
+/* Test the hand move immediately before the remainder. */
+/* @sem Instruction::If{condition:Compare{left:CountObjects(Matching{objects:Union([Transition{result:@back(2), phase:Before}]), filter:$filter_phrase}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:$program, otherwise:_{}} */
+dig_hand_move_if ::= "if" "you" "put" "an" filter_phrase "card" "into" "your" "hand" "this" "way" "," program
 
 dig_hand_rest ::= hand_other_graveyard | rest_graveyard
 
@@ -5036,16 +5045,20 @@ choose_target_mill_max_damage ::= "choose" "any" "target" "," "then" "mill" card
 /* @sem %activate_instructions($cost, $choose_target_mill_max_damage) */
 activated_choose_target_mill_max_damage ::= cost ":" choose_target_mill_max_damage "."
 
-/* Both the test and its inverse are tied to the event player's mill. */
-/* @sem Vec<Instruction>::[Effect{result:@mark, operation:Mill{players:One($that_player_word), amount:CountObjects(Damage(Source))}}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$filter_phrase}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:$clause}, otherwise:Program{}}] */
-event_player_damage_mill_test ::= that_player_word "mills" "a" "card" "for" "each" "1" "damage" "dealt" "to" "them" "." "if" "the" "player" "mills" "at" "least" "one" filter_phrase "card" "this" "way" "," clause
+/* Damage is grouped by recipient. Count points or matching sources as written. */
+damage_mill_amount ::= damage_points_dealt | damage_source_count
+
+/* @sem Expr::EventAmount */
+damage_points_dealt ::= "1" "damage" "dealt" "to" "them"
+
+/* @sem Expr::CountObjects(Matching{objects:Damage(Source), filter:$plural}) */
+damage_source_count ::= "of" "those" plural
+
+/* @sem Vec<Instruction>::[Effect{result:@mark, operation:Mill{players:One($that_player_word), amount:$damage_mill_amount}}, If{condition:Compare{left:CountObjects(Matching{objects:Transition{result:@marked, phase:After}, filter:$filter_phrase}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:$clause}, otherwise:Program{}}] */
+event_player_damage_mill_test ::= that_player_word "mills" "a" "card" "for" "each" damage_mill_amount "." "if" "the" "player" "mills" "at" "least" "one" filter_phrase "card" "this" "way" "," clause
 
 /* @sem %trigger_instructions($event_group_combat_damage_to_player, $event_player_damage_mill_test) */
 triggered_group_damage_mill_test ::= "whenever" event_group_combat_damage_to_player "," event_player_damage_mill_test "."
-
-/* The reveal, selection and both destinations form one scoped receipt. */
-/* @sem Instruction::[Effect{result:@next, operation:Reveal{objects:Take{objects:Zone{scope:Players{zone:Library, players:One(AbilityController)}, kind:Card, filter:Any}, count:Constant(2), from:Top}}}, Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@prior), zone:Library}, count:AsManyAsCan(Constant(1)), constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Move{objects:$group_pronoun, destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:Move{objects:InZone{objects:Difference{objects:Observed(@back(4)), excluding:Union([Transition{result:@prior, phase:Before}])}, zone:Library}, destination:OwnersGraveyard(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
-instructions_reveal_two_hand_other ::= "reveal" "the" "top" "two" "cards" "of" "your" "library" "." "put" "one" "of" group_pronoun "into" "your" "hand" "and" "the" "other" "into" "your" "graveyard"
 
 /* The selected pile and remainder both derive from the same reveal. */
 /* @sem Instruction::[Effect{result:@next, operation:$reveal_top}, Effect{result:@next, operation:SeparatePiles{separator:AbilityController, chooser:OneOf(OpponentsOf(AbilityController)), objects:InZone{objects:Observed(@prior), zone:Library}}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:Move{objects:InZone{objects:Difference{objects:Observed(@back(4)), excluding:Union([Transition{result:@prior, phase:Before}])}, zone:Library}, destination:OwnersGraveyard(CardArrival{counters:[], states:[]}), qualifiers:[]}}] */
@@ -5054,10 +5067,6 @@ instructions_reveal_pile_hand_other ::= reveal_top "and" "separate" "them" "into
 /* The plus operand remains part of the revealed library slice. */
 /* @sem Expr::Add([AnnouncedX, $number]) */
 top_x_plus ::= "X" "plus" number "cards"
-
-/* The conditional tests the hand move from the immediately preceding pair. */
-/* @sem Instruction::[...$instructions_reveal_two_hand_other, If{condition:Compare{left:CountObjects(Matching{objects:Union([Transition{result:@back(2), phase:Before}]), filter:$card_filter}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:Program{instructions:[Effect{result:@next, operation:GainLife{players:One(AbilityController), amount:$number}}]}, otherwise:Program{}}] */
-instructions_reveal_two_hand_other_gain ::= instructions_reveal_two_hand_other "." "if" "you" "put" "an" card_filter "card" "into" "your" "hand" "this" "way" "," "you" "gain" number "life"
 
 /* The discover actor and measured object are tied to the shuffled target. */
 /* @sem Instruction::[Effect{result:@next, operation:$owner_shuffles_target}, Effect{result:@next, operation:Keyword{actor:One(OwnerOf(Target{slot:@last_slot, index:0})), action:Discover{amount:ObjectProperty{object:Target{slot:@last_slot, index:0}, property:ManaValue, information:CurrentOrLastKnown}}}}] */
@@ -6053,9 +6062,6 @@ clause_paid_look_hand_split ::= "you" "may" pay_mana "." "if" "you" "do" "," loo
 
 /* @sem %mark_and_continue($look_top, $look_other_hand_split) */
 look_paid_other_partition ::= look_top "." look_other_hand_split
-
-/* @sem Instruction::[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:InZone{objects:Observed(@marked), zone:Library}, count:$look_hand_count, constraints:[CanMoveTo{destination:OwnersHand(CardArrival{counters:[], states:[]})}]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}, Effect{result:@next, operation:$hand_other_graveyard}] */
-look_other_hand_split ::= "put" look_hand_count "into" "your" "hand" "and" hand_other_graveyard
 
 /* The selected cards come from this mill payment, not an arbitrary prior receipt. */
 /* @sem Program::Program{instructions:[Effect{result:@mark, operation:PayCost{player:AbilityController, cost:Cost{parts:[$mill_receipt_payment]}, optional:true}}, If{condition:PaymentChosen(@marked), then:Program{instructions:[Optional{decider:AbilityController, body:Program{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Matching{objects:CostObjects{payment:Resolution(@marked), component:[0], view:Performed, phase:After}, filter:$mill_receipt_card_artifact}, count:Exactly(Constant(1)), constraints:[]}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:OwnersHand(CardArrival{counters:[], states:[]}), qualifiers:[]}}]}}]}, otherwise:Program{}}]} */

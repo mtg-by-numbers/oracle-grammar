@@ -21273,13 +21273,10 @@ choose_linked_unfiltered_target ::= "choose" "target" "card" "exiled" "with" sel
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Card, zones:[Exile]}), count:Exactly(Constant(1)), filter:AllOf([$noun, ExiledWith($self_explicit_ref)])}), index:0} */
 choose_linked_filtered_target ::= "choose" "target" noun "card" "exiled" "with" self_explicit_ref
 
-/* A free cast whose spell goes to the bottom of its owner's library instead. */
-/* @sem PlayTerms::PlayTerms{cost:Free, then:OwnersLibraryBottom} */
-free_cast_owner_bottom_terms ::= "this" "turn" "without" "paying" "its" "mana" "cost" "." "if" "that" "spell" "would" "be" "put" "into" "a" "graveyard" "," "put" "it" "on" "the" "bottom" "of" "its" "owner's" "library" "instead"
-
-/* The selection is announced even when its controller declines the cast. */
-/* @sem Instruction::[Optional{decider:AbilityController, body:_{instructions:[Effect{result:@next, operation:PlayCards{actor:One(AbilityController), action:CastSpell, cards:One($choose_linked_exile_target), count:Exactly(Constant(1)), terms:$free_cast_owner_bottom_terms}}]}}] */
-instructions_choose_linked_cast ::= choose_linked_exile_target "." "you" "may" "cast" "that" "card" free_cast_owner_bottom_terms
+/* The target is announced now. The controller can cast it from exile
+   during the stated turn, with the redirect tied to that permission. */
+/* @sem Instruction::[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Players(One(AbilityController)), changes:[PlayerRule(PlayPermission{cards:One($choose_linked_exile_target), origins:CardPlayOrigins([Exile]), action:CastSpell, filter:Any, terms:Some(_{cost:$linked_owner_free_cost, then:$cast_owner_bottom_redirect})})], duration:$this_turn, evaluation:LiveObjects}}] */
+instructions_choose_linked_cast ::= choose_linked_exile_target "." "you" "may" "cast" "that" "card" this_turn linked_owner_free_cost "." cast_owner_bottom_redirect
 
 /* Keep both phases together so the revealed hands are the hands selected from. */
 /* @sem Program::Program{instructions:[ForEachPlayer{players:OpponentsOf(AbilityController), binding:0, body:_{instructions:[Effect{result:@next, operation:Reveal{objects:Zone(_{scope:Players{zone:Hand, players:One(Bound(0))}, kind:Card, filter:Any})}}]}}, ForEachPlayer{players:OpponentsOf(AbilityController), binding:0, body:_{instructions:[Effect{result:@next, operation:ChooseObjects{player:AbilityController, objects:Zone(_{scope:Players{zone:Hand, players:One(Bound(0))}, kind:Card, filter:$filter_phrase}), count:AsManyAsCan($counter_a)}}, Effect{result:@next, operation:Move{objects:Selected(@prior), destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}, qualifiers:[]}}, Effect{result:@next, operation:ReturnAfter{objects:Transition{result:@prior, phase:After}, duration:WhileOnBattlefield($object_ref)}}]}}]} */
@@ -21557,10 +21554,10 @@ redirect_spell_type_pair ::= redirect_spell_type "or" redirect_spell_type
 /* @sem ObjectSet::Matching{objects:$linked_exile_cards, filter:$linked_redirect_spell_filter} */
 linked_redirect_spell ::= linked_redirect_spell_filter "spell" "from" "among" linked_exile_cards
 
-/* @sem PlayTerms::PlayTerms{cost:Normal, then:OwnersLibraryBottom} */
+/* @sem Destination::OwnersLibraryBottom */
 cast_owner_bottom_redirect ::= "if" "that" "spell" "would" "be" "put" "into" "a" "graveyard" "," "put" "it" "on" "the" "bottom" "of" "its" "owner's" "library" "instead"
 
-/* @sem Operation::PlayCards{actor:One(AbilityController), action:CastSpell, cards:$linked_redirect_spell, count:Exactly($counter_amount), terms:$cast_owner_bottom_redirect} */
+/* @sem Operation::PlayCards{actor:One(AbilityController), action:CastSpell, cards:$linked_redirect_spell, count:Exactly($counter_amount), terms:_{cost:Normal, then:$cast_owner_bottom_redirect}} */
 cast_linked_redirect_singular ::= "cast" counter_amount linked_redirect_spell "." cast_owner_bottom_redirect
 
 /* The response is scoped to a life-gain event, whose subject and amount it uses. */

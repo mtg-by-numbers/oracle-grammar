@@ -233,6 +233,11 @@ can read a live relation. This resolution reference leaves static selectors
 and trigger matching in their own views. Separately printed damage triggers
 for the source and recipient remain distinct when one event can satisfy both.
 
+For combat damage grouped by recipient, `EventAmount` is the total damage
+dealt by the qualifying sources to that recipient in the event. A count of
+those sources instead uses `Damage(Source)`. A subsequent test of cards
+milled this way uses the mill result independently of either quantity.
+
 Movement continuations inspect the stated arrival and the original object
 independently. Choosing a payment, reaching an instruction, and actually
 moving an object have separate receipts. A reference to the last card exiled
@@ -268,6 +273,11 @@ spell, including any written filter. `Player(PlaysLand)` covers land plays,
 and `Player(PlaysCard)` covers either action. The permission's own action
 and limit apply independently. When two exile moves feed one permission,
 their arrivals share that limit.
+
+“You may cast that card this turn” grants a permission through end of turn
+with ordinary timing. A free cost and a replacement for the spell going to
+a graveyard belong to that permission. The same replacement can also apply
+to an immediate cast during resolution.
 
 The card query selects the original cards. A restriction on the spell's
 mana value belongs in `terms.cast_filter`, which checks each proposed spell
@@ -551,6 +561,11 @@ then bind each drawing player and count that player's Before movement receipt.
 Do not use the aggregate total for every player or interleave shuffle and draw.
 A separate recipient, such as a mill target, does not redefine the performer of
 an ordinary single-player receipt.
+
+When a player puts one revealed card into hand and the other into the
+graveyard, the choice ranges over the observation. The second move takes
+the remaining observed cards still in the library. A subsequent condition
+can inspect the hand move without changing either move.
 
 Positive reveal conditions count matching observed cards. A nonland branch
 negates the type filter inside the observed population; negating the existence

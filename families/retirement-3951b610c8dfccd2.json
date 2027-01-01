@@ -111,8 +111,22 @@
                                       },
                                       "kind": "Card",
                                       "filter": {
-                                        "kind": "State",
-                                        "args": "Suspended"
+                                        "kind": "AllOf",
+                                        "args": [
+                                          {
+                                            "kind": "State",
+                                            "args": "Suspended"
+                                          },
+                                          {
+                                            "kind": "OwnedBy",
+                                            "args": {
+                                              "kind": "One",
+                                              "args": {
+                                                "kind": "AbilityController"
+                                              }
+                                            }
+                                          }
+                                        ]
                                       }
                                     }
                                   }
@@ -365,8 +379,22 @@
                                       },
                                       "kind": "Card",
                                       "filter": {
-                                        "kind": "State",
-                                        "args": "Suspended"
+                                        "kind": "AllOf",
+                                        "args": [
+                                          {
+                                            "kind": "State",
+                                            "args": "Suspended"
+                                          },
+                                          {
+                                            "kind": "OwnedBy",
+                                            "args": {
+                                              "kind": "One",
+                                              "args": {
+                                                "kind": "AbilityController"
+                                              }
+                                            }
+                                          }
+                                        ]
                                       }
                                     }
                                   }
@@ -595,8 +623,22 @@
                                       },
                                       "kind": "Card",
                                       "filter": {
-                                        "kind": "State",
-                                        "args": "Suspended"
+                                        "kind": "AllOf",
+                                        "args": [
+                                          {
+                                            "kind": "State",
+                                            "args": "Suspended"
+                                          },
+                                          {
+                                            "kind": "OwnedBy",
+                                            "args": {
+                                              "kind": "One",
+                                              "args": {
+                                                "kind": "AbilityController"
+                                              }
+                                            }
+                                          }
+                                        ]
                                       }
                                     }
                                   }

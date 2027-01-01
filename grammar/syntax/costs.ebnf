@@ -2677,13 +2677,9 @@ activated_tap_creatures_shared_type_entry ::= cost_tap_controlled_creatures_for_
 /* @sem CostPart::Choice([_{parts:[RemoveCounters{removals:[_{player:AbilityController, recipients:Objects($counter_cost_population), kind:$counter_kind, amount:Count(Exactly(Constant(1))), selection:_{player:AbilityController, count:Exactly(Constant(1))}}]}]}, _{parts:[RemoveCounters{removals:[_{player:AbilityController, recipients:Objects($counter_cost_population_2), kind:$counter_kind, amount:Count(Exactly(Constant(1))), selection:_{player:AbilityController, count:Exactly(Constant(1))}}]}]}]) */
 cost_remove_counter_population_choice ::= "remove" "a" counter_kind "counter" "from" counter_cost_population "or" counter_cost_population_2
 
-counter_cost_population ::= counter_kind_source_population | counter_cost_suspended_owned
+counter_cost_population ::= counter_kind_source_population | owned_suspended_card_population
 
 counter_cost_population_2 ::= counter_cost_population
-
-/* The suspended-card cost uses the audited suspended population convention. */
-/* @sem ObjectSet::Zone{scope:Shared(Exile), kind:Card, filter:State(Suspended)} */
-counter_cost_suspended_owned ::= "suspended" "card" "you" "own"
 
 /* A two-card graveyard exile payment supplies the pair used by its continuation. */
 /* @sem Cost::Cost{parts:[Move{selections:[_{objects:Matching{objects:Zone(_{scope:Players{zone:Graveyard, players:All}, kind:Card, filter:$filter_phrase}), filter:OwnedBy(All)}, choose:Exactly(Constant(2))}], destination:Exile{visibility:FaceUp, arrival:ExileArrival{counters:[], states:[]}}}]} */

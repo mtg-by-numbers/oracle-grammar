@@ -94,27 +94,28 @@
             "body": {
               "instructions": [
                 {
-                  "kind": "Optional",
+                  "kind": "Effect",
                   "args": {
-                    "decider": {
-                      "kind": "AbilityController"
-                    },
-                    "body": {
-                      "instructions": [
-                        {
-                          "kind": "Effect",
-                          "args": {
-                            "result": 0,
-                            "operation": {
-                              "kind": "PlayWith",
-                              "args": {
-                                "actor": {
-                                  "kind": "One",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                },
-                                "action": "CastSpell",
+                    "result": 0,
+                    "operation": {
+                      "kind": "CreateContinuousEffect",
+                      "args": {
+                        "source": {
+                          "kind": "Source"
+                        },
+                        "affected": {
+                          "Players": {
+                            "kind": "One",
+                            "args": {
+                              "kind": "AbilityController"
+                            }
+                          }
+                        },
+                        "changes": [
+                          {
+                            "kind": "PlayerRule",
+                            "args": {
+                              "PlayPermission": {
                                 "cards": {
                                   "kind": "One",
                                   "args": {
@@ -125,11 +126,12 @@
                                     }
                                   }
                                 },
-                                "count": {
-                                  "Exactly": {
-                                    "kind": "Constant",
-                                    "args": 1
-                                  }
+                                "origins": [
+                                  "Exile"
+                                ],
+                                "action": "CastSpell",
+                                "filter": {
+                                  "kind": "Any"
                                 },
                                 "terms": {
                                   "limit": null,
@@ -142,14 +144,18 @@
                                   "flash": false,
                                   "may_look": false,
                                   "then": "OwnersLibraryBottom",
-                                  "face_down": null
+                                  "face_down": null,
+                                  "cast_filter": null
                                 },
-                                "group": null
+                                "cast_effects": null,
+                                "counter_payment": null
                               }
                             }
                           }
-                        }
-                      ]
+                        ],
+                        "duration": "EndOfTurn",
+                        "evaluation": "LiveObjects"
+                      }
                     }
                   }
                 }
@@ -254,27 +260,28 @@
             "body": {
               "instructions": [
                 {
-                  "kind": "Optional",
+                  "kind": "Effect",
                   "args": {
-                    "decider": {
-                      "kind": "AbilityController"
-                    },
-                    "body": {
-                      "instructions": [
-                        {
-                          "kind": "Effect",
-                          "args": {
-                            "result": 0,
-                            "operation": {
-                              "kind": "PlayWith",
-                              "args": {
-                                "actor": {
-                                  "kind": "One",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                },
-                                "action": "CastSpell",
+                    "result": 0,
+                    "operation": {
+                      "kind": "CreateContinuousEffect",
+                      "args": {
+                        "source": {
+                          "kind": "Source"
+                        },
+                        "affected": {
+                          "Players": {
+                            "kind": "One",
+                            "args": {
+                              "kind": "AbilityController"
+                            }
+                          }
+                        },
+                        "changes": [
+                          {
+                            "kind": "PlayerRule",
+                            "args": {
+                              "PlayPermission": {
                                 "cards": {
                                   "kind": "One",
                                   "args": {
@@ -285,11 +292,12 @@
                                     }
                                   }
                                 },
-                                "count": {
-                                  "Exactly": {
-                                    "kind": "Constant",
-                                    "args": 1
-                                  }
+                                "origins": [
+                                  "Exile"
+                                ],
+                                "action": "CastSpell",
+                                "filter": {
+                                  "kind": "Any"
                                 },
                                 "terms": {
                                   "limit": null,
@@ -302,14 +310,18 @@
                                   "flash": false,
                                   "may_look": false,
                                   "then": "OwnersLibraryBottom",
-                                  "face_down": null
+                                  "face_down": null,
+                                  "cast_filter": null
                                 },
-                                "group": null
+                                "cast_effects": null,
+                                "counter_payment": null
                               }
                             }
                           }
-                        }
-                      ]
+                        ],
+                        "duration": "EndOfTurn",
+                        "evaluation": "LiveObjects"
+                      }
                     }
                   }
                 }
@@ -414,27 +426,28 @@
             "body": {
               "instructions": [
                 {
-                  "kind": "Optional",
+                  "kind": "Effect",
                   "args": {
-                    "decider": {
-                      "kind": "AbilityController"
-                    },
-                    "body": {
-                      "instructions": [
-                        {
-                          "kind": "Effect",
-                          "args": {
-                            "result": 0,
-                            "operation": {
-                              "kind": "PlayWith",
-                              "args": {
-                                "actor": {
-                                  "kind": "One",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                },
-                                "action": "CastSpell",
+                    "result": 0,
+                    "operation": {
+                      "kind": "CreateContinuousEffect",
+                      "args": {
+                        "source": {
+                          "kind": "Source"
+                        },
+                        "affected": {
+                          "Players": {
+                            "kind": "One",
+                            "args": {
+                              "kind": "AbilityController"
+                            }
+                          }
+                        },
+                        "changes": [
+                          {
+                            "kind": "PlayerRule",
+                            "args": {
+                              "PlayPermission": {
                                 "cards": {
                                   "kind": "One",
                                   "args": {
@@ -445,11 +458,12 @@
                                     }
                                   }
                                 },
-                                "count": {
-                                  "Exactly": {
-                                    "kind": "Constant",
-                                    "args": 1
-                                  }
+                                "origins": [
+                                  "Exile"
+                                ],
+                                "action": "CastSpell",
+                                "filter": {
+                                  "kind": "Any"
                                 },
                                 "terms": {
                                   "limit": null,
@@ -462,14 +476,18 @@
                                   "flash": false,
                                   "may_look": false,
                                   "then": "OwnersLibraryBottom",
-                                  "face_down": null
+                                  "face_down": null,
+                                  "cast_filter": null
                                 },
-                                "group": null
+                                "cast_effects": null,
+                                "counter_payment": null
                               }
                             }
                           }
-                        }
-                      ]
+                        ],
+                        "duration": "EndOfTurn",
+                        "evaluation": "LiveObjects"
+                      }
                     }
                   }
                 }
@@ -583,27 +601,28 @@
             "body": {
               "instructions": [
                 {
-                  "kind": "Optional",
+                  "kind": "Effect",
                   "args": {
-                    "decider": {
-                      "kind": "AbilityController"
-                    },
-                    "body": {
-                      "instructions": [
-                        {
-                          "kind": "Effect",
-                          "args": {
-                            "result": 0,
-                            "operation": {
-                              "kind": "PlayWith",
-                              "args": {
-                                "actor": {
-                                  "kind": "One",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                },
-                                "action": "CastSpell",
+                    "result": 0,
+                    "operation": {
+                      "kind": "CreateContinuousEffect",
+                      "args": {
+                        "source": {
+                          "kind": "Source"
+                        },
+                        "affected": {
+                          "Players": {
+                            "kind": "One",
+                            "args": {
+                              "kind": "AbilityController"
+                            }
+                          }
+                        },
+                        "changes": [
+                          {
+                            "kind": "PlayerRule",
+                            "args": {
+                              "PlayPermission": {
                                 "cards": {
                                   "kind": "One",
                                   "args": {
@@ -614,11 +633,12 @@
                                     }
                                   }
                                 },
-                                "count": {
-                                  "Exactly": {
-                                    "kind": "Constant",
-                                    "args": 1
-                                  }
+                                "origins": [
+                                  "Exile"
+                                ],
+                                "action": "CastSpell",
+                                "filter": {
+                                  "kind": "Any"
                                 },
                                 "terms": {
                                   "limit": null,
@@ -631,14 +651,18 @@
                                   "flash": false,
                                   "may_look": false,
                                   "then": "OwnersLibraryBottom",
-                                  "face_down": null
+                                  "face_down": null,
+                                  "cast_filter": null
                                 },
-                                "group": null
+                                "cast_effects": null,
+                                "counter_payment": null
                               }
                             }
                           }
-                        }
-                      ]
+                        ],
+                        "duration": "EndOfTurn",
+                        "evaluation": "LiveObjects"
+                      }
                     }
                   }
                 }
@@ -743,27 +767,28 @@
             "body": {
               "instructions": [
                 {
-                  "kind": "Optional",
+                  "kind": "Effect",
                   "args": {
-                    "decider": {
-                      "kind": "AbilityController"
-                    },
-                    "body": {
-                      "instructions": [
-                        {
-                          "kind": "Effect",
-                          "args": {
-                            "result": 0,
-                            "operation": {
-                              "kind": "PlayWith",
-                              "args": {
-                                "actor": {
-                                  "kind": "One",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                },
-                                "action": "CastSpell",
+                    "result": 0,
+                    "operation": {
+                      "kind": "CreateContinuousEffect",
+                      "args": {
+                        "source": {
+                          "kind": "Source"
+                        },
+                        "affected": {
+                          "Players": {
+                            "kind": "One",
+                            "args": {
+                              "kind": "AbilityController"
+                            }
+                          }
+                        },
+                        "changes": [
+                          {
+                            "kind": "PlayerRule",
+                            "args": {
+                              "PlayPermission": {
                                 "cards": {
                                   "kind": "One",
                                   "args": {
@@ -774,11 +799,12 @@
                                     }
                                   }
                                 },
-                                "count": {
-                                  "Exactly": {
-                                    "kind": "Constant",
-                                    "args": 1
-                                  }
+                                "origins": [
+                                  "Exile"
+                                ],
+                                "action": "CastSpell",
+                                "filter": {
+                                  "kind": "Any"
                                 },
                                 "terms": {
                                   "limit": null,
@@ -791,14 +817,18 @@
                                   "flash": false,
                                   "may_look": false,
                                   "then": "OwnersLibraryBottom",
-                                  "face_down": null
+                                  "face_down": null,
+                                  "cast_filter": null
                                 },
-                                "group": null
+                                "cast_effects": null,
+                                "counter_payment": null
                               }
                             }
                           }
-                        }
-                      ]
+                        ],
+                        "duration": "EndOfTurn",
+                        "evaluation": "LiveObjects"
+                      }
                     }
                   }
                 }
@@ -1126,27 +1156,28 @@
             "body": {
               "instructions": [
                 {
-                  "kind": "Optional",
+                  "kind": "Effect",
                   "args": {
-                    "decider": {
-                      "kind": "AbilityController"
-                    },
-                    "body": {
-                      "instructions": [
-                        {
-                          "kind": "Effect",
-                          "args": {
-                            "result": 0,
-                            "operation": {
-                              "kind": "PlayWith",
-                              "args": {
-                                "actor": {
-                                  "kind": "One",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                },
-                                "action": "CastSpell",
+                    "result": 0,
+                    "operation": {
+                      "kind": "CreateContinuousEffect",
+                      "args": {
+                        "source": {
+                          "kind": "Source"
+                        },
+                        "affected": {
+                          "Players": {
+                            "kind": "One",
+                            "args": {
+                              "kind": "AbilityController"
+                            }
+                          }
+                        },
+                        "changes": [
+                          {
+                            "kind": "PlayerRule",
+                            "args": {
+                              "PlayPermission": {
                                 "cards": {
                                   "kind": "One",
                                   "args": {
@@ -1157,11 +1188,12 @@
                                     }
                                   }
                                 },
-                                "count": {
-                                  "Exactly": {
-                                    "kind": "Constant",
-                                    "args": 1
-                                  }
+                                "origins": [
+                                  "Exile"
+                                ],
+                                "action": "CastSpell",
+                                "filter": {
+                                  "kind": "Any"
                                 },
                                 "terms": {
                                   "limit": null,
@@ -1174,14 +1206,18 @@
                                   "flash": false,
                                   "may_look": false,
                                   "then": "OwnersLibraryBottom",
-                                  "face_down": null
+                                  "face_down": null,
+                                  "cast_filter": null
                                 },
-                                "group": null
+                                "cast_effects": null,
+                                "counter_payment": null
                               }
                             }
                           }
-                        }
-                      ]
+                        ],
+                        "duration": "EndOfTurn",
+                        "evaluation": "LiveObjects"
+                      }
                     }
                   }
                 }
@@ -1506,27 +1542,28 @@
             "body": {
               "instructions": [
                 {
-                  "kind": "Optional",
+                  "kind": "Effect",
                   "args": {
-                    "decider": {
-                      "kind": "AbilityController"
-                    },
-                    "body": {
-                      "instructions": [
-                        {
-                          "kind": "Effect",
-                          "args": {
-                            "result": 0,
-                            "operation": {
-                              "kind": "PlayWith",
-                              "args": {
-                                "actor": {
-                                  "kind": "One",
-                                  "args": {
-                                    "kind": "AbilityController"
-                                  }
-                                },
-                                "action": "CastSpell",
+                    "result": 0,
+                    "operation": {
+                      "kind": "CreateContinuousEffect",
+                      "args": {
+                        "source": {
+                          "kind": "Source"
+                        },
+                        "affected": {
+                          "Players": {
+                            "kind": "One",
+                            "args": {
+                              "kind": "AbilityController"
+                            }
+                          }
+                        },
+                        "changes": [
+                          {
+                            "kind": "PlayerRule",
+                            "args": {
+                              "PlayPermission": {
                                 "cards": {
                                   "kind": "One",
                                   "args": {
@@ -1537,11 +1574,12 @@
                                     }
                                   }
                                 },
-                                "count": {
-                                  "Exactly": {
-                                    "kind": "Constant",
-                                    "args": 1
-                                  }
+                                "origins": [
+                                  "Exile"
+                                ],
+                                "action": "CastSpell",
+                                "filter": {
+                                  "kind": "Any"
                                 },
                                 "terms": {
                                   "limit": null,
@@ -1554,14 +1592,18 @@
                                   "flash": false,
                                   "may_look": false,
                                   "then": "OwnersLibraryBottom",
-                                  "face_down": null
+                                  "face_down": null,
+                                  "cast_filter": null
                                 },
-                                "group": null
+                                "cast_effects": null,
+                                "counter_payment": null
                               }
                             }
                           }
-                        }
-                      ]
+                        ],
+                        "duration": "EndOfTurn",
+                        "evaluation": "LiveObjects"
+                      }
                     }
                   }
                 }

@@ -1016,8 +1016,8 @@ opponent_population_total ::= "the" "total" "number" "of" filter_plural "your" "
 /* @sem Expr::Add($count_suspended_owned, $count_other_countered) */
 count_each_live_population_pair ::= count_suspended_owned "and" "each" count_other_countered
 
-/* @sem Expr::CountObjects(Zone{scope:Shared(Exile), kind:Card, filter:AllOf([State(Suspended), OwnedBy(One(AbilityController))])}) */
-count_suspended_owned ::= "suspended" "card" "you" "own"
+/* @sem Expr::CountObjects($owned_suspended_card_population) */
+count_suspended_owned ::= owned_suspended_card_population
 
 /* @sem Expr::CountObjects(Zone{scope:Shared(Battlefield), kind:Permanent, filter:AllOf([$filter_phrase, Counters(_{kind:$counter_kind, comparison:Greater, value:Constant(0)}), Not(SameObject($object_ref))])}) */
 count_other_countered ::= "other" filter_phrase "with" "a" counter_kind "counter" "on" object_ref

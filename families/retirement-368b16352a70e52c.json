@@ -294,11 +294,7 @@
                           }
                         },
                         "amount": {
-                          "kind": "CountObjects",
-                          "args": {
-                            "kind": "Damage",
-                            "args": "Source"
-                          }
+                          "kind": "EventAmount"
                         }
                       }
                     }
@@ -672,11 +668,7 @@
                           }
                         },
                         "amount": {
-                          "kind": "CountObjects",
-                          "args": {
-                            "kind": "Damage",
-                            "args": "Source"
-                          }
+                          "kind": "EventAmount"
                         }
                       }
                     }
@@ -1057,11 +1049,7 @@
                           }
                         },
                         "amount": {
-                          "kind": "CountObjects",
-                          "args": {
-                            "kind": "Damage",
-                            "args": "Source"
-                          }
+                          "kind": "EventAmount"
                         }
                       }
                     }
