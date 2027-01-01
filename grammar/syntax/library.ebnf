@@ -4781,6 +4781,7 @@ dig_required_hand_miss ::= "if" "you" "didn't" "put" "a" "card" "into" "your" "h
 /* @sem Instruction::[Effect{result:@mark, operation:$reveal_top}, ...$dig_required_observed_hand, $dig_required_hand_remainder] */
 dig_reveal_required_hand_partition ::= reveal_top "." dig_required_observed_hand dig_required_hand_remainder
 
+/* @also dig_reveal_hand_graveyard_if: dig_reveal_required_hand_partition=dig_reveal_hand_graveyard, dig_required_hand_miss=dig_hand_move_if */
 /* @sem Instruction::[...$dig_reveal_required_hand_partition, $dig_required_hand_miss] */
 dig_reveal_required_hand_miss ::= dig_reveal_required_hand_partition "." dig_required_hand_miss
 
@@ -4823,13 +4824,6 @@ foreign_observed_graveyard_split ::= "put" value "of" "those" "cards" "into" "th
 
 /* @sem Instruction::[Effect{result:@mark, operation:LookAt{player:AbilityController, objects:Take{objects:Zone{scope:Players{zone:Library, players:One($target_possessive)}, kind:Card, filter:Any}, count:$top_count, from:Top}}}, ...$foreign_observed_graveyard_split] */
 foreign_look_graveyard_partition ::= "look" "at" "the" "top" top_count "of" target_possessive "library" "." foreign_observed_graveyard_split
-
-/* Both moves bind to the observation even without a later test. */
-/* @sem %mark_and_continue($reveal_top, $reveal_hand_graveyard_split) */
-dig_reveal_hand_graveyard ::= reveal_top "." reveal_hand_graveyard_split
-
-/* @sem Instruction::[...$dig_reveal_hand_graveyard, $dig_hand_move_if] */
-dig_reveal_hand_graveyard_if ::= dig_reveal_hand_graveyard "." dig_hand_move_if
 
 /* Test the hand move immediately before the remainder. */
 /* @sem Instruction::If{condition:Compare{left:CountObjects(Matching{objects:Union([Transition{result:@back(2), phase:Before}]), filter:$filter_phrase}), test:NumberTest::Compare{comparison:Greater, value:Constant(0)}}, then:$program, otherwise:_{}} */
@@ -4883,7 +4877,9 @@ clause_seek_put_duplicate ::= clause_seek_card "and" "put" it_ref "into" "your" 
 /* @sem SearchChoice::SearchChoice{filter:$card_filter, count:UpTo($count), constraints:[DifferentNames]} */
 search_choice_different_names ::= "up" "to" count card_filter "cards" "that" "have" "different" "names"
 
-/* A revealed library slice and a required selection from that same slice. */
+/* The hand selection and any remainder bind to the reveal, independently
+   of whether a later condition tests the hand move. */
+/* @also dig_reveal_hand_graveyard: look_choose_them_hand=reveal_hand_graveyard_split */
 /* @sem %mark_and_continue($reveal_top, $look_choose_them_hand) */
 reveal_selected_hand ::= reveal_top "." look_choose_them_hand
 

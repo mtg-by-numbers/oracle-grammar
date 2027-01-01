@@ -258,7 +258,6 @@
  "<0> \":\" <1> \".\" => Ability::Activated{origin:Ordinary, cost:Cost{parts:[<0>]}, limits:ActivationLimits{}, announcement:@announcement, body:Program{instructions:[Effect{result:@next, operation:<1>}]}}": 4,
  "<0> \":\" <1> <2> \".\" => %limited_activation(<0>, <1>, <2>)": 7,
  "<0> \":\" <1> => %activate(<0>, <1>)": 10,
- "<0> \"and\" \"each\" <1> => Expr::Add(<0>, <1>)": 3,
  "<0> \"and\" \"whenever\" <1> => EventSpec::@either_event(<0>, <1>)": 5,
  "<0> \"and\" <1> <2> \".\" => Ability::[Static{kind:Ordinary, affected:Objects(<0>), changes:<2>}, Static{kind:Ordinary, affected:Objects(<1>), changes:<2>}]": 3,
  "<0> \"and\" <1> => %sequence(<0>, <1>)": 4,
