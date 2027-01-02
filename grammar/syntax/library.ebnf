@@ -8180,8 +8180,8 @@ search_one_put_tapped ::= "search" "your" "library" "for" player_search_one_choi
 /* @sem Instruction::Optional{decider:AbilityController, body:Program{instructions:$search_one_put_tapped}} */
 optional_search_one_put_tapped ::= "you" "may" search_one_put_tapped
 
-/* The deferred shuffle belongs to this search process, including any repetitions. */
-/* @sem Instruction::[Repeatable{instructions:[$optional_search_one_put_tapped, $conditional_repeat_once]}, Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:KeywordAction::ShuffleIfSearched}}] */
+/* The deferred shuffle belongs to this search process, including its one repetition. */
+/* @sem Instruction::[RepeatableWithLimit{amount:Constant(2), body:Program{instructions:[$optional_search_one_put_tapped, $conditional_repeat_once]}}, Effect{result:@next, operation:Keyword{actor:One(AbilityController), action:KeywordAction::ShuffleIfSearched}}] */
 repeat_optional_search_shuffle ::= optional_search_one_put_tapped "." conditional_repeat_once "." "if" "you" "search" "your" "library" "this" "way" "," "shuffle"
 
 /* The remainder is the observed library slice less the preceding move. */

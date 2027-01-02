@@ -236,3 +236,23 @@ fn an_older_count_migrates_to_each_player() {
     let migrated = crate::model::migrate::abilities_from_238(&abilities).unwrap();
     assert_eq!(migrated, current);
 }
+
+/// "Once" limits the process to two runs, whatever the condition says after the second.
+#[test]
+fn a_search_process_repeated_once_runs_at_most_twice() {
+    let abilities = read(
+        "Example",
+        "Creature",
+        "{2}{W}",
+        "When this creature enters, you may search your library for a Plains card and put it onto the battlefield tapped. Then if an opponent controls more lands than you, repeat this process once. If you search your library this way, shuffle.",
+    );
+    let limited = found(&abilities, "RepeatableWithLimit");
+    assert_eq!(limited.len(), 1);
+    assert_eq!(limited[0]["amount"], node!({"kind":"Constant","args":2}));
+    assert!(found(&abilities, "Repeatable").is_empty());
+    let steps = limited[0]["body"]["instructions"].as_array().unwrap();
+    assert_eq!(steps[0]["kind"], "Optional");
+    assert_eq!(steps[1]["kind"], "If");
+    let then = &steps[1]["args"]["then"]["instructions"][0];
+    assert_eq!(then["args"]["operation"]["kind"], "RepeatProcess");
+}
