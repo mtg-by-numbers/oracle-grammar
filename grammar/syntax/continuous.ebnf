@@ -11972,7 +11972,8 @@ static_pump_two_keywords_legendary_type ::= "gets" signed "/" signed "," "has" k
 /* @sem ObjectRef::Target{slot:@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(_{kind:Any, zones:[Battlefield, Graveyard]}), count:UpTo(Constant(1)), filter:@agree($noun, $noun_2)}), index:0} */
 copy_up_to_creature_grave_or_battlefield ::= "up" "to" "one" "target" noun "on" "the" "battlefield" "or" noun "card" "in" "a" "graveyard"
 
-/* @sem Vec<CopyException>::[$copy_his_self_name, AddSupertypes([Legendary]), SetTypes{card_types:[Creature], subtypes:$token_subtypes}] */
+/* The written card type replaces the copied ones as well (CR 205.1a). */
+/* @sem Vec<CopyException>::[$copy_his_self_name, AddSupertypes([Legendary]), SetTypes{card_types:[Creature], subtypes:$token_subtypes}, SetCardTypes([Creature])] */
 copy_named_male_replaced_types ::= copy_his_self_name "and" "he's" "a" "legendary" token_subtypes "creature"
 
 /* The multiplier counts the Equipment currently attached to the source. */

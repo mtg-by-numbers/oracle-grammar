@@ -225,3 +225,25 @@ fn copy_replaces_creature_types_unless_the_text_retains_them() {
     );
     assert_eq!(found(&kept, "Subtypes")[0], &node!({"Add":["Alien"]}));
 }
+
+/// A copy exception that names a card type sets it: the copied ones do not stay (CR 205.1a).
+#[test]
+fn a_named_legendary_creature_copy_sets_its_card_type() {
+    let abilities = read(
+        "Nils, Borrowed Face",
+        "Legendary Creature — Human",
+        "{2}{U}{B}",
+        "At the beginning of your first main phase, until your next turn, Nils becomes a copy of up to one target creature on the battlefield or creature card in a graveyard, except his name is Nils, Borrowed Face and he's a legendary Human Rogue creature.",
+    );
+    let copies = found(&abilities, "CopyOf");
+    assert_eq!(copies.len(), 1);
+    assert_eq!(
+        copies[0]["exceptions"],
+        node!([
+            {"kind":"SetName","args":"Nils, Borrowed Face"},
+            {"kind":"AddSupertypes","args":["Legendary"]},
+            {"kind":"SetTypes","args":{"card_types":["Creature"],"subtypes":["Human","Rogue"]}},
+            {"kind":"SetCardTypes","args":["Creature"]}
+        ])
+    );
+}
