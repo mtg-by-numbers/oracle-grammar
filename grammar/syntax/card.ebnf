@@ -2699,7 +2699,8 @@ chosen_target_grant ::= "they" static_changes duration
 /* @sem Instruction::[Effect{result:@next, operation:$chosen_target_extra_combat}, Effect{result:@next, operation:ChangeCombat{change:OnlyAttackers{objects:Targets(@last_slot), during:@prior}}}] */
 chosen_target_combat ::= chosen_target_extra_combat "." "only" "the" "chosen" "creatures" "can" "attack" "during" "that" "combat" "phase"
 
-/* @sem Operation::Keyword{actor:One(AbilityController), action:KeywordAction::AdditionalPhase{phases:Combat}} */
+/* The phase follows a main phase only; in any other phase none is added (CR 500.8). */
+/* @sem Operation::AddPhases{actor:One(Active), phases:Combat, count:Constant(1), anchor:AfterCurrentMainPhase} */
 chosen_target_extra_combat ::= "after" "this" "main" "phase" "," "there" "is" "an" "additional" "combat" "phase"
 
 /* @sem ObjectSet::Targets(@target(TargetSpec::TargetSpec{slot:@slot, kind:Object(ObjectDomain{kind:Permanent, zones:[Battlefield]}), count:$plural_target_count_any, filter:CardType(Creature)})) */

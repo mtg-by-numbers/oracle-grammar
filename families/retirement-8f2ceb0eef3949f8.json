@@ -139,19 +139,21 @@
                   "args": {
                     "result": 3,
                     "operation": {
-                      "kind": "Keyword",
+                      "kind": "AddPhases",
                       "args": {
                         "actor": {
                           "kind": "One",
                           "args": {
-                            "kind": "AbilityController"
+                            "kind": "Active"
                           }
                         },
-                        "action": {
-                          "AdditionalPhase": {
-                            "phases": "Combat"
-                          }
-                        }
+                        "phases": "Combat",
+                        "count": {
+                          "kind": "Constant",
+                          "args": 1
+                        },
+                        "at_start": null,
+                        "anchor": "AfterCurrentMainPhase"
                       }
                     }
                   }
@@ -322,19 +324,21 @@
                   "args": {
                     "result": 3,
                     "operation": {
-                      "kind": "Keyword",
+                      "kind": "AddPhases",
                       "args": {
                         "actor": {
                           "kind": "One",
                           "args": {
-                            "kind": "AbilityController"
+                            "kind": "Active"
                           }
                         },
-                        "action": {
-                          "AdditionalPhase": {
-                            "phases": "Combat"
-                          }
-                        }
+                        "phases": "Combat",
+                        "count": {
+                          "kind": "Constant",
+                          "args": 1
+                        },
+                        "at_start": null,
+                        "anchor": "AfterCurrentMainPhase"
                       }
                     }
                   }
@@ -505,19 +509,21 @@
                   "args": {
                     "result": 3,
                     "operation": {
-                      "kind": "Keyword",
+                      "kind": "AddPhases",
                       "args": {
                         "actor": {
                           "kind": "One",
                           "args": {
-                            "kind": "AbilityController"
+                            "kind": "Active"
                           }
                         },
-                        "action": {
-                          "AdditionalPhase": {
-                            "phases": "Combat"
-                          }
-                        }
+                        "phases": "Combat",
+                        "count": {
+                          "kind": "Constant",
+                          "args": 1
+                        },
+                        "at_start": null,
+                        "anchor": "AfterCurrentMainPhase"
                       }
                     }
                   }
@@ -828,19 +834,21 @@
                   "args": {
                     "result": 1,
                     "operation": {
-                      "kind": "Keyword",
+                      "kind": "AddPhases",
                       "args": {
                         "actor": {
                           "kind": "One",
                           "args": {
-                            "kind": "AbilityController"
+                            "kind": "Active"
                           }
                         },
-                        "action": {
-                          "AdditionalPhase": {
-                            "phases": "Combat"
-                          }
-                        }
+                        "phases": "Combat",
+                        "count": {
+                          "kind": "Constant",
+                          "args": 1
+                        },
+                        "at_start": null,
+                        "anchor": "AfterCurrentMainPhase"
                       }
                     }
                   }
@@ -1091,19 +1099,21 @@
                   "args": {
                     "result": 3,
                     "operation": {
-                      "kind": "Keyword",
+                      "kind": "AddPhases",
                       "args": {
                         "actor": {
                           "kind": "One",
                           "args": {
-                            "kind": "AbilityController"
+                            "kind": "Active"
                           }
                         },
-                        "action": {
-                          "AdditionalPhase": {
-                            "phases": "Combat"
-                          }
-                        }
+                        "phases": "Combat",
+                        "count": {
+                          "kind": "Constant",
+                          "args": 1
+                        },
+                        "at_start": null,
+                        "anchor": "AfterCurrentMainPhase"
                       }
                     }
                   }
@@ -1295,19 +1305,21 @@
                   "args": {
                     "result": 3,
                     "operation": {
-                      "kind": "Keyword",
+                      "kind": "AddPhases",
                       "args": {
                         "actor": {
                           "kind": "One",
                           "args": {
-                            "kind": "AbilityController"
+                            "kind": "Active"
                           }
                         },
-                        "action": {
-                          "AdditionalPhase": {
-                            "phases": "Combat"
-                          }
-                        }
+                        "phases": "Combat",
+                        "count": {
+                          "kind": "Constant",
+                          "args": 1
+                        },
+                        "at_start": null,
+                        "anchor": "AfterCurrentMainPhase"
                       }
                     }
                   }

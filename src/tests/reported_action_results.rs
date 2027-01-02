@@ -148,3 +148,30 @@ fn destruction_is_global_but_only_arrivals_in_your_graveyard_return() {
         "Owner"
     );
 }
+
+/// "This main phase" names no phase when the spell resolves in another one, so the anchor keeps
+/// the word. The attack restriction reads the phase that was added.
+#[test]
+fn a_combat_phase_after_this_main_phase_keeps_its_anchor() {
+    let abilities = read(
+        "Example",
+        "Sorcery",
+        "{4}{R}",
+        "Choose two target creatures. Untap them. After this main phase, there is an additional combat phase. Only the chosen creatures can attack during that combat phase.",
+    );
+    let phases = found(&abilities, "AddPhases");
+    assert_eq!(phases.len(), 1);
+    assert_eq!(phases[0]["anchor"], "AfterCurrentMainPhase");
+    assert_eq!(phases[0]["phases"], "Combat");
+    assert_eq!(phases[0]["count"], node!({"kind":"Constant","args":1}));
+    assert!(found(&abilities, "AdditionalPhase").is_empty());
+    let steps = found(&abilities, "Effect");
+    let added = steps
+        .iter()
+        .find(|step| step["operation"]["kind"] == "AddPhases")
+        .unwrap();
+    assert_eq!(
+        found(&abilities, "OnlyAttackers")[0]["during"],
+        added["result"]
+    );
+}
