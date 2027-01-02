@@ -6895,8 +6895,9 @@ payment_mana_sacrifice_affected ::= "pay" mana_symbols "and" "sacrifice" affecte
 /* @sem Instruction::[Effect{result:@mark, operation:Move{objects:One($current_card_ref), destination:Battlefield{controller:Player(AbilityController), arrival:BattlefieldArrival{tapped:false, counters:[], states:[]}}, qualifiers:[]}}, If{condition:ObjectMatches{object:$condition_property_it, filter:$filter_phrase}, then:Program{instructions:[Effect{result:@next, operation:CreateContinuousEffect{source:Source, affected:Objects(One(Result{result:@marked, phase:After, index:0})), changes:[Subtypes(Add($becomes_types))], duration:Indefinite, evaluation:Snapshot}}]}, otherwise:Program{}}] */
 return_card_conditional_type ::= "return" current_card_ref "to" "the" "battlefield" "under" "your" "control" "." "if" "it's" "a" filter_phrase "," "it's" "a" becomes_types "in" "addition" "to" condition_property_it "other" "creature" "types"
 
-/* The granted ability is scoped to the entering object, not the source. */
-/* @sem Change::[Subtypes(Add([Treasure])), SetCardTypes([Artifact]), GrantAbility(@scope(Ability::Activated{origin:Ordinary, cost:$cost, limits:_{}, announcement:@announcement, body:$program}))] */
+/* The granted ability is scoped to the entering object, not the source. The artifact type
+   beside a set card type replaces the artifact types the object had (CR 205.1a). */
+/* @sem Change::[Subtypes(Replace(Artifact([Treasure]))), SetCardTypes([Artifact]), GrantAbility(@scope(Ability::Activated{origin:Ordinary, cost:$cost, limits:_{}, announcement:@announcement, body:$program}))] */
 entry_treasure_ability_changes ::= "it's" "a" "Treasure" "artifact" "with" '"' cost ":" program "," '"' "and" "it" "loses" "all" "other" "card" "types"
 
 /* A random selection and its move form reusable exile clauses. */

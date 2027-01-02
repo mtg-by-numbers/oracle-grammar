@@ -107,7 +107,11 @@ fn replacing_card_types_preserves_abilities_unless_explicitly_removed() {
         r#"Whenever a nontoken creature an opponent controls dies, you may pay {1}. If you do, return that card to the battlefield tapped under your control. It's a Treasure artifact with "{T}, Sacrifice this artifact: Add one mana of any color," and it loses all other card types."#,
     );
     let changes = found(&vraska, "Changes")[0];
-    assert_eq!(found(changes, "Subtypes"), [&node!({"Add":["Treasure"]})]);
+    // The artifact types of the card go as well (CR 205.1a): it is only a Treasure.
+    assert_eq!(
+        found(changes, "Subtypes"),
+        [&node!({"Replace":{"Artifact":["Treasure"]}})]
+    );
     assert_eq!(found(changes, "SetCardTypes"), [&node!(["Artifact"])]);
     assert_eq!(found(changes, "GrantAbility").len(), 1);
     assert!(found(changes, "RemoveAllAbilities").is_empty());

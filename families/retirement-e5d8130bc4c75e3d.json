@@ -426,7 +426,7 @@
                                         {
                                           "Changes": [
                                             {
-                                              "kind": "AddArtifactType",
+                                              "kind": "SetArtifactType",
                                               "args": "Treasure"
                                             },
                                             {
@@ -1067,7 +1067,7 @@
                                         {
                                           "Changes": [
                                             {
-                                              "kind": "AddArtifactType",
+                                              "kind": "SetArtifactType",
                                               "args": "Treasure"
                                             },
                                             {
