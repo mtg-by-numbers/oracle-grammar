@@ -293,3 +293,27 @@ fn local_filter_candidates_keep_their_scope_and_constant_negation_is_checked() {
         assert_eq!(canonical_abilities(&normalized).unwrap(), normalized);
     }
 }
+
+/// Tripling a negative power subtracts (701.11c); an X that is a negative power is 0 (107.1b). So
+/// the two texts keep two meanings: the tripled operand is the affected object, never the target.
+#[test]
+fn a_tripled_stat_is_not_an_amount_that_equals_it() {
+    let mut triple =
+        compositional("Triple target creature's power and toughness until end of turn.");
+    assert_eq!(canonical_abilities(&triple).unwrap(), triple);
+    printed(&triple);
+    let pump = stats(&mut instructions(&mut triple)[0]);
+    for (stat, property) in [("power", "Power"), ("toughness", "Toughness")] {
+        assert_eq!(pump[stat]["kind"], "Multiply");
+        let own = &pump[stat]["args"][1]["args"];
+        assert_eq!(own["object"], node!({"kind":"Affected"}));
+        assert_eq!(own["property"], property);
+    }
+    let mut equal =
+        compositional("Target creature gets +X/+0 until end of turn, where X is its power.");
+    let pump = stats(&mut instructions(&mut equal)[0]);
+    assert_eq!(
+        pump["power"]["args"]["object"],
+        node!({"kind":"Target","args":{"slot":0,"index":0}})
+    );
+}
